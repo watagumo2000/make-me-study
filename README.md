@@ -1,0 +1,306 @@
+# make-me-study ⏳
+
+**スマホを使うための「時間」を、英語の問題を解いて稼ぐ Android アプリ。**
+
+毎日コツコツ勉強するのが苦手な人のために、スマホを触りたい気持ちを勉強のきっかけに変えます。
+目標は TOEIC 700 点台。中学 3 年レベルから少しずつ難しくしていきます。
+
+> 個人で使うためのアプリです。Android のユーザー補助（Accessibility Service）を本来の目的以外に使うため、Google Play では公開できません。
+
+---
+
+## 目次
+
+- [どんなアプリ？](#どんなアプリ)
+- [いまの進み具合](#いまの進み具合)
+- [技術スタック](#技術スタック)
+- [リポジトリの構成](#リポジトリの構成)
+- [開発環境の準備](#開発環境の準備)
+- [ビルドと実機へのインストール](#ビルドと実機へのインストール)
+- [よく使うコマンド](#よく使うコマンド)
+- [コードの書き方のルール](#コードの書き方のルール)
+- [CI](#ci)
+- [困ったときは](#困ったときは)
+- [ドキュメント](#ドキュメント)
+
+---
+
+## どんなアプリ？
+
+### 時間の経済
+
+```
+ [問題を解く] ──回復──▶ [時間残高] ──消費──▶ [アプリを使う]
+                              │
+                        0分になったら
+                              ▼
+                  ブロック画面（回復メニュー）
+           小回復 / 中回復 / 大回復 / 緊急借入
+```
+
+- **時間を使う**：対象のアプリを開いていて、画面がついているあいだ、残高が1秒ずつ減ります
+- **時間を稼ぐ**：問題に正解すると残高が増えます。不正解でも少しだけ増えます
+
+| 回復の種類 | 内容の例 | かかる時間 | 正解したとき |
+|---|---|---|---|
+| 小回復 | 単語4択、短文の穴埋め 1問 | 約10〜20秒 | +3分 |
+| 中回復 | Part 5×5問、長文穴埋め、リスニング応答 | 約2〜3分 | 最大+20分 |
+| 大回復 | 長文読解、リスニングの会話セット | 約5〜10分 | 最大+60分 |
+
+### ルール
+
+| ルール | 内容 |
+|---|---|
+| 毎朝の無料時間 | 午前4時の区切りのあと、最初にロックを解除したときに10分もらえる |
+| 残高の上限 | なし（稼いだ分はすべて持ち越せる） |
+| 緊急借入 | 1日60分まで前借りできる。借りた時点で利子30%、日の区切りをまたぐたびに残りの借金に+10%（複利） |
+| 返済 | 借金があるあいだ、稼いだ時間はまず返済に回る |
+| 逃げ道 | なし。残高0のあいだは、ホーム画面に戻ってもブロック画面が出続ける |
+| 除外アプリ | 電話・緊急通報などは常に使える。地図や決済なども、設定で対象から外せる |
+
+細かい仕様は [docs/PLAN.md](docs/PLAN.md) にまとめています。
+
+---
+
+## いまの進み具合
+
+| フェーズ | 内容 | 状況 |
+|---|---|---|
+| 0 | 環境構築、プロジェクトの骨組み、CI | 🔄 実機での起動確認だけ残り |
+| 1 | 時間の計測、ブロック画面、小回復（最小版） | ⏳ 次 |
+| 2 | 中回復・大回復、緊急借入、除外アプリの設定、統計 | — |
+| 3 | 間隔反復、難易度の自動調整、問題パック、ズル対策 | — |
+| 4 | リスニング | — |
+
+---
+
+## 技術スタック
+
+Google 公式の見本アプリ [Now in Android](https://github.com/android/nowinandroid) に近い、今の Android 開発で一般的な構成です。
+
+| 分野 | 技術 | Web でいうと |
+|---|---|---|
+| 言語 | Kotlin 2.4 | TypeScript |
+| 画面（UI） | Jetpack Compose + Material 3 | React + コンポーネントライブラリ |
+| 状態管理 | ViewModel + StateFlow | 状態ストア（Zustand など）+ Observable |
+| 依存性の注入 | Hilt（KSP） | DI コンテナ（NestJS の DI など） |
+| データベース | Room（フェーズ1〜） | ORM（Prisma、Drizzle） |
+| 設定の保存 | DataStore（フェーズ1〜） | localStorage |
+| バックグラウンド処理 | WorkManager（フェーズ2〜） | ジョブキュー、cron |
+| テスト | JUnit 4、Turbine、MockK、Robolectric | Jest / Vitest |
+| ビルド | Gradle（Kotlin DSL）+ バージョンカタログ + build-logic | monorepo + 共通設定パッケージ |
+| コードの品質チェック | ktlint、Android Lint | ESLint、Prettier |
+| CI | GitHub Actions | 同じ |
+| 問題の生成（フェーズ1〜） | TypeScript、zod、Claude API | — |
+
+### 主なバージョン
+
+| ツール | バージョン |
+|---|---|
+| Android Gradle Plugin | 9.5.3 |
+| Gradle | 9.9.3 |
+| Kotlin | 2.4.21 |
+| compileSdk / targetSdk / minSdk | 37.2 / 37 / 31（Android 12 以上） |
+| Compose BOM | 2026.12.00 |
+
+バージョンはすべて [`android/gradle/libs.versions.toml`](android/gradle/libs.versions.toml) で一元管理しています。
+
+> **Kotlin を 2.5 にしていない理由**：Hilt 2.61 が Kotlin 2.5 のメタデータを読めず、ビルドに失敗するため。Hilt が対応したら上げる予定です。
+
+---
+
+## リポジトリの構成
+
+```
+make-me-study/
+├── android/                     # Android アプリ（Gradle プロジェクト）
+│   ├── app/                     # 起動処理、Hilt の起点、MainActivity
+│   ├── build-logic/             # 共通ビルド設定（convention plugins）
+│   ├── core/
+│   │   └── designsystem/        # テーマ（色、文字）、共通部品
+│   ├── feature/
+│   │   └── home/                # ホーム画面
+│   └── gradle/libs.versions.toml
+├── docs/
+│   └── PLAN.md                  # 計画書（仕様、決定事項の記録）
+└── .github/workflows/           # CI
+```
+
+フェーズが進むと、次のモジュールを追加していきます（詳しくは [PLAN.md の 3.1](docs/PLAN.md)）。
+
+| モジュール | 役割 |
+|---|---|
+| `core:model` | 問題、残高、取引などのデータ型（Android に依存しない） |
+| `core:domain` | 時間の経済のルール、出題ロジック、間隔反復 |
+| `core:data` | Room、DataStore、Repository |
+| `feature:quiz` / `settings` / `stats` | 出題、設定、統計の画面 |
+| `guard` | ユーザー補助サービス、時間の計測、ブロック画面の重ね表示 |
+| `content/`（リポジトリ直下） | 問題を生成するパイプライン（TypeScript） |
+
+### build-logic（共通ビルド設定）
+
+各モジュールの `build.gradle.kts` に同じ設定を何度も書かないよう、設定をプラグインにまとめています。
+
+| プラグイン ID | 使う場所 | やってくれること |
+|---|---|---|
+| `makemestudy.android.application` | `:app` | SDK バージョン、Java 17 |
+| `makemestudy.android.application.compose` | `:app` | 上記 + Compose |
+| `makemestudy.android.library` | Android ライブラリ | SDK バージョン、Java 17 |
+| `makemestudy.android.library.compose` | UI を持つライブラリ | 上記 + Compose |
+| `makemestudy.android.feature` | `:feature:*` | Compose + Hilt + ViewModel + デザインシステム |
+| `makemestudy.jvm.library` | `:core:model` など | 純粋な Kotlin（Android なし） |
+| `makemestudy.hilt` | Hilt を使うモジュール | Hilt + KSP |
+
+たとえば新しい画面のモジュールは、これだけで作れます。
+
+```kotlin
+// feature/xxx/build.gradle.kts
+plugins {
+    alias(libs.plugins.makemestudy.android.feature)
+}
+
+android {
+    namespace = "com.makemestudy.feature.xxx"
+}
+```
+
+---
+
+## 開発環境の準備
+
+動作確認は **Arch Linux + Android Studio（JDK 25 同梱）** で行っています。
+
+### 1. Android Studio と SDK
+
+1. [Android Studio](https://developer.android.com/studio) をインストールする
+2. 初回起動時のウィザードで Android SDK を入れる（標準の場所は `~/Android/Sdk`）
+3. `android/` フォルダを Android Studio で開く（リポジトリ直下ではなく `android/` を開く）
+
+足りない SDK（例：Android 37.2）は、初回ビルドで Gradle が自動でダウンロードします。
+
+### 2. 環境変数（コマンドラインでビルドする場合）
+
+`~/.zshrc` などに追加します。
+
+```bash
+# Android Studio に同梱されている JDK を使う
+export JAVA_HOME=/opt/android-studio/jbr
+# Android SDK と adb
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
+```
+
+> システムに入っている JDK（27 など）は、Gradle や AGP がまだ対応していないことがあります。迷ったら Android Studio 同梱の JDK を使ってください。
+
+### 3. スマホ（Nothing Phone (3a)）の準備
+
+1. **開発者向けオプションを有効にする**
+   設定 → 端末情報 → ソフトウェア情報 →「ビルド番号」を7回タップ
+   （メニューの名前は OS のバージョンによって少し違うことがあります）
+2. **USB デバッグをオンにする**
+   設定 → システム → 開発者向けオプション →「USB デバッグ」
+3. USB ケーブルで PC につなぎ、スマホに出る「USB デバッグを許可しますか？」で許可する
+4. PC で接続を確認する
+
+   ```bash
+   adb devices
+   # List of devices attached
+   # XXXXXXXX    device   ← これが出れば OK
+   ```
+
+#### ケーブルなしでつなぐ（ワイヤレスデバッグ）
+
+PC とスマホを同じ Wi-Fi につないでおきます。
+
+1. 開発者向けオプション →「ワイヤレス デバッグ」をオン → 「ペア設定コードによるデバイスのペア設定」
+2. 画面に出た IP アドレス・ポート・コードを使ってペアリングする
+
+   ```bash
+   adb pair 192.168.x.x:ペア設定用ポート   # コードを入力
+   adb connect 192.168.x.x:接続用ポート    # ワイヤレスデバッグ画面の上部に出ているポート
+   ```
+
+---
+
+## ビルドと実機へのインストール
+
+コマンドはすべて `android/` フォルダで実行します。
+
+```bash
+cd android
+
+# デバッグ版をビルドして、つないでいるスマホにインストール
+./gradlew installDebug
+
+# アプリを起動
+adb shell am start -n com.makemestudy.debug/com.makemestudy.MainActivity
+```
+
+Android Studio からなら、上部の ▶（Run）ボタンを押すだけです。
+
+- デバッグ版のアプリ ID は `com.makemestudy.debug` です。リリース版（`com.makemestudy`）と同時に入れられます
+- 初回ビルドはライブラリのダウンロードで数分かかります
+
+---
+
+## よく使うコマンド
+
+| やりたいこと | コマンド |
+|---|---|
+| デバッグ版をビルド | `./gradlew assembleDebug` |
+| スマホにインストール | `./gradlew installDebug` |
+| 単体テスト | `./gradlew testDebugUnitTest` |
+| コードの書き方チェック | `./gradlew ktlintCheck` |
+| 書き方を自動で直す | `./gradlew ktlintFormat` |
+| Android Lint | `./gradlew lintDebug` |
+| CI と同じチェックを全部 | `./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug` |
+| ログを見る | `adb logcat --pid=$(adb shell pidof com.makemestudy.debug)` |
+
+レポートの場所：
+
+- テスト結果：`android/<モジュール>/build/reports/tests/`
+- Lint の結果：`android/<モジュール>/build/reports/lint-results-debug.html`
+
+---
+
+## コードの書き方のルール
+
+- **書式**：ktlint（`android_studio` スタイル、1行120文字まで）。設定は [`.editorconfig`](.editorconfig) にあります
+- **画面の作り方**：`XxxRoute`（ViewModel から状態を受け取る）と `XxxScreen`（状態を描くだけ）に分けます。`XxxScreen` は ViewModel なしでプレビューやテストができます
+- **状態の流れ**：ViewModel が `StateFlow<XxxUiState>` を公開し、画面はそれを描くだけにします（単方向データフロー）
+- **テスト名**：日本語でバッククォートを使って書きます（例：`` fun `残高が0になるとブロックされる`() ``）
+- **コメント**：「なぜそうしているか」を日本語で書きます
+- **秘密情報**：API キーなどはコミットしません（`.env` は `.gitignore` 済み）
+
+---
+
+## CI
+
+GitHub Actions（[`.github/workflows/android.yml`](.github/workflows/android.yml)）で、`main` への push とプルリクエストのたびに次を実行します。
+
+1. ktlint
+2. Android Lint
+3. 単体テスト
+4. デバッグ版 APK のビルド
+
+ビルドした APK は、Actions の実行結果の「Artifacts」から 14 日間ダウンロードできます。失敗したときは、各種レポートもアップロードされます。
+
+---
+
+## 困ったときは
+
+| 症状 | 対処 |
+|---|---|
+| `adb: command not found` | `$ANDROID_HOME/platform-tools` に PATH を通す（[環境変数](#2-環境変数コマンドラインでビルドする場合)） |
+| `adb devices` に `unauthorized` と出る | スマホの画面に出ている「USB デバッグを許可」を承認する |
+| Gradle が JDK のバージョンでエラーになる | `JAVA_HOME=/opt/android-studio/jbr` にする |
+| `requires ... compile against version 37.1 or later` | `libs.versions.toml` の `compileSdkMinor` を確認する |
+| Hilt の `Metadata instance has version 2.5.0` | Kotlin を Hilt が対応している版（現在 2.4.x）に戻す |
+| （フェーズ1〜）ユーザー補助の設定が押せない | アプリ情報 → 右上の︙ →「制限付き設定を許可」 |
+| （フェーズ1〜）しばらくするとアプリが止まる | このアプリの電池の設定を「制限なし」にする |
+
+---
+
+## ドキュメント
+
+- [docs/PLAN.md](docs/PLAN.md)：計画書（ルールの詳細、技術的な設計、フェーズごとの作業、決定事項の記録）

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 起動直後に一瞬表示されるテーマ。実際の見た目は Compose の MakeMeStudyTheme が決める -->
+    <style name="Theme.MakeMeStudy" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

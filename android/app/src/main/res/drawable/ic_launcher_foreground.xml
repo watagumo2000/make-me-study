@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 砂時計の枠 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M38,32 L70,32 L70,36 C70,46 58,50 58,54 C58,58 70,62 70,72 L70,76 L38,76 L38,72 C38,62 50,58 50,54 C50,50 38,46 38,36 Z" />
+    <!-- 落ちた砂 -->
+    <path
+        android:fillColor="#FFB870"
+        android:pathData="M42,72 C44,66 50,64 54,64 C58,64 64,66 66,72 Z" />
+    <!-- 上に残った砂 -->
+    <path
+        android:fillColor="#FFB870"
+        android:pathData="M44,40 L64,40 C62,45 56,47 54,50 C52,47 46,45 44,40 Z" />
+</vector>

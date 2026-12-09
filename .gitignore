@@ -1,0 +1,12 @@
+# OS / エディタ
+.DS_Store
+*.swp
+.vscode/
+
+# 秘密情報（API キーなど）
+.env
+.env.*
+!.env.example
+
+# content/（問題生成パイプライン）
+node_modules/
