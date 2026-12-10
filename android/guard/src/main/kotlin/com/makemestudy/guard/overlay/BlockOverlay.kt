@@ -11,7 +11,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.getSystemService
@@ -25,15 +24,13 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
+import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.RecoveryTier
-import com.makemestudy.core.model.TimeAccount
 import com.makemestudy.feature.quiz.QuizContent
 import com.makemestudy.feature.quiz.QuizViewModel
-import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 
 /** ブロック画面で表示しているもの */
 internal sealed interface BlockMode {
@@ -51,9 +48,9 @@ internal sealed interface BlockMode {
  */
 internal class BlockOverlay(
     private val context: Context,
-    private val account: StateFlow<TimeAccount?>,
     private val questionRepository: QuestionRepository,
     private val timeAccountRepository: TimeAccountRepository,
+    private val economy: TimeEconomy,
 ) {
     private val windowManager = checkNotNull(context.getSystemService<WindowManager>())
     private var view: ComposeView? = null
@@ -99,23 +96,30 @@ internal class BlockOverlay(
     @Composable
     private fun OverlayContent() {
         val currentMode by mode.collectAsStateWithLifecycle()
-        // remember：再描画のたびに Flow を作り直して購読し直さないようにする
-        val debt by remember { account.map { it?.debt ?: Duration.ZERO } }
-            .collectAsStateWithLifecycle(initialValue = Duration.ZERO)
+        // サービスの中では hiltViewModel() が使えないので、必要なものを渡して自分で作る
+        val blockViewModel: BlockViewModel = viewModel(
+            factory = viewModelFactory { initializer { BlockViewModel(timeAccountRepository, economy) } },
+        )
+        val blockState by blockViewModel.uiState.collectAsStateWithLifecycle()
 
         MakeMeStudyTheme {
             Surface(color = MaterialTheme.colorScheme.background) {
                 val modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
                 when (val m = currentMode) {
-                    BlockMode.Menu -> BlockScreen(
-                        debt = debt,
-                        onStartQuiz = { tier -> setMode(BlockMode.Quiz(tier, ++sessionCounter)) },
-                        onCall = { launch(Intent(Intent.ACTION_DIAL)) },
-                        onOpenApp = {
-                            context.packageManager.getLaunchIntentForPackage(context.packageName)?.let(::launch)
-                        },
-                        modifier = modifier,
-                    )
+                    BlockMode.Menu -> blockState?.let { state ->
+                        BlockScreen(
+                            state = state,
+                            onStartQuiz = { tier -> setMode(BlockMode.Quiz(tier, ++sessionCounter)) },
+                            onRequestBorrow = blockViewModel::requestBorrow,
+                            onConfirmBorrow = blockViewModel::confirmBorrow,
+                            onCancelBorrow = blockViewModel::cancelBorrow,
+                            onCall = { launch(Intent(Intent.ACTION_DIAL)) },
+                            onOpenApp = {
+                                context.packageManager.getLaunchIntentForPackage(context.packageName)?.let(::launch)
+                            },
+                            modifier = modifier,
+                        )
+                    }
 
                     is BlockMode.Quiz -> {
                         // サービスの中では hiltViewModel() が使えないので、必要なものを渡して自分で作る

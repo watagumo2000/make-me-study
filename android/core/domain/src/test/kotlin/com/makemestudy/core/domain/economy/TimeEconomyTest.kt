@@ -201,6 +201,13 @@ class TimeEconomyTest {
     }
 
     @Test
+    fun `借りたときに増える借金を前もって計算できる`() {
+        assertEquals(listOf(5.minutes, 10.minutes, 15.minutes), economy.borrowOptions)
+        assertEquals(6.minutes + 30.seconds, economy.loanDebtFor(5.minutes))
+        assertEquals(19.minutes + 30.seconds, economy.loanDebtFor(15.minutes))
+    }
+
+    @Test
     fun `1日の借入は元本で60分まで`() {
         var current = account()
         repeat(4) {

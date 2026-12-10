@@ -116,6 +116,15 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
             Transition(after, listOf(entryOf(at, LedgerEntryType.USAGE, -consumed, Duration.ZERO, after, packageName)))
     }
 
+    /** 1回に借りられる量の選択肢 */
+    val borrowOptions: List<Duration> get() = rules.borrowOptions
+
+    /** 日の区切りをまたぐたびにつく利子（%） */
+    val dailyInterestPercent: Int get() = rules.dailyInterestPercent
+
+    /** [amount] 借りたときに増える借金（利子込み）。例：10分 → 13分 */
+    fun loanDebtFor(amount: Duration): Duration = amount.increaseByPercentRoundingUp(rules.loanFeePercent)
+
     /** 今日あと何分借りられるか */
     fun borrowableToday(account: TimeAccount, at: Instant): Duration {
         val settled = settle(account, at).account
@@ -138,7 +147,7 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
         }
 
         val before = settled.account
-        val debtAdded = amount.increaseByPercentRoundingUp(rules.loanFeePercent)
+        val debtAdded = loanDebtFor(amount)
         val newDebt = (before.debt + debtAdded).coerceAtMost(rules.debtCeiling)
         val after = before.copy(
             balance = before.balance + amount,

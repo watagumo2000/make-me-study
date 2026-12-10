@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.TimeAccount
 import com.makemestudy.guard.overlay.BlockOverlay
 import com.makemestudy.guard.policy.AppClassifier
@@ -64,6 +65,8 @@ class TimeGuardService : AccessibilityService() {
 
     @Inject lateinit var excludedAppsResolver: ExcludedAppsResolver
 
+    @Inject lateinit var economy: TimeEconomy
+
     private var scope: CoroutineScope? = null
     private val accumulator = UsageAccumulator()
     private val deviceState = MutableStateFlow(DeviceState(interactive = true, locked = false))
@@ -94,7 +97,7 @@ class TimeGuardService : AccessibilityService() {
 
         classifier = excludedAppsResolver.resolve()
         account = timeAccountRepository.account.stateIn(serviceScope, SharingStarted.Eagerly, null)
-        overlay = BlockOverlay(this, account, questionRepository, timeAccountRepository)
+        overlay = BlockOverlay(this, questionRepository, timeAccountRepository, economy)
 
         ContextCompat.registerReceiver(
             this,
