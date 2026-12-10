@@ -1,4 +1,10 @@
 {
   "schemaVersion": 1,
-  "packs": []
+  "packs": [
+    {
+      "packId": "toeic-l3-1",
+      "path": "packs/toeic-l3-1.json",
+      "sha256": "4eaa4fcdb6b63e36e8eaaab427b2f6f4e7093f447f8ac97b4f8c838f0a68f2e2"
+    }
+  ]
 }
