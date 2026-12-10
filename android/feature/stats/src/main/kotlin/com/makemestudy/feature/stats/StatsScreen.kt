@@ -32,6 +32,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.model.DayStats
+import com.makemestudy.core.model.Skill
+import com.makemestudy.core.model.SkillLevel
 import com.makemestudy.core.model.StudyStats
 import com.makemestudy.core.model.TagStats
 import java.time.LocalDate
@@ -73,6 +75,7 @@ private fun StatsContent(stats: StudyStats) {
     ) {
         item { StreakCard(stats) }
         item { AccuracyCard(stats) }
+        if (stats.skillLevels.isNotEmpty()) item { SkillLevelsCard(stats.skillLevels) }
         item { RecentDaysCard(stats.recentDays) }
         item { TimeBalanceCard(stats) }
         item { CategoriesCard(stats.categories) }
@@ -195,6 +198,55 @@ private fun LabeledValue(label: String, value: String, color: androidx.compose.u
 }
 
 @Composable
+private fun SkillLevelsCard(levels: List<SkillLevel>) {
+    StatCard("分野ごとのレベル") {
+        Text(
+            text = "正解が続くと上がり、まちがいが続くと下がります。出る問題の難しさと、もらえる時間も変わります",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        levels.forEach { SkillLevelRow(it) }
+    }
+}
+
+@Composable
+private fun SkillLevelRow(level: SkillLevel) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(level.skill.label(), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Text("L${level.level}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                text = "  ${levelDescription(level.level)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (level.level < SkillLevel.MAX_LEVEL) {
+            LinearProgressIndicator(progress = { level.progressToNext }, modifier = Modifier.fillMaxWidth())
+            Text(
+                text = "L${level.level + 1} まで ${level.progressToNext.toPercentText()}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+private fun Skill.label(): String = when (this) {
+    Skill.VOCABULARY -> "単語"
+    Skill.GRAMMAR -> "文法（Part 5・並べ替え）"
+    Skill.READING -> "長文（Part 6・7）"
+}
+
+/** レベルの目安。問題データの level と同じ（docs/QUESTION_FORMAT.md） */
+private fun levelDescription(level: Int): String = when (level) {
+    1 -> "中3・英検3級"
+    2 -> "英検準2級・TOEIC 450"
+    3 -> "TOEIC 600"
+    else -> "TOEIC 730"
+}
+
+@Composable
 private fun CategoriesCard(categories: List<TagStats>) {
     StatCard("分野ごとの正答率") {
         if (categories.isEmpty()) {
@@ -260,6 +312,11 @@ private fun StatsScreenPreview() {
                         TagStats("reading", 30, 20),
                     ),
                     weakTags = listOf(TagStats("preposition", 6, 2), TagStats("inference", 4, 2)),
+                    skillLevels = listOf(
+                        SkillLevel(Skill.VOCABULARY, rating = 2.6, answers = 80),
+                        SkillLevel(Skill.GRAMMAR, rating = 1.8, answers = 60),
+                        SkillLevel(Skill.READING, rating = 1.2, answers = 12),
+                    ),
                 ),
             ),
             onBack = {},

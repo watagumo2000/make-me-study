@@ -65,6 +65,7 @@
 | 返済 | 借金があるあいだ、稼いだ時間はまず返済に回る |
 | 逃げ道 | なし。残高0のあいだは、ホーム画面に戻ってもブロック画面が出続ける |
 | 除外アプリ | 電話・緊急通報などは常に使える。地図や決済なども、設定で対象から外せる |
+| 難易度 | 単語・文法・長文の分野ごとに、正解が続くと難しくなり、まちがいが続くとやさしくなる。難しい問題ほどもらえる時間も多い |
 
 細かい仕様は [docs/PLAN.md](docs/PLAN.md) にまとめています。
 ルールの計算は [`TimeEconomy`](android/core/domain/src/main/kotlin/com/makemestudy/core/domain/economy/TimeEconomy.kt)、数値は [`EconomyRules`](android/core/domain/src/main/kotlin/com/makemestudy/core/domain/economy/EconomyRules.kt) にあります。

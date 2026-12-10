@@ -5,6 +5,7 @@ import com.makemestudy.core.data.database.TimeAccountDao
 import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.stats.StudyStatsCalculator
 import com.makemestudy.core.model.StudyStats
 import java.time.Clock
@@ -23,6 +24,7 @@ internal class DefaultStatsRepository @Inject constructor(
     private val timeAccountDao: TimeAccountDao,
     private val questionSource: QuestionSource,
     private val calculator: StudyStatsCalculator,
+    private val skillLevelCalculator: SkillLevelCalculator,
     private val economy: TimeEconomy,
     private val clock: Clock,
 ) : StatsRepository {
@@ -36,14 +38,17 @@ internal class DefaultStatsRepository @Inject constructor(
                 answerDao.observeAll(),
                 timeAccountDao.observeEntriesSince(since.toEpochMilli()),
             ) { answers, ledger ->
-                // 問題の分野（tags）は同梱データから（1回読んだらメモリに残る）
-                val tagsByQuestion = questionSource.allQuestions().associate { it.id to it.tags }
-                calculator.calculate(
-                    answers = answers.map { it.toModel() },
-                    tagsByQuestion = tagsByQuestion,
+                // 問題データは1回読んだらメモリに残る
+                val questions = questionSource.allQuestions()
+                val records = answers.map { it.toModel() }
+                val stats = calculator.calculate(
+                    answers = records,
+                    tagsByQuestion = questions.associate { it.id to it.tags },
                     ledger = ledger.map { it.toModel() },
                     now = clock.instant(),
                 )
+                val skillLevels = skillLevelCalculator.calculate(records, questions.associateBy { it.id })
+                stats.copy(skillLevels = skillLevels.values.sortedBy { it.skill })
             }
         }
 }

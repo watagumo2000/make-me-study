@@ -4,6 +4,7 @@ import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionHistory
 import com.makemestudy.core.model.QuestionType
+import com.makemestudy.core.model.Skill
 import java.time.Instant
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
@@ -44,8 +45,10 @@ class QuestionPickerTest {
         questions: List<Question>,
         history: Map<String, QuestionHistory>,
         count: Int,
-        maxLevel: Int = 4,
-    ) = picker.pick(questions, history, count, maxLevel, now, Random(42)).map { it.id }
+        rating: Double = STRONG,
+    ) = picker.pick(questions, history, count, ratingsOf(rating), now, Random(42)).map { it.id }
+
+    private fun ratingsOf(rating: Double) = Skill.entries.associateWith { rating }
 
     @Test
     fun `まちがえた問題、未出題、正解済みの順に選ぶ`() {
@@ -78,10 +81,41 @@ class QuestionPickerTest {
     }
 
     @Test
-    fun `レベルの上限より難しい問題は出さない`() {
-        val questions = listOf(question("easy", level = 1), question("hard", level = 3))
+    fun `今の実力では難しすぎる問題は、ほかの問題がなくなってから出す`() {
+        val questions = listOf(question("hard", level = 3), question("easy", level = 1))
 
-        assertEquals(listOf("easy"), pickIds(questions, emptyMap(), count = 2, maxLevel = 2))
+        assertEquals(listOf("easy", "hard"), pickIds(questions, emptyMap(), count = 2, rating = 1.2))
+    }
+
+    @Test
+    fun `未出題の問題は、実力値に合うレベルが出やすい`() {
+        val questions = (1..3).flatMap { level -> List(30) { question("L$level-$it", level) } }
+        fun firstLevels(rating: Double) = (0 until 200).map { seed ->
+            picker.pick(questions, emptyMap(), count = 1, ratingsOf(rating), now, Random(seed)).single().level
+        }
+
+        // 始めたばかり（L1）なら L1 が中心で、L2 がたまに出る。L3 は出ない
+        val beginner = firstLevels(1.2).groupingBy { it }.eachCount()
+        assertTrue("$beginner", beginner.getValue(1) > 150)
+        assertTrue("$beginner", (beginner[2] ?: 0) in 1..50)
+        assertEquals(null, beginner[3])
+
+        // L2 の真ん中くらいなら、L2 と L3 が中心で、L1 はほとんど出ない
+        val middle = firstLevels(2.5).groupingBy { it }.eachCount()
+        assertTrue("$middle", (middle[1] ?: 0) < 20)
+        assertTrue("$middle", middle.getValue(2) > 50 && middle.getValue(3) > 50)
+    }
+
+    @Test
+    fun `実力値は分野ごとに見る`() {
+        val vocabulary = List(5) { question("v$it", level = 3).copy(type = QuestionType.VOCABULARY_EN_JA) }
+        val grammar = List(5) { question("g$it", level = 3) }
+        val ratings = mapOf(Skill.VOCABULARY to 3.0, Skill.GRAMMAR to 1.0)
+
+        val picked = picker.pick(vocabulary + grammar, emptyMap(), count = 5, ratings, now, Random(1))
+
+        // 単語は L3 が実力に合うので先に出て、文法の L3 は難しすぎるので後に回る
+        assertTrue(picked.all { it.type == QuestionType.VOCABULARY_EN_JA })
     }
 
     @Test
@@ -117,7 +151,13 @@ class QuestionPickerTest {
     fun `読解は本文ごとに、設問をすべてデータの順で選ぶ`() {
         val questions = reading("p1") + reading("p2") + question("single")
 
-        val picked = picker.pickPassages(questions, emptyMap(), passageCount = 1, maxLevel = 4, now = now)
+        val picked = picker.pickPassages(
+            questions,
+            emptyMap(),
+            passageCount = 1,
+            ratings = ratingsOf(STRONG),
+            now = now,
+        )
 
         assertEquals(3, picked.size)
         assertEquals(1, picked.map { it.passage?.id }.toSet().size)
@@ -134,21 +174,26 @@ class QuestionPickerTest {
             history("wrong-1", minutesAgo = 120, lastCorrect = false),
         )
 
-        val picked = picker.pickPassages(questions, history, passageCount = 3, maxLevel = 4, now = now)
+        val picked = picker.pickPassages(questions, history, passageCount = 3, ratings = ratingsOf(STRONG), now = now)
 
         assertEquals(listOf("wrong", "new", "done"), picked.map { it.passage?.id }.distinct())
     }
 
     @Test
-    fun `読解も、直近に読んだ本文は最後に回し、レベルの上限を守る`() {
-        val questions = reading("recent") + reading("old") + reading("hard", level = 3)
+    fun `読解も、直近に読んだ本文は後に回し、難しすぎる本文はさらに後に回す`() {
+        val questions = reading("hard", level = 3) + reading("recent") + reading("old")
         val history = mapOf(
             history("recent-0", minutesAgo = 5, lastCorrect = false),
             history("old-0", minutesAgo = 120, lastCorrect = true),
         )
 
-        val picked = picker.pickPassages(questions, history, passageCount = 3, maxLevel = 2, now = now)
+        val picked = picker.pickPassages(questions, history, passageCount = 3, ratings = ratingsOf(1.2), now = now)
 
-        assertEquals(listOf("old", "recent"), picked.map { it.passage?.id }.distinct())
+        assertEquals(listOf("old", "recent", "hard"), picked.map { it.passage?.id }.distinct())
+    }
+
+    private companion object {
+        /** L1 の問題もちょうどよく出せる実力値（L1〜L2 の問題がどれも「出してよい」範囲に入る） */
+        const val STRONG = 1.5
     }
 }

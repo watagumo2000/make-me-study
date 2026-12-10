@@ -9,6 +9,7 @@ import com.makemestudy.core.data.repository.DefaultQuestionRepository
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
+import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import java.time.Instant
@@ -48,6 +49,7 @@ class QuestionDataTest {
             source,
             database.answerDao(),
             QuestionPicker(),
+            SkillLevelCalculator(),
             TimeEconomy(EconomyRules(zone = ZoneOffset.UTC)),
             clock,
         )

@@ -12,8 +12,10 @@ import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
+import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.stats.StudyStatsCalculator
 import com.makemestudy.core.model.RecoveryTier
+import com.makemestudy.core.model.Skill
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.time.Duration.Companion.days
@@ -50,13 +52,22 @@ class StatsRepositoryTest {
             .allowMainThreadQueries()
             .build()
         val source = AssetQuestionSource(context, Json { ignoreUnknownKeys = true }, dispatcher)
-        questions = DefaultQuestionRepository(source, database.answerDao(), QuestionPicker(), economy, clock)
+        questions =
+            DefaultQuestionRepository(
+                source,
+                database.answerDao(),
+                QuestionPicker(),
+                SkillLevelCalculator(),
+                economy,
+                clock,
+            )
         account = RoomTimeAccountRepository(database.timeAccountDao(), economy, clock)
         stats = DefaultStatsRepository(
             answerDao = database.answerDao(),
             timeAccountDao = database.timeAccountDao(),
             questionSource = source,
             calculator = StudyStatsCalculator(economy),
+            skillLevelCalculator = SkillLevelCalculator(),
             economy = economy,
             clock = clock,
         )
@@ -89,5 +100,8 @@ class StatsRepositoryTest {
         assertEquals(1.minutes, result.recentDays.last().used)
         // 問題データの分野（tags）が使われている
         assertTrue(result.categories.isNotEmpty())
+        // 分野ごとの実力：答えた問題の分野だけ、3問ぶん動いている
+        assertEquals(Skill.entries, result.skillLevels.map { it.skill })
+        assertEquals(3, result.skillLevels.single { it.skill == question.type.skill }.answers)
     }
 }

@@ -10,6 +10,7 @@ import kotlin.time.Duration
  * @property recentDays 直近の日ごとの記録（古い順。最後が今日）
  * @property categories 大きな分野（単語、文法、読解）ごとの正答率
  * @property weakTags 苦手なところ（細かい分野のうち、正答率が低いもの。低い順）
+ * @property skillLevels 分野ごとの実力（[Skill] の順）。出題の難しさはこれに合わせて変わる
  */
 data class StudyStats(
     val totalAnswers: Int,
@@ -20,6 +21,7 @@ data class StudyStats(
     val recentDays: List<DayStats>,
     val categories: List<TagStats>,
     val weakTags: List<TagStats>,
+    val skillLevels: List<SkillLevel> = emptyList(),
 ) {
     /** 正答率（0.0〜1.0）。まだ1問も解いていなければ null */
     val accuracy: Float? get() = if (totalAnswers == 0) null else totalCorrect.toFloat() / totalAnswers

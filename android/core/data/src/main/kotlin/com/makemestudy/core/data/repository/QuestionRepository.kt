@@ -2,14 +2,19 @@ package com.makemestudy.core.data.repository
 
 import com.makemestudy.core.data.database.AnswerDao
 import com.makemestudy.core.data.database.toEntity
+import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.QuizFormat
+import com.makemestudy.core.domain.quiz.SkillLevelCalculator
+import com.makemestudy.core.domain.quiz.SkillRating
 import com.makemestudy.core.model.AnswerRecord
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionHistory
 import com.makemestudy.core.model.RecoveryTier
+import com.makemestudy.core.model.Skill
+import com.makemestudy.core.model.SkillLevel
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
@@ -17,7 +22,7 @@ import kotlin.time.Duration
 
 /** 出題と解答の記録 */
 interface QuestionRepository {
-    /** [tier]（回復の種類）に合わせて、次に出す問題を選ぶ（出し方は [QuizFormat]） */
+    /** [tier]（回復の種類）に合わせて、次に出す問題を選ぶ（出し方は [QuizFormat]）。難しさは分野ごとの実力に合わせる */
     suspend fun pickQuestions(tier: RecoveryTier): List<Question>
 
     suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier)
@@ -30,6 +35,7 @@ internal class DefaultQuestionRepository @Inject constructor(
     private val source: QuestionSource,
     private val answerDao: AnswerDao,
     private val picker: QuestionPicker,
+    private val skillLevelCalculator: SkillLevelCalculator,
     private val economy: TimeEconomy,
     private val clock: Clock,
 ) : QuestionRepository {
@@ -45,11 +51,11 @@ internal class DefaultQuestionRepository @Inject constructor(
             )
         }
         val questions = source.allQuestions()
+        val ratings = skillLevels(questions).mapValues { it.value.rating }
         val now = clock.instant()
         return when (val format = QuizFormat.of(tier)) {
-            is QuizFormat.SingleQuestions -> picker.pick(questions, history, format.count, CURRENT_MAX_LEVEL, now)
-            is QuizFormat.Passages ->
-                picker.pickPassages(questions, history, format.passageCount, CURRENT_MAX_LEVEL, now)
+            is QuizFormat.SingleQuestions -> picker.pick(questions, history, format.count, ratings, now)
+            is QuizFormat.Passages -> picker.pickPassages(questions, history, format.passageCount, ratings, now)
         }
     }
 
@@ -58,14 +64,17 @@ internal class DefaultQuestionRepository @Inject constructor(
     }
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> {
-        val pool = source.allQuestions().filter { it.level <= CURRENT_MAX_LEVEL }
+        val questions = source.allQuestions()
+        val levels = skillLevels(questions)
+        // 今の実力で出る問題だけで見積もる（実力が上がると難しい問題が増え、報酬も増える）
+        val pool = questions.filter { SkillRating.isWithinReach(levels.getValue(it.type.skill).rating, it.level) }
         return RecoveryTier.entries.mapNotNull { tier ->
             QuizFormat.of(tier).estimatedPerfectReward(pool, economy)?.let { tier to it }
         }.toMap()
     }
 
-    private companion object {
-        /** フェーズ1は中3〜英検準2級レベルまで。フェーズ3で正答率に合わせて自動で上げる */
-        const val CURRENT_MAX_LEVEL = 2
-    }
+    private suspend fun skillLevels(questions: List<Question>): Map<Skill, SkillLevel> = skillLevelCalculator.calculate(
+        answers = answerDao.getAll().map { it.toModel() },
+        questions = questions.associateBy { it.id },
+    )
 }

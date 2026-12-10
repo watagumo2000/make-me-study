@@ -2,21 +2,26 @@ package com.makemestudy.core.domain.quiz
 
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionHistory
+import com.makemestudy.core.model.Skill
 import java.time.Instant
 import javax.inject.Inject
+import kotlin.math.ln
 import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toJavaDuration
 
 /**
- * 次に出す問題を選ぶ。フェーズ1の簡易版で、フェーズ3で間隔反復（忘れかけた頃に出す）に置き換える。
+ * 次に出す問題を選ぶ。
  *
- * 単独の問題は1問ずつ、読解問題は本文ごと（本文1つと、その設問すべて）に、次の優先順位で選ぶ。
+ * 単独の問題は1問ずつ、長文は本文ごと（本文1つと、その設問すべて）に、次の優先順位で選ぶ。
  * 1. 前回まちがえた問題（復習）。本文なら、設問を1つでもまちがえたもの
- * 2. まだ解いていない問題
+ * 2. まだ解いていない問題。分野ごとの実力値（[ratings]）に合うレベルほど先に出やすい（[SkillRating.fit]）
  * 3. 前回正解した問題（解いたのが古い順）
- * 4. 直近 [cooldown] 以内に解いた問題（同じ問題が続かないよう最後に回す）
+ * 4. 直近 [cooldown] 以内に解いた問題（同じ問題が続かないよう後に回す）
+ * 5. 今の実力では難しすぎる問題（ほかに出す問題がないときだけ）
+ *
+ * [ratings] にない分野は、[SkillRating.INITIAL] とみなす。
  */
 class QuestionPicker @Inject constructor() {
 
@@ -25,39 +30,36 @@ class QuestionPicker @Inject constructor() {
         questions: List<Question>,
         history: Map<String, QuestionHistory>,
         count: Int,
-        maxLevel: Int,
+        ratings: Map<Skill, Double>,
         now: Instant,
         random: Random = Random.Default,
         cooldown: Duration = DEFAULT_COOLDOWN,
     ): List<Question> {
         require(count > 0) { "出題数は1以上: $count" }
-        val units = questions.filter { it.passage == null && it.level <= maxLevel }.map { listOf(it) }
-        return order(units, history, now, random, cooldown).take(count).flatten()
+        val units = questions.filter { it.passage == null }.map { listOf(it) }
+        return order(units, history, ratings, now, random, cooldown).take(count).flatten()
     }
 
-    /** 読解問題を本文 [passageCount] 個分選ぶ。設問は本文ごとに、データに書いた順で並ぶ */
+    /** 長文を本文 [passageCount] 個分選ぶ。設問は本文ごとに、データに書いた順で並ぶ */
     fun pickPassages(
         questions: List<Question>,
         history: Map<String, QuestionHistory>,
         passageCount: Int,
-        maxLevel: Int,
+        ratings: Map<Skill, Double>,
         now: Instant,
         random: Random = Random.Default,
         cooldown: Duration = DEFAULT_COOLDOWN,
     ): List<Question> {
         require(passageCount > 0) { "本文の数は1以上: $passageCount" }
-        val units = questions
-            .filter { q -> q.passage.let { it != null && it.level <= maxLevel } }
-            .groupBy { it.passage?.id }
-            .values
-            .toList()
-        return order(units, history, now, random, cooldown).take(passageCount).flatten()
+        val units = questions.filter { it.passage != null }.groupBy { it.passage?.id }.values.toList()
+        return order(units, history, ratings, now, random, cooldown).take(passageCount).flatten()
     }
 
     /** 問題のまとまり（単独の問題1つ、または本文1つ分の設問）を、出す順に並べる */
     private fun order(
         units: List<List<Question>>,
         history: Map<String, QuestionHistory>,
+        ratings: Map<Skill, Double>,
         now: Instant,
         random: Random,
         cooldown: Duration,
@@ -66,15 +68,33 @@ class QuestionPicker @Inject constructor() {
         fun answered(unit: List<Question>) = unit.mapNotNull { history[it.id] }
         fun lastAnsweredAt(unit: List<Question>) = answered(unit).maxOf { it.lastAnsweredAt }
 
-        val (seen, unseen) = units.partition { answered(it).isNotEmpty() }
+        // まとまりの中の問題は、同じ分野・同じレベル（本文の設問はすべて本文のレベル）
+        fun fit(unit: List<Question>): Double {
+            val first = unit.first()
+            return SkillRating.fit(ratings[first.type.skill] ?: SkillRating.INITIAL, first.level)
+        }
+
+        val (reachable, tooHard) = units.partition { fit(it) > 0.0 }
+        val (seen, unseen) = reachable.partition { answered(it).isNotEmpty() }
         val (recent, notRecent) = seen.partition { lastAnsweredAt(it).isAfter(cooldownStart) }
         val (review, mastered) = notRecent.partition { unit -> answered(unit).any { !it.lastCorrect } }
 
         return review.sortedBy(::lastAnsweredAt) +
-            unseen.shuffled(random) +
+            unseen.weightedShuffle(random, ::fit) +
             mastered.sortedBy(::lastAnsweredAt) +
-            recent.sortedBy(::lastAnsweredAt)
+            recent.sortedBy(::lastAnsweredAt) +
+            tooHard.sortedBy { unit -> unit.first().level }
     }
+
+    /**
+     * 重みつきのシャッフル。重みが大きいものほど前に来やすいが、小さいものも前に来ることがある。
+     * 各要素に「乱数 ^ (1 / 重み)」の鍵をつけて大きい順に並べる方法（Efraimidis–Spirakis）。
+     * 対数をとって「ln(乱数) / 重み」で比べる（同じ順になり、小さい数の計算誤差に強い）。
+     */
+    private fun <T> List<T>.weightedShuffle(random: Random, weight: (T) -> Double): List<T> =
+        map { it to ln(random.nextDouble().coerceAtLeast(Double.MIN_VALUE)) / weight(it) }
+            .sortedByDescending { it.second }
+            .map { it.first }
 
     companion object {
         val DEFAULT_COOLDOWN: Duration = 30.minutes

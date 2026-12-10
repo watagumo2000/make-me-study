@@ -71,6 +71,10 @@ interface AnswerDao {
     @Query("SELECT * FROM answers ORDER BY answered_at_ms ASC")
     fun observeAll(): Flow<List<AnswerEntity>>
 
+    /** すべての解答（古い順）。実力値の計算に使う */
+    @Query("SELECT * FROM answers ORDER BY answered_at_ms ASC, id ASC")
+    suspend fun getAll(): List<AnswerEntity>
+
     @Query("SELECT COUNT(*) FROM answers WHERE answered_at_ms >= :sinceMs")
     fun observeCountSince(sinceMs: Long): Flow<Int>
 }

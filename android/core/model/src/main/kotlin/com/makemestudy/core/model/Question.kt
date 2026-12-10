@@ -40,22 +40,28 @@ data class Question(
         get() = if (type == QuestionType.WORD_ORDER) choices.joinToString(" ") else choices[answerIndex]
 }
 
-enum class QuestionType(val usesPassage: Boolean = false) {
+/**
+ * 問題の種類。
+ *
+ * @property usesPassage 本文（[Question.passage]）につく設問か
+ * @property skill 難易度を調整するときの分野
+ */
+enum class QuestionType(val skill: Skill, val usesPassage: Boolean = false) {
     /** 英単語 → 日本語の意味 */
-    VOCABULARY_EN_JA,
+    VOCABULARY_EN_JA(Skill.VOCABULARY),
 
     /** 日本語 → 英単語 */
-    VOCABULARY_JA_EN,
+    VOCABULARY_JA_EN(Skill.VOCABULARY),
 
     /** 短文の穴埋め（TOEIC Part 5 形式） */
-    SENTENCE_COMPLETION,
+    SENTENCE_COMPLETION(Skill.GRAMMAR),
 
     /** 語順並べ替え。日本語の意味に合うよう、語句を正しい順に並べる */
-    WORD_ORDER,
+    WORD_ORDER(Skill.GRAMMAR),
 
     /** 長文の穴埋め（TOEIC Part 6 形式）。[Question.passage] の空欄 [Question.prompt] に入るものを選ぶ */
-    TEXT_COMPLETION(usesPassage = true),
+    TEXT_COMPLETION(Skill.READING, usesPassage = true),
 
     /** 読解（TOEIC Part 7 形式）。[Question.passage] の本文について答える */
-    READING_COMPREHENSION(usesPassage = true),
+    READING_COMPREHENSION(Skill.READING, usesPassage = true),
 }
