@@ -177,10 +177,10 @@ TimeGuardService : AccessibilityService
 ## 4. 開発フェーズ
 
 ### フェーズ0：環境構築
-- [ ] Android SDK の platform-tools（adb）にパスを通す
-- [ ] Nothing 3a で開発者向けオプションを有効にし、USBデバッグまたはワイヤレスデバッグで接続する
+- [x] Android SDK の platform-tools（adb）を使えるようにする
+- [x] Nothing 3a で開発者向けオプションを有効にし、USBデバッグで接続する
 - [x] Gradle のプロジェクトの骨組み（モジュール分割、バージョンカタログ、ktlint、CI）
-- [ ] 実機で Hello World を動かす
+- [x] 実機で Hello World を動かす（Nothing 3a / Android 17、2026-12-10）
 
 ### フェーズ1：最小版（実際に使い始める）
 - [ ] 時間の経済の中心部分（取引記録、残高の計算）とテスト

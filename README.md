@@ -66,8 +66,8 @@
 
 | フェーズ | 内容 | 状況 |
 |---|---|---|
-| 0 | 環境構築、プロジェクトの骨組み、CI | 🔄 実機での起動確認だけ残り |
-| 1 | 時間の計測、ブロック画面、小回復（最小版） | ⏳ 次 |
+| 0 | 環境構築、プロジェクトの骨組み、CI | ✅ 完了 |
+| 1 | 時間の計測、ブロック画面、小回復（最小版） | ⏳ 次にやる |
 | 2 | 中回復・大回復、緊急借入、除外アプリの設定、統計 | — |
 | 3 | 間隔反復、難易度の自動調整、問題パック、ズル対策 | — |
 | 4 | リスニング | — |
@@ -295,6 +295,7 @@ GitHub Actions（[`.github/workflows/android.yml`](.github/workflows/android.yml
 | `adb devices` に `unauthorized` と出る | スマホの画面に出ている「USB デバッグを許可」を承認する |
 | Gradle が JDK のバージョンでエラーになる | `JAVA_HOME=/opt/android-studio/jbr` にする |
 | `requires ... compile against version 37.1 or later` | `libs.versions.toml` の `compileSdkMinor` を確認する |
+| `kspDebugKotlin` が `Number of loaded files in snapshots differs` で失敗する | KSP の差分ビルド用キャッシュが壊れている。`./gradlew clean` してから再ビルド |
 | Hilt の `Metadata instance has version 2.5.0` | Kotlin を Hilt が対応している版（現在 2.4.x）に戻す |
 | （フェーズ1〜）ユーザー補助の設定が押せない | アプリ情報 → 右上の︙ →「制限付き設定を許可」 |
 | （フェーズ1〜）しばらくするとアプリが止まる | このアプリの電池の設定を「制限なし」にする |
