@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "packId": "starter",
+  "questions": [
+    {
+      "id": "v-ej-001",
+      "type": "VOCABULARY_EN_JA",
+      "level": 1,
+      "prompt": "schedule",
+      "choices": [
+        "予定",
+        "給料",
+        "建物",
+        "天気"
+      ],
+      "answer": 0,
+      "explanation": "schedule は「予定、スケジュール」。TOEIC では a busy schedule（忙しい予定）のように使う。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-ej-002",
+      "type": "VOCABULARY_EN_JA",
+      "level": 1,
+      "prompt": "customer",
+      "choices": [
+        "客",
+        "社員",
+        "社長",
+        "友人"
+      ],
+      "answer": 0,
+      "explanation": "customer は「（店の）客、顧客」。似た語に client（依頼人、取引先）がある。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-ej-003",
+      "type": "VOCABULARY_EN_JA",
+      "level": 1,
+      "prompt": "borrow",
+      "choices": [
+        "借りる",
+        "貸す",
+        "返す",
+        "買う"
+      ],
+      "answer": 0,
+      "explanation": "borrow は「借りる」。反対の「貸す」は lend。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-ej-004",
+      "type": "VOCABULARY_EN_JA",
+      "level": 1,
+      "prompt": "arrive",
+      "choices": [
+        "到着する",
+        "出発する",
+        "待つ",
+        "遅れる"
+      ],
+      "answer": 0,
+      "explanation": "arrive は「到着する」。arrive at（駅など狭い場所）／arrive in（都市など広い場所）。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-ej-005",
+      "type": "VOCABULARY_EN_JA",
+      "level": 1,
+      "prompt": "decide",
+      "choices": [
+        "決める",
+        "迷う",
+        "忘れる",
+        "断る"
+      ],
+      "answer": 0,
+      "explanation": "decide は「決める」。decide to do（〜することに決める）の形でよく使う。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-ej-006",
+      "type": "VOCABULARY_EN_JA",
+      "level": 1,
+      "prompt": "expensive",
+      "choices": [
+        "高価な",
+        "安い",
+        "便利な",
+        "重い"
+      ],
+      "answer": 0,
+      "explanation": "expensive は「（値段が）高い」。反対は cheap / inexpensive。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-ej-007",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "reservation",
+      "choices": [
+        "予約",
+        "割引",
+        "領収書",
+        "注文"
+      ],
+      "answer": 0,
+      "explanation": "reservation は「予約」。make a reservation（予約する）はTOEICの定番表現。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-008",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "delay",
+      "choices": [
+        "遅れ",
+        "変更",
+        "延長",
+        "中止"
+      ],
+      "answer": 0,
+      "explanation": "delay は名詞で「遅れ」、動詞で「遅らせる」。be delayed（遅れる）の形が頻出。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-009",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "available",
+      "choices": [
+        "利用できる",
+        "必要な",
+        "高価な",
+        "忙しい"
+      ],
+      "answer": 0,
+      "explanation": "available は「利用できる、手に入る、（人が）手が空いている」。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-010",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "employee",
+      "choices": [
+        "従業員",
+        "雇い主",
+        "顧客",
+        "応募者"
+      ],
+      "answer": 0,
+      "explanation": "employee は「従業員」。-ee は「〜される人」。employer は「雇い主」。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-011",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "deadline",
+      "choices": [
+        "締め切り",
+        "開始日",
+        "休日",
+        "給料日"
+      ],
+      "answer": 0,
+      "explanation": "deadline は「締め切り」。meet the deadline（締め切りに間に合わせる）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-012",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "invoice",
+      "choices": [
+        "請求書",
+        "見積書",
+        "契約書",
+        "履歴書"
+      ],
+      "answer": 0,
+      "explanation": "invoice は「請求書」。見積書は estimate / quote、契約書は contract。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-013",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "purchase",
+      "choices": [
+        "購入する",
+        "販売する",
+        "返品する",
+        "比較する"
+      ],
+      "answer": 0,
+      "explanation": "purchase は「購入する」（buy のかたい言い方）。名詞で「購入（品）」。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-014",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "colleague",
+      "choices": [
+        "同僚",
+        "上司",
+        "部下",
+        "取引先"
+      ],
+      "answer": 0,
+      "explanation": "colleague は「同僚」。上司は supervisor / boss。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-ej-015",
+      "type": "VOCABULARY_EN_JA",
+      "level": 2,
+      "prompt": "receipt",
+      "choices": [
+        "領収書",
+        "請求書",
+        "注文書",
+        "説明書"
+      ],
+      "answer": 0,
+      "explanation": "receipt は「領収書、レシート」。p は発音しない（/rɪˈsiːt/）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-001",
+      "type": "VOCABULARY_JA_EN",
+      "level": 1,
+      "prompt": "会議",
+      "choices": [
+        "meeting",
+        "message",
+        "menu",
+        "member"
+      ],
+      "answer": 0,
+      "explanation": "「会議」は meeting。hold a meeting（会議を開く）。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-je-002",
+      "type": "VOCABULARY_JA_EN",
+      "level": 1,
+      "prompt": "天気",
+      "choices": [
+        "weather",
+        "whether",
+        "water",
+        "winter"
+      ],
+      "answer": 0,
+      "explanation": "「天気」は weather。発音が同じ whether は「〜かどうか」。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-je-003",
+      "type": "VOCABULARY_JA_EN",
+      "level": 1,
+      "prompt": "説明する",
+      "choices": [
+        "explain",
+        "explore",
+        "expect",
+        "export"
+      ],
+      "answer": 0,
+      "explanation": "「説明する」は explain。explore は探検する、expect は期待する、export は輸出する。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-je-004",
+      "type": "VOCABULARY_JA_EN",
+      "level": 1,
+      "prompt": "準備する",
+      "choices": [
+        "prepare",
+        "prefer",
+        "protect",
+        "provide"
+      ],
+      "answer": 0,
+      "explanation": "「準備する」は prepare。prepare for（〜に備える）。",
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "v-je-005",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "招待する",
+      "choices": [
+        "invite",
+        "invent",
+        "inform",
+        "involve"
+      ],
+      "answer": 0,
+      "explanation": "「招待する」は invite。名詞は invitation（招待状）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-006",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "延期する",
+      "choices": [
+        "postpone",
+        "propose",
+        "promote",
+        "prevent"
+      ],
+      "answer": 0,
+      "explanation": "「延期する」は postpone（= put off）。propose は提案する、promote は昇進させる。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-007",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "割引",
+      "choices": [
+        "discount",
+        "account",
+        "amount",
+        "district"
+      ],
+      "answer": 0,
+      "explanation": "「割引」は discount。at a 20% discount（2割引で）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-008",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "応募する",
+      "choices": [
+        "apply",
+        "reply",
+        "supply",
+        "imply"
+      ],
+      "answer": 0,
+      "explanation": "「応募する」は apply。apply for a job（仕事に応募する）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-009",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "部署",
+      "choices": [
+        "department",
+        "apartment",
+        "appointment",
+        "development"
+      ],
+      "answer": 0,
+      "explanation": "「部署」は department。the sales department（営業部）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-010",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "提出する",
+      "choices": [
+        "submit",
+        "support",
+        "suggest",
+        "survey"
+      ],
+      "answer": 0,
+      "explanation": "「提出する」は submit。submit a report（報告書を提出する）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-011",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "改善する",
+      "choices": [
+        "improve",
+        "approve",
+        "remove",
+        "prove"
+      ],
+      "answer": 0,
+      "explanation": "「改善する」は improve。approve は承認する、remove は取り除く。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-012",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "修理する",
+      "choices": [
+        "repair",
+        "replace",
+        "remain",
+        "report"
+      ],
+      "answer": 0,
+      "explanation": "「修理する」は repair（= fix）。replace は取り替える。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-013",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "確認する",
+      "choices": [
+        "confirm",
+        "conform",
+        "consume",
+        "contain"
+      ],
+      "answer": 0,
+      "explanation": "「確認する」は confirm。confirm a reservation（予約を確認する）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-014",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "出席する",
+      "choices": [
+        "attend",
+        "attract",
+        "attempt",
+        "attach"
+      ],
+      "answer": 0,
+      "explanation": "「出席する」は attend。attend a meeting（会議に出席する）。前置詞は不要。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "v-je-015",
+      "type": "VOCABULARY_JA_EN",
+      "level": 2,
+      "prompt": "予算",
+      "choices": [
+        "budget",
+        "bullet",
+        "bucket",
+        "burden"
+      ],
+      "answer": 0,
+      "explanation": "「予算」は budget。within budget（予算内で）。",
+      "tags": [
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g-001",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "She _____ to school by bus every day.",
+      "choices": [
+        "goes",
+        "go",
+        "going",
+        "gone"
+      ],
+      "answer": 0,
+      "explanation": "主語が3人称単数（She）で、毎日の習慣なので現在形 goes。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g-002",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "I _____ my homework yesterday.",
+      "choices": [
+        "finished",
+        "finish",
+        "finishes",
+        "will finish"
+      ],
+      "answer": 0,
+      "explanation": "yesterday（昨日）があるので過去形 finished。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g-003",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "This bag is _____ than that one.",
+      "choices": [
+        "bigger",
+        "big",
+        "biggest",
+        "more big"
+      ],
+      "answer": 0,
+      "explanation": "than があるので比較級。big の比較級は g を重ねて bigger。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g-004",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "Tom is the _____ student in his class.",
+      "choices": [
+        "tallest",
+        "taller",
+        "tall",
+        "most tall"
+      ],
+      "answer": 0,
+      "explanation": "the と in his class（クラスの中で）があるので最上級 tallest。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g-005",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "The letter was _____ by my sister.",
+      "choices": [
+        "written",
+        "wrote",
+        "write",
+        "writing"
+      ],
+      "answer": 0,
+      "explanation": "was + 過去分詞で受け身「書かれた」。write の過去分詞は written。",
+      "tags": [
+        "grammar",
+        "passive"
+      ]
+    },
+    {
+      "id": "g-006",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "I have _____ in Tokyo since 2020.",
+      "choices": [
+        "lived",
+        "live",
+        "living",
+        "lives"
+      ],
+      "answer": 0,
+      "explanation": "have + 過去分詞で現在完了「（ずっと）住んでいる」。since（〜から）は現在完了と相性がよい。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g-007",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "Do you know the man _____ is talking to Ms. Lee?",
+      "choices": [
+        "who",
+        "which",
+        "what",
+        "whose"
+      ],
+      "answer": 0,
+      "explanation": "先行詞が人（the man）で、後ろに主語がない（is talking）ので関係代名詞 who。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g-008",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "The meeting will start _____ 10 a.m.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "for"
+      ],
+      "answer": 0,
+      "explanation": "時刻の前は at。曜日・日付は on、月・年は in。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g-009",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "Our office is closed _____ Sundays.",
+      "choices": [
+        "on",
+        "at",
+        "in",
+        "to"
+      ],
+      "answer": 0,
+      "explanation": "曜日の前は on。on Sundays で「毎週日曜日に」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g-010",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "Mr. Kim has worked here _____ ten years.",
+      "choices": [
+        "for",
+        "since",
+        "during",
+        "from"
+      ],
+      "answer": 0,
+      "explanation": "期間の長さ（ten years）の前は for。since は始まった時点（since 2015）の前に置く。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g-011",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "The documents _____ on your desk now.",
+      "choices": [
+        "are",
+        "is",
+        "was",
+        "be"
+      ],
+      "answer": 0,
+      "explanation": "主語 documents は複数、now があるので現在形の are。",
+      "tags": [
+        "grammar",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g-012",
+      "type": "SENTENCE_COMPLETION",
+      "level": 1,
+      "prompt": "She is good _____ speaking English.",
+      "choices": [
+        "at",
+        "in",
+        "on",
+        "for"
+      ],
+      "answer": 0,
+      "explanation": "be good at 〜 で「〜が得意だ」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g-013",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "I am looking forward to _____ you.",
+      "choices": [
+        "seeing",
+        "see",
+        "saw",
+        "be seen"
+      ],
+      "answer": 0,
+      "explanation": "look forward to の to は前置詞なので、後ろは動名詞 seeing。TOEIC 頻出のひっかけ。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g-014",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "If it _____ tomorrow, we will cancel the event.",
+      "choices": [
+        "rains",
+        "will rain",
+        "rained",
+        "raining"
+      ],
+      "answer": 0,
+      "explanation": "条件を表す if の中は、未来のことでも現在形 rains。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g-015",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Please send the report _____ Friday.",
+      "choices": [
+        "by",
+        "until",
+        "since",
+        "during"
+      ],
+      "answer": 0,
+      "explanation": "by は「〜までに（期限）」。until は「〜までずっと（継続）」なので、送る（1回の動作）には合わない。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g-016",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The new system is very easy to _____.",
+      "choices": [
+        "use",
+        "using",
+        "used",
+        "uses"
+      ],
+      "answer": 0,
+      "explanation": "easy to do で「〜しやすい」。to の後ろは動詞の原形 use。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g-017",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Tanaka asked me _____ the door.",
+      "choices": [
+        "to close",
+        "close",
+        "closing",
+        "closed"
+      ],
+      "answer": 0,
+      "explanation": "ask 人 to do で「人に〜するよう頼む」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g-018",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The store is open _____ 9 a.m. to 6 p.m.",
+      "choices": [
+        "from",
+        "since",
+        "at",
+        "between"
+      ],
+      "answer": 0,
+      "explanation": "from A to B で「A から B まで」。between なら between A and B になる。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g-019",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "_____ the rain, the game was not canceled.",
+      "choices": [
+        "Despite",
+        "Although",
+        "Because",
+        "However"
+      ],
+      "answer": 0,
+      "explanation": "後ろが名詞（the rain）だけなので前置詞 Despite（〜にもかかわらず）。Although は後ろに主語と動詞が必要。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g-020",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The manager will _____ the results at the meeting.",
+      "choices": [
+        "announce",
+        "announcement",
+        "announced",
+        "announcing"
+      ],
+      "answer": 0,
+      "explanation": "助動詞 will の後ろは動詞の原形 announce。品詞を見分ける問題。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g-021",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "We need a _____ answer by tomorrow.",
+      "choices": [
+        "quick",
+        "quickly",
+        "quickness",
+        "quicken"
+      ],
+      "answer": 0,
+      "explanation": "名詞 answer を修飾するのは形容詞 quick。quickly は副詞なので名詞を修飾できない。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g-022",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The package arrived _____ than expected.",
+      "choices": [
+        "earlier",
+        "early",
+        "earliest",
+        "more early"
+      ],
+      "answer": 0,
+      "explanation": "than があるので比較級。early の比較級は earlier。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g-023",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "All employees must _____ their ID cards.",
+      "choices": [
+        "wear",
+        "wearing",
+        "wore",
+        "to wear"
+      ],
+      "answer": 0,
+      "explanation": "助動詞 must の後ろは動詞の原形 wear。",
+      "tags": [
+        "grammar",
+        "modal"
+      ]
+    },
+    {
+      "id": "g-024",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "This is the hotel _____ we stayed last summer.",
+      "choices": [
+        "where",
+        "which",
+        "what",
+        "who"
+      ],
+      "answer": 0,
+      "explanation": "後ろが「we stayed（泊まった）」で場所の情報が欠けているので関係副詞 where。which なら stayed at が必要。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g-025",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Neither John _____ Mary attended the party.",
+      "choices": [
+        "nor",
+        "or",
+        "and",
+        "but"
+      ],
+      "answer": 0,
+      "explanation": "neither A nor B で「A も B も〜ない」。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g-026",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "I'd like _____ a table for two.",
+      "choices": [
+        "to reserve",
+        "reserving",
+        "reserve",
+        "reserved"
+      ],
+      "answer": 0,
+      "explanation": "would like to do で「〜したい」（want to のていねいな言い方）。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g-027",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The price includes breakfast, _____ is served from 7 a.m.",
+      "choices": [
+        "which",
+        "that",
+        "what",
+        "it"
+      ],
+      "answer": 0,
+      "explanation": "コンマの後ろで補足説明する関係代名詞は which。that はコンマの後ろでは使えない。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g-028",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The train was _____ because of the heavy snow.",
+      "choices": [
+        "delayed",
+        "delaying",
+        "delay",
+        "delays"
+      ],
+      "answer": 0,
+      "explanation": "電車は「遅らされた」側なので受け身 was delayed。",
+      "tags": [
+        "grammar",
+        "passive"
+      ]
+    },
+    {
+      "id": "g-029",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Could you tell me where _____?",
+      "choices": [
+        "the station is",
+        "is the station",
+        "the station",
+        "station is"
+      ],
+      "answer": 0,
+      "explanation": "文の中に入った疑問文（間接疑問）は「疑問詞 + 主語 + 動詞」の順になる。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "g-030",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "He _____ English for five years before he moved to London.",
+      "choices": [
+        "had studied",
+        "has studied",
+        "studies",
+        "will study"
+      ],
+      "answer": 0,
+      "explanation": "ロンドンに引っ越した（過去）より前からの継続なので、過去完了 had studied。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    }
+  ]
+}

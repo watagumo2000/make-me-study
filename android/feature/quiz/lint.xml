@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- RecoveryTier は consumer-rules.pro の -keep で難読化から除外している -->
+    <issue id="MissingKeepAnnotation">
+        <ignore regexp="RecoveryTier" />
+    </issue>
+</lint>

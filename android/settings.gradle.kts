@@ -23,7 +23,10 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "make-me-study"
 
 include(":app")
+include(":core:data")
 include(":core:designsystem")
 include(":core:domain")
 include(":core:model")
+include(":core:testing")
 include(":feature:home")
+include(":feature:quiz")

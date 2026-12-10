@@ -68,7 +68,7 @@
 | フェーズ | 内容 | 状況 |
 |---|---|---|
 | 0 | 環境構築、プロジェクトの骨組み、CI | ✅ 完了 |
-| 1 | 時間の計測、ブロック画面、小回復（最小版） | 🔄 進行中（時間の経済の計算まで完了） |
+| 1 | 時間の計測、ブロック画面、小回復（最小版） | 🔄 進行中（アプリ内で問題を解いて時間を稼げるところまで完了） |
 | 2 | 中回復・大回復、緊急借入、除外アプリの設定、統計 | — |
 | 3 | 間隔反復、難易度の自動調整、問題パック、ズル対策 | — |
 | 4 | リスニング | — |
@@ -84,8 +84,9 @@ Google 公式の見本アプリ [Now in Android](https://github.com/android/nowi
 | 言語 | Kotlin 2.4 | TypeScript |
 | 画面（UI） | Jetpack Compose + Material 3 | React + コンポーネントライブラリ |
 | 状態管理 | ViewModel + StateFlow | 状態ストア（Zustand など）+ Observable |
+| 画面遷移 | Navigation Compose（型安全なルート） | ルーター（React Router など） |
 | 依存性の注入 | Hilt（KSP） | DI コンテナ（NestJS の DI など） |
-| データベース | Room（フェーズ1〜） | ORM（Prisma、Drizzle） |
+| データベース | Room | ORM（Prisma、Drizzle） |
 | 設定の保存 | DataStore（フェーズ1〜） | localStorage |
 | バックグラウンド処理 | WorkManager（フェーズ2〜） | ジョブキュー、cron |
 | テスト | JUnit 4、Turbine、MockK、Robolectric | Jest / Vitest |
@@ -115,17 +116,23 @@ Google 公式の見本アプリ [Now in Android](https://github.com/android/nowi
 ```
 make-me-study/
 ├── android/                     # Android アプリ（Gradle プロジェクト）
-│   ├── app/                     # 起動処理、Hilt の起点、MainActivity
+│   ├── app/                     # 起動処理、Hilt の起点、画面遷移（NavHost）
 │   ├── build-logic/             # 共通ビルド設定（convention plugins）
 │   ├── core/
-│   │   ├── designsystem/        # テーマ（色、文字）、共通部品
-│   │   ├── domain/              # 時間の経済のルール（TimeEconomy）
-│   │   └── model/               # 口座、家計簿の行などのデータ型
+│   │   ├── data/                # Room（DB）、Repository、同梱の問題データ
+│   │   │   ├── schemas/         # DB の構造（Room が書き出す JSON）
+│   │   │   └── src/main/assets/questions/  # 問題データ（JSON）
+│   │   ├── designsystem/        # テーマ（色、文字）、時間の表示形式
+│   │   ├── domain/              # 時間の経済のルール（TimeEconomy）、出題順（QuestionPicker）
+│   │   ├── model/               # 口座、家計簿の行、問題などのデータ型
+│   │   └── testing/             # テスト用の偽物のリポジトリなど
 │   ├── feature/
-│   │   └── home/                # ホーム画面
+│   │   ├── home/                # ホーム画面（残高、回復メニュー、最近の記録）
+│   │   └── quiz/                # 出題画面
 │   └── gradle/libs.versions.toml
 ├── docs/
-│   └── PLAN.md                  # 計画書（仕様、決定事項の記録）
+│   ├── PLAN.md                  # 計画書（仕様、決定事項の記録）
+│   └── QUESTION_FORMAT.md       # 問題データの書き方
 └── .github/workflows/           # CI
 ```
 
@@ -133,9 +140,9 @@ make-me-study/
 
 | モジュール | 役割 |
 |---|---|
-| `core:domain`（追加分） | 出題ロジック、間隔反復 |
-| `core:data` | Room、DataStore、Repository |
-| `feature:quiz` / `settings` / `stats` | 出題、設定、統計の画面 |
+| `core:domain`（追加分） | 間隔反復、難易度の自動調整 |
+| `core:data`（追加分） | DataStore（設定の保存） |
+| `feature:settings` / `stats` | 設定、統計の画面 |
 | `guard` | ユーザー補助サービス、時間の計測、ブロック画面の重ね表示 |
 | `content/`（リポジトリ直下） | 問題を生成するパイプライン（TypeScript） |
 
@@ -149,7 +156,8 @@ make-me-study/
 | `makemestudy.android.application.compose` | `:app` | 上記 + Compose |
 | `makemestudy.android.library` | Android ライブラリ | SDK バージョン、Java 17 |
 | `makemestudy.android.library.compose` | UI を持つライブラリ | 上記 + Compose |
-| `makemestudy.android.feature` | `:feature:*` | Compose + Hilt + ViewModel + デザインシステム |
+| `makemestudy.android.feature` | `:feature:*` | Compose + Hilt + ViewModel + 画面遷移 + データ層 + デザインシステム |
+| `makemestudy.android.room` | `:core:data` | Room + KSP、DB の構造を schemas/ に書き出す |
 | `makemestudy.jvm.library` | `:core:model` など | 純粋な Kotlin（Android なし） |
 | `makemestudy.hilt` | Hilt を使うモジュール | Hilt + KSP |
 

@@ -1,0 +1,304 @@
+package com.makemestudy.feature.quiz
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.makemestudy.core.designsystem.format.toClockText
+import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
+import com.makemestudy.core.domain.quiz.PresentedQuestion
+import com.makemestudy.core.model.Question
+import com.makemestudy.core.model.QuestionType
+import com.makemestudy.core.model.RecoveryTier
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+
+/**
+ * 出題画面の入口。
+ * [tier] を ViewModel の組み立て（assisted injection）に渡す。
+ */
+@Composable
+fun QuizRoute(
+    tier: RecoveryTier,
+    onExit: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: QuizViewModel = hiltViewModel<QuizViewModel, QuizViewModel.Factory>(
+        creationCallback = { factory -> factory.create(tier) },
+    ),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    BackHandler(onBack = onExit)
+    QuizScreen(
+        uiState = uiState,
+        onSelectChoice = viewModel::selectChoice,
+        onNext = viewModel::next,
+        onRetry = viewModel::start,
+        onExit = onExit,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun QuizScreen(
+    uiState: QuizUiState,
+    onSelectChoice: (Int) -> Unit,
+    onNext: () -> Unit,
+    onRetry: () -> Unit,
+    onExit: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Scaffold(modifier = modifier) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+        ) {
+            when (uiState) {
+                QuizUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                QuizUiState.NoQuestions -> NoQuestions(onExit)
+                is QuizUiState.Answering -> Answering(uiState, onSelectChoice, onNext, onExit)
+                is QuizUiState.Finished -> Finished(uiState, onRetry, onExit)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Answering(
+    state: QuizUiState.Answering,
+    onSelectChoice: (Int) -> Unit,
+    onNext: () -> Unit,
+    onExit: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "${state.tier.title()}　${state.questionNumber} / ${state.questionCount}",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = onExit) { Text("やめる") }
+        }
+        LinearProgressIndicator(
+            progress = {
+                val done = state.questionNumber - 1 + if (state.isAnswered) 1 else 0
+                done.toFloat() / state.questionCount
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Text(
+            text = state.question.question.type.instruction(),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 16.dp),
+        )
+        Text(
+            text = state.question.question.prompt,
+            style = if (state.question.question.type == QuestionType.SENTENCE_COMPLETION) {
+                MaterialTheme.typography.headlineSmall
+            } else {
+                MaterialTheme.typography.displaySmall
+            },
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+
+        state.question.choices.forEachIndexed { index, choice ->
+            ChoiceButton(
+                text = choice,
+                result = when {
+                    !state.isAnswered -> ChoiceResult.NONE
+                    index == state.question.correctIndex -> ChoiceResult.CORRECT
+                    index == state.selectedIndex -> ChoiceResult.WRONG
+                    else -> ChoiceResult.NONE
+                },
+                enabled = !state.isAnswered,
+                onClick = { onSelectChoice(index) },
+            )
+        }
+
+        if (state.isAnswered) {
+            AnswerFeedback(state)
+            Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(if (state.isLastQuestion) "結果を見る" else "次へ")
+            }
+        }
+    }
+}
+
+private enum class ChoiceResult { NONE, CORRECT, WRONG }
+
+@Composable
+private fun ChoiceButton(text: String, result: ChoiceResult, enabled: Boolean, onClick: () -> Unit) {
+    val modifier = Modifier.fillMaxWidth().height(56.dp)
+    when (result) {
+        ChoiceResult.NONE -> OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier) {
+            Text(text, style = MaterialTheme.typography.titleMedium)
+        }
+        // 答えた後はボタンを押せなくするが、色は「押せない灰色」ではなく結果の色で見せる
+        ChoiceResult.CORRECT -> ResultLabel("✓ $text", MaterialTheme.colorScheme.primaryContainer, modifier)
+        ChoiceResult.WRONG -> ResultLabel("✗ $text", MaterialTheme.colorScheme.errorContainer, modifier)
+    }
+}
+
+@Composable
+private fun ResultLabel(text: String, color: Color, modifier: Modifier) {
+    Card(colors = CardDefaults.cardColors(containerColor = color), modifier = modifier) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+@Composable
+private fun AnswerFeedback(state: QuizUiState.Answering) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = if (state.isCorrect) "正解！" else "不正解… 正解は「${state.question.question.answer}」",
+                style = MaterialTheme.typography.titleMedium,
+                color = if (state.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            )
+            Text(state.question.question.explanation, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+@Composable
+private fun Finished(state: QuizUiState.Finished, onRetry: () -> Unit, onExit: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+    ) {
+        Text("${state.questionCount}問中 ${state.correctCount}問 正解", style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = "+${state.earned.toClockText()}",
+            style = MaterialTheme.typography.displayLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text("回復しました", style = MaterialTheme.typography.titleMedium)
+        if (state.repaid > Duration.ZERO) {
+            Text(
+                text = "うち ${state.repaid.toClockText()} は借金の返済に回りました",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Text("残高 ${state.balanceAfter.toClockText()}", style = MaterialTheme.typography.bodyLarge)
+        Spacer(Modifier.height(24.dp))
+        Button(onClick = onRetry, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("もう一度") }
+        OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("ホームに戻る") }
+    }
+}
+
+@Composable
+private fun NoQuestions(onExit: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    ) {
+        Text("出せる問題がありません", style = MaterialTheme.typography.titleMedium)
+        OutlinedButton(onClick = onExit) { Text("戻る") }
+    }
+}
+
+private fun RecoveryTier.title(): String = when (this) {
+    RecoveryTier.SMALL -> "小回復"
+    RecoveryTier.MEDIUM -> "中回復"
+    RecoveryTier.LARGE -> "大回復"
+}
+
+private fun QuestionType.instruction(): String = when (this) {
+    QuestionType.VOCABULARY_EN_JA -> "意味として正しいものは？"
+    QuestionType.VOCABULARY_JA_EN -> "英語で言うと？"
+    QuestionType.SENTENCE_COMPLETION -> "空欄に入るものは？"
+}
+
+private val previewQuestion = Question(
+    id = "preview",
+    type = QuestionType.SENTENCE_COMPLETION,
+    level = 1,
+    prompt = "I am looking forward to _____ you.",
+    choices = listOf("seeing", "see", "saw", "be seen"),
+    answerIndex = 0,
+    explanation = "look forward to の to は前置詞なので、後ろは動名詞 seeing。",
+)
+
+@Preview(showBackground = true)
+@Composable
+private fun AnsweringPreview() {
+    MakeMeStudyTheme(dynamicColor = false) {
+        QuizScreen(
+            uiState = QuizUiState.Answering(
+                tier = RecoveryTier.MEDIUM,
+                questionNumber = 2,
+                questionCount = 5,
+                question = PresentedQuestion(previewQuestion, previewQuestion.choices, correctIndex = 0),
+                selectedIndex = 1,
+                correctCount = 1,
+            ),
+            onSelectChoice = {},
+            onNext = {},
+            onRetry = {},
+            onExit = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun FinishedPreview() {
+    MakeMeStudyTheme(dynamicColor = false) {
+        QuizScreen(
+            uiState = QuizUiState.Finished(
+                tier = RecoveryTier.MEDIUM,
+                correctCount = 4,
+                questionCount = 5,
+                earned = 12.minutes + 36.seconds,
+                repaid = 3.minutes,
+                balanceAfter = 22.minutes,
+            ),
+            onSelectChoice = {},
+            onNext = {},
+            onRetry = {},
+            onExit = {},
+        )
+    }
+}

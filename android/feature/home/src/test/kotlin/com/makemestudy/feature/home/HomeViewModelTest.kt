@@ -1,22 +1,44 @@
 package com.makemestudy.feature.home
 
-import app.cash.turbine.test
+import com.makemestudy.core.model.LedgerEntryType
+import com.makemestudy.core.testing.FakeTimeAccountRepository
+import com.makemestudy.core.testing.MainDispatcherRule
+import kotlin.time.Duration.Companion.minutes
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 
 class HomeViewModelTest {
 
-    @Test
-    fun `初期状態でフェーズ0の進み具合が表示される`() = runTest {
-        val viewModel = HomeViewModel()
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
 
-        viewModel.uiState.test {
-            val state = awaitItem()
-            assertTrue(state.phaseLabel.startsWith("フェーズ0"))
-            assertEquals(2, state.completedCount)
-            assertEquals(4, state.checklist.size)
-        }
+    private val repository = FakeTimeAccountRepository()
+
+    @Test
+    fun `画面を開くと毎朝の無料時間を受け取り、残高に反映される`() = runTest {
+        val viewModel = HomeViewModel(repository)
+
+        val state = viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first()
+
+        assertEquals(10.minutes, state.balance)
+        assertEquals(LedgerEntryType.DAILY_GRANT, state.recentEntries.single().type)
+    }
+
+    @Test
+    fun `借金があると状態に反映される`() = runTest {
+        repository.borrow(10.minutes)
+        val viewModel = HomeViewModel(repository)
+
+        val state = viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first()
+
+        assertTrue(state.hasDebt)
+        // 借金 13分 のうち 10分 を無料時間で返済
+        assertEquals(3.minutes, state.debt)
+        assertEquals(10.minutes, state.balance)
     }
 }

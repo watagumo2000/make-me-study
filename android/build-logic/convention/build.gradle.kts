@@ -23,6 +23,7 @@ dependencies {
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.compose.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
+    compileOnly(libs.room.gradlePlugin)
 }
 
 gradlePlugin {
@@ -50,6 +51,10 @@ gradlePlugin {
         register("jvmLibrary") {
             id = "makemestudy.jvm.library"
             implementationClass = "com.makemestudy.buildlogic.JvmLibraryConventionPlugin"
+        }
+        register("androidRoom") {
+            id = "makemestudy.android.room"
+            implementationClass = "com.makemestudy.buildlogic.AndroidRoomConventionPlugin"
         }
         register("hilt") {
             id = "makemestudy.hilt"
