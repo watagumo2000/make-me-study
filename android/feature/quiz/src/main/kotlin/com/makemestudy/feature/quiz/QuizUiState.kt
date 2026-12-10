@@ -15,7 +15,10 @@ sealed interface QuizUiState {
      * 問題に答えているところ。
      *
      * @property questionNumber 何問目か（1から数える）
-     * @property selectedIndex 選んだ選択肢。null ならまだ選んでいない
+     * @property reward この問題に正解するともらえる時間
+     * @property selectedIndex 4択で選んだ選択肢。null ならまだ選んでいない
+     * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
+     * @property result 答え合わせの結果。null ならまだ答えていない
      * @property correctCount ここまでの正解数（この問題を含む）
      */
     data class Answering(
@@ -23,12 +26,21 @@ sealed interface QuizUiState {
         val questionNumber: Int,
         val questionCount: Int,
         val question: PresentedQuestion,
-        val selectedIndex: Int?,
+        val reward: Duration,
+        val selectedIndex: Int? = null,
+        val arrangement: List<Int> = emptyList(),
+        val result: Boolean? = null,
         val correctCount: Int,
     ) : QuizUiState {
-        val isAnswered: Boolean get() = selectedIndex != null
-        val isCorrect: Boolean get() = selectedIndex == question.correctIndex
+        val isAnswered: Boolean get() = result != null
+        val isCorrect: Boolean get() = result == true
         val isLastQuestion: Boolean get() = questionNumber == questionCount
+
+        /** 並べ替えで、まだ置いていない語句の位置 */
+        val remainingTokens: List<Int> get() = question.choices.indices.filter { it !in arrangement }
+
+        /** 並べ替えで、すべての語句を置いた（答え合わせできる） */
+        val canSubmitOrder: Boolean get() = !isAnswered && arrangement.size == question.choices.size
     }
 
     /**

@@ -68,21 +68,28 @@ internal data class QuestionPackDto(
     fun toModels(): List<Question> = questions.map { it.toModel() } + passages.flatMap { it.toModels() }
 }
 
-/** 読解問題の本文と、その設問 */
+/**
+ * 長文の本文と、その設問。
+ *
+ * @property type 設問の種類。READING_COMPREHENSION（Part 7 の読解）か TEXT_COMPLETION（Part 6 の穴埋め）
+ */
 @Serializable
 internal data class PassageDto(
     val id: String,
+    val type: String = "READING_COMPREHENSION",
     val level: Int,
     val title: String,
     val text: String,
     val questions: List<PassageQuestionDto>,
 ) {
     fun toModels(): List<Question> {
-        val passage = Passage(id = id, level = level, title = title, text = text)
+        val questionType = QuestionType.valueOf(type)
+        require(questionType.usesPassage) { "$id: 本文につけられない種類: $type" }
+        val passage = Passage(id = id, level = level, title = title, text = text, questionCount = questions.size)
         return questions.map { q ->
             Question(
                 id = q.id,
-                type = QuestionType.READING_COMPREHENSION,
+                type = questionType,
                 level = level,
                 prompt = q.prompt,
                 choices = q.choices,
@@ -95,7 +102,7 @@ internal data class PassageDto(
     }
 }
 
-/** 読解問題の設問。種類とレベルは本文から決まるので書かない */
+/** 長文の設問。種類とレベルは本文から決まるので書かない */
 @Serializable
 internal data class PassageQuestionDto(
     val id: String,
@@ -113,7 +120,8 @@ internal data class QuestionDto(
     val level: Int,
     val prompt: String,
     val choices: List<String>,
-    val answer: Int,
+    /** 正解の位置。語順並べ替えは choices に正しい順で書くので不要 */
+    val answer: Int = 0,
     val explanation: String,
     val tags: List<String> = emptyList(),
 ) {

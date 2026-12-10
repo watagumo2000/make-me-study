@@ -27,3 +27,6 @@ fun Duration.toSignedClockText(): String = when {
     inWholeSeconds < 0 -> "−" + (-this).toClockText()
     else -> "±0:00"
 }
+
+/** おおよその時間（分単位に四捨五入）。例：17分40秒 → "約+18分"。1分未満は "約+1分" */
+fun Duration.toApproximateText(): String = "約+${((inWholeSeconds + 30) / 60).coerceAtLeast(1)}分"

@@ -1,6 +1,9 @@
 package com.makemestudy.core.domain.economy
 
 import com.makemestudy.core.model.LedgerEntryType
+import com.makemestudy.core.model.Passage
+import com.makemestudy.core.model.Question
+import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.model.TimeAccount
 import java.time.Instant
@@ -87,46 +90,110 @@ class TimeEconomyTest {
 
     // ---- 報酬 ----
 
+    private fun vocabulary(level: Int = 1, id: String = "v") = Question(
+        id = id,
+        type = QuestionType.VOCABULARY_EN_JA,
+        level = level,
+        prompt = "schedule",
+        choices = listOf("予定", "給料", "建物", "天気"),
+        answerIndex = 0,
+        explanation = "",
+    )
+
+    /** 問題文が10語の短文穴埋め：目安 8秒 + 10秒 = 18秒 → 報酬 3分 */
+    private val threeMinuteQuestion = Question(
+        id = "s",
+        type = QuestionType.SENTENCE_COMPLETION,
+        level = 1,
+        prompt = "She _____ to school by bus every day with Tom.",
+        choices = listOf("goes", "go", "going", "gone"),
+        answerIndex = 0,
+        explanation = "",
+    )
+
+    private fun reading(questionCount: Int, words: Int, level: Int = 1): List<Question> {
+        val passage = Passage("p", level, "Email", List(words) { "word" }.joinToString(" "), questionCount)
+        return List(questionCount) { i ->
+            Question(
+                id = "p-$i",
+                type = QuestionType.READING_COMPREHENSION,
+                level = level,
+                prompt = "What is the purpose?",
+                choices = listOf("a", "b", "c", "d"),
+                answerIndex = 0,
+                explanation = "",
+                passage = passage,
+            )
+        }
+    }
+
+    private fun correct(vararg questions: Question) = questions.map { AnsweredQuestion(it, correct = true) }
+
+    private val smallWin = correct(threeMinuteQuestion)
+
     @Test
-    fun `小回復は正解で3分、不正解で36秒`() {
-        assertEquals(3.minutes, economy.rewardFor(RecoveryTier.SMALL, correctCount = 1, questionCount = 1))
-        assertEquals(36.seconds, economy.rewardFor(RecoveryTier.SMALL, correctCount = 0, questionCount = 1))
+    fun `報酬は解く時間の目安の10倍。単語は目安12秒で2分、短文穴埋めは語数で決まる`() {
+        assertEquals(2.minutes, economy.rewardOf(vocabulary()))
+        assertEquals(3.minutes, economy.rewardOf(threeMinuteQuestion))
     }
 
     @Test
-    fun `中回復は5問全問正解でボーナス込み20分`() {
-        assertEquals(20.minutes, economy.rewardFor(RecoveryTier.MEDIUM, correctCount = 5, questionCount = 5))
+    fun `レベルが高いほど時間を長く見積もる`() {
+        // 12秒 × 1.15 = 13.8秒 → 138秒 → 10秒単位で 2分20秒
+        assertEquals(2.minutes + 20.seconds, economy.rewardOf(vocabulary(level = 2)))
     }
 
     @Test
-    fun `中回復は5問中3問正解だと、正解3問ぶんと不正解2問ぶんでボーナスなし`() {
-        // 3分 × 3 + 36秒 × 2 = 10分12秒
-        assertEquals(
-            10.minutes + 12.seconds,
-            economy.rewardFor(RecoveryTier.MEDIUM, correctCount = 3, questionCount = 5),
-        )
+    fun `長文の設問は、本文を読む時間を設問の数で分けて足す`() {
+        // 100語 × 0.6秒 = 60秒 ÷ 4問 = 15秒、設問を解く30秒と合わせて 45秒 → 7分30秒
+        val questions = reading(questionCount = 4, words = 100)
+
+        assertEquals(7.minutes + 30.seconds, economy.rewardOf(questions.first()))
     }
 
     @Test
-    fun `大回復は全問正解で60分`() {
-        assertEquals(60.minutes, economy.rewardFor(RecoveryTier.LARGE, correctCount = 4, questionCount = 4))
+    fun `不正解はその問題の報酬の2割`() {
+        assertEquals(24.seconds, economy.rewardFor(listOf(AnsweredQuestion(vocabulary(), correct = false))))
     }
 
     @Test
-    fun `報酬は割り切れなくても秒単位になる`() {
-        // 15分 ÷ 7問 = 128.571...秒。1問正解なら 129秒（四捨五入）
-        val reward = economy.rewardFor(RecoveryTier.MEDIUM, correctCount = 1, questionCount = 7)
-        assertEquals(0L, reward.inWholeMilliseconds % 1000)
+    fun `3問以上を全問正解すると2割のボーナス`() {
+        val three = correct(vocabulary(id = "a"), vocabulary(id = "b"), vocabulary(id = "c"))
+        // 2分 × 3 = 6分、ボーナス 1分12秒
+        assertEquals(7.minutes + 12.seconds, economy.rewardFor(three))
+    }
+
+    @Test
+    fun `2問以下や、1問でもまちがえるとボーナスはつかない`() {
+        assertEquals(4.minutes, economy.rewardFor(correct(vocabulary(id = "a"), vocabulary(id = "b"))))
+
+        val oneWrong = correct(vocabulary(id = "a"), vocabulary(id = "b")) +
+            AnsweredQuestion(vocabulary(id = "c"), correct = false)
+        // 2分 + 2分 + 24秒
+        assertEquals(4.minutes + 24.seconds, economy.rewardFor(oneWrong))
+    }
+
+    @Test
+    fun `どんなに短い問題でも報酬は30秒以上`() {
+        val stingy = TimeEconomy(EconomyRules(zone = zone, rewardMultiplier = 1))
+
+        assertEquals(30.seconds, stingy.rewardOf(vocabulary()))
+    }
+
+    @Test
+    fun `全問正解の目安は、1問ずつの報酬とボーナスから計算する`() {
+        assertEquals(7.minutes + 12.seconds, economy.perfectRewardFor(List(3) { 2.minutes }))
+        assertEquals(2.minutes, economy.perfectRewardFor(listOf(2.minutes)))
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun `正解数が問題数を超えたらエラー`() {
-        economy.rewardFor(RecoveryTier.SMALL, correctCount = 2, questionCount = 1)
+    fun `1問も答えていなければエラー`() {
+        economy.rewardFor(emptyList())
     }
 
     @Test
     fun `借金がなければ報酬はそのまま残高に入る`() {
-        val result = economy.reward(account(balance = 1.minutes), RecoveryTier.SMALL, 1, 1, morning)
+        val result = economy.reward(account(balance = 1.minutes), RecoveryTier.SMALL, smallWin, morning)
 
         assertEquals(4.minutes, result.account.balance)
         val entry = result.entries.single()
@@ -138,7 +205,7 @@ class TimeEconomyTest {
 
     @Test
     fun `報酬より借金が多ければ全額が返済に回る`() {
-        val result = economy.reward(account(debt = 5.minutes), RecoveryTier.SMALL, 1, 1, morning)
+        val result = economy.reward(account(debt = 5.minutes), RecoveryTier.SMALL, smallWin, morning)
 
         assertEquals(Duration.ZERO, result.account.balance)
         assertEquals(2.minutes, result.account.debt)
@@ -147,7 +214,7 @@ class TimeEconomyTest {
 
     @Test
     fun `借金を返し終えた残りは残高に入る`() {
-        val result = economy.reward(account(debt = 1.minutes), RecoveryTier.SMALL, 1, 1, morning)
+        val result = economy.reward(account(debt = 1.minutes), RecoveryTier.SMALL, smallWin, morning)
 
         assertEquals(2.minutes, result.account.balance)
         assertEquals(Duration.ZERO, result.account.debt)
@@ -328,7 +395,7 @@ class TimeEconomyTest {
         val start = account(debt = 10.minutes)
 
         // 翌日に小回復：先に利子で 11分になり、そこから 3分返済
-        val result = economy.reward(start, RecoveryTier.SMALL, 1, 1, jst("2026-12-11T08:00"))
+        val result = economy.reward(start, RecoveryTier.SMALL, smallWin, jst("2026-12-11T08:00"))
 
         assertEquals(listOf(LedgerEntryType.INTEREST, LedgerEntryType.QUIZ_REWARD), result.entries.map { it.type })
         assertEquals(8.minutes, result.account.debt)
@@ -348,9 +415,18 @@ class TimeEconomyTest {
             apply(economy.spend(current, 10.minutes, jst("2026-12-10T07:30"), "a"))
             apply(economy.borrow(current, 15.minutes, jst("2026-12-10T08:00")).transition)
             apply(economy.spend(current, 12.minutes, jst("2026-12-10T09:00"), "b"))
-            apply(economy.reward(current, RecoveryTier.MEDIUM, 4, 5, jst("2026-12-11T08:00")))
+            apply(
+                economy.reward(current, RecoveryTier.MEDIUM, smallWin + correct(vocabulary()), jst("2026-12-11T08:00")),
+            )
             apply(economy.claimDailyGrant(current, jst("2026-12-11T08:01")))
-            apply(economy.reward(current, RecoveryTier.LARGE, 3, 3, jst("2026-12-11T09:00")))
+            apply(
+                economy.reward(
+                    current,
+                    RecoveryTier.LARGE,
+                    correct(*reading(3, 90).toTypedArray()),
+                    jst("2026-12-11T09:00"),
+                ),
+            )
         }
 
         assertEquals(current.balance, entries.fold(Duration.ZERO) { sum, e -> sum + e.balanceChange })

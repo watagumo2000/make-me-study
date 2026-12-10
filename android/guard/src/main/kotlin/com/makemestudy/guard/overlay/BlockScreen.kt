@@ -26,6 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.makemestudy.core.designsystem.format.contentDescription
+import com.makemestudy.core.designsystem.format.title
+import com.makemestudy.core.designsystem.format.toApproximateText
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.model.RecoveryTier
@@ -69,23 +72,18 @@ internal fun BlockScreen(
                 )
             }
 
-            Button(
-                onClick = { onStartQuiz(RecoveryTier.SMALL) },
-                modifier = Modifier.fillMaxWidth().height(64.dp),
-            ) {
-                Text("小回復　1問・正解で +3:00", style = MaterialTheme.typography.titleMedium)
-            }
-            Button(
-                onClick = { onStartQuiz(RecoveryTier.MEDIUM) },
-                modifier = Modifier.fillMaxWidth().height(64.dp),
-            ) {
-                Text("中回復　5問・最大 +20:00", style = MaterialTheme.typography.titleMedium)
-            }
-            Button(
-                onClick = { onStartQuiz(RecoveryTier.LARGE) },
-                modifier = Modifier.fillMaxWidth().height(64.dp),
-            ) {
-                Text("大回復　長文2つ・最大 +60:00", style = MaterialTheme.typography.titleMedium)
+            RecoveryTier.entries.forEach { tier ->
+                val estimate = state.rewardEstimates[tier]
+                Button(
+                    onClick = { onStartQuiz(tier) },
+                    modifier = Modifier.fillMaxWidth().height(64.dp),
+                ) {
+                    Text(
+                        text = "${tier.title()}　${tier.contentDescription()}" +
+                            estimate?.let { "・全問正解で ${it.toApproximateText()}" }.orEmpty(),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
             }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -178,6 +176,11 @@ private val previewState = BlockUiState(
     ),
     confirming = null,
     dailyInterestPercent = 10,
+    rewardEstimates = mapOf(
+        RecoveryTier.SMALL to 3.minutes,
+        RecoveryTier.MEDIUM to 18.minutes,
+        RecoveryTier.LARGE to 62.minutes,
+    ),
 )
 
 @Preview(showBackground = true, heightDp = 900)

@@ -22,3 +22,6 @@ private fun ceilDiv(dividend: Long, divisor: Long): Long = (dividend + divisor -
 
 /** 秒単位に四捨五入する */
 internal fun Duration.roundToWholeSeconds(): Duration = ((inWholeMilliseconds + 500) / 1000 * 1000).milliseconds
+
+/** 10秒単位に四捨五入する（報酬を「3分20秒」のような見やすい値にする） */
+internal fun Duration.roundToTenSeconds(): Duration = ((inWholeMilliseconds + 5_000) / 10_000 * 10_000).milliseconds

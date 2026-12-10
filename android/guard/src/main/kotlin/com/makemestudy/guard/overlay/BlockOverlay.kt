@@ -98,7 +98,9 @@ internal class BlockOverlay(
         val currentMode by mode.collectAsStateWithLifecycle()
         // サービスの中では hiltViewModel() が使えないので、必要なものを渡して自分で作る
         val blockViewModel: BlockViewModel = viewModel(
-            factory = viewModelFactory { initializer { BlockViewModel(timeAccountRepository, economy) } },
+            factory = viewModelFactory {
+                initializer { BlockViewModel(timeAccountRepository, economy, questionRepository) }
+            },
         )
         val blockState by blockViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -126,7 +128,9 @@ internal class BlockOverlay(
                         val viewModel: QuizViewModel = viewModel(
                             key = "quiz-${m.session}",
                             factory = viewModelFactory {
-                                initializer { QuizViewModel(m.tier, questionRepository, timeAccountRepository) }
+                                initializer {
+                                    QuizViewModel(m.tier, questionRepository, timeAccountRepository, economy)
+                                }
                             },
                         )
                         QuizContent(

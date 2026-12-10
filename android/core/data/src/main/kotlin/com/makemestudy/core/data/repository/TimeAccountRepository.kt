@@ -1,5 +1,6 @@
 package com.makemestudy.core.data.repository
 
+import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.BorrowResult
 import com.makemestudy.core.domain.economy.Transition
 import com.makemestudy.core.model.LedgerEntry
@@ -25,7 +26,8 @@ interface TimeAccountRepository {
 
     suspend fun claimDailyGrant(): Transition
 
-    suspend fun reward(tier: RecoveryTier, correctCount: Int, questionCount: Int): Transition
+    /** 答えた問題の報酬を受け取る。[tier] は回復メニューで選んだ量（家計簿の補足に書く） */
+    suspend fun reward(tier: RecoveryTier, results: List<AnsweredQuestion>): Transition
 
     suspend fun spend(amount: Duration, packageName: String): Transition
 

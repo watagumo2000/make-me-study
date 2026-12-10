@@ -1,15 +1,18 @@
 package com.makemestudy.core.model
 
 /**
- * 4択問題1問。
+ * 問題1問。
+ *
+ * 4択の問題は [choices] から1つ選ぶ。語順並べ替え（[QuestionType.WORD_ORDER]）は、
+ * [choices] に正しい順で語句を持ち、表示するときにシャッフルする（[answerIndex] は使わない）。
  *
  * @property level 難しさ。1 = 中3／英検3級、2 = 英検準2級／TOEIC 450、3 = TOEIC 600、4 = TOEIC 730
- * @property prompt 問題文。穴埋めは空欄を "_____" で表す
+ * @property prompt 問題文。穴埋めは空欄を "_____" で表す。長文穴埋めは本文中の空欄の印（"[1]" など）
  * @property choices 選択肢。表示するときにシャッフルするので、正解の位置に意味はない
  * @property answerIndex [choices] の中の正解の位置
  * @property explanation 解説（日本語）
  * @property tags 分野（"vocabulary"、"tense"、"preposition" など）。苦手分野の分析に使う
- * @property passage 読解問題の本文。単独の問題なら null
+ * @property passage 長文の本文。単独の問題なら null
  */
 data class Question(
     val id: String,
@@ -25,13 +28,19 @@ data class Question(
     init {
         require(choices.size >= 2) { "$id: 選択肢は2つ以上" }
         require(answerIndex in choices.indices) { "$id: 正解の位置が選択肢の範囲外" }
-        require(choices.toSet().size == choices.size) { "$id: 選択肢が重複している" }
+        // 並べ替えは同じ語（the など）が2回出てもよい
+        if (type != QuestionType.WORD_ORDER) {
+            require(choices.toSet().size == choices.size) { "$id: 選択肢が重複している" }
+        }
+        require((passage != null) == type.usesPassage) { "$id: 本文があるのは長文の問題だけ" }
     }
 
-    val answer: String get() = choices[answerIndex]
+    /** 正解。並べ替えなら、正しい順につないだ文 */
+    val answer: String
+        get() = if (type == QuestionType.WORD_ORDER) choices.joinToString(" ") else choices[answerIndex]
 }
 
-enum class QuestionType {
+enum class QuestionType(val usesPassage: Boolean = false) {
     /** 英単語 → 日本語の意味 */
     VOCABULARY_EN_JA,
 
@@ -41,6 +50,12 @@ enum class QuestionType {
     /** 短文の穴埋め（TOEIC Part 5 形式） */
     SENTENCE_COMPLETION,
 
+    /** 語順並べ替え。日本語の意味に合うよう、語句を正しい順に並べる */
+    WORD_ORDER,
+
+    /** 長文の穴埋め（TOEIC Part 6 形式）。[Question.passage] の空欄 [Question.prompt] に入るものを選ぶ */
+    TEXT_COMPLETION(usesPassage = true),
+
     /** 読解（TOEIC Part 7 形式）。[Question.passage] の本文について答える */
-    READING_COMPREHENSION,
+    READING_COMPREHENSION(usesPassage = true),
 }

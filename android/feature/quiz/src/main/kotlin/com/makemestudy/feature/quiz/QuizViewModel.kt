@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.domain.economy.AnsweredQuestion
+import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.present
 import com.makemestudy.core.model.LedgerEntryType
 import com.makemestudy.core.model.Question
@@ -20,7 +22,7 @@ import kotlinx.coroutines.launch
 /**
  * 出題画面の ViewModel。
  *
- * [tier]（回復の種類）は画面を開く側が決めるので、Hilt の assisted injection で受け取る。
+ * [tier]（回復メニューで選んだ量）は画面を開く側が決めるので、Hilt の assisted injection で受け取る。
  * （リポジトリは Hilt が用意し、tier だけを呼び出し側が渡す）
  */
 @HiltViewModel(assistedFactory = QuizViewModel.Factory::class)
@@ -28,6 +30,7 @@ class QuizViewModel @AssistedInject constructor(
     @Assisted private val tier: RecoveryTier,
     private val questionRepository: QuestionRepository,
     private val timeAccountRepository: TimeAccountRepository,
+    private val economy: TimeEconomy,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -40,6 +43,9 @@ class QuizViewModel @AssistedInject constructor(
 
     private var questions: List<Question> = emptyList()
 
+    /** 答えた問題と結果。最後にまとめて報酬を計算する */
+    private val results = mutableListOf<AnsweredQuestion>()
+
     init {
         start()
     }
@@ -47,6 +53,7 @@ class QuizViewModel @AssistedInject constructor(
     /** 新しい問題セットを読み込んで始める（「もう一度」でも使う） */
     fun start() {
         _uiState.value = QuizUiState.Loading
+        results.clear()
         viewModelScope.launch {
             questions = questionRepository.pickQuestions(tier)
             _uiState.value = if (questions.isEmpty()) {
@@ -57,16 +64,40 @@ class QuizViewModel @AssistedInject constructor(
         }
     }
 
-    /** 選択肢を選ぶ。1問につき最初の1回だけ有効 */
+    /** 4択の選択肢を選ぶ。1問につき最初の1回だけ有効 */
     fun selectChoice(index: Int) {
         val state = _uiState.value as? QuizUiState.Answering ?: return
-        if (state.isAnswered) return
+        if (state.isAnswered || state.question.isWordOrder) return
+        complete(state.copy(selectedIndex = index), correct = state.question.isCorrect(index))
+    }
 
-        val correct = state.question.isCorrect(index)
+    /** 並べ替え：語句（[QuizUiState.Answering.question] の choices の位置）を、文の最後に置く */
+    fun placeToken(tokenIndex: Int) {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (state.isAnswered || tokenIndex !in state.remainingTokens) return
+        _uiState.value = state.copy(arrangement = state.arrangement + tokenIndex)
+    }
+
+    /** 並べ替え：置いた語句を外して、選べる語句に戻す（[position] は文の中の位置） */
+    fun removeToken(position: Int) {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (state.isAnswered || position !in state.arrangement.indices) return
+        _uiState.value = state.copy(arrangement = state.arrangement.filterIndexed { i, _ -> i != position })
+    }
+
+    /** 並べ替え：すべての語句を置いたら答え合わせする */
+    fun submitOrder() {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (!state.canSubmitOrder) return
+        complete(state, correct = state.question.isCorrectOrder(state.arrangement))
+    }
+
+    private fun complete(state: QuizUiState.Answering, correct: Boolean) {
         _uiState.value = state.copy(
-            selectedIndex = index,
+            result = correct,
             correctCount = state.correctCount + if (correct) 1 else 0,
         )
+        results += AnsweredQuestion(state.question.question, correct)
         viewModelScope.launch {
             questionRepository.recordAnswer(state.question.question.id, correct, tier)
         }
@@ -85,7 +116,7 @@ class QuizViewModel @AssistedInject constructor(
         // 保存中に「次へ」を連打されても、報酬を2回受け取らないよう先に状態を変える
         _uiState.value = QuizUiState.Loading
         viewModelScope.launch {
-            val transition = timeAccountRepository.reward(tier, state.correctCount, state.questionCount)
+            val transition = timeAccountRepository.reward(tier, results.toList())
             val entry = transition.entries.last { it.type == LedgerEntryType.QUIZ_REWARD }
             val repaid = -entry.debtChange
             _uiState.value = QuizUiState.Finished(
@@ -104,7 +135,7 @@ class QuizViewModel @AssistedInject constructor(
         questionNumber = index + 1,
         questionCount = questions.size,
         question = questions[index].present(),
-        selectedIndex = null,
+        reward = economy.rewardOf(questions[index]),
         correctCount = correctCount,
     )
 }

@@ -1,7 +1,9 @@
 package com.makemestudy.core.domain.economy
 
+import com.makemestudy.core.domain.quiz.SolveTimeEstimator
 import com.makemestudy.core.model.LedgerEntry
 import com.makemestudy.core.model.LedgerEntryType
+import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.model.TimeAccount
 import java.time.Instant
@@ -71,35 +73,57 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
         return settled + earn(claimed, rules.dailyGrant, LedgerEntryType.DAILY_GRANT, at, note = null)
     }
 
-    /** 問題に答えた報酬を受け取る */
-    fun reward(
-        account: TimeAccount,
-        tier: RecoveryTier,
-        correctCount: Int,
-        questionCount: Int,
-        at: Instant,
-    ): Transition {
-        val amount = rewardFor(tier, correctCount, questionCount)
+    /**
+     * 問題1問の報酬（正解したとき）。解く時間の目安 × [EconomyRules.rewardMultiplier] を10秒単位に丸める。
+     * 例：目安20秒の問題 → 3分20秒
+     */
+    fun rewardOf(question: Question): Duration {
+        val raw = SolveTimeEstimator.estimate(question) * rules.rewardMultiplier
+        return raw.roundToTenSeconds().coerceAtLeast(rules.minimumReward)
+    }
+
+    /**
+     * 問題に答えた報酬を受け取る。
+     *
+     * @param tier 回復メニューで選んだ量（家計簿の補足に書く）
+     */
+    fun reward(account: TimeAccount, tier: RecoveryTier, results: List<AnsweredQuestion>, at: Instant): Transition {
+        val amount = rewardFor(results)
         val settled = settle(account, at)
-        val note = "${tier.name} $correctCount/$questionCount"
+        val note = "${tier.name} ${results.count { it.correct }}/${results.size}"
         return settled + earn(settled.account, amount, LedgerEntryType.QUIZ_REWARD, at, note)
     }
 
     /**
-     * 報酬の計算。1問あたり = 基本報酬 ÷ 問題数。
-     * 不正解の問題は1問あたりの [TierReward.wrongAnswerPercent]%、全問正解ならボーナスを足す。
+     * 答えた問題の報酬の合計。
+     * - 正解：その問題の報酬（[rewardOf]）
+     * - 不正解：その問題の報酬の [EconomyRules.wrongAnswerPercent]%
+     * - [EconomyRules.perfectBonusMinQuestions] 問以上を全問正解：合計の [EconomyRules.perfectBonusPercent]% を追加
+     *
      * 結果は秒単位に四捨五入する。
      */
-    fun rewardFor(tier: RecoveryTier, correctCount: Int, questionCount: Int): Duration {
-        require(questionCount > 0) { "問題数は1以上: $questionCount" }
-        require(correctCount in 0..questionCount) { "正解数が範囲外: $correctCount/$questionCount" }
+    fun rewardFor(results: List<AnsweredQuestion>): Duration {
+        require(results.isNotEmpty()) { "答えた問題が1問もない" }
+        val totalMs = results.sumOf { result ->
+            val full = rewardOf(result.question).inWholeMilliseconds
+            if (result.correct) full else full * rules.wrongAnswerPercent / 100
+        }
+        return withPerfectBonus(totalMs, results.size, allCorrect = results.all { it.correct })
+    }
 
-        val reward = rules.rewards.getValue(tier)
-        val perQuestionMs = reward.base.inWholeMilliseconds / questionCount
-        val wrongCount = questionCount - correctCount
-        var totalMs = perQuestionMs * correctCount + perQuestionMs * reward.wrongAnswerPercent / 100 * wrongCount
-        if (correctCount == questionCount) totalMs += reward.perfectBonus.inWholeMilliseconds
-        return totalMs.milliseconds.roundToWholeSeconds()
+    /**
+     * 1問ずつの報酬が [rewards] の問題を、全問正解したときの合計（ボーナス込み）。メニューに目安を出すのに使う。
+     */
+    fun perfectRewardFor(rewards: List<Duration>): Duration =
+        withPerfectBonus(rewards.sumOf { it.inWholeMilliseconds }, rewards.size, allCorrect = true)
+
+    private fun withPerfectBonus(totalMs: Long, questionCount: Int, allCorrect: Boolean): Duration {
+        val bonusMs = if (allCorrect && questionCount >= rules.perfectBonusMinQuestions) {
+            totalMs * rules.perfectBonusPercent / 100
+        } else {
+            0L
+        }
+        return (totalMs + bonusMs).milliseconds.roundToWholeSeconds()
     }
 
     /**

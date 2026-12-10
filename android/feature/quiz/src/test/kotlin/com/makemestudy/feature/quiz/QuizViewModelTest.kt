@@ -1,9 +1,14 @@
 package com.makemestudy.feature.quiz
 
+import com.makemestudy.core.domain.economy.EconomyRules
+import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.model.Question
+import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.testing.FakeQuestionRepository
 import com.makemestudy.core.testing.FakeTimeAccountRepository
 import com.makemestudy.core.testing.MainDispatcherRule
+import java.time.ZoneId
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -19,10 +24,11 @@ class QuizViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
+    private val economy = TimeEconomy(EconomyRules(zone = ZoneId.of("Asia/Tokyo")))
     private val questions = FakeQuestionRepository()
-    private val account = FakeTimeAccountRepository()
+    private val account = FakeTimeAccountRepository(economy = economy)
 
-    private fun viewModel(tier: RecoveryTier) = QuizViewModel(tier, questions, account)
+    private fun viewModel(tier: RecoveryTier) = QuizViewModel(tier, questions, account, economy)
 
     private val QuizViewModel.answering get() = uiState.value as QuizUiState.Answering
 
@@ -33,7 +39,7 @@ class QuizViewModelTest {
     }
 
     @Test
-    fun `小回復は1問で、正解すると3分回復する`() {
+    fun `さっとは1問で、報酬3分の問題に正解すると3分回復する`() {
         val vm = viewModel(RecoveryTier.SMALL)
         assertEquals(1, vm.answering.questionCount)
 
@@ -47,7 +53,7 @@ class QuizViewModelTest {
     }
 
     @Test
-    fun `中回復は5問で、3問正解なら10分12秒回復する`() {
+    fun `しっかりは5問で、3問正解なら10分12秒回復する`() {
         val vm = viewModel(RecoveryTier.MEDIUM)
         assertEquals(5, vm.answering.questionCount)
 
@@ -59,15 +65,74 @@ class QuizViewModelTest {
     }
 
     @Test
-    fun `大回復は本文2つ分の6問で、全問正解なら60分回復する`() {
+    fun `報酬は問題ごとに決まり、全問正解なら2割のボーナスがつく`() {
         val vm = viewModel(RecoveryTier.LARGE)
         assertEquals(6, vm.answering.questionCount)
+        assertEquals(3.minutes, vm.answering.reward)
 
         repeat(6) { vm.answer(correct = true) }
 
         val finished = vm.uiState.value as QuizUiState.Finished
-        // 50分を6問で分けて（1問8分20秒）、全問正解のボーナス10分
-        assertEquals(60.minutes, finished.earned)
+        // 3分 × 6問 = 18分、ボーナス 3分36秒
+        assertEquals(21.minutes + 36.seconds, finished.earned)
+    }
+
+    private val wordOrder = Question(
+        id = "w",
+        type = QuestionType.WORD_ORDER,
+        level = 1,
+        prompt = "私は京都に行ったことがありません。",
+        choices = listOf("I", "have", "never", "been", "to", "Kyoto."),
+        answerIndex = 0,
+        explanation = "",
+    )
+
+    /** 並べ替えで、正しい順になるようにシャッフル後の語句を置いていく */
+    private fun QuizViewModel.placeInCorrectOrder() {
+        val presented = answering.question.choices
+        wordOrder.choices.forEach { word -> placeToken(presented.indexOf(word)) }
+    }
+
+    @Test
+    fun `並べ替えは、すべての語句を置くまで答え合わせできない`() {
+        questions.questions = listOf(wordOrder)
+        val vm = viewModel(RecoveryTier.SMALL)
+
+        vm.placeToken(0)
+        vm.submitOrder()
+
+        assertFalse(vm.answering.isAnswered)
+        assertFalse(vm.answering.canSubmitOrder)
+        assertEquals(5, vm.answering.remainingTokens.size)
+    }
+
+    @Test
+    fun `並べ替えは、置いた語句を外して並べ直せる`() {
+        questions.questions = listOf(wordOrder)
+        val vm = viewModel(RecoveryTier.SMALL)
+        val first = vm.answering.question.choices.indexOf("have")
+
+        vm.placeToken(first)
+        vm.removeToken(position = 0)
+        vm.placeInCorrectOrder()
+        vm.submitOrder()
+
+        assertTrue(vm.answering.isCorrect)
+        assertEquals(1, vm.answering.correctCount)
+    }
+
+    @Test
+    fun `並べ替えの順がちがえば不正解`() {
+        questions.questions = listOf(wordOrder)
+        val vm = viewModel(RecoveryTier.SMALL)
+        val presented = vm.answering.question.choices
+
+        wordOrder.choices.reversed().forEach { word -> vm.placeToken(presented.indexOf(word)) }
+        vm.submitOrder()
+
+        assertTrue(vm.answering.isAnswered)
+        assertFalse(vm.answering.isCorrect)
+        assertEquals(listOf(false), questions.recordedAnswers.map { it.correct })
     }
 
     @Test

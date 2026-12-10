@@ -86,7 +86,7 @@
 | `passages[].text` | 本文。改行は `\n`、段落の区切りは `\n\n` |
 | `passages[].questions` | 設問（3つが目安）。書き方は単独の問題と同じだが、`type` と `level` は書かない |
 
-- 大回復では、本文2つ分の設問をまとめて出します（本文ごとに、書いた順で出題）
+- 「じっくり」では、本文2つ分の設問をまとめて出します（本文ごとに、書いた順で出題）
 - 設問の種類の例：目的（What is the purpose of ...?）、詳細（When / Where / Why ...?）、
   推測（What is indicated / probably ...?）、語彙（the word "..." is closest in meaning to）
 - 正解の選択肢は、本文の言葉をそのまま使わず言いかえると TOEIC らしくなる（例：bad cold → sick）

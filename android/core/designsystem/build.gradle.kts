@@ -11,4 +11,7 @@ dependencies {
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.ui.graphics)
+
+    // 回復メニューの量（RecoveryTier）の表示名を、画面どうしで共通にするため
+    implementation(projects.core.model)
 }

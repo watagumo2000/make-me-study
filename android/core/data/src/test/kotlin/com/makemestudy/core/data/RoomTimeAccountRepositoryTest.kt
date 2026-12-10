@@ -6,11 +6,13 @@ import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
 import com.makemestudy.core.data.repository.RoomTimeAccountRepository
+import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.BorrowResult
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.LedgerEntryType
 import com.makemestudy.core.model.RecoveryTier
+import com.makemestudy.core.testing.sampleQuestion
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -72,7 +74,7 @@ class RoomTimeAccountRepositoryTest {
             repository.claimDailyGrant()
             assertEquals(10.minutes, awaitItem().balance)
 
-            repository.reward(RecoveryTier.SMALL, correctCount = 1, questionCount = 1)
+            repository.reward(RecoveryTier.SMALL, listOf(AnsweredQuestion(sampleQuestion("q"), correct = true)))
             assertEquals(13.minutes, awaitItem().balance)
         }
     }
@@ -81,7 +83,7 @@ class RoomTimeAccountRepositoryTest {
     fun `家計簿に新しい順で記録される`() = runTest {
         repository.claimDailyGrant()
         repository.spend(2.minutes, "com.example.sns")
-        repository.reward(RecoveryTier.SMALL, correctCount = 0, questionCount = 1)
+        repository.reward(RecoveryTier.SMALL, listOf(AnsweredQuestion(sampleQuestion("q"), correct = false)))
 
         repository.recentEntries(limit = 10).test {
             val types = awaitItem().map { it.type }

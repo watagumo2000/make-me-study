@@ -8,6 +8,7 @@ import com.makemestudy.core.data.question.AssetQuestionSource
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
 import com.makemestudy.core.data.repository.DefaultStatsRepository
 import com.makemestudy.core.data.repository.RoomTimeAccountRepository
+import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
@@ -49,7 +50,7 @@ class StatsRepositoryTest {
             .allowMainThreadQueries()
             .build()
         val source = AssetQuestionSource(context, Json { ignoreUnknownKeys = true }, dispatcher)
-        questions = DefaultQuestionRepository(source, database.answerDao(), QuestionPicker(), clock)
+        questions = DefaultQuestionRepository(source, database.answerDao(), QuestionPicker(), economy, clock)
         account = RoomTimeAccountRepository(database.timeAccountDao(), economy, clock)
         stats = DefaultStatsRepository(
             answerDao = database.answerDao(),
@@ -75,7 +76,7 @@ class StatsRepositoryTest {
         clock.advance(1.days)
         questions.recordAnswer(question.id, correct = true, tier = RecoveryTier.SMALL)
         questions.recordAnswer(question.id, correct = false, tier = RecoveryTier.SMALL)
-        account.reward(RecoveryTier.SMALL, correctCount = 1, questionCount = 1)
+        account.reward(RecoveryTier.SMALL, listOf(AnsweredQuestion(question, correct = true)))
         account.spend(1.minutes, "com.example.video")
 
         val result = stats.stats.first()
@@ -84,7 +85,7 @@ class StatsRepositoryTest {
         assertEquals(2, result.totalCorrect)
         assertEquals(2, result.currentStreak)
         assertEquals(2, result.recentDays.last().answers)
-        assertEquals(3.minutes, result.recentDays.last().earned)
+        assertEquals(economy.rewardOf(question), result.recentDays.last().earned)
         assertEquals(1.minutes, result.recentDays.last().used)
         // 問題データの分野（tags）が使われている
         assertTrue(result.categories.isNotEmpty())

@@ -6,10 +6,13 @@ import androidx.test.core.app.ApplicationProvider
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
 import com.makemestudy.core.data.question.AssetQuestionSource
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
+import com.makemestudy.core.domain.economy.EconomyRules
+import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import java.time.Instant
+import java.time.ZoneOffset
 import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -41,7 +44,13 @@ class QuestionDataTest {
             .allowMainThreadQueries()
             .build()
         source = AssetQuestionSource(context, Json { ignoreUnknownKeys = true }, dispatcher)
-        repository = DefaultQuestionRepository(source, database.answerDao(), QuestionPicker(), clock)
+        repository = DefaultQuestionRepository(
+            source,
+            database.answerDao(),
+            QuestionPicker(),
+            TimeEconomy(EconomyRules(zone = ZoneOffset.UTC)),
+            clock,
+        )
     }
 
     @After

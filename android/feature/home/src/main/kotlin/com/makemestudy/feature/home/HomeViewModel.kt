@@ -3,6 +3,7 @@ package com.makemestudy.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.makemestudy.core.data.repository.GuardStatusRepository
+import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.data.usage.UnsavedUsage
 import com.makemestudy.core.domain.stats.StudyStatsCalculator
@@ -13,6 +14,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -25,10 +28,15 @@ class HomeViewModel @Inject constructor(
     private val timeAccountRepository: TimeAccountRepository,
     guardStatusRepository: GuardStatusRepository,
     unsavedUsage: UnsavedUsage,
+    questionRepository: QuestionRepository,
 ) : ViewModel() {
 
+    /** 回復メニューの目安。問題データは変わらないので1回だけ計算する（計算が終わるまでは空） */
+    private val rewardEstimates = flow { emit(questionRepository.estimatedRewards()) }
+        .onStart { emit(emptyMap()) }
+
     /**
-     * 口座・家計簿・監視の状態・未保存の使用時間の4つの Flow を合わせて、画面の状態を作る。
+     * 口座・家計簿・監視の状態・未保存の使用時間・回復メニューの目安の5つの Flow を合わせて、画面の状態を作る。
      * WhileSubscribed(5秒)：画面が見えなくなって5秒たったら監視を止める（画面回転では止めない）。
      */
     val uiState: StateFlow<HomeUiState> = combine(
@@ -36,13 +44,15 @@ class HomeViewModel @Inject constructor(
         timeAccountRepository.recentEntries(limit = RECENT_ENTRY_COUNT),
         guardStatusRepository.isGuardEnabled,
         unsavedUsage.amount,
-    ) { account, entries, guardEnabled, unsaved ->
+        rewardEstimates,
+    ) { account, entries, guardEnabled, unsaved, estimates ->
         HomeUiState.Ready(
             // 保存は30秒ごとなので、まだ保存していない使用時間も引いて、1秒ごとに減って見えるようにする
             balance = (account.balance - unsaved).coerceAtLeast(Duration.ZERO),
             debt = account.debt,
             recentEntries = entries,
             guardEnabled = guardEnabled,
+            rewardEstimates = estimates,
         )
     }.stateIn(
         scope = viewModelScope,

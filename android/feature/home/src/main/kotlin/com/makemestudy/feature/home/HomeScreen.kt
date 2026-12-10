@@ -35,6 +35,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.makemestudy.core.designsystem.format.contentDescription
+import com.makemestudy.core.designsystem.format.title
+import com.makemestudy.core.designsystem.format.toApproximateText
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.format.toSignedClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
@@ -120,8 +123,12 @@ fun HomeScreen(
                         modifier = Modifier.padding(top = 12.dp),
                     )
                 }
-                items(RecoveryOption.entries) { option ->
-                    RecoveryCard(option = option, onClick = { onStartQuiz(option.tier) })
+                items(RecoveryTier.entries) { tier ->
+                    RecoveryCard(
+                        tier = tier,
+                        estimate = uiState.rewardEstimates[tier],
+                        onClick = { onStartQuiz(tier) },
+                    )
                 }
                 item {
                     OutlinedButton(onClick = onOpenStats, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
@@ -252,34 +259,30 @@ private fun BalanceCard(state: HomeUiState.Ready) {
 }
 
 /** 回復メニューの選択肢。大回復は問題の種類（長文・リスニング）がそろうフェーズ2で使えるようにする */
-internal enum class RecoveryOption(
-    val tier: RecoveryTier,
-    val title: String,
-    val description: String,
-    val enabled: Boolean,
-) {
-    SMALL(RecoveryTier.SMALL, "小回復", "1問・正解で +3:00", enabled = true),
-    MEDIUM(RecoveryTier.MEDIUM, "中回復", "5問・全問正解で +20:00", enabled = true),
-    LARGE(RecoveryTier.LARGE, "大回復", "長文2つ・全問正解で +60:00", enabled = true),
-}
-
+/**
+ * 回復メニューの1つ。もらえる時間は出た問題で変わるので、全問正解したときの目安（平均）を出す。
+ *
+ * @param estimate 全問正解の目安。出せる問題がなければ null（押せなくする）
+ */
 @Composable
-private fun RecoveryCard(option: RecoveryOption, onClick: () -> Unit) {
+private fun RecoveryCard(tier: RecoveryTier, estimate: Duration?, onClick: () -> Unit) {
     Card(
         onClick = onClick,
-        enabled = option.enabled,
+        enabled = estimate != null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(tier.title(), style = MaterialTheme.typography.titleLarge)
+                Text(tier.contentDescription(), style = MaterialTheme.typography.bodyMedium)
+            }
             Text(
-                text = option.title,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f),
+                text = estimate?.let { "全問正解で ${it.toApproximateText()}" } ?: "準備中",
+                style = MaterialTheme.typography.bodyMedium,
             )
-            Text(option.description, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -328,10 +331,10 @@ private fun LedgerEntry.label(): String = when (type) {
     LedgerEntryType.INTEREST -> "利子" + note?.let { "（$it）" }.orEmpty()
 }
 
-/** "SMALL 1/1" → "小回復 1/1" */
+/** "SMALL 1/1" → "さっと 1/1" */
 private fun String.toRewardNote(): String {
     val tierName = substringBefore(' ')
-    val title = RecoveryOption.entries.firstOrNull { it.tier.name == tierName }?.title ?: tierName
+    val title = RecoveryTier.entries.firstOrNull { it.name == tierName }?.title() ?: tierName
     return "$title ${substringAfter(' ')}"
 }
 

@@ -1,11 +1,11 @@
 package com.makemestudy.core.domain.economy
 
-import com.makemestudy.core.model.RecoveryTier
 import java.time.LocalTime
 import java.time.ZoneId
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * 時間の経済のルール（数値）。調整しやすいよう、すべてここに集めておく。
@@ -30,42 +30,21 @@ data class EconomyRules(
     val dailyInterestPercent: Int = 10,
     /** 借金がふくらみすぎて計算があふれないための上限（ルールというより安全装置） */
     val debtCeiling: Duration = 999.hours,
-    /** 回復の種類ごとの報酬 */
-    val rewards: Map<RecoveryTier, TierReward> = DEFAULT_REWARDS,
+    /** 報酬は、解く時間の目安の何倍か。10なら「20秒の問題 → 3分20秒」 */
+    val rewardMultiplier: Int = 10,
+    /** 報酬の最小値。1問でもこれだけはもらえる */
+    val minimumReward: Duration = 30.seconds,
+    /** 不正解の問題でもらえる量（その問題の報酬に対する%） */
+    val wrongAnswerPercent: Int = 20,
+    /** 全問正解のボーナス（正解した報酬の合計に対する%） */
+    val perfectBonusPercent: Int = 20,
+    /** 全問正解のボーナスがつく最小の問題数（1問だけのときはつかない） */
+    val perfectBonusMinQuestions: Int = 3,
 ) {
     init {
         require(loanFeePercent >= 0 && dailyInterestPercent >= 0)
         require(borrowOptions.all { it.isPositive() && it <= dailyBorrowLimit })
-        require(RecoveryTier.entries.all { it in rewards }) { "すべての回復の種類に報酬を設定する" }
-    }
-
-    companion object {
-        val DEFAULT_REWARDS: Map<RecoveryTier, TierReward> = mapOf(
-            // 1問：正解 3分、不正解 36秒
-            RecoveryTier.SMALL to TierReward(base = 3.minutes),
-            // 5問なら：1問 3分、全問正解で +5分（最大 20分）
-            RecoveryTier.MEDIUM to TierReward(base = 15.minutes, perfectBonus = 5.minutes),
-            // 最大 60分
-            RecoveryTier.LARGE to TierReward(base = 50.minutes, perfectBonus = 10.minutes),
-        )
-    }
-}
-
-/**
- * 回復1回ぶんの報酬。
- *
- * @property base 全問正解したときの基本報酬。問題数で割ったものが1問あたりの報酬になる
- * @property perfectBonus 全問正解したときに追加でもらえる時間
- * @property wrongAnswerPercent 不正解の問題でもらえる量（1問あたりの報酬に対する%）
- */
-data class TierReward(
-    val base: Duration,
-    val perfectBonus: Duration = Duration.ZERO,
-    val wrongAnswerPercent: Int = 20,
-) {
-    init {
-        require(base.isPositive())
-        require(!perfectBonus.isNegative())
-        require(wrongAnswerPercent in 0..100)
+        require(rewardMultiplier > 0 && minimumReward.isPositive())
+        require(wrongAnswerPercent in 0..100 && perfectBonusPercent >= 0)
     }
 }

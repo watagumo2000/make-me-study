@@ -5,6 +5,8 @@ import com.makemestudy.core.domain.quiz.QuizFormat
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 
 /** 決まった問題を先頭から順に返す偽物のリポジトリ。数は本物と同じ（大回復は本文2つ × 設問3つ = 6問とみなす） */
 class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQuestion("q$it") }) :
@@ -16,8 +18,16 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
 
     override suspend fun pickQuestions(tier: RecoveryTier): List<Question> = when (val format = QuizFormat.of(tier)) {
         is QuizFormat.SingleQuestions -> questions.take(format.count)
-        is QuizFormat.ReadingPassages -> questions.take(format.passageCount * 3)
+        is QuizFormat.Passages -> questions.take(format.passageCount * 3)
     }
+
+    var estimates: Map<RecoveryTier, Duration> = mapOf(
+        RecoveryTier.SMALL to 3.minutes,
+        RecoveryTier.MEDIUM to 18.minutes,
+        RecoveryTier.LARGE to 60.minutes,
+    )
+
+    override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> = estimates
 
     override suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier) {
         recordedAnswers += RecordedAnswer(questionId, correct, tier)
@@ -28,7 +38,8 @@ fun sampleQuestion(id: String) = Question(
     id = id,
     type = QuestionType.SENTENCE_COMPLETION,
     level = 1,
-    prompt = "She _____ to school every day. ($id)",
+    // 問題文が10語：解く時間の目安18秒 → 報酬3分
+    prompt = "She _____ to school by bus every morning, too. ($id)",
     choices = listOf("goes", "go", "going", "gone"),
     answerIndex = 0,
     explanation = "3人称単数の現在形",

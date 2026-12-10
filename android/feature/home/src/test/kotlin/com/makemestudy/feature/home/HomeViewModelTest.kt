@@ -3,6 +3,7 @@ package com.makemestudy.feature.home
 import com.makemestudy.core.data.usage.UnsavedUsage
 import com.makemestudy.core.model.LedgerEntryType
 import com.makemestudy.core.testing.FakeGuardStatusRepository
+import com.makemestudy.core.testing.FakeQuestionRepository
 import com.makemestudy.core.testing.FakeTimeAccountRepository
 import com.makemestudy.core.testing.MainDispatcherRule
 import kotlin.time.Duration
@@ -24,10 +25,11 @@ class HomeViewModelTest {
     private val repository = FakeTimeAccountRepository()
     private val guardStatus = FakeGuardStatusRepository(enabled = false)
     private val unsavedUsage = UnsavedUsage()
+    private val questions = FakeQuestionRepository()
 
     @Test
     fun `画面を開くと毎朝の無料時間を受け取り、残高に反映される`() = runTest {
-        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage)
+        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage, questions)
 
         val state = viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first()
 
@@ -38,7 +40,7 @@ class HomeViewModelTest {
     @Test
     fun `借金があると状態に反映される`() = runTest {
         repository.borrow(10.minutes)
-        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage)
+        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage, questions)
 
         val state = viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first()
 
@@ -50,7 +52,7 @@ class HomeViewModelTest {
 
     @Test
     fun `時間の監視のオンとオフが状態に反映される`() = runTest {
-        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage)
+        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage, questions)
         assertFalse(viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first().guardEnabled)
 
         guardStatus.isGuardEnabled.value = true
@@ -60,7 +62,7 @@ class HomeViewModelTest {
 
     @Test
     fun `まだ保存していない使用時間も残高から引いて表示する`() = runTest {
-        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage)
+        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage, questions)
         viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first { it.balance == 10.minutes }
 
         unsavedUsage.update(1.minutes)
@@ -80,5 +82,14 @@ class HomeViewModelTest {
                     9.minutes
             }.balance,
         )
+    }
+
+    @Test
+    fun `回復メニューの目安を表示する`() = runTest {
+        val viewModel = HomeViewModel(repository, guardStatus, unsavedUsage, questions)
+
+        val state = viewModel.uiState.filterIsInstance<HomeUiState.Ready>().first { it.rewardEstimates.isNotEmpty() }
+
+        assertEquals(questions.estimates, state.rewardEstimates)
     }
 }

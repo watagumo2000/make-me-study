@@ -1,6 +1,7 @@
 package com.makemestudy.core.testing
 
 import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.BorrowResult
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
@@ -42,8 +43,8 @@ class FakeTimeAccountRepository(
 
     override suspend fun claimDailyGrant(): Transition = apply(economy.claimDailyGrant(state.value, now))
 
-    override suspend fun reward(tier: RecoveryTier, correctCount: Int, questionCount: Int): Transition =
-        apply(economy.reward(state.value, tier, correctCount, questionCount, now))
+    override suspend fun reward(tier: RecoveryTier, results: List<AnsweredQuestion>): Transition =
+        apply(economy.reward(state.value, tier, results, now))
 
     override suspend fun spend(amount: Duration, packageName: String): Transition =
         apply(economy.spend(state.value, amount, now, packageName))

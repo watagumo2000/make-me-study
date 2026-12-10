@@ -2,14 +2,18 @@ package com.makemestudy.guard.overlay
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.domain.economy.BorrowResult
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.model.RecoveryTier
 import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -29,6 +33,8 @@ internal data class BlockUiState(
     /** 確認中の借入。null なら確認していない */
     val confirming: BorrowOption?,
     val dailyInterestPercent: Int,
+    /** 回復メニューの量ごとの、全問正解でもらえる時間の目安 */
+    val rewardEstimates: Map<RecoveryTier, Duration> = emptyMap(),
 ) {
     val hasDebt: Boolean get() = debt > Duration.ZERO
 }
@@ -40,14 +46,19 @@ internal data class BlockUiState(
 internal class BlockViewModel(
     private val timeAccountRepository: TimeAccountRepository,
     private val economy: TimeEconomy,
+    questionRepository: QuestionRepository,
 ) : ViewModel() {
 
     private val confirming = MutableStateFlow<BorrowOption?>(null)
 
+    private val rewardEstimates = flow { emit(questionRepository.estimatedRewards()) }
+        .onStart { emit(emptyMap()) }
+
     val uiState: StateFlow<BlockUiState?> = combine(
         timeAccountRepository.account,
         confirming,
-    ) { account, confirming ->
+        rewardEstimates,
+    ) { account, confirming, estimates ->
         val borrowable = timeAccountRepository.borrowableToday()
         BlockUiState(
             debt = account.debt,
@@ -57,6 +68,7 @@ internal class BlockViewModel(
             },
             confirming = confirming,
             dailyInterestPercent = economy.dailyInterestPercent,
+            rewardEstimates = estimates,
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 

@@ -2,6 +2,7 @@ package com.makemestudy.guard.overlay
 
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.testing.FakeQuestionRepository
 import com.makemestudy.core.testing.FakeTimeAccountRepository
 import com.makemestudy.core.testing.MainDispatcherRule
 import java.time.ZoneId
@@ -25,7 +26,7 @@ class BlockViewModelTest {
     private val repository = FakeTimeAccountRepository(economy = economy)
 
     // MainDispatcherRule が Main を差し替えた後に作るよう、最初に使うときに作る
-    private val viewModel by lazy { BlockViewModel(repository, economy) }
+    private val viewModel by lazy { BlockViewModel(repository, economy, FakeQuestionRepository()) }
 
     private val state get() = checkNotNull(viewModel.uiState.value)
 

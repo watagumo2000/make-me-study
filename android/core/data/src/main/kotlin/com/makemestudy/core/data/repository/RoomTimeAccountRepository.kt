@@ -3,6 +3,7 @@ package com.makemestudy.core.data.repository
 import com.makemestudy.core.data.database.TimeAccountDao
 import com.makemestudy.core.data.database.toEntity
 import com.makemestudy.core.data.database.toModel
+import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.BorrowResult
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.economy.Transition
@@ -48,8 +49,8 @@ internal class RoomTimeAccountRepository @Inject constructor(
         economy.claimDailyGrant(account, now)
     }
 
-    override suspend fun reward(tier: RecoveryTier, correctCount: Int, questionCount: Int): Transition =
-        update { account, now -> economy.reward(account, tier, correctCount, questionCount, now) }
+    override suspend fun reward(tier: RecoveryTier, results: List<AnsweredQuestion>): Transition =
+        update { account, now -> economy.reward(account, tier, results, now) }
 
     override suspend fun spend(amount: Duration, packageName: String): Transition =
         update { account, now -> economy.spend(account, amount, now, packageName) }

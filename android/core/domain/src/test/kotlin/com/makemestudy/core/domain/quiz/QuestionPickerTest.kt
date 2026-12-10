@@ -26,7 +26,7 @@ class QuestionPickerTest {
     )
 
     private fun reading(passageId: String, questionCount: Int = 3, level: Int = 1): List<Question> {
-        val passage = Passage(passageId, level, title = "Email", text = "text $passageId")
+        val passage = Passage(passageId, level, title = "Email", text = "text $passageId", questionCount)
         return List(questionCount) { i ->
             question("$passageId-$i", level).copy(type = QuestionType.READING_COMPREHENSION, passage = passage)
         }

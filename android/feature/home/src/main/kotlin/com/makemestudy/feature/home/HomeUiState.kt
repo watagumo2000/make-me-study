@@ -1,6 +1,7 @@
 package com.makemestudy.feature.home
 
 import com.makemestudy.core.model.LedgerEntry
+import com.makemestudy.core.model.RecoveryTier
 import kotlin.time.Duration
 
 /**
@@ -16,6 +17,8 @@ sealed interface HomeUiState {
         val recentEntries: List<LedgerEntry>,
         /** 時間の監視（ユーザー補助サービス）がオンか */
         val guardEnabled: Boolean,
+        /** 回復メニューの量ごとの、全問正解でもらえる時間の目安 */
+        val rewardEstimates: Map<RecoveryTier, Duration> = emptyMap(),
     ) : HomeUiState {
         val isBlocked: Boolean get() = balance == Duration.ZERO
         val hasDebt: Boolean get() = debt > Duration.ZERO
