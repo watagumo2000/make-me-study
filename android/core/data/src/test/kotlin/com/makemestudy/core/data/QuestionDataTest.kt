@@ -65,13 +65,29 @@ class QuestionDataTest {
         assertTrue("問題数: ${questions.size}", questions.size >= 60)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { q ->
-            assertEquals("${q.id}: 選択肢は4つ", 4, q.choices.size)
             assertTrue("${q.id}: 解説が空", q.explanation.isNotBlank())
             assertTrue("${q.id}: レベルが範囲外", q.level in 1..4)
+            when (q.type) {
+                QuestionType.WORD_ORDER -> {
+                    assertTrue("${q.id}: 並べ替えの語句は3つ以上", q.choices.size >= 3)
+                    assertTrue("${q.id}: 並べ替えの文は大文字で始める", q.choices.first().first().isUpperCase())
+                    assertTrue("${q.id}: 並べ替えの文は記号で終える", q.choices.last().last() in ".?!")
+                }
+
+                else -> assertEquals("${q.id}: 選択肢は4つ", 4, q.choices.size)
+            }
             if (q.type == QuestionType.SENTENCE_COMPLETION) {
                 assertTrue("${q.id}: 穴埋めに空欄がない", "_____" in q.prompt)
             }
-            assertEquals("${q.id}: 本文があるのは読解問題だけ", q.type == QuestionType.READING_COMPREHENSION, q.passage != null)
+            if (q.type == QuestionType.TEXT_COMPLETION) {
+                assertTrue("${q.id}: 本文に空欄 ${q.prompt} がない", q.prompt in q.passage!!.text)
+            }
+            assertEquals("${q.id}: 本文があるのは長文の問題だけ", q.type.usesPassage, q.passage != null)
+        }
+        // 同じ種類の単独の問題で、問題文が重複していない（ファイルをまたいで同じ問題を書いていない）
+        questions.filter { it.passage == null }.groupBy { it.type }.forEach { (type, sameType) ->
+            val duplicated = sameType.groupBy { it.prompt }.filterValues { it.size > 1 }.keys
+            assertTrue("$type の問題文が重複している: $duplicated", duplicated.isEmpty())
         }
         val passages = questions.mapNotNull { it.passage }.distinct()
         assertTrue("本文の数: ${passages.size}", passages.size >= 10)
