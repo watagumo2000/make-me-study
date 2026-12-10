@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ユーザー補助サービスの設定。
+  - 受け取るイベント：画面（窓）の切り替わりだけ。文字入力などの中身は受け取らない
+  - canRetrieveWindowContent / flagRetrieveInteractiveWindows：画面に出ている窓がどのアプリのものかを調べるため
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/guard_service_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="100" />

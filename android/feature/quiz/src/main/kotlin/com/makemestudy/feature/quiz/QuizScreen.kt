@@ -44,7 +44,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * 出題画面の入口。
+ * アプリ内（画面遷移）で使う出題画面の入口。
  * [tier] を ViewModel の組み立て（assisted injection）に渡す。
  */
 @Composable
@@ -56,8 +56,24 @@ fun QuizRoute(
         creationCallback = { factory -> factory.create(tier) },
     ),
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BackHandler(onBack = onExit)
+    QuizContent(viewModel = viewModel, onExit = onExit, modifier = modifier)
+}
+
+/**
+ * ViewModel と画面をつなぐ部分。
+ * ブロック画面（アプリの外に重ねて表示する画面）からも使えるよう、戻るボタンの処理（BackHandler）を含めない。
+ *
+ * @param exitLabel 結果画面で「戻る」ボタンに出す文字
+ */
+@Composable
+fun QuizContent(
+    viewModel: QuizViewModel,
+    onExit: () -> Unit,
+    modifier: Modifier = Modifier,
+    exitLabel: String = "ホームに戻る",
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     QuizScreen(
         uiState = uiState,
         onSelectChoice = viewModel::selectChoice,
@@ -65,6 +81,7 @@ fun QuizRoute(
         onRetry = viewModel::start,
         onExit = onExit,
         modifier = modifier,
+        exitLabel = exitLabel,
     )
 }
 
@@ -76,6 +93,7 @@ fun QuizScreen(
     onRetry: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier,
+    exitLabel: String = "ホームに戻る",
 ) {
     Scaffold(modifier = modifier) { innerPadding ->
         Box(
@@ -88,7 +106,7 @@ fun QuizScreen(
                 QuizUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 QuizUiState.NoQuestions -> NoQuestions(onExit)
                 is QuizUiState.Answering -> Answering(uiState, onSelectChoice, onNext, onExit)
-                is QuizUiState.Finished -> Finished(uiState, onRetry, onExit)
+                is QuizUiState.Finished -> Finished(uiState, onRetry, onExit, exitLabel)
             }
         }
     }
@@ -199,7 +217,7 @@ private fun AnswerFeedback(state: QuizUiState.Answering) {
 }
 
 @Composable
-private fun Finished(state: QuizUiState.Finished, onRetry: () -> Unit, onExit: () -> Unit) {
+private fun Finished(state: QuizUiState.Finished, onRetry: () -> Unit, onExit: () -> Unit, exitLabel: String) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -223,7 +241,7 @@ private fun Finished(state: QuizUiState.Finished, onRetry: () -> Unit, onExit: (
         Text("残高 ${state.balanceAfter.toClockText()}", style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(24.dp))
         Button(onClick = onRetry, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("もう一度") }
-        OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("ホームに戻る") }
+        OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(exitLabel) }
     }
 }
 

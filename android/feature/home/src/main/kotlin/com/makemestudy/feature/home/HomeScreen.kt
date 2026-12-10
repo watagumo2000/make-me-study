@@ -1,5 +1,9 @@
 package com.makemestudy.feature.home
 
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,17 +14,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -50,11 +59,24 @@ fun HomeRoute(
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(uiState = uiState, onStartQuiz = onStartQuiz, modifier = modifier)
+    val context = LocalContext.current
+    // デバッグ版（開発中にインストールしたもの）だけ、動作確認用のボタンを出す
+    val isDebuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+    HomeScreen(
+        uiState = uiState,
+        onStartQuiz = onStartQuiz,
+        onDrainBalanceForDebug = viewModel::drainBalanceForDebug.takeIf { isDebuggable },
+        modifier = modifier,
+    )
 }
 
 @Composable
-fun HomeScreen(uiState: HomeUiState, onStartQuiz: (RecoveryTier) -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    uiState: HomeUiState,
+    onStartQuiz: (RecoveryTier) -> Unit,
+    modifier: Modifier = Modifier,
+    onDrainBalanceForDebug: (() -> Unit)? = null,
+) {
     Scaffold(modifier = modifier) { innerPadding ->
         when (uiState) {
             HomeUiState.Loading -> Box(
@@ -74,7 +96,17 @@ fun HomeScreen(uiState: HomeUiState, onStartQuiz: (RecoveryTier) -> Unit, modifi
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (!uiState.guardEnabled) {
+                    item { GuardSetupCard() }
+                }
                 item { BalanceCard(uiState) }
+                if (onDrainBalanceForDebug != null) {
+                    item {
+                        TextButton(onClick = onDrainBalanceForDebug) {
+                            Text("［デバッグ］残高を0にしてブロック画面を試す")
+                        }
+                    }
+                }
                 item {
                     Text(
                         text = "問題を解いて時間を増やす",
@@ -102,8 +134,72 @@ fun HomeScreen(uiState: HomeUiState, onStartQuiz: (RecoveryTier) -> Unit, modifi
                     }
                 }
                 items(uiState.recentEntries) { entry -> LedgerRow(entry) }
+                if (uiState.guardEnabled) {
+                    // 不具合でブロック画面から抜けられなくなったときの非常口。
+                    // ブロック画面の「make-me-study を開く」から、必ずここまで来られる
+                    item { GuardSettingsLink() }
+                }
             }
         }
+    }
+}
+
+/** 時間の監視がオフのときに、オンにする手順を案内する */
+@Composable
+private fun GuardSetupCard() {
+    val context = LocalContext.current
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("時間の監視がオフです", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "1.「ユーザー補助の設定」で「make-me-study 時間の監視」を選び、オンにしてください。",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                text = "2. オンにできない（灰色で押せない）ときは、「アプリ情報」の右上の︙から" +
+                    "「制限付き設定を許可」を押してから、1 をやり直してください。",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(
+                onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("ユーザー補助の設定を開く")
+            }
+            OutlinedButton(
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                ),
+                onClick = {
+                    context.startActivity(
+                        Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", context.packageName, null),
+                        ),
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("アプリ情報を開く")
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuardSettingsLink() {
+    val context = LocalContext.current
+    TextButton(
+        onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
+        modifier = Modifier.padding(top = 16.dp),
+    ) {
+        Text("時間の監視の設定（オン・オフ）")
     }
 }
 
@@ -245,6 +341,7 @@ private fun HomeScreenPreview() {
                     ),
                     LedgerEntry(now, LedgerEntryType.DAILY_GRANT, 10.minutes, Duration.ZERO, 10.minutes, 4.minutes),
                 ),
+                guardEnabled = false,
             ),
             onStartQuiz = {},
         )

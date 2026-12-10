@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_service_label">make-me-study 時間の監視</string>
+    <string name="guard_service_description">どのアプリを使っているかを調べて、スマホを使える時間を数えます。時間がなくなると、英語の問題を解くまでブロック画面を表示します。画面の文字や入力の内容は読み取りません。</string>
+</resources>

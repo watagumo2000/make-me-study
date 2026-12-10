@@ -1,0 +1,217 @@
+package com.makemestudy.guard
+
+import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.PowerManager
+import android.os.SystemClock
+import android.util.Log
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityWindowInfo
+import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
+import com.makemestudy.core.data.repository.QuestionRepository
+import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.model.TimeAccount
+import com.makemestudy.guard.overlay.BlockOverlay
+import com.makemestudy.guard.policy.AppClassifier
+import com.makemestudy.guard.policy.DeviceState
+import com.makemestudy.guard.policy.ForegroundState
+import com.makemestudy.guard.policy.GuardPolicy
+import com.makemestudy.guard.policy.UsageAccumulator
+import com.makemestudy.guard.policy.UsageChunk
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * 時間の監視サービス（ユーザー補助サービス）。
+ *
+ * - 画面に見えているアプリを調べ、対象アプリを使っている間だけ残高を減らす
+ * - 残高が0になったら、ブロック画面を重ねて表示する
+ * - ロック解除のときに、毎朝の無料時間を受け取る
+ *
+ * 「何を数えるか・いつブロックするか」の判断は [GuardPolicy] と [UsageAccumulator] に任せ、
+ * このクラスは Android から情報を集めることと、結果を実行することに専念する。
+ */
+@AndroidEntryPoint
+class TimeGuardService : AccessibilityService() {
+
+    @Inject lateinit var timeAccountRepository: TimeAccountRepository
+
+    @Inject lateinit var questionRepository: QuestionRepository
+
+    @Inject lateinit var excludedAppsResolver: ExcludedAppsResolver
+
+    private var scope: CoroutineScope? = null
+    private val accumulator = UsageAccumulator()
+    private val deviceState = MutableStateFlow(DeviceState(interactive = true, locked = false))
+    private val foregroundState = MutableStateFlow(ForegroundState.NONE)
+    private lateinit var classifier: AppClassifier
+    private lateinit var account: StateFlow<TimeAccount?>
+    private lateinit var overlay: BlockOverlay
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            refreshDeviceState()
+            when (intent.action) {
+                Intent.ACTION_SCREEN_OFF -> saveUsage(accumulator.flush())
+                Intent.ACTION_USER_PRESENT -> {
+                    // ロック解除：毎朝の無料時間（その日の2回目以降は何も起きない）。
+                    // 新しく入れたアプリやキーボードに対応するため、除外アプリも調べ直す
+                    classifier = excludedAppsResolver.resolve()
+                    scope?.launch { timeAccountRepository.claimDailyGrant() }
+                }
+            }
+        }
+    }
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        scope = serviceScope
+
+        classifier = excludedAppsResolver.resolve()
+        account = timeAccountRepository.account.stateIn(serviceScope, SharingStarted.Eagerly, null)
+        overlay = BlockOverlay(this, account, questionRepository, timeAccountRepository)
+
+        ContextCompat.registerReceiver(
+            this,
+            screenReceiver,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_USER_PRESENT)
+            },
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        refreshDeviceState()
+        refreshForeground()
+
+        serviceScope.launch { timeAccountRepository.claimDailyGrant() }
+        serviceScope.launch { meterLoop() }
+        serviceScope.launch { overlayLoop() }
+        Log.i(TAG, "時間の監視を開始しました")
+    }
+
+    /** 1秒ごとに使用時間を数え、たまったら保存する */
+    private suspend fun meterLoop() {
+        var last = SystemClock.elapsedRealtime()
+        var tick = 0
+        while (currentCoroutineContext().isActive) {
+            delay(1.seconds)
+            val now = SystemClock.elapsedRealtime()
+            // スリープなどで長く止まっていた場合に、まとめて大量に減らさないよう上限をつける
+            val elapsed = (now - last).milliseconds.coerceAtMost(MAX_TICK)
+            last = now
+
+            refreshDeviceState()
+            // 小窓の表示などはイベントが来ないことがあるので、ときどき自分でも調べ直す
+            if (++tick % FOREGROUND_REFRESH_TICKS == 0) refreshForeground()
+
+            val balance = account.value?.balance ?: continue
+            val consuming = GuardPolicy.consumingPackage(foregroundState.value, deviceState.value, classifier)
+            accumulator.record(consuming, elapsed, balance).forEach(::saveUsage)
+        }
+    }
+
+    /** 状態が変わるたびに、ブロック画面を出すか閉じるかを決める */
+    private suspend fun overlayLoop() {
+        combine(
+            account.filterNotNull(),
+            foregroundState,
+            deviceState,
+            overlay.quizOpen,
+        ) { account, foreground, device, quizOpen ->
+            GuardPolicy.shouldShowOverlay(account.balance, foreground, device, classifier, quizOpen)
+        }
+            .distinctUntilChanged()
+            .collect { show -> if (show) overlay.show() else overlay.hide() }
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent) {
+        when (event.eventType) {
+            AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
+            AccessibilityEvent.TYPE_WINDOWS_CHANGED,
+            -> refreshForeground()
+
+            else -> Unit
+        }
+    }
+
+    override fun onInterrupt() = Unit
+
+    override fun onDestroy() {
+        saveUsage(accumulator.flush())
+        if (::overlay.isInitialized) overlay.hide()
+        if (scope != null) unregisterReceiver(screenReceiver)
+        scope?.cancel()
+        scope = null
+        Log.i(TAG, "時間の監視を終了しました")
+        super.onDestroy()
+    }
+
+    /** 画面に見えているアプリ（通常のアプリの窓だけ）を、操作中のものを先頭にして調べる */
+    private fun refreshForeground() {
+        val appWindows = runCatching { windows }.getOrDefault(emptyList())
+            .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+            .sortedByDescending { it.isFocused || it.isActive }
+            .mapNotNull { window -> window.packageNameOrNull()?.let { window to it } }
+        val focused = appWindows.firstOrNull { (window, _) -> window.isFocused || window.isActive }?.second
+        foregroundState.value = ForegroundState(
+            focusedPackage = focused ?: appWindows.firstOrNull()?.second,
+            visiblePackages = appWindows.map { it.second }.distinct(),
+        )
+    }
+
+    private fun AccessibilityWindowInfo.packageNameOrNull(): String? =
+        runCatching { root?.packageName?.toString() }.getOrNull()
+
+    private fun refreshDeviceState() {
+        val power = getSystemService<PowerManager>()
+        val keyguard = getSystemService<KeyguardManager>()
+        deviceState.value = DeviceState(
+            interactive = power?.isInteractive ?: true,
+            locked = keyguard?.isKeyguardLocked ?: false,
+        )
+    }
+
+    private fun saveUsage(chunk: UsageChunk?) {
+        chunk ?: return
+        // サービスが終了する途中でも保存しきれるよう、キャンセルされない形で書き込む
+        CoroutineScope(Dispatchers.Main.immediate).launch {
+            withContext(NonCancellable) {
+                timeAccountRepository.spend(chunk.amount, chunk.packageName)
+            }
+        }
+    }
+
+    private companion object {
+        const val TAG = "TimeGuardService"
+        val MAX_TICK = 5.seconds
+
+        /** 何秒ごとに、イベントとは別に画面のアプリを調べ直すか */
+        const val FOREGROUND_REFRESH_TICKS = 5
+    }
+}
