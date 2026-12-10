@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.makemestudy.core.data.repository.GuardStatusRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.data.usage.UnsavedUsage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.time.Duration
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -21,19 +23,22 @@ import kotlinx.coroutines.launch
 class HomeViewModel @Inject constructor(
     private val timeAccountRepository: TimeAccountRepository,
     guardStatusRepository: GuardStatusRepository,
+    unsavedUsage: UnsavedUsage,
 ) : ViewModel() {
 
     /**
-     * 口座・家計簿・監視の状態の3つの Flow を合わせて、画面の状態を作る。
+     * 口座・家計簿・監視の状態・未保存の使用時間の4つの Flow を合わせて、画面の状態を作る。
      * WhileSubscribed(5秒)：画面が見えなくなって5秒たったら監視を止める（画面回転では止めない）。
      */
     val uiState: StateFlow<HomeUiState> = combine(
         timeAccountRepository.account,
         timeAccountRepository.recentEntries(limit = RECENT_ENTRY_COUNT),
         guardStatusRepository.isGuardEnabled,
-    ) { account, entries, guardEnabled ->
+        unsavedUsage.amount,
+    ) { account, entries, guardEnabled, unsaved ->
         HomeUiState.Ready(
-            balance = account.balance,
+            // 保存は30秒ごとなので、まだ保存していない使用時間も引いて、1秒ごとに減って見えるようにする
+            balance = (account.balance - unsaved).coerceAtLeast(Duration.ZERO),
             debt = account.debt,
             recentEntries = entries,
             guardEnabled = guardEnabled,

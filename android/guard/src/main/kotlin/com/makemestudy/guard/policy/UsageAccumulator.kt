@@ -16,7 +16,10 @@ data class UsageChunk(val packageName: String, val amount: Duration)
  */
 class UsageAccumulator(private val flushThreshold: Duration = 30.seconds) {
     private var currentPackage: String? = null
-    private var pending: Duration = Duration.ZERO
+
+    /** ためていて、まだ取り出していない時間 */
+    var pending: Duration = Duration.ZERO
+        private set
 
     /**
      * 使用時間を記録する。保存すべきかたまりがあれば返す。

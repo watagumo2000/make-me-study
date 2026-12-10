@@ -17,6 +17,7 @@ import com.makemestudy.core.data.apps.InstalledAppsSource
 import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.data.usage.UnsavedUsage
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.TimeAccount
 import com.makemestudy.guard.overlay.BlockOverlay
@@ -28,6 +29,7 @@ import com.makemestudy.guard.policy.UsageAccumulator
 import com.makemestudy.guard.policy.UsageChunk
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
@@ -43,10 +45,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * 時間の監視サービス（ユーザー補助サービス）。
@@ -71,8 +75,13 @@ class TimeGuardService : AccessibilityService() {
 
     @Inject lateinit var economy: TimeEconomy
 
+    @Inject lateinit var unsavedUsage: UnsavedUsage
+
     private var scope: CoroutineScope? = null
     private val accumulator = UsageAccumulator()
+
+    /** 保存を始めたが、まだ画面の残高に反映されていない時間 */
+    private var savingUsage = Duration.ZERO
     private val deviceState = MutableStateFlow(DeviceState(interactive = true, locked = false))
     private val foregroundState = MutableStateFlow(ForegroundState.NONE)
     private lateinit var classifier: StateFlow<AppClassifier?>
@@ -146,6 +155,7 @@ class TimeGuardService : AccessibilityService() {
             val classifier = classifier.value ?: continue
             val consuming = GuardPolicy.consumingPackage(foregroundState.value, deviceState.value, classifier)
             accumulator.record(consuming, elapsed, balance).forEach(::saveUsage)
+            publishUnsavedUsage()
         }
     }
 
@@ -226,12 +236,24 @@ class TimeGuardService : AccessibilityService() {
 
     private fun saveUsage(chunk: UsageChunk?) {
         chunk ?: return
+        savingUsage += chunk.amount
+        publishUnsavedUsage()
         // サービスが終了する途中でも保存しきれるよう、キャンセルされない形で書き込む
         CoroutineScope(Dispatchers.Main.immediate).launch {
             withContext(NonCancellable) {
-                timeAccountRepository.spend(chunk.amount, chunk.packageName)
+                val saved = timeAccountRepository.spend(chunk.amount, chunk.packageName).account
+                // 保存した残高が流れてくるまで待ってから、未保存の分から外す。
+                // 先に外すと、画面の残高が一瞬だけ増えて見える（別の書き込みと重なったときのために、待つのは1秒まで）
+                withTimeoutOrNull(1.seconds) { account.first { it == saved } }
+                savingUsage -= chunk.amount
+                publishUnsavedUsage()
             }
         }
+    }
+
+    /** 画面の残高を1秒ごとに減らして見せるため、まだ保存していない時間を知らせる */
+    private fun publishUnsavedUsage() {
+        unsavedUsage.update(accumulator.pending + savingUsage)
     }
 
     private companion object {
