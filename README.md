@@ -128,20 +128,24 @@ make-me-study/
 │   ├── app/                     # 起動処理、Hilt の起点、画面遷移（NavHost）
 │   ├── build-logic/             # 共通ビルド設定（convention plugins）
 │   ├── core/
-│   │   ├── data/                # Room（DB）、Repository、同梱の問題データ
+│   │   ├── data/                # Room（DB）、Repository、同梱の問題データ、問題パックのダウンロード
 │   │   │   ├── schemas/         # DB の構造（Room が書き出す JSON）
 │   │   │   └── src/main/assets/questions/  # 問題データ（JSON）
 │   │   ├── designsystem/        # テーマ（色、文字）、時間の表示形式
-│   │   ├── domain/              # 時間の経済のルール（TimeEconomy）、出題順（QuestionPicker）
+│   │   ├── domain/              # 時間の経済のルール（TimeEconomy）、出題順（QuestionPicker）、実力値（SkillRating）
 │   │   ├── model/               # 口座、家計簿の行、問題などのデータ型
 │   │   └── testing/             # テスト用の偽物のリポジトリなど
 │   ├── feature/
 │   │   ├── home/                # ホーム画面（残高、回復メニュー、最近の記録）
 │   │   ├── quiz/                # 出題画面
-│   │   ├── settings/            # 除外アプリの設定
+│   │   ├── settings/            # 除外アプリの設定、問題データ（ダウンロードと更新）
 │   │   └── stats/               # 学習の記録（統計）
 │   ├── guard/                   # 時間の監視（ユーザー補助サービス）とブロック画面
 │   └── gradle/libs.versions.toml
+├── content/                     # ダウンロードで届ける問題パック（このリポジトリは公開）
+│   ├── index.json               # 配信しているパックの一覧（scripts/build-index.ts で作る）
+│   ├── packs/                   # 問題パック（JSON）
+│   └── scripts/build-index.ts
 ├── docs/
 │   ├── PLAN.md                  # 計画書（仕様、決定事項の記録）
 │   └── QUESTION_FORMAT.md       # 問題データの書き方

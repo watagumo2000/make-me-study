@@ -8,7 +8,9 @@ import com.makemestudy.feature.home.HomeDestination
 import com.makemestudy.feature.home.homeScreen
 import com.makemestudy.feature.quiz.navigateToQuiz
 import com.makemestudy.feature.quiz.quizScreen
+import com.makemestudy.feature.settings.contentSettingsScreen
 import com.makemestudy.feature.settings.exclusionSettingsScreen
+import com.makemestudy.feature.settings.navigateToContentSettings
 import com.makemestudy.feature.settings.navigateToExclusionSettings
 import com.makemestudy.feature.stats.navigateToStats
 import com.makemestudy.feature.stats.statsScreen
@@ -30,9 +32,11 @@ fun MakeMeStudyNavHost(modifier: Modifier = Modifier) {
             onStartQuiz = navController::navigateToQuiz,
             onOpenExclusionSettings = navController::navigateToExclusionSettings,
             onOpenStats = navController::navigateToStats,
+            onOpenContentSettings = navController::navigateToContentSettings,
         )
         quizScreen(onExit = navController::popBackStack)
         exclusionSettingsScreen(onBack = navController::popBackStack)
         statsScreen(onBack = navController::popBackStack)
+        contentSettingsScreen(onBack = navController::popBackStack)
     }
 }

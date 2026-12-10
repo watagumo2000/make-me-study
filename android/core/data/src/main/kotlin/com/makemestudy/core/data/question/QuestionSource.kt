@@ -1,10 +1,9 @@
 package com.makemestudy.core.data.question
 
 import android.content.Context
+import android.util.Log
 import com.makemestudy.core.data.di.IoDispatcher
-import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
-import com.makemestudy.core.model.QuestionType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -12,127 +11,100 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 
 /** 問題データの読み込み元 */
 interface QuestionSource {
     suspend fun allQuestions(): List<Question>
+
+    /** ダウンロードしたパックのうち、読み込めなかったもの（「packId: 理由」の形） */
+    suspend fun skippedPacks(): List<String>
+
+    /** ダウンロードしたパックが変わったときに呼ぶ。次に問題を取り出すときに読み直す */
+    suspend fun reload()
 }
 
 /**
- * アプリに同梱した assets/questions フォルダの JSON ファイルから問題を読む。
+ * アプリに同梱したパック（assets/questions）と、ダウンロードしたパック（[DownloadedPackStore]）から問題を読む。
  * 1回読んだらメモリに持っておく。
+ *
+ * - ダウンロードしたパックの packId が同梱のパックと同じなら、同梱の方の代わりに使う
+ *   （アプリを入れ直さずに、同梱の問題のまちがいを直せる）
+ * - ダウンロードしたパックが読めない、またはほかのパックと問題の id が重なるときは、そのパックだけ使わない
+ * - 同梱のパックに問題があるのは作る側のまちがいなので、例外にする（テストで見つける）
  */
 @Singleton
-internal class AssetQuestionSource @Inject constructor(
+internal class DefaultQuestionSource @Inject constructor(
     @param:ApplicationContext private val context: Context,
-    private val json: Json,
+    private val parser: QuestionPackParser,
+    private val downloadedPacks: DownloadedPackStore,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : QuestionSource {
 
-    private val loadLock = Mutex()
-    private var cache: List<Question>? = null
+    private data class Loaded(val questions: List<Question>, val skipped: List<String>)
 
-    override suspend fun allQuestions(): List<Question> = loadLock.withLock {
+    private val loadLock = Mutex()
+    private var cache: Loaded? = null
+
+    override suspend fun allQuestions(): List<Question> = loaded().questions
+
+    override suspend fun skippedPacks(): List<String> = loaded().skipped
+
+    override suspend fun reload() {
+        loadLock.withLock { cache = null }
+    }
+
+    private suspend fun loaded(): Loaded = loadLock.withLock {
         cache ?: withContext(ioDispatcher) { load() }.also { cache = it }
     }
 
-    private fun load(): List<Question> {
-        val files = context.assets.list(DIRECTORY).orEmpty().filter { it.endsWith(".json") }.sorted()
-        val questions = files.flatMap { file ->
-            val text = context.assets.open("$DIRECTORY/$file").bufferedReader().use { it.readText() }
-            json.decodeFromString<QuestionPackDto>(text).toModels()
+    private fun load(): Loaded {
+        val bundled = bundledPacks()
+        val skipped = mutableListOf<String>()
+        val downloaded = downloadedPacks.readAll().mapNotNull { (packId, text) ->
+            try {
+                parser.parse(text).also { check(it.packId == packId) { "ファイル名と packId がちがう" } }
+            } catch (e: InvalidQuestionPackException) {
+                skipped += "$packId: ${e.message}"
+                null
+            } catch (e: IllegalStateException) {
+                skipped += "$packId: ${e.message}"
+                null
+            }
         }
-        val duplicated = questions.groupBy { it.id }.filterValues { it.size > 1 }.keys
-        check(duplicated.isEmpty()) { "問題の id が重複している: $duplicated" }
-        return questions
+        val replaced = downloaded.map { it.packId }.toSet()
+
+        val questions = mutableListOf<Question>()
+        val ids = mutableSetOf<String>()
+        bundled.filter { it.packId !in replaced }.forEach { pack ->
+            val duplicated = pack.questions.map { it.id }.filter { it in ids }
+            check(duplicated.isEmpty()) { "問題の id が重複している: $duplicated" }
+            questions += pack.questions
+            ids += pack.questions.map { it.id }
+        }
+        downloaded.forEach { pack ->
+            val duplicated = pack.questions.map { it.id }.filter { it in ids }
+            if (duplicated.isEmpty()) {
+                questions += pack.questions
+                ids += pack.questions.map { it.id }
+            } else {
+                skipped += "${pack.packId}: ほかのパックと問題の id が重なっている: ${duplicated.take(MAX_LISTED)}"
+            }
+        }
+        skipped.forEach { Log.w(TAG, "問題パックを読み込まなかった: $it") }
+        return Loaded(questions, skipped)
+    }
+
+    private fun bundledPacks(): List<QuestionPack> {
+        val files = context.assets.list(DIRECTORY).orEmpty().filter { it.endsWith(".json") }.sorted()
+        return files.map { file ->
+            val text = context.assets.open("$DIRECTORY/$file").bufferedReader().use { it.readText() }
+            parser.parse(text)
+        }
     }
 
     private companion object {
+        const val TAG = "QuestionSource"
         const val DIRECTORY = "questions"
+        const val MAX_LISTED = 5
     }
-}
-
-/**
- * 問題パック（JSON ファイル1つ）の形式。
- * 単独の問題は questions に、読解問題は passages に（本文ごとに設問をまとめて）書く。
- */
-@Serializable
-internal data class QuestionPackDto(
-    val schemaVersion: Int,
-    val packId: String,
-    val questions: List<QuestionDto> = emptyList(),
-    val passages: List<PassageDto> = emptyList(),
-) {
-    fun toModels(): List<Question> = questions.map { it.toModel() } + passages.flatMap { it.toModels() }
-}
-
-/**
- * 長文の本文と、その設問。
- *
- * @property type 設問の種類。READING_COMPREHENSION（Part 7 の読解）か TEXT_COMPLETION（Part 6 の穴埋め）
- */
-@Serializable
-internal data class PassageDto(
-    val id: String,
-    val type: String = "READING_COMPREHENSION",
-    val level: Int,
-    val title: String,
-    val text: String,
-    val questions: List<PassageQuestionDto>,
-) {
-    fun toModels(): List<Question> {
-        val questionType = QuestionType.valueOf(type)
-        require(questionType.usesPassage) { "$id: 本文につけられない種類: $type" }
-        val passage = Passage(id = id, level = level, title = title, text = text, questionCount = questions.size)
-        return questions.map { q ->
-            Question(
-                id = q.id,
-                type = questionType,
-                level = level,
-                prompt = q.prompt,
-                choices = q.choices,
-                answerIndex = q.answer,
-                explanation = q.explanation,
-                tags = q.tags,
-                passage = passage,
-            )
-        }
-    }
-}
-
-/** 長文の設問。種類とレベルは本文から決まるので書かない */
-@Serializable
-internal data class PassageQuestionDto(
-    val id: String,
-    val prompt: String,
-    val choices: List<String>,
-    val answer: Int,
-    val explanation: String,
-    val tags: List<String> = emptyList(),
-)
-
-@Serializable
-internal data class QuestionDto(
-    val id: String,
-    val type: String,
-    val level: Int,
-    val prompt: String,
-    val choices: List<String>,
-    /** 正解の位置。語順並べ替えは choices に正しい順で書くので不要 */
-    val answer: Int = 0,
-    val explanation: String,
-    val tags: List<String> = emptyList(),
-) {
-    fun toModel() = Question(
-        id = id,
-        type = QuestionType.valueOf(type),
-        level = level,
-        prompt = prompt,
-        choices = choices,
-        answerIndex = answer,
-        explanation = explanation,
-        tags = tags,
-    )
 }

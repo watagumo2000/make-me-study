@@ -11,7 +11,7 @@ import com.makemestudy.core.data.apps.PackageManagerAppsSource
 import com.makemestudy.core.data.database.AnswerDao
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
 import com.makemestudy.core.data.database.TimeAccountDao
-import com.makemestudy.core.data.question.AssetQuestionSource
+import com.makemestudy.core.data.question.DefaultQuestionSource
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.data.repository.DataStoreExclusionSettingsRepository
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
@@ -55,7 +55,7 @@ internal abstract class RepositoryModule {
     abstract fun questionRepository(impl: DefaultQuestionRepository): QuestionRepository
 
     @Binds
-    abstract fun questionSource(impl: AssetQuestionSource): QuestionSource
+    abstract fun questionSource(impl: DefaultQuestionSource): QuestionSource
 
     @Binds
     abstract fun statsRepository(impl: DefaultStatsRepository): StatsRepository

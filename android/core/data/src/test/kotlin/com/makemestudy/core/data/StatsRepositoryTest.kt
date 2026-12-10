@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
-import com.makemestudy.core.data.question.AssetQuestionSource
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
 import com.makemestudy.core.data.repository.DefaultStatsRepository
 import com.makemestudy.core.data.repository.RoomTimeAccountRepository
@@ -24,7 +23,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -51,7 +49,7 @@ class StatsRepositoryTest {
         database = Room.inMemoryDatabaseBuilder(context, MakeMeStudyDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        val source = AssetQuestionSource(context, Json { ignoreUnknownKeys = true }, dispatcher)
+        val source = questionSource(context, dispatcher)
         questions =
             DefaultQuestionRepository(
                 source,

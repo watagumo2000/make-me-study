@@ -121,7 +121,7 @@
   → スキーマで検証 → 重複を除く → 人が目で確認 → JSONとして出力
 - リスニングは、生成した台本を音声合成（TTS）サービスで音声ファイルにする（どのサービスを使うかはフェーズ4で決める）
 - **APIキーはアプリに埋め込まない**。生成はPC側で行い、出来上がった問題データだけをアプリに入れる
-- 最初はアプリに同梱し、のちに「コンテンツパック」としてダウンロードできるようにする
+- 基本の問題はアプリに同梱し、追加の問題は `content/packs/` に置いてダウンロードで届ける（書き方は [QUESTION_FORMAT.md](QUESTION_FORMAT.md)）
 
 ---
 
@@ -142,7 +142,7 @@
 | JSONの読み書き | kotlinx.serialization |
 | バックグラウンド処理 | WorkManager（日付の切り替え、コンテンツのダウンロード） |
 | 音声再生 | Media3 ExoPlayer（フェーズ4） |
-| 通信 | Ktor Client または Retrofit＋OkHttp（フェーズ3以降） |
+| 通信 | Retrofit＋OkHttp（問題パックのダウンロード）。テストは MockWebServer |
 | テスト | JUnit、MockK、Turbine、Robolectric、Compose UI テスト |
 | コードの品質チェック | ktlint、Android Lint |
 | ビルド | Gradle Kotlin DSL、バージョンカタログ、build-logic（共通設定プラグイン） |
@@ -228,7 +228,8 @@ TimeGuardService : AccessibilityService
 ### フェーズ3：賢くする
 - [x] 分野ごとの実力値による難易度調整（統計の画面にレベルを表示）
 - [ ] 間隔反復
-- [ ] コンテンツパイプラインの本格化、問題パックのダウンロード
+- [x] 問題パックのダウンロード（GitHub の content/ から。1日1回の自動更新と「今すぐ更新」）。最初の配信パックは L3 の問題（単語25・Part 5 30・並べ替え10・Part 6 2つ）
+- [ ] コンテンツパイプラインの本格化（Claude API で生成 → 検証 → 目で確認）
 - [ ] ズル対策（無効にしていた間の利用時間を借金にする）
 
 ### フェーズ4：リスニング

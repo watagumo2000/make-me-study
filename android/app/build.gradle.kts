@@ -38,6 +38,8 @@ dependencies {
     implementation(projects.feature.settings)
     implementation(projects.feature.stats)
     implementation(projects.guard)
+    implementation(projects.core.data)
+    implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.navigation.compose)
 
     implementation(libs.androidx.core.ktx)

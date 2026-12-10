@@ -13,12 +13,14 @@ fun NavGraphBuilder.homeScreen(
     onStartQuiz: (RecoveryTier) -> Unit,
     onOpenExclusionSettings: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenContentSettings: () -> Unit,
 ) {
     composable<HomeDestination> {
         HomeRoute(
             onStartQuiz = onStartQuiz,
             onOpenExclusionSettings = onOpenExclusionSettings,
             onOpenStats = onOpenStats,
+            onOpenContentSettings = onOpenContentSettings,
         )
     }
 }

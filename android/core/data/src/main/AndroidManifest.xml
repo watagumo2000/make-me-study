@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 問題パックのダウンロード -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!--
       他のアプリの情報を問い合わせる種類を宣言する（Android 11 以降に必要）。
       PackageManagerAppsSource で使う Intent と対応させること。

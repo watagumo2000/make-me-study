@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
-import com.makemestudy.core.data.question.AssetQuestionSource
+import com.makemestudy.core.data.question.DefaultQuestionSource
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
@@ -12,13 +12,13 @@ import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
+import java.io.File
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -34,7 +34,7 @@ class QuestionDataTest {
     private val dispatcher = StandardTestDispatcher()
     private val testScope = TestScope(dispatcher)
     private lateinit var database: MakeMeStudyDatabase
-    private lateinit var source: AssetQuestionSource
+    private lateinit var source: DefaultQuestionSource
     private lateinit var repository: DefaultQuestionRepository
     private val clock = MutableClock(Instant.parse("2026-12-10T00:00:00Z"))
 
@@ -44,7 +44,12 @@ class QuestionDataTest {
         database = Room.inMemoryDatabaseBuilder(context, MakeMeStudyDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        source = AssetQuestionSource(context, Json { ignoreUnknownKeys = true }, dispatcher)
+        // 配信中のパック（リポジトリの content/packs）も、ダウンロード済みとして一緒に確かめる
+        val store = downloadedPackStore(context)
+        CONTENT_PACKS.listFiles { file -> file.extension == "json" }.orEmpty().forEach { file ->
+            store.write(file.nameWithoutExtension, file.readBytes())
+        }
+        source = questionSource(context, dispatcher, store)
         repository = DefaultQuestionRepository(
             source,
             database.answerDao(),
@@ -61,8 +66,10 @@ class QuestionDataTest {
     }
 
     @Test
-    fun `同梱の問題データがすべて正しく読み込める`() = testScope.runTest {
+    fun `同梱と配信中の問題データがすべて正しく読み込める`() = testScope.runTest {
         val questions = source.allQuestions()
+
+        assertEquals("読み込めなかったパック", emptyList<String>(), source.skippedPacks())
 
         assertTrue("問題数: ${questions.size}", questions.size >= 60)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
@@ -143,5 +150,10 @@ class QuestionDataTest {
     fun `さっととしっかりには長文の問題を出さない`() = testScope.runTest {
         assertTrue(repository.pickQuestions(RecoveryTier.SMALL).none { it.passage != null })
         assertTrue(repository.pickQuestions(RecoveryTier.MEDIUM).none { it.passage != null })
+    }
+
+    private companion object {
+        /** テストはモジュールのフォルダ（android/core/data）で動くので、そこからの相対パス */
+        val CONTENT_PACKS = File("../../../content/packs")
     }
 }

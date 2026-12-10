@@ -60,6 +60,7 @@ fun HomeRoute(
     onStartQuiz: (RecoveryTier) -> Unit,
     onOpenExclusionSettings: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenContentSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -72,6 +73,7 @@ fun HomeRoute(
         onStartQuiz = onStartQuiz,
         onOpenExclusionSettings = onOpenExclusionSettings,
         onOpenStats = onOpenStats,
+        onOpenContentSettings = onOpenContentSettings,
         onDrainBalanceForDebug = viewModel::drainBalanceForDebug.takeIf { isDebuggable },
         modifier = modifier,
     )
@@ -84,6 +86,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     onOpenExclusionSettings: () -> Unit = {},
     onOpenStats: () -> Unit = {},
+    onOpenContentSettings: () -> Unit = {},
     onDrainBalanceForDebug: (() -> Unit)? = null,
 ) {
     Scaffold(modifier = modifier) { innerPadding ->
@@ -155,6 +158,9 @@ fun HomeScreen(
                 item {
                     TextButton(onClick = onOpenExclusionSettings, modifier = Modifier.padding(top = 16.dp)) {
                         Text("除外アプリの設定（時間が減らないアプリ）")
+                    }
+                    TextButton(onClick = onOpenContentSettings) {
+                        Text("問題データ（新しい問題のダウンロード）")
                     }
                 }
                 if (uiState.guardEnabled) {

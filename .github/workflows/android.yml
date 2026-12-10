@@ -22,6 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # 配信する問題パックの一覧（content/index.json）が、パックの中身と合っているか
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Content index
+        working-directory: .
+        run: node content/scripts/build-index.ts --check
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
