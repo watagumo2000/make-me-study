@@ -69,7 +69,7 @@
 |---|---|---|
 | 0 | 環境構築、プロジェクトの骨組み、CI | ✅ 完了 |
 | 1 | 時間の計測、ブロック画面、小回復（最小版） | ✅ 完了（問題を200問に増やす作業だけ残り） |
-| 2 | 中回復・大回復、緊急借入、除外アプリの設定、統計 | 🔄 進行中（緊急借入、除外アプリの設定、大回復の長文読解まで完了） |
+| 2 | 中回復・大回復、緊急借入、除外アプリの設定、統計 | 🔄 進行中（緊急借入、除外アプリの設定、大回復の長文読解、統計まで完了） |
 | 3 | 間隔反復、難易度の自動調整、問題パック、ズル対策 | — |
 | 4 | リスニング | — |
 
@@ -129,7 +129,8 @@ make-me-study/
 │   ├── feature/
 │   │   ├── home/                # ホーム画面（残高、回復メニュー、最近の記録）
 │   │   ├── quiz/                # 出題画面
-│   │   └── settings/            # 除外アプリの設定
+│   │   ├── settings/            # 除外アプリの設定
+│   │   └── stats/               # 学習の記録（統計）
 │   ├── guard/                   # 時間の監視（ユーザー補助サービス）とブロック画面
 │   └── gradle/libs.versions.toml
 ├── docs/
@@ -143,7 +144,6 @@ make-me-study/
 | モジュール | 役割 |
 |---|---|
 | `core:domain`（追加分） | 間隔反復、難易度の自動調整 |
-| `feature:stats` | 統計の画面 |
 | `content/`（リポジトリ直下） | 問題を生成するパイプライン（TypeScript） |
 
 ### build-logic（共通ビルド設定）
@@ -338,6 +338,7 @@ GitHub Actions（[`.github/workflows/android.yml`](.github/workflows/android.yml
 | Gradle が JDK のバージョンでエラーになる | `JAVA_HOME=/opt/android-studio/jbr` にする |
 | `requires ... compile against version 37.1 or later` | `libs.versions.toml` の `compileSdkMinor` を確認する |
 | `kspDebugKotlin` が `Number of loaded files in snapshots differs` で失敗する | KSP の差分処理のバグ。`gradle.properties` の `ksp.incremental=false` で対策済み。それでも出たら `./gradlew clean` してから再ビルド |
+| PC が落ちた後、`Unexpected lock protocol found in lock file` で失敗する | Gradle の作業用ファイルが壊れている。`./gradlew --stop` のあと、エラーに出ているキャッシュ（多くは `~/.gradle/caches/<Gradleのバージョン>/transforms`）を消して再ビルド。ダウンロード済みのライブラリから作り直されるので、消しても問題ない |
 | Hilt の `Metadata instance has version 2.5.0` | Kotlin を Hilt が対応している版（現在 2.4.x）に戻す |
 | ユーザー補助の設定が押せない | アプリ情報 → 右上の︙ →「制限付き設定を許可」 |
 | 時間の監視がいつの間にかオフになる | このアプリの電池の設定を「制限なし」にする |

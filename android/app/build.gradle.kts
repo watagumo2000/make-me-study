@@ -36,6 +36,7 @@ dependencies {
     implementation(projects.feature.home)
     implementation(projects.feature.quiz)
     implementation(projects.feature.settings)
+    implementation(projects.feature.stats)
     implementation(projects.guard)
     implementation(libs.androidx.navigation.compose)
 

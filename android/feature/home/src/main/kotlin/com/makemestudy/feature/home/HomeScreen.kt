@@ -56,6 +56,7 @@ import kotlin.time.Duration.Companion.seconds
 fun HomeRoute(
     onStartQuiz: (RecoveryTier) -> Unit,
     onOpenExclusionSettings: () -> Unit,
+    onOpenStats: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -67,6 +68,7 @@ fun HomeRoute(
         uiState = uiState,
         onStartQuiz = onStartQuiz,
         onOpenExclusionSettings = onOpenExclusionSettings,
+        onOpenStats = onOpenStats,
         onDrainBalanceForDebug = viewModel::drainBalanceForDebug.takeIf { isDebuggable },
         modifier = modifier,
     )
@@ -78,6 +80,7 @@ fun HomeScreen(
     onStartQuiz: (RecoveryTier) -> Unit,
     modifier: Modifier = Modifier,
     onOpenExclusionSettings: () -> Unit = {},
+    onOpenStats: () -> Unit = {},
     onDrainBalanceForDebug: (() -> Unit)? = null,
 ) {
     Scaffold(modifier = modifier) { innerPadding ->
@@ -119,6 +122,11 @@ fun HomeScreen(
                 }
                 items(RecoveryOption.entries) { option ->
                     RecoveryCard(option = option, onClick = { onStartQuiz(option.tier) })
+                }
+                item {
+                    OutlinedButton(onClick = onOpenStats, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                        Text("📊 学習の記録（連続日数・正答率・苦手なところ）")
+                    }
                 }
                 item {
                     Text(

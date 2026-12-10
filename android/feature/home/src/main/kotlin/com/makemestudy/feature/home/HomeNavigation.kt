@@ -9,8 +9,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeDestination
 
-fun NavGraphBuilder.homeScreen(onStartQuiz: (RecoveryTier) -> Unit, onOpenExclusionSettings: () -> Unit) {
+fun NavGraphBuilder.homeScreen(
+    onStartQuiz: (RecoveryTier) -> Unit,
+    onOpenExclusionSettings: () -> Unit,
+    onOpenStats: () -> Unit,
+) {
     composable<HomeDestination> {
-        HomeRoute(onStartQuiz = onStartQuiz, onOpenExclusionSettings = onOpenExclusionSettings)
+        HomeRoute(
+            onStartQuiz = onStartQuiz,
+            onOpenExclusionSettings = onOpenExclusionSettings,
+            onOpenStats = onOpenStats,
+        )
     }
 }

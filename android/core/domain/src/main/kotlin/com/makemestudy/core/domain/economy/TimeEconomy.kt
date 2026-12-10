@@ -27,6 +27,9 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
         .minusSeconds(rules.dayStart.toSecondOfDay().toLong())
         .toLocalDate()
 
+    /** 論理上の日付 [day] が始まる時刻（その日の午前4時） */
+    fun startOf(day: LocalDate): Instant = day.atTime(rules.dayStart).atZone(rules.zone).toInstant()
+
     /**
      * 日の区切りの処理。前回から日をまたいでいたら、
      * またいだ日数ぶん借金に利子をつけ、1日ごとの記録（借入額・無料時間）をリセットする。

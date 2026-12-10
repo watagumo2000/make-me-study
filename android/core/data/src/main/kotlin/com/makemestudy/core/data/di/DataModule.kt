@@ -15,9 +15,11 @@ import com.makemestudy.core.data.question.AssetQuestionSource
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.data.repository.DataStoreExclusionSettingsRepository
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
+import com.makemestudy.core.data.repository.DefaultStatsRepository
 import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.RoomTimeAccountRepository
+import com.makemestudy.core.data.repository.StatsRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.domain.economy.EconomyRules
 import dagger.Binds
@@ -54,6 +56,9 @@ internal abstract class RepositoryModule {
 
     @Binds
     abstract fun questionSource(impl: AssetQuestionSource): QuestionSource
+
+    @Binds
+    abstract fun statsRepository(impl: DefaultStatsRepository): StatsRepository
 
     @Binds
     abstract fun installedAppsSource(impl: PackageManagerAppsSource): InstalledAppsSource

@@ -23,6 +23,10 @@ abstract class TimeAccountDao {
     @Query("SELECT * FROM ledger_entries ORDER BY id ASC")
     abstract suspend fun getAllEntries(): List<LedgerEntryEntity>
 
+    /** [sinceMs] 以降の家計簿（統計用） */
+    @Query("SELECT * FROM ledger_entries WHERE at_ms >= :sinceMs ORDER BY id ASC")
+    abstract fun observeEntriesSince(sinceMs: Long): Flow<List<LedgerEntryEntity>>
+
     /** 口座の更新と家計簿の追記を、1つのトランザクションでまとめて行う（片方だけ保存されることがない） */
     @Transaction
     open suspend fun save(account: TimeAccountEntity, entries: List<LedgerEntryEntity>) {
@@ -62,6 +66,10 @@ interface AnswerDao {
         """,
     )
     suspend fun getHistory(): List<QuestionHistoryRow>
+
+    /** すべての解答（統計用）。1日に数百件程度なので、まとめて読んでも軽い */
+    @Query("SELECT * FROM answers ORDER BY answered_at_ms ASC")
+    fun observeAll(): Flow<List<AnswerEntity>>
 
     @Query("SELECT COUNT(*) FROM answers WHERE answered_at_ms >= :sinceMs")
     fun observeCountSince(sinceMs: Long): Flow<Int>

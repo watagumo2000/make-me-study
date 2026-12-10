@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.makemestudy.core.data.repository.GuardStatusRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.data.usage.UnsavedUsage
+import com.makemestudy.core.domain.stats.StudyStatsCalculator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.time.Duration
@@ -59,7 +60,7 @@ class HomeViewModel @Inject constructor(
     fun drainBalanceForDebug() {
         viewModelScope.launch {
             val balance = timeAccountRepository.account.first().balance
-            timeAccountRepository.spend(balance, packageName = "debug")
+            timeAccountRepository.spend(balance, packageName = StudyStatsCalculator.DEBUG_USAGE_NOTE)
         }
     }
 
