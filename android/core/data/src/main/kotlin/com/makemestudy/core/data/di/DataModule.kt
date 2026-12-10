@@ -1,13 +1,21 @@
 package com.makemestudy.core.data.di
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import com.makemestudy.core.data.apps.InstalledAppsSource
+import com.makemestudy.core.data.apps.PackageManagerAppsSource
 import com.makemestudy.core.data.database.AnswerDao
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
 import com.makemestudy.core.data.database.TimeAccountDao
 import com.makemestudy.core.data.question.AssetQuestionSource
 import com.makemestudy.core.data.question.QuestionSource
+import com.makemestudy.core.data.repository.DataStoreExclusionSettingsRepository
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
+import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.RoomTimeAccountRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
@@ -46,6 +54,12 @@ internal abstract class RepositoryModule {
 
     @Binds
     abstract fun questionSource(impl: AssetQuestionSource): QuestionSource
+
+    @Binds
+    abstract fun installedAppsSource(impl: PackageManagerAppsSource): InstalledAppsSource
+
+    @Binds
+    abstract fun exclusionSettingsRepository(impl: DataStoreExclusionSettingsRepository): ExclusionSettingsRepository
 }
 
 /** 自分で組み立てる必要があるもの（コンストラクタに @Inject を付けられないもの）の作り方 */
@@ -57,6 +71,12 @@ internal object DataProvidersModule {
     @Singleton
     fun database(@ApplicationContext context: Context): MakeMeStudyDatabase =
         Room.databaseBuilder(context, MakeMeStudyDatabase::class.java, "make-me-study.db").build()
+
+    /** 設定の保存先。1つのファイルに対して DataStore は1つだけ作る（2つ作ると例外になる） */
+    @Provides
+    @Singleton
+    fun preferencesDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
+        PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("settings") }
 
     @Provides
     fun timeAccountDao(database: MakeMeStudyDatabase): TimeAccountDao = database.timeAccountDao()

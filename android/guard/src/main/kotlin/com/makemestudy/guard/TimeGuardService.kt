@@ -13,6 +13,8 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import com.makemestudy.core.data.apps.InstalledAppsSource
+import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.domain.economy.TimeEconomy
@@ -63,7 +65,9 @@ class TimeGuardService : AccessibilityService() {
 
     @Inject lateinit var questionRepository: QuestionRepository
 
-    @Inject lateinit var excludedAppsResolver: ExcludedAppsResolver
+    @Inject lateinit var installedApps: InstalledAppsSource
+
+    @Inject lateinit var exclusionSettings: ExclusionSettingsRepository
 
     @Inject lateinit var economy: TimeEconomy
 
@@ -71,7 +75,10 @@ class TimeGuardService : AccessibilityService() {
     private val accumulator = UsageAccumulator()
     private val deviceState = MutableStateFlow(DeviceState(interactive = true, locked = false))
     private val foregroundState = MutableStateFlow(ForegroundState.NONE)
-    private lateinit var classifier: AppClassifier
+    private lateinit var classifier: StateFlow<AppClassifier?>
+
+    /** 端末のアプリを調べ直すきっかけ（ロック解除のたびに増やす） */
+    private val appsRefresh = MutableStateFlow(0)
     private lateinit var account: StateFlow<TimeAccount?>
     private lateinit var overlay: BlockOverlay
 
@@ -82,8 +89,8 @@ class TimeGuardService : AccessibilityService() {
                 Intent.ACTION_SCREEN_OFF -> saveUsage(accumulator.flush())
                 Intent.ACTION_USER_PRESENT -> {
                     // ロック解除：毎朝の無料時間（その日の2回目以降は何も起きない）。
-                    // 新しく入れたアプリやキーボードに対応するため、除外アプリも調べ直す
-                    classifier = excludedAppsResolver.resolve()
+                    // 新しく入れたアプリやキーボードに対応するため、端末のアプリも調べ直す
+                    appsRefresh.value++
                     scope?.launch { timeAccountRepository.claimDailyGrant() }
                 }
             }
@@ -95,7 +102,9 @@ class TimeGuardService : AccessibilityService() {
         val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         scope = serviceScope
 
-        classifier = excludedAppsResolver.resolve()
+        classifier = combine(exclusionSettings.excludedPackages, appsRefresh) { excluded, _ ->
+            withContext(Dispatchers.IO) { buildClassifier(excluded) }
+        }.stateIn(serviceScope, SharingStarted.Eagerly, null)
         account = timeAccountRepository.account.stateIn(serviceScope, SharingStarted.Eagerly, null)
         overlay = BlockOverlay(this, questionRepository, timeAccountRepository, economy)
 
@@ -134,6 +143,7 @@ class TimeGuardService : AccessibilityService() {
             if (++tick % FOREGROUND_REFRESH_TICKS == 0) refreshForeground()
 
             val balance = account.value?.balance ?: continue
+            val classifier = classifier.value ?: continue
             val consuming = GuardPolicy.consumingPackage(foregroundState.value, deviceState.value, classifier)
             accumulator.record(consuming, elapsed, balance).forEach(::saveUsage)
         }
@@ -143,10 +153,11 @@ class TimeGuardService : AccessibilityService() {
     private suspend fun overlayLoop() {
         combine(
             account.filterNotNull(),
+            classifier.filterNotNull(),
             foregroundState,
             deviceState,
             overlay.quizOpen,
-        ) { account, foreground, device, quizOpen ->
+        ) { account, classifier, foreground, device, quizOpen ->
             GuardPolicy.shouldShowOverlay(account.balance, foreground, device, classifier, quizOpen)
         }
             .distinctUntilChanged()
@@ -173,6 +184,19 @@ class TimeGuardService : AccessibilityService() {
         scope = null
         Log.i(TAG, "時間の監視を終了しました")
         super.onDestroy()
+    }
+
+    /**
+     * アプリの分類を作る。
+     * 除外 = 必ず使えるアプリ（電話、設定など）＋ ユーザーが選んだ除外アプリ
+     */
+    private fun buildClassifier(userExcluded: Set<String>): AppClassifier {
+        val launchers = installedApps.launcherPackages()
+        return AppClassifier(
+            ownPackage = packageName,
+            allowedPackages = installedApps.alwaysAllowedPackages() + userExcluded - launchers,
+            launcherPackages = launchers,
+        )
     }
 
     /** 画面に見えているアプリ（通常のアプリの窓だけ）を、操作中のものを先頭にして調べる */

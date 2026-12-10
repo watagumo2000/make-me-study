@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      他のアプリの情報を問い合わせる種類を宣言する（Android 11 以降に必要）。
+      PackageManagerAppsSource で使う Intent と対応させること。
+    -->
+    <queries>
+        <!-- ホーム画面から起動できるアプリの一覧（除外アプリの設定画面） -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- ホーム画面のアプリ -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- 必ず使えるアプリ：電話、設定 -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <!-- おすすめの除外アプリ：カメラ、時計、地図 -->
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <!-- ウォレット（パッケージ名で直接調べる） -->
+        <package android:name="com.google.android.apps.walletnfcrel" />
+    </queries>
+
+</manifest>

@@ -8,6 +8,8 @@ import com.makemestudy.feature.home.HomeDestination
 import com.makemestudy.feature.home.homeScreen
 import com.makemestudy.feature.quiz.navigateToQuiz
 import com.makemestudy.feature.quiz.quizScreen
+import com.makemestudy.feature.settings.exclusionSettingsScreen
+import com.makemestudy.feature.settings.navigateToExclusionSettings
 
 /**
  * アプリ全体の画面遷移。Web でいう「ルーティングの定義」。
@@ -22,7 +24,11 @@ fun MakeMeStudyNavHost(modifier: Modifier = Modifier) {
         startDestination = HomeDestination,
         modifier = modifier,
     ) {
-        homeScreen(onStartQuiz = navController::navigateToQuiz)
+        homeScreen(
+            onStartQuiz = navController::navigateToQuiz,
+            onOpenExclusionSettings = navController::navigateToExclusionSettings,
+        )
         quizScreen(onExit = navController::popBackStack)
+        exclusionSettingsScreen(onBack = navController::popBackStack)
     }
 }

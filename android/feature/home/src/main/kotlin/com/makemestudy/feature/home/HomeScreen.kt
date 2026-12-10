@@ -55,6 +55,7 @@ import kotlin.time.Duration.Companion.seconds
 @Composable
 fun HomeRoute(
     onStartQuiz: (RecoveryTier) -> Unit,
+    onOpenExclusionSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -65,6 +66,7 @@ fun HomeRoute(
     HomeScreen(
         uiState = uiState,
         onStartQuiz = onStartQuiz,
+        onOpenExclusionSettings = onOpenExclusionSettings,
         onDrainBalanceForDebug = viewModel::drainBalanceForDebug.takeIf { isDebuggable },
         modifier = modifier,
     )
@@ -75,6 +77,7 @@ fun HomeScreen(
     uiState: HomeUiState,
     onStartQuiz: (RecoveryTier) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenExclusionSettings: () -> Unit = {},
     onDrainBalanceForDebug: (() -> Unit)? = null,
 ) {
     Scaffold(modifier = modifier) { innerPadding ->
@@ -134,6 +137,11 @@ fun HomeScreen(
                     }
                 }
                 items(uiState.recentEntries) { entry -> LedgerRow(entry) }
+                item {
+                    TextButton(onClick = onOpenExclusionSettings, modifier = Modifier.padding(top = 16.dp)) {
+                        Text("除外アプリの設定（時間が減らないアプリ）")
+                    }
+                }
                 if (uiState.guardEnabled) {
                     // 不具合でブロック画面から抜けられなくなったときの非常口。
                     // ブロック画面の「make-me-study を開く」から、必ずここまで来られる
@@ -197,7 +205,6 @@ private fun GuardSettingsLink() {
     val context = LocalContext.current
     TextButton(
         onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
-        modifier = Modifier.padding(top = 16.dp),
     ) {
         Text("時間の監視の設定（オン・オフ）")
     }
