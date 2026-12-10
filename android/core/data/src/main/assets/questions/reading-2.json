@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "packId": "reading-2",
+  "passages": [
+    {
+      "id": "r-007",
+      "level": 1,
+      "title": "Coupon（クーポン）",
+      "text": "Fresh Market\nSave $5!\n\nGet $5 off when you spend $30 or more.\n\nThis coupon can be used at all Fresh Market stores until October 31.\nOnly one coupon per customer per visit.\nThis coupon cannot be used for gift cards.\n\nShow this coupon to the cashier before you pay.",
+      "questions": [
+        { "id": "r-007-1", "prompt": "How can a customer get $5 off?", "choices": ["By spending at least $30", "By buying a gift card", "By visiting before 9 a.m.", "By becoming a member"], "answer": 0, "explanation": "「Get $5 off when you spend $30 or more.」とある。30ドル以上 = at least $30 と言いかえている。", "tags": ["reading", "detail"] },
+        { "id": "r-007-2", "prompt": "What is NOT allowed?", "choices": ["Using the coupon for gift cards", "Using the coupon at any store", "Using the coupon in October", "Showing the coupon to the cashier"], "answer": 0, "explanation": "「This coupon cannot be used for gift cards.」とある。NOT 問題は、本文にあるものを1つずつ消していくとよい。", "tags": ["reading", "not-question"] },
+        { "id": "r-007-3", "prompt": "When should the coupon be shown?", "choices": ["Before paying", "After paying", "When entering the store", "When leaving the store"], "answer": 0, "explanation": "「Show this coupon to the cashier before you pay.」とある。", "tags": ["reading", "detail"] }
+      ]
+    },
+    {
+      "id": "r-008",
+      "level": 1,
+      "title": "Text messages（メッセージのやりとり）",
+      "text": "Mia (2:05 p.m.): Hi Sam, I'm still at the dentist. The doctor is running late.\nSam (2:06 p.m.): No problem. Our meeting with the client starts at 3:00.\nMia (2:08 p.m.): I don't think I can be there by 3:00. Can you start without me?\nSam (2:09 p.m.): Sure. I'll show them the new product first.\nMia (2:10 p.m.): Thanks. I'll bring the price list when I come.\nSam (2:11 p.m.): Great. See you later.",
+      "questions": [
+        { "id": "r-008-1", "prompt": "Where is Mia now?", "choices": ["At a dentist's office", "At the client's office", "At a train station", "At a restaurant"], "answer": 0, "explanation": "「I'm still at the dentist.」とある。dentist = 歯医者。", "tags": ["reading", "detail"] },
+        { "id": "r-008-2", "prompt": "At 2:09 p.m., what does Sam mean when he writes, \"Sure\"?", "choices": ["He will start the meeting without Mia.", "He will go to the dentist.", "He will change the meeting time.", "He will cancel the meeting."], "answer": 0, "explanation": "直前の「Can you start without me?」（私抜きで始めてくれる？）への返事。意図を問う問題は直前の発言を見る。", "tags": ["reading", "intention"] },
+        { "id": "r-008-3", "prompt": "What will Mia bring to the meeting?", "choices": ["A price list", "A new product", "A contract", "Some lunch"], "answer": 0, "explanation": "「I'll bring the price list when I come.」とある。新製品を見せるのは Sam。", "tags": ["reading", "detail"] }
+      ]
+    },
+    {
+      "id": "r-107",
+      "level": 2,
+      "title": "Web page（ウェブページ）",
+      "text": "Hillside Fitness Center — Membership Plans\n\nBasic Plan: $35 per month\nUse of the gym from 6:00 a.m. to 10:00 p.m.\n\nPremium Plan: $55 per month\nUse of the gym 24 hours a day, plus all group classes such as yoga and dance\n\nStudent Plan: $25 per month\nSame as the Basic Plan. A valid student ID is required.\n\nAll new members receive one free session with a personal trainer. Sign up online before March 31 and pay no joining fee (usually $50).",
+      "questions": [
+        { "id": "r-107-1", "prompt": "What is included only in the Premium Plan?", "choices": ["Group classes", "A free session with a trainer", "Use of the gym in the morning", "A student discount"], "answer": 0, "explanation": "Premium Plan に「plus all group classes such as yoga and dance」とある。トレーナーの無料セッションは新会員全員。", "tags": ["reading", "detail"] },
+        { "id": "r-107-2", "prompt": "What must people show to join the Student Plan?", "choices": ["A student ID", "A bank card", "A doctor's note", "A membership card"], "answer": 0, "explanation": "「A valid student ID is required.」（有効な学生証が必要）とある。", "tags": ["reading", "detail"] },
+        { "id": "r-107-3", "prompt": "What is suggested about people who sign up online before March 31?", "choices": ["They will save $50.", "They will get a free month.", "They can use the gym for free.", "They will receive a yoga mat."], "answer": 0, "explanation": "「pay no joining fee (usually $50)」とあるので、入会金の50ドルを払わずにすむ = 50ドル節約できる。", "tags": ["reading", "inference"] }
+      ]
+    },
+    {
+      "id": "r-108",
+      "level": 2,
+      "title": "Article（記事）",
+      "text": "Local Company Wins Design Award\n\nBright Home, a furniture company based in Westfield, has won this year's National Design Award for its new folding desk. The desk can be folded flat in less than ten seconds, making it popular with people who live in small apartments.\n\n\"We wanted to make furniture that saves space without losing quality,\" said Anna Ruiz, the company's head designer. The desk is made from recycled wood and is available in three colors.\n\nSince the desk went on sale in January, Bright Home has sold more than 20,000 units. The company plans to open its first store outside Westfield next year.",
+      "questions": [
+        { "id": "r-108-1", "prompt": "What is the article mainly about?", "choices": ["A company that received an award", "A new apartment building", "A furniture store that is closing", "A contest for young designers"], "answer": 0, "explanation": "見出しと最初の文で、Bright Home がデザイン賞を受賞したことを伝えている。主題は最初の段落を見る。", "tags": ["reading", "main-idea"] },
+        { "id": "r-108-2", "prompt": "Who is Anna Ruiz?", "choices": ["A designer at Bright Home", "A reporter", "A store manager", "A judge of the award"], "answer": 0, "explanation": "「Anna Ruiz, the company's head designer」とある。", "tags": ["reading", "detail"] },
+        { "id": "r-108-3", "prompt": "What is indicated about the desk?", "choices": ["It is made from used materials.", "It is only sold in one color.", "It went on sale last year.", "It is too large for small rooms."], "answer": 0, "explanation": "「made from recycled wood」（再生木材でできている）を used materials と言いかえている。色は3色、発売は1月。", "tags": ["reading", "inference", "paraphrase"] }
+      ]
+    },
+    {
+      "id": "r-109",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Kevin Moore\nFrom: Rachel Adams\nSubject: Trip to Singapore\n\nHi Kevin,\n\nI've booked your flight and hotel for the trade show in Singapore. You will leave on Sunday, November 9, at 11:30 p.m. and arrive on Monday morning. Your hotel is a five-minute walk from the exhibition center.\n\nThe company will pay for your meals and taxis, but please keep all your receipts. You need to submit them to the accounting department within two weeks of your return.\n\nI've attached your itinerary. Let me know if you would like me to change anything.\n\nRachel",
+      "questions": [
+        { "id": "r-109-1", "prompt": "Why is Mr. Moore going to Singapore?", "choices": ["To attend a trade show", "To visit a client's factory", "To take a vacation", "To open a new office"], "answer": 0, "explanation": "「for the trade show in Singapore」とある。trade show = 見本市。", "tags": ["reading", "main-idea"] },
+        { "id": "r-109-2", "prompt": "What is Mr. Moore asked to do?", "choices": ["Keep his receipts", "Book a hotel", "Call the accounting department", "Take a taxi to the airport"], "answer": 0, "explanation": "「please keep all your receipts」とある。ホテルは Rachel がすでに予約している。", "tags": ["reading", "detail"] },
+        { "id": "r-109-3", "prompt": "What is attached to the e-mail?", "choices": ["A travel schedule", "A hotel bill", "A map of Singapore", "A list of clients"], "answer": 0, "explanation": "「I've attached your itinerary.」とある。itinerary（旅程）を travel schedule と言いかえている。", "tags": ["reading", "detail", "paraphrase"] }
+      ]
+    },
+    {
+      "id": "r-110",
+      "level": 2,
+      "title": "Survey（アンケート）",
+      "text": "Ocean View Hotel — Guest Survey\n\nThank you for staying with us. Please tell us about your stay.\n\nName: Tom Fischer\nRoom: 512\nDates of stay: May 3–6\n\nWhat did you like most?\nThe staff were very kind, and the view from my room was beautiful.\n\nWhat could we improve?\nThe Wi-Fi in my room was slow, so I had to work in the lobby. Also, breakfast ended at 9:00, which was too early for me.\n\nWould you stay with us again? Yes\n\nPlease leave this form at the front desk. Guests who complete the survey will receive 10 percent off their next stay.",
+      "questions": [
+        { "id": "r-110-1", "prompt": "What did Mr. Fischer complain about?", "choices": ["The Internet connection", "The view from his room", "The hotel staff", "The price of his room"], "answer": 0, "explanation": "「The Wi-Fi in my room was slow」とある。Wi-Fi を the Internet connection と言いかえている。景色とスタッフはほめている。", "tags": ["reading", "detail", "paraphrase"] },
+        { "id": "r-110-2", "prompt": "Why did Mr. Fischer work in the lobby?", "choices": ["Because the Wi-Fi in his room was slow", "Because his room was being cleaned", "Because he was meeting a client", "Because the lobby had a better view"], "answer": 0, "explanation": "「The Wi-Fi in my room was slow, so I had to work in the lobby.」とある。so の前が理由。", "tags": ["reading", "detail"] },
+        { "id": "r-110-3", "prompt": "What will Mr. Fischer probably receive?", "choices": ["A discount on a future stay", "A free breakfast", "A room upgrade", "A refund for one night"], "answer": 0, "explanation": "アンケートに答えた客は「10 percent off their next stay」とある。彼は記入しているので、次の宿泊の割引がもらえる。", "tags": ["reading", "inference"] }
+      ]
+    },
+    {
+      "id": "r-111",
+      "level": 2,
+      "title": "Online chat（チャット）",
+      "text": "Lisa Grant [9:02 a.m.]: Good morning, team. The printer on the third floor is broken again.\nOmar Said [9:04 a.m.]: I know. I called the repair company. A technician is coming at 1:00.\nLisa Grant [9:05 a.m.]: I need to print 40 copies of the sales report for the 11:00 meeting.\nJenny Cho [9:06 a.m.]: You can use the printer on the second floor. I used it this morning.\nLisa Grant [9:07 a.m.]: That's a relief. Do I need a password?\nJenny Cho [9:08 a.m.]: Yes, it's the same as your employee number.\nOmar Said [9:10 a.m.]: Also, we should think about buying a new printer. This is the third time this month.",
+      "questions": [
+        { "id": "r-111-1", "prompt": "What problem do the writers discuss?", "choices": ["A machine is not working.", "A meeting was canceled.", "A report has mistakes.", "A password was lost."], "answer": 0, "explanation": "「The printer on the third floor is broken again.」とある。printer を a machine と言いかえている。", "tags": ["reading", "main-idea", "paraphrase"] },
+        { "id": "r-111-2", "prompt": "At 9:07 a.m., what does Ms. Grant most likely mean when she writes, \"That's a relief\"?", "choices": ["She is glad she can print the report in time.", "She is happy the meeting was moved.", "She thinks the technician is early.", "She wants to buy a new printer."], "answer": 0, "explanation": "2階のプリンターが使えると聞いての返事なので、会議に間に合うように印刷できて安心した、という意味。", "tags": ["reading", "intention"] },
+        { "id": "r-111-3", "prompt": "What does Mr. Said suggest?", "choices": ["Replacing the printer", "Moving the meeting to 1:00", "Calling another repair company", "Printing fewer copies"], "answer": 0, "explanation": "「we should think about buying a new printer」とある。buying a new printer を replacing the printer と言いかえている。", "tags": ["reading", "detail", "paraphrase"] }
+      ]
+    },
+    {
+      "id": "r-112",
+      "level": 2,
+      "title": "Invoice（請求書）",
+      "text": "Clearwater Cleaning Services\nINVOICE #2381\n\nCustomer: Maple Dental Office\nDate of service: June 14\n\nOffice cleaning (5 rooms)   $250\nWindow cleaning   $80\nCarpet cleaning (waiting room)   $120\nTotal   $450\n\nPayment is due by July 14. Please note that a late fee of $25 will be added to payments received after this date.\n\nAs a thank-you for being a customer for five years, we will give you a free window cleaning on your next visit.",
+      "questions": [
+        { "id": "r-112-1", "prompt": "What service cost the most?", "choices": ["Office cleaning", "Window cleaning", "Carpet cleaning", "Floor repair"], "answer": 0, "explanation": "Office cleaning が250ドルで最も高い。表を読む問題は数字を比べる。", "tags": ["reading", "detail"] },
+        { "id": "r-112-2", "prompt": "What will happen if Maple Dental Office pays on July 20?", "choices": ["It will have to pay an extra $25.", "It will receive a free service.", "Its service will be canceled.", "It will get a 5 percent discount."], "answer": 0, "explanation": "支払い期限は7月14日で、それより後は「a late fee of $25 will be added」とある。7月20日は期限後。", "tags": ["reading", "inference"] },
+        { "id": "r-112-3", "prompt": "What is indicated about Maple Dental Office?", "choices": ["It has used Clearwater for several years.", "It has five dentists.", "It recently moved to a new building.", "It cleans its own windows."], "answer": 0, "explanation": "「for being a customer for five years」とあるので、5年間利用している。five years を several years と言いかえている。", "tags": ["reading", "inference", "paraphrase"] }
+      ]
+    }
+  ]
+}

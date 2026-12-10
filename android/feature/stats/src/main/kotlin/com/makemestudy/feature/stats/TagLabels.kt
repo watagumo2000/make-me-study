@@ -22,5 +22,9 @@ internal fun tagLabel(tag: String): String = when (tag) {
     "inference" -> "推測する問題"
     "paraphrase" -> "言いかえ"
     "vocabulary-in-context" -> "文中の単語の意味"
+    "intention" -> "発言の意図"
+    "not-question" -> "NOT問題（本文にないもの）"
+    "sentence-insertion" -> "文を入れる問題"
+    "connector" -> "つなぎの言葉（However など）"
     else -> tag
 }

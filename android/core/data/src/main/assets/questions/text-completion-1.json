@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "packId": "text-completion-1",
+  "passages": [
+    {
+      "id": "tc-001",
+      "type": "TEXT_COMPLETION",
+      "level": 1,
+      "title": "Notice（お知らせ）",
+      "text": "Notice to All Residents\n\nThe swimming pool at Green Park Apartments will be closed from July 10 to July 14. During this time, workers [1] the pool and repair the lights.\n\n[2] the work is finished, the pool will open at 7:00 a.m. as usual. [3]\n\nWe are sorry for the [4]. Thank you for your understanding.\n\nGreen Park Management Office",
+      "questions": [
+        { "id": "tc-001-1", "prompt": "[1]", "choices": ["will clean", "cleaned", "have cleaned", "cleaning"], "answer": 0, "explanation": "工事はこれから（7月10日〜14日）行われるので、未来の will clean。", "tags": ["grammar", "tense"] },
+        { "id": "tc-001-2", "prompt": "[2]", "choices": ["After", "Before", "Unless", "Although"], "answer": 0, "explanation": "「工事が終わった後で、いつも通り開く」という流れなので After。", "tags": ["grammar", "conjunction"] },
+        { "id": "tc-001-3", "prompt": "[3]", "choices": ["Children under 10 must swim with an adult.", "The pool was built twenty years ago.", "Our office sells swimming caps.", "Please park your car on the street."], "answer": 0, "explanation": "プールの再開と利用方法の話の流れに合うのは、利用のルールを伝える文。ほかはプール再開の案内と関係が薄い。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc-001-4", "prompt": "[4]", "choices": ["inconvenience", "information", "invitation", "instruction"], "answer": 0, "explanation": "We are sorry for the inconvenience.（ご不便をおかけしてすみません）はおわびの決まり文句。", "tags": ["vocabulary", "business"] }
+      ]
+    },
+    {
+      "id": "tc-002",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Emily Carter\nFrom: Daniel Brooks\nSubject: Your order #4417\n\nDear Ms. Carter,\n\nThank you for your recent order from Brooks Office Supply. Unfortunately, the desk chair you ordered is [1] out of stock. We expect to receive more chairs next Friday.\n\nWe can send your other items right away and send the chair [2]. [3], you can cancel the chair and receive a full refund.\n\nPlease let us know which option you prefer. [4]\n\nSincerely,\nDaniel Brooks\nCustomer Service",
+      "questions": [
+        { "id": "tc-002-1", "prompt": "[1]", "choices": ["currently", "currents", "current", "currency"], "answer": 0, "explanation": "be 動詞と形容詞 out of stock の間で状態を説明するのは副詞。currently は「現在」。", "tags": ["grammar", "part-of-speech"] },
+        { "id": "tc-002-2", "prompt": "[2]", "choices": ["later", "lately", "latest", "late"], "answer": 0, "explanation": "「ほかの品は今すぐ、椅子は後で送る」なので later（後で）。lately は「最近」。", "tags": ["vocabulary"] },
+        { "id": "tc-002-3", "prompt": "[3]", "choices": ["Alternatively", "Therefore", "For example", "As a result"], "answer": 0, "explanation": "1つ目の方法に続けて、別の方法（キャンセルして返金）を示すので Alternatively（または、代わりに）。", "tags": ["grammar", "connector"] },
+        { "id": "tc-002-4", "prompt": "[4]", "choices": ["We apologize for the delay.", "Your chair has already arrived.", "We hope you enjoyed your stay.", "The meeting has been moved to Monday."], "answer": 0, "explanation": "在庫切れで届くのが遅れることへのおわびが自然。椅子はまだ届いていないので2つ目は合わない。", "tags": ["reading", "sentence-insertion"] }
+      ]
+    },
+    {
+      "id": "tc-003",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Memo（社内連絡）",
+      "text": "MEMO\nTo: All Staff\nFrom: Laura Kim, Office Manager\nDate: April 2\n\nStarting next Monday, all employees will need a new ID card to enter the building. The old cards will no longer [1].\n\nTo get your new card, please visit the security desk on the first floor [2] Wednesday and Friday this week. [3] The process takes about five minutes.\n\nIf you have any questions, please [4] me at extension 214.",
+      "questions": [
+        { "id": "tc-003-1", "prompt": "[1]", "choices": ["work", "working", "worked", "to work"], "answer": 0, "explanation": "助動詞 will のあとは動詞の原形。will no longer work は「もう使えなくなる」。", "tags": ["grammar", "part-of-speech"] },
+        { "id": "tc-003-2", "prompt": "[2]", "choices": ["between", "among", "during", "while"], "answer": 0, "explanation": "between A and B で「AとBの間に」。Wednesday and Friday とつながる。", "tags": ["grammar", "preposition"] },
+        { "id": "tc-003-3", "prompt": "[3]", "choices": ["Please bring your old card with you.", "The building was opened last year.", "Lunch will be served in the cafeteria.", "Security guards are hired every spring."], "answer": 0, "explanation": "新しいカードの受け取り方の説明の途中なので、持ち物を伝える文が入る。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc-003-4", "prompt": "[4]", "choices": ["contact", "contacts", "contacting", "contacted"], "answer": 0, "explanation": "please のあとは動詞の原形。contact は前置詞なしで「～に連絡する」。", "tags": ["grammar", "part-of-speech", "business"] }
+      ]
+    },
+    {
+      "id": "tc-004",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Advertisement（広告）",
+      "text": "Sunrise Bakery — Now Open on Maple Street!\n\nSunrise Bakery is excited to announce the opening of our second store. Like our first store, the new location offers fresh bread, cakes, and coffee [1] day.\n\nTo celebrate, we are offering a 20 percent discount on all items until the end of May. [2], the first 50 customers each day will receive a free cookie.\n\nOur bakers start work at 4:00 a.m., so everything is baked fresh every morning. [3]\n\nVisit us at 85 Maple Street. We look forward to [4] you!",
+      "questions": [
+        { "id": "tc-004-1", "prompt": "[1]", "choices": ["every", "all", "many", "both"], "answer": 0, "explanation": "単数名詞 day の前に置けるのは every。every day で「毎日」。all や many なら days になる。", "tags": ["grammar", "agreement"] },
+        { "id": "tc-004-2", "prompt": "[2]", "choices": ["In addition", "However", "Instead", "Otherwise"], "answer": 0, "explanation": "割引に加えて、無料のクッキーという特典を付け足しているので In addition（さらに）。", "tags": ["grammar", "connector"] },
+        { "id": "tc-004-3", "prompt": "[3]", "choices": ["We never sell bread from the day before.", "Our first store will close next month.", "The bakers are looking for new jobs.", "Coffee is not available at this location."], "answer": 0, "explanation": "「毎朝焼きたて」という前の文を補強するのは、前日のパンは売らないという文。ほかは前の内容と合わない。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc-004-4", "prompt": "[4]", "choices": ["serving", "serve", "served", "be served"], "answer": 0, "explanation": "look forward to の to は前置詞なので、後ろは動名詞 serving。", "tags": ["grammar", "gerund"] }
+      ]
+    },
+    {
+      "id": "tc-005",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Letter（手紙）",
+      "text": "Dear Mr. Patel,\n\nThank you for applying for the position of sales assistant at Lakeside Electronics. We were very [1] by your experience in customer service.\n\nWe would like to invite you to an interview on Thursday, June 6, at 10:00 a.m. The interview will [2] about 45 minutes. [3]\n\nPlease reply to this letter by June 3 to confirm that you can attend. If this time is not convenient, we will be happy to [4] another time.\n\nBest regards,\nSarah Lin\nHuman Resources",
+      "questions": [
+        { "id": "tc-005-1", "prompt": "[1]", "choices": ["impressed", "impressive", "impressing", "impression"], "answer": 0, "explanation": "「私たちは感心させられた」なので受け身の impressed。impressive は「（物が）印象的な」で、人の感情には使わない。", "tags": ["grammar", "part-of-speech"] },
+        { "id": "tc-005-2", "prompt": "[2]", "choices": ["last", "spend", "take place", "pass"], "answer": 0, "explanation": "last は動詞で「（時間が）続く」。The interview will last about 45 minutes.（面接は約45分かかる）。", "tags": ["vocabulary"] },
+        { "id": "tc-005-3", "prompt": "[3]", "choices": ["You will meet the store manager and two team leaders.", "We sell computers, cameras, and phones.", "The position has already been filled.", "Our store was closed for renovations."], "answer": 0, "explanation": "面接の説明が続く場所なので、面接で会う人を伝える文。3つ目は面接に呼ぶ内容と矛盾する。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc-005-4", "prompt": "[4]", "choices": ["arrange", "arrive", "argue", "apply"], "answer": 0, "explanation": "arrange another time で「別の時間を手配する」。", "tags": ["vocabulary", "business"] }
+      ]
+    },
+    {
+      "id": "tc-006",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Article（記事）",
+      "text": "Riverside City to Add New Bus Routes\n\nRiverside City announced on Tuesday that it will add three new bus routes this fall. The new routes will connect the city center [1] the airport and two large shopping areas.\n\nCity officials say the change is necessary because the number of passengers has [2] increased over the past five years. [3]\n\nThe new buses will run every 15 minutes. Fares will stay the same, so riders will not have to pay [4] for the longer trips.",
+      "questions": [
+        { "id": "tc-006-1", "prompt": "[1]", "choices": ["with", "from", "between", "along"], "answer": 0, "explanation": "connect A with B で「AとBを結ぶ」。between を使うなら between A and B になる。", "tags": ["grammar", "preposition"] },
+        { "id": "tc-006-2", "prompt": "[2]", "choices": ["steadily", "steady", "steadiness", "steadier"], "answer": 0, "explanation": "has と過去分詞 increased の間に置いて動詞を説明するのは副詞。steadily は「着実に」。", "tags": ["grammar", "part-of-speech"] },
+        { "id": "tc-006-3", "prompt": "[3]", "choices": ["Many buses are now too crowded during rush hour.", "The airport will close next year.", "Most residents prefer to ride bicycles.", "The city has fewer visitors than before."], "answer": 0, "explanation": "乗客が増えたので路線が必要、という理由づけを補う文が入る。ほかは前の文と矛盾するか関係がない。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc-006-4", "prompt": "[4]", "choices": ["extra", "excess", "external", "exact"], "answer": 0, "explanation": "pay extra で「追加料金を払う」。運賃は変わらないので追加の支払いはない、という意味。", "tags": ["vocabulary"] }
+      ]
+    }
+  ]
+}
