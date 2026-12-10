@@ -394,7 +394,7 @@ class TimeEconomyTest {
     fun `日をまたいだあとの操作は、先に利子がついてから行われる`() {
         val start = account(debt = 10.minutes)
 
-        // 翌日に小回復：先に利子で 11分になり、そこから 3分返済
+        // 翌日にさっと（1問）：先に利子で 11分になり、そこから 3分返済
         val result = economy.reward(start, RecoveryTier.SMALL, smallWin, jst("2026-12-11T08:00"))
 
         assertEquals(listOf(LedgerEntryType.INTEREST, LedgerEntryType.QUIZ_REWARD), result.entries.map { it.type })

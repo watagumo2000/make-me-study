@@ -127,10 +127,10 @@ class QuestionDataTest {
     }
 
     @Test
-    fun `大回復は本文2つ分の設問を、本文ごとにまとめて出す`() = testScope.runTest {
+    fun `じっくりは本文2つ分の設問を、本文ごとにまとめて出す`() = testScope.runTest {
         val questions = repository.pickQuestions(RecoveryTier.LARGE)
 
-        assertTrue(questions.all { it.type == QuestionType.READING_COMPREHENSION })
+        assertTrue(questions.all { it.type.usesPassage })
         val passageIds = questions.map { it.passage?.id }
         assertEquals(2, passageIds.distinct().size)
         // 1つ目の本文の設問がすべて終わってから、2つ目の本文に進む
@@ -138,7 +138,8 @@ class QuestionDataTest {
     }
 
     @Test
-    fun `小回復と中回復には読解問題を出さない`() = testScope.runTest {
+    fun `さっととしっかりには長文の問題を出さない`() = testScope.runTest {
+        assertTrue(repository.pickQuestions(RecoveryTier.SMALL).none { it.passage != null })
         assertTrue(repository.pickQuestions(RecoveryTier.MEDIUM).none { it.passage != null })
     }
 }

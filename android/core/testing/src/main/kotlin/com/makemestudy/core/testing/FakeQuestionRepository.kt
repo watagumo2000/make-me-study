@@ -8,7 +8,7 @@ import com.makemestudy.core.model.RecoveryTier
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
-/** 決まった問題を先頭から順に返す偽物のリポジトリ。数は本物と同じ（大回復は本文2つ × 設問3つ = 6問とみなす） */
+/** 決まった問題を先頭から順に返す偽物のリポジトリ。数は本物と同じ（じっくりは本文2つ × 設問3つ = 6問とみなす） */
 class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQuestion("q$it") }) :
     QuestionRepository {
 
