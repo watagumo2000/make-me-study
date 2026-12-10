@@ -59,6 +59,18 @@ class QuizViewModelTest {
     }
 
     @Test
+    fun `大回復は本文2つ分の6問で、全問正解なら60分回復する`() {
+        val vm = viewModel(RecoveryTier.LARGE)
+        assertEquals(6, vm.answering.questionCount)
+
+        repeat(6) { vm.answer(correct = true) }
+
+        val finished = vm.uiState.value as QuizUiState.Finished
+        // 50分を6問で分けて（1問8分20秒）、全問正解のボーナス10分
+        assertEquals(60.minutes, finished.earned)
+    }
+
+    @Test
     fun `答えた後に別の選択肢を押しても結果は変わらない`() {
         val vm = viewModel(RecoveryTier.SMALL)
         val question = vm.answering.question

@@ -46,6 +46,50 @@
 | `VOCABULARY_EN_JA` | 英単語 → 日本語の意味 | 意味として正しいものは？ |
 | `VOCABULARY_JA_EN` | 日本語 → 英単語 | 英語で言うと？ |
 | `SENTENCE_COMPLETION` | 短文の穴埋め（TOEIC Part 5 形式） | 空欄に入るものは？ |
+| `READING_COMPREHENSION` | 読解（TOEIC Part 7 形式）。`passages` に書く（下を参照） | 本文を読んで答えましょう |
+
+## 読解問題（本文と設問）
+
+読解問題は `questions` ではなく `passages` に、本文ごとに設問をまとめて書きます。
+1つのファイルに `questions` と `passages` の両方を書いても、片方だけでもかまいません。
+
+```json
+{
+  "schemaVersion": 1,
+  "packId": "reading-starter",
+  "passages": [
+    {
+      "id": "r-001",
+      "level": 1,
+      "title": "Notice（お知らせ）",
+      "text": "City Library\nNotice to All Visitors\n\nThe library will be closed on Monday, March 3, for cleaning. ...",
+      "questions": [
+        {
+          "id": "r-001-1",
+          "prompt": "Why will the library be closed?",
+          "choices": ["For cleaning", "For a holiday", "For a book sale", "For a meeting"],
+          "answer": 0,
+          "explanation": "「closed on Monday, March 3, for cleaning」（清掃のため休館）とある。",
+          "tags": ["reading", "detail"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+| 項目 | 内容 |
+|---|---|
+| `passages[].id` | 本文の ID。本文どうしで重複しないこと |
+| `passages[].level` | 難しさ。設問のレベルもこれになる |
+| `passages[].title` | 文書の種類。「英語（日本語）」の形で書く（例：`Email（Eメール）`） |
+| `passages[].text` | 本文。改行は `\n`、段落の区切りは `\n\n` |
+| `passages[].questions` | 設問（3つが目安）。書き方は単独の問題と同じだが、`type` と `level` は書かない |
+
+- 大回復では、本文2つ分の設問をまとめて出します（本文ごとに、書いた順で出題）
+- 設問の種類の例：目的（What is the purpose of ...?）、詳細（When / Where / Why ...?）、
+  推測（What is indicated / probably ...?）、語彙（the word "..." is closest in meaning to）
+- 正解の選択肢は、本文の言葉をそのまま使わず言いかえると TOEIC らしくなる（例：bad cold → sick）
 
 ## 確認のしかた
 

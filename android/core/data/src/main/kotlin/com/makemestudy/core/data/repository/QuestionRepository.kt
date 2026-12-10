@@ -4,6 +4,7 @@ import com.makemestudy.core.data.database.AnswerDao
 import com.makemestudy.core.data.database.toEntity
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.quiz.QuestionPicker
+import com.makemestudy.core.domain.quiz.QuizFormat
 import com.makemestudy.core.model.AnswerRecord
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionHistory
@@ -14,8 +15,8 @@ import javax.inject.Inject
 
 /** 出題と解答の記録 */
 interface QuestionRepository {
-    /** 次に出す問題を [count] 問選ぶ */
-    suspend fun pickQuestions(count: Int): List<Question>
+    /** [tier]（回復の種類）に合わせて、次に出す問題を選ぶ（出し方は [QuizFormat]） */
+    suspend fun pickQuestions(tier: RecoveryTier): List<Question>
 
     suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier)
 }
@@ -27,7 +28,7 @@ internal class DefaultQuestionRepository @Inject constructor(
     private val clock: Clock,
 ) : QuestionRepository {
 
-    override suspend fun pickQuestions(count: Int): List<Question> {
+    override suspend fun pickQuestions(tier: RecoveryTier): List<Question> {
         val history = answerDao.getHistory().associate { row ->
             row.questionId to QuestionHistory(
                 questionId = row.questionId,
@@ -37,7 +38,13 @@ internal class DefaultQuestionRepository @Inject constructor(
                 lastCorrect = row.lastCorrect,
             )
         }
-        return picker.pick(source.allQuestions(), history, count, CURRENT_MAX_LEVEL, clock.instant())
+        val questions = source.allQuestions()
+        val now = clock.instant()
+        return when (val format = QuizFormat.of(tier)) {
+            is QuizFormat.SingleQuestions -> picker.pick(questions, history, format.count, CURRENT_MAX_LEVEL, now)
+            is QuizFormat.ReadingPassages ->
+                picker.pickPassages(questions, history, format.passageCount, CURRENT_MAX_LEVEL, now)
+        }
     }
 
     override suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier) {

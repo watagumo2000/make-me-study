@@ -9,6 +9,7 @@ package com.makemestudy.core.model
  * @property answerIndex [choices] の中の正解の位置
  * @property explanation 解説（日本語）
  * @property tags 分野（"vocabulary"、"tense"、"preposition" など）。苦手分野の分析に使う
+ * @property passage 読解問題の本文。単独の問題なら null
  */
 data class Question(
     val id: String,
@@ -19,6 +20,7 @@ data class Question(
     val answerIndex: Int,
     val explanation: String,
     val tags: List<String> = emptyList(),
+    val passage: Passage? = null,
 ) {
     init {
         require(choices.size >= 2) { "$id: 選択肢は2つ以上" }
@@ -38,4 +40,7 @@ enum class QuestionType {
 
     /** 短文の穴埋め（TOEIC Part 5 形式） */
     SENTENCE_COMPLETION,
+
+    /** 読解（TOEIC Part 7 形式）。[Question.passage] の本文について答える */
+    READING_COMPREHENSION,
 }

@@ -252,7 +252,7 @@ internal enum class RecoveryOption(
 ) {
     SMALL(RecoveryTier.SMALL, "小回復", "1問・正解で +3:00", enabled = true),
     MEDIUM(RecoveryTier.MEDIUM, "中回復", "5問・全問正解で +20:00", enabled = true),
-    LARGE(RecoveryTier.LARGE, "大回復", "長文・リスニング（準備中）", enabled = false),
+    LARGE(RecoveryTier.LARGE, "大回復", "長文2つ・全問正解で +60:00", enabled = true),
 }
 
 @Composable

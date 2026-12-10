@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "packId": "reading-starter",
+  "passages": [
+    {
+      "id": "r-001",
+      "level": 1,
+      "title": "Notice（お知らせ）",
+      "text": "City Library\nNotice to All Visitors\n\nThe library will be closed on Monday, March 3, for cleaning. We will open again on Tuesday at 9:00 a.m.\n\nDuring this time, you can return books in the box next to the front door.\n\nWe are sorry for any trouble. Thank you!",
+      "questions": [
+        {
+          "id": "r-001-1",
+          "prompt": "Why will the library be closed?",
+          "choices": ["For cleaning", "For a holiday", "For a book sale", "For a meeting"],
+          "answer": 0,
+          "explanation": "「closed on Monday, March 3, for cleaning」（清掃のため、3月3日の月曜日は休館）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-001-2",
+          "prompt": "When will the library open again?",
+          "choices": ["On Tuesday morning", "On Monday afternoon", "On Wednesday morning", "On Sunday evening"],
+          "answer": 0,
+          "explanation": "「We will open again on Tuesday at 9:00 a.m.」（火曜日の午前9時に再び開館する）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-001-3",
+          "prompt": "What can visitors do while the library is closed?",
+          "choices": ["Return books in a box", "Borrow new books", "Use the computers", "Clean the rooms"],
+          "answer": 0,
+          "explanation": "「you can return books in the box next to the front door」（正面入口の横の箱に本を返却できる）とある。",
+          "tags": ["reading", "detail"]
+        }
+      ]
+    },
+    {
+      "id": "r-002",
+      "level": 1,
+      "title": "Text messages（メッセージのやりとり）",
+      "text": "Ken (10:15): Hi Amy, are you at the station? I'm at the north exit.\n\nAmy (10:17): Sorry, I'm still on the bus. The traffic is really bad today.\n\nKen (10:18): No problem. The movie starts at 11:00, so we still have time.\n\nAmy (10:30): I'm here now! I'm at the south exit. Can you come here?\n\nKen (10:31): Sure. See you in five minutes.",
+      "questions": [
+        {
+          "id": "r-002-1",
+          "prompt": "Why is Amy late?",
+          "choices": ["There is a lot of traffic.", "She missed the train.", "She forgot the time.", "She went to the wrong station."],
+          "answer": 0,
+          "explanation": "「The traffic is really bad today.」（今日はとても渋滞している）とある。traffic is bad ＝ a lot of traffic（交通量が多い）。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-002-2",
+          "prompt": "What will Ken and Amy probably do at 11:00?",
+          "choices": ["Watch a movie", "Take a bus", "Eat lunch", "Go shopping"],
+          "answer": 0,
+          "explanation": "「The movie starts at 11:00」（映画は11時に始まる）とある。probably は「おそらく」。",
+          "tags": ["reading", "inference"]
+        },
+        {
+          "id": "r-002-3",
+          "prompt": "Where will Ken go next?",
+          "choices": ["To the south exit", "To the north exit", "To the bus stop", "To the movie theater"],
+          "answer": 0,
+          "explanation": "Amy が「I'm at the south exit. Can you come here?」（南口にいるから来てくれる？）と頼み、Ken が「Sure.」（いいよ）と答えている。",
+          "tags": ["reading", "inference"]
+        }
+      ]
+    },
+    {
+      "id": "r-003",
+      "level": 1,
+      "title": "Advertisement（広告）",
+      "text": "Green Leaf Café — Now Open!\n\nCome and try our fresh sandwiches and hot soup.\n\nOpening week special: Get a free cup of coffee with any lunch set from April 1 to April 7.\n\nOpen every day from 7:00 a.m. to 6:00 p.m.\nWe are on Park Street, across from the post office.",
+      "questions": [
+        {
+          "id": "r-003-1",
+          "prompt": "What is being advertised?",
+          "choices": ["A new café", "A post office", "A cooking class", "A supermarket"],
+          "answer": 0,
+          "explanation": "「Green Leaf Café — Now Open!」（グリーンリーフ・カフェ、ただいま開店）とある。新しく開いたカフェの広告。",
+          "tags": ["reading", "main-idea"]
+        },
+        {
+          "id": "r-003-2",
+          "prompt": "How can customers get a free cup of coffee?",
+          "choices": ["By ordering a lunch set", "By coming before 7:00 a.m.", "By bringing a friend", "By buying hot soup"],
+          "answer": 0,
+          "explanation": "「Get a free cup of coffee with any lunch set」（どのランチセットにもコーヒー1杯が無料でつく）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-003-3",
+          "prompt": "Where is the café?",
+          "choices": ["Across from the post office", "Next to the station", "Inside a park", "Behind a library"],
+          "answer": 0,
+          "explanation": "「across from the post office」（郵便局の向かい）とある。Park Street という通りの名前にまどわされないこと。",
+          "tags": ["reading", "detail"]
+        }
+      ]
+    },
+    {
+      "id": "r-004",
+      "level": 1,
+      "title": "Email（Eメール）",
+      "text": "To: Ms. Sato\nFrom: Lucy Brown\nSubject: Piano lesson\n\nDear Ms. Sato,\n\nI'm sorry, but I can't come to my piano lesson this Thursday because I have a bad cold. Can I take the lesson next Monday instead? I'm free after 4:00 p.m. on that day.\n\nBest regards,\nLucy",
+      "questions": [
+        {
+          "id": "r-004-1",
+          "prompt": "Why did Lucy write the email?",
+          "choices": ["To change the day of her lesson", "To start piano lessons", "To buy a new piano", "To ask about the price"],
+          "answer": 0,
+          "explanation": "木曜日のレッスンに行けないので「Can I take the lesson next Monday instead?」（代わりに来週の月曜日にできますか）と頼んでいる。instead は「代わりに」。",
+          "tags": ["reading", "main-idea"]
+        },
+        {
+          "id": "r-004-2",
+          "prompt": "Why can't Lucy come on Thursday?",
+          "choices": ["She is sick.", "She has to work.", "She is on a trip.", "She has another lesson."],
+          "answer": 0,
+          "explanation": "「because I have a bad cold」（ひどいかぜをひいているので）とある。a bad cold を sick（病気の）と言いかえている。",
+          "tags": ["reading", "paraphrase"]
+        },
+        {
+          "id": "r-004-3",
+          "prompt": "When is Lucy free next Monday?",
+          "choices": ["After 4:00 p.m.", "At 1:00 p.m.", "All day", "Only in the morning"],
+          "answer": 0,
+          "explanation": "「I'm free after 4:00 p.m. on that day.」（その日は午後4時以降なら空いている）とある。",
+          "tags": ["reading", "detail"]
+        }
+      ]
+    },
+    {
+      "id": "r-005",
+      "level": 1,
+      "title": "Schedule（予定表）",
+      "text": "Sunshine English School\nSummer Camp — August 5\n\n9:00  Meet at the school gate\n9:30  Bus to Blue Lake\n11:00  Boat ride\n12:30  Lunch (Please bring your own lunch.)\n14:00  Nature walk\n16:30  Bus back to school\n\nNote: If it rains, the boat ride will be changed to a museum visit.",
+      "questions": [
+        {
+          "id": "r-005-1",
+          "prompt": "What should students bring?",
+          "choices": ["Their own lunch", "A boat ticket", "Money for the bus", "A raincoat"],
+          "answer": 0,
+          "explanation": "「Please bring your own lunch.」（自分の昼食を持ってきてください）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-005-2",
+          "prompt": "What will happen at 11:00 if it rains?",
+          "choices": ["Students will visit a museum.", "The camp will be canceled.", "Students will eat lunch early.", "The bus will leave later."],
+          "answer": 0,
+          "explanation": "11:00 は Boat ride（ボート）。「If it rains, the boat ride will be changed to a museum visit.」（雨ならボートは博物館見学に変更）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-005-3",
+          "prompt": "What time will the bus go back to the school?",
+          "choices": ["At 4:30 p.m.", "At 2:00 p.m.", "At 9:30 a.m.", "At 12:30 p.m."],
+          "answer": 0,
+          "explanation": "「16:30 Bus back to school」とある。16:30 は午後4時30分（4:30 p.m.）。",
+          "tags": ["reading", "detail"]
+        }
+      ]
+    },
+    {
+      "id": "r-006",
+      "level": 1,
+      "title": "Notice（お知らせ）",
+      "text": "Lost Umbrella\n\nI found a blue umbrella in Room 204 after the English class on Wednesday. It has a white handle and the name \"M. Kato\" on it.\n\nIf it is yours, please come to the office on the first floor. The office is open from 10:00 a.m. to 5:00 p.m., Monday to Friday.\n\n— Tom Wilson, Office Staff",
+      "questions": [
+        {
+          "id": "r-006-1",
+          "prompt": "Where was the umbrella found?",
+          "choices": ["In a classroom", "In the office", "At the station", "In a shop"],
+          "answer": 0,
+          "explanation": "「in Room 204 after the English class」（英語の授業のあと、204号室で）とある。授業をする部屋＝教室（classroom）。",
+          "tags": ["reading", "paraphrase"]
+        },
+        {
+          "id": "r-006-2",
+          "prompt": "What is written on the umbrella?",
+          "choices": ["A name", "A phone number", "A room number", "A date"],
+          "answer": 0,
+          "explanation": "「the name \"M. Kato\" on it」（M. Kato という名前が書いてある）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-006-3",
+          "prompt": "When can the owner get the umbrella?",
+          "choices": ["On a weekday afternoon", "On Saturday morning", "On Sunday evening", "Late at night"],
+          "answer": 0,
+          "explanation": "事務所は「Monday to Friday」（月〜金）の 10:00〜17:00 に開いている。weekday は「平日」。",
+          "tags": ["reading", "inference"]
+        }
+      ]
+    },
+    {
+      "id": "r-101",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: All Sales Team Members\nFrom: Daniel Park\nSubject: Change to Friday's meeting\n\nHello everyone,\n\nOur weekly sales meeting on Friday will start at 2:00 p.m. instead of 10:00 a.m. Our manager, Ms. Rivera, has to visit a client in the morning. The meeting will be held in Conference Room B as usual.\n\nPlease send me your monthly sales report by Thursday so that I can prepare the materials.\n\nThank you,\nDaniel",
+      "questions": [
+        {
+          "id": "r-101-1",
+          "prompt": "What is the purpose of the email?",
+          "choices": ["To announce a time change", "To introduce a new manager", "To cancel a meeting", "To book a conference room"],
+          "answer": 0,
+          "explanation": "件名が「Change to Friday's meeting」で、「will start at 2:00 p.m. instead of 10:00 a.m.」（午前10時ではなく午後2時に始まる）とある。会議は中止ではなく時間の変更。",
+          "tags": ["reading", "main-idea", "business"]
+        },
+        {
+          "id": "r-101-2",
+          "prompt": "Why was the meeting changed?",
+          "choices": ["The manager has an appointment with a client.", "The conference room is not available.", "Daniel will be on vacation.", "The sales reports are late."],
+          "answer": 0,
+          "explanation": "「Ms. Rivera, has to visit a client in the morning」（リベラさんは午前中に顧客を訪問しなければならない）とある。それを an appointment with a client（顧客との約束）と言いかえている。",
+          "tags": ["reading", "paraphrase", "business"]
+        },
+        {
+          "id": "r-101-3",
+          "prompt": "What are team members asked to do?",
+          "choices": ["Submit a report by Thursday", "Visit a client on Friday", "Prepare materials for Ms. Rivera", "Arrive at 10:00 a.m."],
+          "answer": 0,
+          "explanation": "「Please send me your monthly sales report by Thursday」（木曜日までに月次の売上報告書を送って）とある。send ＝ submit（提出する）。資料を準備するのは Daniel 本人。",
+          "tags": ["reading", "detail", "business"]
+        }
+      ]
+    },
+    {
+      "id": "r-102",
+      "level": 2,
+      "title": "Job posting（求人広告）",
+      "text": "Part-Time Receptionist Wanted\nBayside Dental Clinic\n\nWe are looking for a friendly receptionist to work three days a week (Tuesday, Thursday, and Saturday).\n\nDuties: greeting patients, answering the phone, and making appointments\nRequirements: at least one year of office experience; basic computer skills\n\nTo apply, send your résumé to the clinic by e-mail by May 20. Only applicants chosen for an interview will be contacted.",
+      "questions": [
+        {
+          "id": "r-102-1",
+          "prompt": "What is one of the duties of the job?",
+          "choices": ["Making appointments", "Cleaning teeth", "Ordering office supplies", "Teaching computer skills"],
+          "answer": 0,
+          "explanation": "Duties（業務）に「making appointments」（予約を取ること）がある。duty は「業務、職務」。",
+          "tags": ["reading", "detail", "business"]
+        },
+        {
+          "id": "r-102-2",
+          "prompt": "What is required for the position?",
+          "choices": ["Office experience", "A medical license", "A driver's license", "The ability to speak two languages"],
+          "answer": 0,
+          "explanation": "Requirements（応募条件）に「at least one year of office experience」（少なくとも1年の事務の経験）とある。",
+          "tags": ["reading", "detail", "business"]
+        },
+        {
+          "id": "r-102-3",
+          "prompt": "What is indicated about the application process?",
+          "choices": ["Not all applicants will be contacted.", "Applicants must apply in person.", "Interviews will be held on May 20.", "Applicants should call the clinic."],
+          "answer": 0,
+          "explanation": "「Only applicants chosen for an interview will be contacted.」（面接に選ばれた応募者にだけ連絡する）とある。つまり全員には連絡が来ない。May 20 は応募の締め切り。",
+          "tags": ["reading", "inference", "business"]
+        }
+      ]
+    },
+    {
+      "id": "r-103",
+      "level": 2,
+      "title": "Notice（お知らせ）",
+      "text": "To: All Tenants of Harbor View Office Building\nElevator Maintenance\n\nElevator 2 will be out of service from Monday, June 9, to Wednesday, June 11, for regular maintenance. Elevator 1 and Elevator 3 will operate as usual.\n\nDuring this period, we recommend using the stairs if you are going to the second or third floor, as the other elevators may be crowded during the morning rush.\n\nWe apologize for the inconvenience.\nBuilding Management Office",
+      "questions": [
+        {
+          "id": "r-103-1",
+          "prompt": "What is the notice mainly about?",
+          "choices": ["Maintenance work on an elevator", "A new office opening", "A change in building hours", "Repairs to the stairs"],
+          "answer": 0,
+          "explanation": "見出しが「Elevator Maintenance」（エレベーターの点検）で、2号機が点検のため止まるという内容。tenant は「（ビルの）入居者」。",
+          "tags": ["reading", "main-idea", "business"]
+        },
+        {
+          "id": "r-103-2",
+          "prompt": "How long will Elevator 2 be unavailable?",
+          "choices": ["For three days", "For one day", "For one week", "For two weeks"],
+          "answer": 0,
+          "explanation": "「from Monday, June 9, to Wednesday, June 11」（6月9日の月曜日から11日の水曜日まで）なので3日間。out of service ＝ unavailable（使えない）。",
+          "tags": ["reading", "detail", "business"]
+        },
+        {
+          "id": "r-103-3",
+          "prompt": "Why does the management recommend using the stairs?",
+          "choices": ["The other elevators may be crowded.", "The stairs were recently repaired.", "Elevator 1 will also be closed.", "Using the stairs is good for health."],
+          "answer": 0,
+          "explanation": "「as the other elevators may be crowded during the morning rush」（朝の混雑時に、ほかのエレベーターが混むかもしれないので）とある。この as は「〜なので」。",
+          "tags": ["reading", "detail", "business"]
+        }
+      ]
+    },
+    {
+      "id": "r-104",
+      "level": 2,
+      "title": "Online review（口コミ）",
+      "text": "★★★★☆ Great service, but a long wait\n\nI ordered a desk chair from Comfort Office Supply. The chair is very comfortable, and the price was lower than at other stores. However, it took almost three weeks to arrive, even though the Web site said delivery would take five to seven days.\n\nWhen I called customer service, the staff member was very polite and gave me a 10% discount coupon for my next order. I would buy from this store again.\n\n— Posted by Rachel K.",
+      "questions": [
+        {
+          "id": "r-104-1",
+          "prompt": "What did Rachel buy?",
+          "choices": ["A chair", "A desk", "A computer", "A lamp"],
+          "answer": 0,
+          "explanation": "「I ordered a desk chair」（机用のいすを注文した）とある。desk は chair を説明しているだけで、買ったのはいす。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-104-2",
+          "prompt": "What problem did Rachel have?",
+          "choices": ["Her order arrived late.", "The chair was broken.", "The price was too high.", "She received the wrong item."],
+          "answer": 0,
+          "explanation": "「it took almost three weeks to arrive, even though the Web site said delivery would take five to seven days」（サイトには5〜7日とあったのに、届くまでに3週間近くかかった）とある。",
+          "tags": ["reading", "detail"]
+        },
+        {
+          "id": "r-104-3",
+          "prompt": "What did the store give Rachel?",
+          "choices": ["A discount on a future purchase", "A full refund", "A free desk", "Free delivery for one year"],
+          "answer": 0,
+          "explanation": "「a 10% discount coupon for my next order」（次の注文で使える10%割引クーポン）とある。next order ＝ a future purchase（今後の買い物）。",
+          "tags": ["reading", "paraphrase"]
+        }
+      ]
+    },
+    {
+      "id": "r-105",
+      "level": 2,
+      "title": "Memo（社内連絡）",
+      "text": "To: All Staff\nFrom: Human Resources\nDate: September 1\nSubject: New expense report system\n\nStarting October 1, all expense reports must be submitted through our new online system, ExpensePro. Paper forms will no longer be accepted after this date.\n\nTraining sessions will be held on September 15 and September 22 in the main conference room. Each session lasts about one hour. Please sign up for one session by contacting Ms. Chen in Human Resources.",
+      "questions": [
+        {
+          "id": "r-105-1",
+          "prompt": "What will change on October 1?",
+          "choices": ["Staff must use an online system for expense reports.", "Paper forms will be updated.", "A new manager will join Human Resources.", "Expense reports will be due earlier."],
+          "answer": 0,
+          "explanation": "「Starting October 1, all expense reports must be submitted through our new online system」（10月1日から、経費報告はすべて新しいオンラインシステムで提出する）とある。expense は「経費」。",
+          "tags": ["reading", "detail", "business"]
+        },
+        {
+          "id": "r-105-2",
+          "prompt": "What are staff asked to do?",
+          "choices": ["Register for a training session", "Submit paper forms by September 15", "Call Ms. Chen on October 1", "Lead a training session"],
+          "answer": 0,
+          "explanation": "「Please sign up for one session」（研修のどれか1回に申し込んで）とある。sign up for ＝ register for（〜に申し込む、登録する）。",
+          "tags": ["reading", "paraphrase", "business"]
+        },
+        {
+          "id": "r-105-3",
+          "prompt": "In paragraph 1, the word \"accepted\" is closest in meaning to",
+          "choices": ["received", "understood", "liked", "returned"],
+          "answer": 0,
+          "explanation": "「Paper forms will no longer be accepted」は「紙の用紙はもう受け付けない」。この accept は「受け取る、受け付ける」なので received が近い。",
+          "tags": ["reading", "vocabulary-in-context", "business"]
+        }
+      ]
+    },
+    {
+      "id": "r-106",
+      "level": 2,
+      "title": "Invitation（招待状）",
+      "text": "Riverside Business Association\nAnnual Networking Dinner\n\nDate: Thursday, November 13\nTime: 6:30 p.m. – 9:00 p.m.\nPlace: Grand Riverside Hotel, Second Floor Ballroom\n\nJoin local business owners for an evening of dinner and conversation. This year's guest speaker is Laura Mendes, founder of the popular bakery chain Sweet Morning. She will talk about growing a small business.\n\nTickets are $40 for members and $55 for non-members. Please reserve your seat on our Web site by November 5.",
+      "questions": [
+        {
+          "id": "r-106-1",
+          "prompt": "Who is Laura Mendes?",
+          "choices": ["A business founder", "A hotel manager", "A chef at the hotel", "The president of the association"],
+          "answer": 0,
+          "explanation": "「founder of the popular bakery chain Sweet Morning」（人気のパン屋チェーン、スイート・モーニングの創業者）とある。founder は「創業者」。",
+          "tags": ["reading", "detail", "business"]
+        },
+        {
+          "id": "r-106-2",
+          "prompt": "What will Ms. Mendes talk about?",
+          "choices": ["How to expand a small business", "How to bake bread", "How to find a job", "How to plan an event"],
+          "answer": 0,
+          "explanation": "「She will talk about growing a small business.」（小さな会社を成長させることについて話す）とある。grow ＝ expand（大きくする）。パン屋の創業者だが、パンの焼き方の話ではない。",
+          "tags": ["reading", "paraphrase", "business"]
+        },
+        {
+          "id": "r-106-3",
+          "prompt": "What is indicated about the tickets?",
+          "choices": ["Members pay a lower price.", "They are sold only at the hotel.", "They include a free gift.", "They must be bought by November 13."],
+          "answer": 0,
+          "explanation": "「$40 for members and $55 for non-members」（会員は40ドル、非会員は55ドル）なので、会員のほうが安い。予約の締め切りは11月5日。",
+          "tags": ["reading", "detail", "business"]
+        }
+      ]
+    }
+  ]
+}

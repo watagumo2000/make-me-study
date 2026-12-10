@@ -81,6 +81,12 @@ internal fun BlockScreen(
             ) {
                 Text("中回復　5問・最大 +20:00", style = MaterialTheme.typography.titleMedium)
             }
+            Button(
+                onClick = { onStartQuiz(RecoveryTier.LARGE) },
+                modifier = Modifier.fillMaxWidth().height(64.dp),
+            ) {
+                Text("大回復　長文2つ・最大 +60:00", style = MaterialTheme.typography.titleMedium)
+            }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
 

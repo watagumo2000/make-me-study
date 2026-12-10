@@ -1,11 +1,12 @@
 package com.makemestudy.core.testing
 
 import com.makemestudy.core.data.repository.QuestionRepository
+import com.makemestudy.core.domain.quiz.QuizFormat
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 
-/** 決まった問題を先頭から順に返す偽物のリポジトリ */
+/** 決まった問題を先頭から順に返す偽物のリポジトリ。数は本物と同じ（大回復は本文2つ × 設問3つ = 6問とみなす） */
 class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQuestion("q$it") }) :
     QuestionRepository {
 
@@ -13,7 +14,10 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
 
     val recordedAnswers = mutableListOf<RecordedAnswer>()
 
-    override suspend fun pickQuestions(count: Int): List<Question> = questions.take(count)
+    override suspend fun pickQuestions(tier: RecoveryTier): List<Question> = when (val format = QuizFormat.of(tier)) {
+        is QuizFormat.SingleQuestions -> questions.take(format.count)
+        is QuizFormat.ReadingPassages -> questions.take(format.passageCount * 3)
+    }
 
     override suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier) {
         recordedAnswers += RecordedAnswer(questionId, correct, tier)

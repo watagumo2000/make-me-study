@@ -48,7 +48,7 @@ class QuizViewModel @AssistedInject constructor(
     fun start() {
         _uiState.value = QuizUiState.Loading
         viewModelScope.launch {
-            questions = questionRepository.pickQuestions(questionCountFor(tier))
+            questions = questionRepository.pickQuestions(tier)
             _uiState.value = if (questions.isEmpty()) {
                 QuizUiState.NoQuestions
             } else {
@@ -107,12 +107,4 @@ class QuizViewModel @AssistedInject constructor(
         selectedIndex = null,
         correctCount = correctCount,
     )
-
-    internal companion object {
-        fun questionCountFor(tier: RecoveryTier): Int = when (tier) {
-            RecoveryTier.SMALL -> 1
-            RecoveryTier.MEDIUM -> 5
-            RecoveryTier.LARGE -> 5
-        }
-    }
 }

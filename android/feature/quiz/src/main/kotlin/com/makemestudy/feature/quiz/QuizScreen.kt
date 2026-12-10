@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.domain.quiz.PresentedQuestion
+import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
@@ -119,10 +122,22 @@ private fun Answering(
     onNext: () -> Unit,
     onExit: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    val passage = state.question.question.passage
+    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        QuizHeader(state, onExit)
+        if (passage == null) {
+            QuestionArea(state, onSelectChoice, onNext, Modifier.weight(1f))
+        } else {
+            // 読解：上に本文、下に設問。どちらも別々にスクロールできるので、本文を見ながら答えられる
+            PassageCard(passage, Modifier.weight(1f))
+            QuestionArea(state, onSelectChoice, onNext, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun QuizHeader(state: QuizUiState.Answering, onExit: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "${state.tier.title()}　${state.questionNumber} / ${state.questionCount}",
@@ -138,41 +153,83 @@ private fun Answering(
             },
             modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
 
-        Text(
-            text = state.question.question.type.instruction(),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 16.dp),
-        )
-        Text(
-            text = state.question.question.prompt,
-            style = if (state.question.question.type == QuestionType.SENTENCE_COMPLETION) {
-                MaterialTheme.typography.headlineSmall
-            } else {
-                MaterialTheme.typography.displaySmall
-            },
-            modifier = Modifier.padding(bottom = 8.dp),
-        )
-
-        state.question.choices.forEachIndexed { index, choice ->
-            ChoiceButton(
-                text = choice,
-                result = when {
-                    !state.isAnswered -> ChoiceResult.NONE
-                    index == state.question.correctIndex -> ChoiceResult.CORRECT
-                    index == state.selectedIndex -> ChoiceResult.WRONG
-                    else -> ChoiceResult.NONE
-                },
-                enabled = !state.isAnswered,
-                onClick = { onSelectChoice(index) },
-            )
+@Composable
+private fun PassageCard(passage: Passage, modifier: Modifier = Modifier) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        // 本文が変わったら、スクロール位置を先頭に戻す
+        key(passage.id) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = passage.title,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(passage.text, style = MaterialTheme.typography.bodyLarge)
+            }
         }
+    }
+}
 
-        if (state.isAnswered) {
-            AnswerFeedback(state)
-            Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Text(if (state.isLastQuestion) "結果を見る" else "次へ")
+@Composable
+private fun QuestionArea(
+    state: QuizUiState.Answering,
+    onSelectChoice: (Int) -> Unit,
+    onNext: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val question = state.question.question
+    // 問題が変わったら、スクロール位置を先頭に戻す
+    key(question.id) {
+        Column(
+            modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = question.type.instruction(),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = if (question.passage == null) 16.dp else 0.dp),
+            )
+            Text(
+                text = question.prompt,
+                style = when (question.type) {
+                    QuestionType.SENTENCE_COMPLETION -> MaterialTheme.typography.headlineSmall
+                    QuestionType.READING_COMPREHENSION -> MaterialTheme.typography.titleMedium
+                    QuestionType.VOCABULARY_EN_JA,
+                    QuestionType.VOCABULARY_JA_EN,
+                    -> MaterialTheme.typography.displaySmall
+                },
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+
+            state.question.choices.forEachIndexed { index, choice ->
+                ChoiceButton(
+                    text = choice,
+                    result = when {
+                        !state.isAnswered -> ChoiceResult.NONE
+                        index == state.question.correctIndex -> ChoiceResult.CORRECT
+                        index == state.selectedIndex -> ChoiceResult.WRONG
+                        else -> ChoiceResult.NONE
+                    },
+                    enabled = !state.isAnswered,
+                    onClick = { onSelectChoice(index) },
+                )
+            }
+
+            if (state.isAnswered) {
+                AnswerFeedback(state)
+                Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                    Text(if (state.isLastQuestion) "結果を見る" else "次へ")
+                }
             }
         }
     }
@@ -182,10 +239,11 @@ private enum class ChoiceResult { NONE, CORRECT, WRONG }
 
 @Composable
 private fun ChoiceButton(text: String, result: ChoiceResult, enabled: Boolean, onClick: () -> Unit) {
-    val modifier = Modifier.fillMaxWidth().height(56.dp)
+    // 読解の選択肢は文になることがあるので、高さは最低56dpで、長ければ折り返して伸ばす
+    val modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     when (result) {
         ChoiceResult.NONE -> OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier) {
-            Text(text, style = MaterialTheme.typography.titleMedium)
+            Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         }
         // 答えた後はボタンを押せなくするが、色は「押せない灰色」ではなく結果の色で見せる
         ChoiceResult.CORRECT -> ResultLabel("✓ $text", MaterialTheme.colorScheme.primaryContainer, modifier)
@@ -196,8 +254,16 @@ private fun ChoiceButton(text: String, result: ChoiceResult, enabled: Boolean, o
 @Composable
 private fun ResultLabel(text: String, color: Color, modifier: Modifier) {
     Card(colors = CardDefaults.cardColors(containerColor = color), modifier = modifier) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Box(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 24.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
@@ -267,6 +333,7 @@ private fun QuestionType.instruction(): String = when (this) {
     QuestionType.VOCABULARY_EN_JA -> "意味として正しいものは？"
     QuestionType.VOCABULARY_JA_EN -> "英語で言うと？"
     QuestionType.SENTENCE_COMPLETION -> "空欄に入るものは？"
+    QuestionType.READING_COMPREHENSION -> "本文を読んで答えましょう"
 }
 
 private val previewQuestion = Question(
@@ -291,6 +358,43 @@ private fun AnsweringPreview() {
                 question = PresentedQuestion(previewQuestion, previewQuestion.choices, correctIndex = 0),
                 selectedIndex = 1,
                 correctCount = 1,
+            ),
+            onSelectChoice = {},
+            onNext = {},
+            onRetry = {},
+            onExit = {},
+        )
+    }
+}
+
+private val previewReading = Question(
+    id = "preview-r",
+    type = QuestionType.READING_COMPREHENSION,
+    level = 1,
+    prompt = "Why will the library be closed?",
+    choices = listOf("For cleaning", "For a holiday", "For a book sale", "For a meeting"),
+    answerIndex = 0,
+    explanation = "「closed on Monday, March 3, for cleaning」とある。",
+    passage = Passage(
+        id = "preview-p",
+        level = 1,
+        title = "Notice（お知らせ）",
+        text = "City Library\nNotice to All Visitors\n\nThe library will be closed on Monday, March 3, for cleaning.",
+    ),
+)
+
+@Preview(showBackground = true, heightDp = 800)
+@Composable
+private fun ReadingPreview() {
+    MakeMeStudyTheme(dynamicColor = false) {
+        QuizScreen(
+            uiState = QuizUiState.Answering(
+                tier = RecoveryTier.LARGE,
+                questionNumber = 1,
+                questionCount = 6,
+                question = PresentedQuestion(previewReading, previewReading.choices, correctIndex = 0),
+                selectedIndex = null,
+                correctCount = 0,
             ),
             onSelectChoice = {},
             onNext = {},

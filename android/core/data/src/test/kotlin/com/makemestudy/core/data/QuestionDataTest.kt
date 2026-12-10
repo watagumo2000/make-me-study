@@ -62,25 +62,33 @@ class QuestionDataTest {
             if (q.type == QuestionType.SENTENCE_COMPLETION) {
                 assertTrue("${q.id}: 穴埋めに空欄がない", "_____" in q.prompt)
             }
+            assertEquals("${q.id}: 本文があるのは読解問題だけ", q.type == QuestionType.READING_COMPREHENSION, q.passage != null)
+        }
+        val passages = questions.mapNotNull { it.passage }.distinct()
+        assertTrue("本文の数: ${passages.size}", passages.size >= 10)
+        assertEquals("本文の id が重複している", passages.size, passages.map { it.id }.toSet().size)
+        passages.forEach { p ->
+            assertTrue("${p.id}: 本文が空", p.text.isNotBlank())
+            assertTrue("${p.id}: 設問は2つ以上", questions.count { it.passage == p } >= 2)
         }
     }
 
     @Test
     fun `一度まちがえた問題は、時間をおくと優先して出る`() = testScope.runTest {
-        val first = repository.pickQuestions(count = 1).single()
+        val first = repository.pickQuestions(RecoveryTier.SMALL).single()
         repository.recordAnswer(first.id, correct = false, tier = RecoveryTier.SMALL)
 
         // 直後は別の問題が出る
-        assertFalse(repository.pickQuestions(count = 1).single().id == first.id)
+        assertFalse(repository.pickQuestions(RecoveryTier.SMALL).single().id == first.id)
 
         // 時間をおくと、まちがえた問題が最初に出る
         clock.advance(1.hours)
-        assertEquals(first.id, repository.pickQuestions(count = 1).single().id)
+        assertEquals(first.id, repository.pickQuestions(RecoveryTier.SMALL).single().id)
     }
 
     @Test
     fun `最後に正解した問題は復習の対象から外れる`() = testScope.runTest {
-        val q = repository.pickQuestions(count = 1).single()
+        val q = repository.pickQuestions(RecoveryTier.SMALL).single()
         repository.recordAnswer(q.id, correct = false, tier = RecoveryTier.SMALL)
         clock.advance(1.hours)
         repository.recordAnswer(q.id, correct = true, tier = RecoveryTier.SMALL)
@@ -90,6 +98,22 @@ class QuestionDataTest {
         assertEquals(2, history.attempts)
         assertEquals(1, history.correctCount)
         assertTrue(history.lastCorrect)
-        assertFalse(repository.pickQuestions(count = 1).single().id == q.id)
+        assertFalse(repository.pickQuestions(RecoveryTier.SMALL).single().id == q.id)
+    }
+
+    @Test
+    fun `大回復は本文2つ分の設問を、本文ごとにまとめて出す`() = testScope.runTest {
+        val questions = repository.pickQuestions(RecoveryTier.LARGE)
+
+        assertTrue(questions.all { it.type == QuestionType.READING_COMPREHENSION })
+        val passageIds = questions.map { it.passage?.id }
+        assertEquals(2, passageIds.distinct().size)
+        // 1つ目の本文の設問がすべて終わってから、2つ目の本文に進む
+        assertEquals(1, passageIds.zipWithNext().count { (a, b) -> a != b })
+    }
+
+    @Test
+    fun `小回復と中回復には読解問題を出さない`() = testScope.runTest {
+        assertTrue(repository.pickQuestions(RecoveryTier.MEDIUM).none { it.passage != null })
     }
 }
