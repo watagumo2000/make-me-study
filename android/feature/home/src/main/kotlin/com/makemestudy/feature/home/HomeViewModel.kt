@@ -23,9 +23,9 @@ class HomeViewModel @Inject constructor() : ViewModel() {
                 ChecklistItem("プロジェクトの骨組み", done = true),
                 ChecklistItem("実機で起動", done = true),
                 ChecklistItem("時間の計測（フェーズ1）", done = false),
-                ChecklistItem("問題の出題（フェーズ1）", done = false)
-            )
-        )
+                ChecklistItem("問題の出題（フェーズ1）", done = false),
+            ),
+        ),
     )
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 }

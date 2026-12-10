@@ -3,8 +3,11 @@ package com.makemestudy.buildlogic
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.withType
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 /**
  * Android に依存しない純粋な Kotlin モジュール（:core:model, :core:domain など）向け。
@@ -20,6 +23,14 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
                 targetCompatibility = JAVA_VERSION
             }
             configureKotlinCompile()
+            // JDK 25 でビルドしても、Java 17 にない API を使ったらコンパイルエラーにする
+            // （ここのコードは Android 上でも動くため、新しすぎる API は使えない）
+            tasks.withType<KotlinJvmCompile>().configureEach {
+                compilerOptions.freeCompilerArgs.add("-Xjdk-release=${JAVA_VERSION.majorVersion}")
+            }
+            tasks.withType<JavaCompile>().configureEach {
+                options.release.set(JAVA_VERSION.majorVersion.toInt())
+            }
 
             dependencies {
                 add("testImplementation", libs.library("junit4"))

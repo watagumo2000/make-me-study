@@ -37,7 +37,8 @@ jobs:
         run: ./gradlew lintDebug
 
       - name: Unit tests
-        run: ./gradlew testDebugUnitTest
+        # test：Android モジュールと純粋な Kotlin モジュールの両方のテストを実行する
+        run: ./gradlew test
 
       - name: Build debug APK
         run: ./gradlew assembleDebug

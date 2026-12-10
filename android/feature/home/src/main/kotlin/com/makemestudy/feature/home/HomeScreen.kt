@@ -38,22 +38,22 @@ fun HomeScreen(uiState: HomeUiState, modifier: Modifier = Modifier) {
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
                 text = "make-me-study",
-                style = MaterialTheme.typography.headlineMedium
+                style = MaterialTheme.typography.headlineMedium,
             )
             Text(
                 text = uiState.phaseLabel,
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
             )
             Card {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = "進み具合 ${uiState.completedCount} / ${uiState.checklist.size}",
-                        style = MaterialTheme.typography.labelLarge
+                        style = MaterialTheme.typography.labelLarge,
                     )
                     Spacer(Modifier.height(8.dp))
                     uiState.checklist.forEach { item ->
@@ -77,9 +77,9 @@ private fun HomeScreenPreview() {
                 phaseLabel = "プレビュー",
                 checklist = listOf(
                     ChecklistItem("終わった作業", done = true),
-                    ChecklistItem("まだの作業", done = false)
-                )
-            )
+                    ChecklistItem("まだの作業", done = false),
+                ),
+            ),
         )
     }
 }

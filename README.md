@@ -59,6 +59,7 @@
 | 除外アプリ | 電話・緊急通報などは常に使える。地図や決済なども、設定で対象から外せる |
 
 細かい仕様は [docs/PLAN.md](docs/PLAN.md) にまとめています。
+ルールの計算は [`TimeEconomy`](android/core/domain/src/main/kotlin/com/makemestudy/core/domain/economy/TimeEconomy.kt)、数値は [`EconomyRules`](android/core/domain/src/main/kotlin/com/makemestudy/core/domain/economy/EconomyRules.kt) にあります。
 
 ---
 
@@ -67,7 +68,7 @@
 | フェーズ | 内容 | 状況 |
 |---|---|---|
 | 0 | 環境構築、プロジェクトの骨組み、CI | ✅ 完了 |
-| 1 | 時間の計測、ブロック画面、小回復（最小版） | ⏳ 次にやる |
+| 1 | 時間の計測、ブロック画面、小回復（最小版） | 🔄 進行中（時間の経済の計算まで完了） |
 | 2 | 中回復・大回復、緊急借入、除外アプリの設定、統計 | — |
 | 3 | 間隔反復、難易度の自動調整、問題パック、ズル対策 | — |
 | 4 | リスニング | — |
@@ -117,7 +118,9 @@ make-me-study/
 │   ├── app/                     # 起動処理、Hilt の起点、MainActivity
 │   ├── build-logic/             # 共通ビルド設定（convention plugins）
 │   ├── core/
-│   │   └── designsystem/        # テーマ（色、文字）、共通部品
+│   │   ├── designsystem/        # テーマ（色、文字）、共通部品
+│   │   ├── domain/              # 時間の経済のルール（TimeEconomy）
+│   │   └── model/               # 口座、家計簿の行などのデータ型
 │   ├── feature/
 │   │   └── home/                # ホーム画面
 │   └── gradle/libs.versions.toml
@@ -130,8 +133,7 @@ make-me-study/
 
 | モジュール | 役割 |
 |---|---|
-| `core:model` | 問題、残高、取引などのデータ型（Android に依存しない） |
-| `core:domain` | 時間の経済のルール、出題ロジック、間隔反復 |
+| `core:domain`（追加分） | 出題ロジック、間隔反復 |
 | `core:data` | Room、DataStore、Repository |
 | `feature:quiz` / `settings` / `stats` | 出題、設定、統計の画面 |
 | `guard` | ユーザー補助サービス、時間の計測、ブロック画面の重ね表示 |
@@ -249,11 +251,11 @@ Android Studio からなら、上部の ▶（Run）ボタンを押すだけで�
 |---|---|
 | デバッグ版をビルド | `./gradlew assembleDebug` |
 | スマホにインストール | `./gradlew installDebug` |
-| 単体テスト | `./gradlew testDebugUnitTest` |
+| 単体テスト（全モジュール） | `./gradlew test` |
 | コードの書き方チェック | `./gradlew ktlintCheck` |
 | 書き方を自動で直す | `./gradlew ktlintFormat` |
 | Android Lint | `./gradlew lintDebug` |
-| CI と同じチェックを全部 | `./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug` |
+| CI と同じチェックを全部 | `./gradlew ktlintCheck lintDebug test assembleDebug` |
 | ログを見る | `adb logcat --pid=$(adb shell pidof com.makemestudy.debug)` |
 
 レポートの場所：
@@ -295,7 +297,7 @@ GitHub Actions（[`.github/workflows/android.yml`](.github/workflows/android.yml
 | `adb devices` に `unauthorized` と出る | スマホの画面に出ている「USB デバッグを許可」を承認する |
 | Gradle が JDK のバージョンでエラーになる | `JAVA_HOME=/opt/android-studio/jbr` にする |
 | `requires ... compile against version 37.1 or later` | `libs.versions.toml` の `compileSdkMinor` を確認する |
-| `kspDebugKotlin` が `Number of loaded files in snapshots differs` で失敗する | KSP の差分ビルド用キャッシュが壊れている。`./gradlew clean` してから再ビルド |
+| `kspDebugKotlin` が `Number of loaded files in snapshots differs` で失敗する | KSP の差分処理のバグ。`gradle.properties` の `ksp.incremental=false` で対策済み。それでも出たら `./gradlew clean` してから再ビルド |
 | Hilt の `Metadata instance has version 2.5.0` | Kotlin を Hilt が対応している版（現在 2.4.x）に戻す |
 | （フェーズ1〜）ユーザー補助の設定が押せない | アプリ情報 → 右上の︙ →「制限付き設定を許可」 |
 | （フェーズ1〜）しばらくするとアプリが止まる | このアプリの電池の設定を「制限なし」にする |

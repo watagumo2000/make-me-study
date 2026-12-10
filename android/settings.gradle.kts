@@ -24,4 +24,6 @@ rootProject.name = "make-me-study"
 
 include(":app")
 include(":core:designsystem")
+include(":core:domain")
+include(":core:model")
 include(":feature:home")

@@ -9,7 +9,7 @@ private val Base = Typography()
 internal val MakeMeStudyTypography = Base.copy(
     displayLarge = Base.displayLarge.copy(
         fontWeight = FontWeight.SemiBold,
-        fontFeatureSettings = "tnum"
+        fontFeatureSettings = "tnum",
     ),
-    displayMedium = Base.displayMedium.copy(fontFeatureSettings = "tnum")
+    displayMedium = Base.displayMedium.copy(fontFeatureSettings = "tnum"),
 )

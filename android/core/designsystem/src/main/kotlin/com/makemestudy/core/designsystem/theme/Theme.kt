@@ -15,7 +15,7 @@ private val LightColors = lightColorScheme(
     primaryContainer = Indigo90,
     onPrimaryContainer = Indigo10,
     tertiary = Amber40,
-    tertiaryContainer = Amber90
+    tertiaryContainer = Amber90,
 )
 
 private val DarkColors = darkColorScheme(
@@ -24,7 +24,7 @@ private val DarkColors = darkColorScheme(
     primaryContainer = Indigo40,
     onPrimaryContainer = Indigo90,
     tertiary = Amber80,
-    tertiaryContainer = Amber40
+    tertiaryContainer = Amber40,
 )
 
 /**
@@ -36,7 +36,7 @@ private val DarkColors = darkColorScheme(
 fun MakeMeStudyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
         dynamicColor -> {
@@ -50,6 +50,6 @@ fun MakeMeStudyTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = MakeMeStudyTypography,
-        content = content
+        content = content,
     )
 }
