@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "packId": "passages-2",
+  "passages": [
+    {
+      "id": "tc2-001",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Notice（お知らせ）",
+      "text": "Attention, Shoppers\n\nStarting May 1, Fresh Mart will no longer provide free plastic bags. This change is part of our effort to [1] waste.\n\nCustomers who need a bag can buy a paper bag for 10 cents. [2], you are welcome to bring your own bags from home.\n\n[3] Anyone who spends more than $50 in a single visit during May will receive one free.\n\nThank you for helping us [4] the environment.",
+      "questions": [
+        { "id": "tc2-001-1", "prompt": "[1]", "choices": ["reduce", "reduction", "reduced", "reducing"], "answer": 0, "explanation": "effort to do で「～しようとする努力」。to のあとは動詞の原形 reduce。", "tags": ["grammar", "infinitive"] },
+        { "id": "tc2-001-2", "prompt": "[2]", "choices": ["Alternatively", "As a result", "For instance", "Similarly"], "answer": 0, "explanation": "紙袋を買う方法に続けて、別の方法（自分の袋を持ってくる）を示しているので Alternatively（または、代わりに）。", "tags": ["grammar", "connector"] },
+        { "id": "tc2-001-3", "prompt": "[3]", "choices": ["We have also created a reusable Fresh Mart shopping bag.", "Our store will be closed for the month of May.", "Plastic bags will still be free for all customers.", "Paper bags are not sold at our store."], "answer": 0, "explanation": "次の文の one free（無料で1つ）が何を指すかを考える。再利用できる買い物袋を紹介する文が入る。3つ目・4つ目は前の内容と矛盾する。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc2-001-4", "prompt": "[4]", "choices": ["protect", "protection", "protective", "protector"], "answer": 0, "explanation": "help ＋ 人 ＋ 動詞の原形 で「人が～するのを手伝う」。protect（守る）が入る。", "tags": ["grammar", "part-of-speech"] }
+      ]
+    },
+    {
+      "id": "tc2-002",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Mark Evans\nFrom: Jessica Lin\nSubject: Thank you\n\nDear Mark,\n\nThank you for [1] the time to meet with me last Tuesday. I really enjoyed learning about your company's plans for next year.\n\nAs we discussed, I have attached our latest catalog. [2] I have also included a price list for orders of more than 100 units.\n\nIf you have any questions, please feel free to call me. I look forward to [3] together in the [4].\n\nBest regards,\nJessica Lin",
+      "questions": [
+        { "id": "tc2-002-1", "prompt": "[1]", "choices": ["taking", "take", "took", "to take"], "answer": 0, "explanation": "前置詞 for のあとは動名詞。take the time to do で「わざわざ時間をとって～する」。", "tags": ["grammar", "gerund"] },
+        { "id": "tc2-002-2", "prompt": "[2]", "choices": ["It shows all of the products we currently offer.", "We met at a restaurant near your office.", "Unfortunately, the catalog is not ready yet.", "Your order has already been shipped."], "answer": 0, "explanation": "直前の「最新のカタログを添付した」を説明する文が入る。3つ目は添付したことと矛盾する。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc2-002-3", "prompt": "[3]", "choices": ["working", "work", "worked", "be working"], "answer": 0, "explanation": "look forward to の to は前置詞なので、後ろは動名詞 working。", "tags": ["grammar", "gerund"] },
+        { "id": "tc2-002-4", "prompt": "[4]", "choices": ["future", "past", "moment", "history"], "answer": 0, "explanation": "in the future で「今後、将来」。これから一緒に仕事をすることを楽しみにしている。", "tags": ["vocabulary"] }
+      ]
+    },
+    {
+      "id": "tc2-003",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Article（記事）",
+      "text": "Library Adds Evening Hours\n\nThe Westbrook Public Library will stay open until 9 p.m. on weekdays starting next month. [1], the library closed at 6 p.m.\n\nLibrary director Kevin Moss said the change was made in response to requests from [2]. \"Many people told us they could not visit the library after work,\" he explained.\n\n[3] The library will also offer free evening classes on computer skills and job searching.\n\nMore information is [4] on the library's Web site.",
+      "questions": [
+        { "id": "tc2-003-1", "prompt": "[1]", "choices": ["Previously", "Finally", "Similarly", "Therefore"], "answer": 0, "explanation": "「来月から9時まで」と比べて、「以前は6時に閉まっていた」なので Previously（以前は）。", "tags": ["grammar", "connector"] },
+        { "id": "tc2-003-2", "prompt": "[2]", "choices": ["residents", "resides", "residential", "reside"], "answer": 0, "explanation": "前置詞 from のあとなので名詞。requests from residents（住民からの要望）。", "tags": ["grammar", "part-of-speech"] },
+        { "id": "tc2-003-3", "prompt": "[3]", "choices": ["The longer hours are not the only change.", "The library was built in 1965.", "Mr. Moss will retire at the end of the year.", "Most books cannot be borrowed."], "answer": 0, "explanation": "次の文が also（また）で、別の変更（夜の講座）を紹介している。その前置きとして「時間の延長だけではない」が入る。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc2-003-4", "prompt": "[4]", "choices": ["available", "availability", "avail", "availably"], "answer": 0, "explanation": "be 動詞のあとの補語なので形容詞 available。information is available（情報が見られる）。", "tags": ["grammar", "part-of-speech"] }
+      ]
+    },
+    {
+      "id": "tc2-004",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Memo（社内連絡）",
+      "text": "MEMO\nTo: All Sales Staff\nFrom: Rita Gomez, Sales Director\n\nOur annual sales meeting will take place on Friday, October 18, in Conference Room A. All members of the sales team are [1] to attend.\n\nDuring the meeting, each regional manager will give a short presentation on [2] team's results. [3]\n\nLunch will be provided. If you have any food allergies, please let my assistant know [4] Wednesday, October 16.",
+      "questions": [
+        { "id": "tc2-004-1", "prompt": "[1]", "choices": ["expected", "expecting", "expectation", "expects"], "answer": 0, "explanation": "be expected to do で「～することになっている、～することが求められている」。", "tags": ["grammar", "passive", "business"] },
+        { "id": "tc2-004-2", "prompt": "[2]", "choices": ["his or her", "him or her", "its", "theirs"], "answer": 0, "explanation": "each regional manager（各マネージャー、単数）の持ち物なので所有格の his or her。him or her は目的格、theirs は「彼らのもの」、its は物や組織に使う。", "tags": ["grammar", "pronoun"] },
+        { "id": "tc2-004-3", "prompt": "[3]", "choices": ["After that, we will discuss our goals for next year.", "The conference room is being painted this week.", "Sales were not discussed at last year's meeting.", "Regional managers do not need to attend."], "answer": 0, "explanation": "会議の流れの説明が続く場所なので、発表のあとの予定を伝える文が入る。4つ目はマネージャーが発表するという内容と矛盾する。", "tags": ["reading", "sentence-insertion"] },
+        { "id": "tc2-004-4", "prompt": "[4]", "choices": ["by", "until", "within", "since"], "answer": 0, "explanation": "期限（～までに）は by。until は「～までずっと」。", "tags": ["grammar", "preposition"] }
+      ]
+    },
+    {
+      "id": "r2-001",
+      "level": 1,
+      "title": "Sign（掲示）",
+      "text": "Sunny Park Swimming Pool\n\nOpen: June 1 – August 31\nHours: 9:00 a.m. – 6:00 p.m. (Closed on Mondays)\n\nAdults: $4\nChildren (under 12): $2\n\n- Children under 8 must be with an adult.\n- No food or drinks in the pool area.\n- Lockers are available for 50 cents.",
+      "questions": [
+        { "id": "r2-001-1", "prompt": "When is the pool closed?", "choices": ["On Mondays", "On Sundays", "On weekends", "In June"], "answer": 0, "explanation": "「Closed on Mondays」（月曜定休）とある。", "tags": ["reading", "detail"] },
+        { "id": "r2-001-2", "prompt": "How much does a 10-year-old child pay?", "choices": ["$2", "$4", "50 cents", "Nothing"], "answer": 0, "explanation": "「Children (under 12): $2」なので、12歳未満の10歳は2ドル。", "tags": ["reading", "detail"] },
+        { "id": "r2-001-3", "prompt": "What is NOT allowed in the pool area?", "choices": ["Eating lunch", "Using a locker", "Swimming with an adult", "Visiting on Saturday"], "answer": 0, "explanation": "「No food or drinks in the pool area.」とあるので、食事はできない。NOT 問題は本文にあるものを消していく。", "tags": ["reading", "not-question"] }
+      ]
+    },
+    {
+      "id": "r2-002",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Customer Service, Lakeside Electronics\nFrom: Paul Nguyen\nSubject: Order #58210\n\nHello,\n\nOn March 2, I ordered a pair of wireless headphones from your online store. The package arrived yesterday, but it contained a phone case instead of headphones.\n\nI have attached a photo of the item I received and a copy of my receipt. I would like the correct item to be sent as soon as possible, as I need the headphones for a business trip next week. Please also tell me how to return the phone case.\n\nThank you,\nPaul Nguyen",
+      "questions": [
+        { "id": "r2-002-1", "prompt": "Why did Mr. Nguyen write the e-mail?", "choices": ["He received the wrong item.", "His package has not arrived.", "He wants to cancel his order.", "He was charged twice."], "answer": 0, "explanation": "ヘッドホンを注文したのに、スマホケースが届いた（contained a phone case instead of headphones）。wrong item と言いかえている。", "tags": ["reading", "main-idea", "paraphrase"] },
+        { "id": "r2-002-2", "prompt": "What did Mr. Nguyen include with the e-mail?", "choices": ["A picture and a receipt", "The phone case", "A list of products", "His travel schedule"], "answer": 0, "explanation": "「I have attached a photo of the item I received and a copy of my receipt.」とある。photo を picture と言いかえている。", "tags": ["reading", "detail", "paraphrase"] },
+        { "id": "r2-002-3", "prompt": "What is suggested about Mr. Nguyen?", "choices": ["He will travel for work soon.", "He works for Lakeside Electronics.", "He has ordered from the store many times.", "He wants a refund."], "answer": 0, "explanation": "「I need the headphones for a business trip next week」から、近く出張することがわかる。返金ではなく正しい品物を求めている。", "tags": ["reading", "inference"] }
+      ]
+    },
+    {
+      "id": "r2-003",
+      "level": 2,
+      "title": "Job posting（求人広告）",
+      "text": "Delivery Drivers Wanted — QuickShip Logistics\n\nQuickShip is looking for full-time delivery drivers for our new warehouse in Riverside.\n\nRequirements:\n- A valid driver's license and a clean driving record\n- At least one year of driving experience\n- Ability to lift packages of up to 25 kg\n\nWe offer competitive pay, paid vacation, and free uniforms. Drivers work Monday to Friday, 7:00 a.m. to 4:00 p.m. No weekend work is required.\n\nTo apply, complete the form on our Web site by June 30. Selected applicants will be contacted for an interview within two weeks.",
+      "questions": [
+        { "id": "r2-003-1", "prompt": "What is a requirement for the job?", "choices": ["Driving experience", "A college degree", "Knowledge of Riverside", "Experience in sales"], "answer": 0, "explanation": "「At least one year of driving experience」（1年以上の運転経験）が条件にある。", "tags": ["reading", "detail"] },
+        { "id": "r2-003-2", "prompt": "What is mentioned as a benefit of the job?", "choices": ["Free clothing for work", "A company car", "Free lunches", "Weekend bonuses"], "answer": 0, "explanation": "「free uniforms」（無料の制服）を Free clothing for work と言いかえている。週末の仕事はない。", "tags": ["reading", "detail", "paraphrase"] },
+        { "id": "r2-003-3", "prompt": "How should people apply?", "choices": ["By filling out an online form", "By visiting the warehouse", "By calling QuickShip", "By sending a letter"], "answer": 0, "explanation": "「complete the form on our Web site」とある。complete the form を filling out a form と言いかえている。", "tags": ["reading", "detail", "paraphrase"] }
+      ]
+    },
+    {
+      "id": "r2-004",
+      "level": 2,
+      "title": "Text messages（メッセージのやりとり）",
+      "text": "Anna Kim (10:02 a.m.): Hi Tom, are you still at the printing shop?\nTom Reed (10:03 a.m.): Yes. The brochures will be ready in about 20 minutes.\nAnna Kim (10:04 a.m.): Great. The client just called. She wants to meet at 11:30 instead of 2:00.\nTom Reed (10:05 a.m.): That's cutting it close.\nAnna Kim (10:06 a.m.): I know. Can you bring the brochures straight to her office?\nTom Reed (10:07 a.m.): OK. I'll take a taxi. Could you send me her address?\nAnna Kim (10:08 a.m.): Sending it now. I'll meet you there.",
+      "questions": [
+        { "id": "r2-004-1", "prompt": "What is Mr. Reed waiting for?", "choices": ["Some printed materials", "A taxi", "A call from a client", "An address"], "answer": 0, "explanation": "印刷所で「The brochures will be ready in about 20 minutes.」と言っている。brochures を printed materials と言いかえている。", "tags": ["reading", "detail", "paraphrase"] },
+        { "id": "r2-004-2", "prompt": "At 10:05 a.m., what does Mr. Reed mean when he writes, \"That's cutting it close\"?", "choices": ["He may not have much time.", "He thinks the price is too high.", "He wants to cancel the meeting.", "He is near the client's office."], "answer": 0, "explanation": "会議が2時から11時半に早まったことへの返事。cut it close は「時間ぎりぎりだ」という意味。", "tags": ["reading", "intention"] },
+        { "id": "r2-004-3", "prompt": "What will Ms. Kim most likely do next?", "choices": ["Send a message with an address", "Call the printing shop", "Take a taxi to the station", "Change the meeting time again"], "answer": 0, "explanation": "「Could you send me her address?」に「Sending it now.」と答えているので、住所を送る。", "tags": ["reading", "inference"] }
+      ]
+    },
+    {
+      "id": "r2-005",
+      "level": 2,
+      "title": "Schedule（日程表）",
+      "text": "Green Business Conference — Day 2 (Saturday, September 14)\n\n9:00 – 9:45   Keynote speech: \"Saving Energy in the Office\" (Dr. Helen Ward), Main Hall\n10:00 – 11:00   Workshop A: Recycling Programs That Work, Room 201\n10:00 – 11:00   Workshop B: Green Marketing, Room 202\n11:15 – 12:00   Panel discussion: Electric Vehicles for Business, Main Hall\n12:00 – 1:00   Lunch (Café on the 1st floor)\n\nNote: Workshop A has been moved from Room 205 to Room 201. Space in each workshop is limited to 40 people.",
+      "questions": [
+        { "id": "r2-005-1", "prompt": "Who is Dr. Ward?", "choices": ["A speaker at the conference", "The owner of the café", "A workshop participant", "The conference organizer"], "answer": 0, "explanation": "9:00 の Keynote speech（基調講演）の講演者として名前がある。", "tags": ["reading", "detail"] },
+        { "id": "r2-005-2", "prompt": "What is indicated about the workshops?", "choices": ["They are held at the same time.", "They are held in the Main Hall.", "They last two hours.", "They have no limit on participants."], "answer": 0, "explanation": "Workshop A と B はどちらも 10:00 – 11:00 なので同じ時間。定員は40人。", "tags": ["reading", "inference"] },
+        { "id": "r2-005-3", "prompt": "What has changed about Workshop A?", "choices": ["Its location", "Its time", "Its topic", "Its speaker"], "answer": 0, "explanation": "「Workshop A has been moved from Room 205 to Room 201.」とあり、部屋（場所）が変わった。", "tags": ["reading", "detail", "paraphrase"] }
+      ]
+    },
+    {
+      "id": "r2-006",
+      "level": 2,
+      "title": "Letter（手紙）",
+      "text": "Dear Ms. Alvarez,\n\nOn behalf of the Hillcrest Community Center, I would like to thank you for your generous donation of $500. Your gift will be used to buy new books and games for our after-school program, which serves more than 60 children each week.\n\nAs a thank-you, we would like to invite you to our annual open house on Saturday, November 9, from 1:00 to 4:00 p.m. You will have a chance to meet the children and see the program in action.\n\nPlease let us know by November 1 if you are able to attend.\n\nSincerely,\nDavid Cho\nProgram Director",
+      "questions": [
+        { "id": "r2-006-1", "prompt": "Why did Mr. Cho write the letter?", "choices": ["To thank Ms. Alvarez for a gift", "To ask Ms. Alvarez for a donation", "To offer Ms. Alvarez a job", "To sell tickets to an event"], "answer": 0, "explanation": "「I would like to thank you for your generous donation」とある。donation を gift と言いかえている。", "tags": ["reading", "main-idea", "paraphrase"] },
+        { "id": "r2-006-2", "prompt": "What will the money be used for?", "choices": ["Buying materials for children", "Repairing the building", "Paying teachers", "Holding the open house"], "answer": 0, "explanation": "「used to buy new books and games for our after-school program」とある。books and games を materials for children と言いかえている。", "tags": ["reading", "detail", "paraphrase"] },
+        { "id": "r2-006-3", "prompt": "What is Ms. Alvarez asked to do by November 1?", "choices": ["Reply about the open house", "Send another donation", "Visit the after-school program", "Buy some games"], "answer": 0, "explanation": "「Please let us know by November 1 if you are able to attend.」とあり、出席できるかの返事を求めている。", "tags": ["reading", "detail"] }
+      ]
+    }
+  ]
+}

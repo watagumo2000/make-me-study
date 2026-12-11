@@ -7,6 +7,11 @@
       "sha256": "92e3d2fe6224eae159abba93e7a90d46b2f380449f4be3eecd953c1b0e95cc16"
     },
     {
+      "packId": "passages-2",
+      "path": "packs/passages-2.json",
+      "sha256": "7b1ef360c2f4719bdc864c4b73197ce5962fa1f6aaf00d704c53f48ef3037ea7"
+    },
+    {
       "packId": "toeic-l3-1",
       "path": "packs/toeic-l3-1.json",
       "sha256": "4eaa4fcdb6b63e36e8eaaab427b2f6f4e7093f447f8ac97b4f8c838f0a68f2e2"
