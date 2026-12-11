@@ -1,0 +1,105 @@
+package com.makemestudy.core.domain.quiz
+
+import com.makemestudy.core.model.AnswerRecord
+import java.time.Instant
+import kotlin.math.roundToLong
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.toJavaDuration
+
+/**
+ * 単語1つの覚え具合。
+ *
+ * @property repetitions 続けて正しく思い出せた回数（まちがえると 0 に戻る）
+ * @property easiness 覚えやすさ（SM-2 の EF）。速く正解するほど上がり、間隔が早く広がる
+ * @property interval 次に出すまでの間隔
+ */
+data class WordMemory(
+    val questionId: String,
+    val repetitions: Int,
+    val easiness: Double,
+    val interval: Duration,
+    val lastAnsweredAt: Instant,
+    val lastCorrect: Boolean,
+) {
+    val dueAt: Instant get() = lastAnsweredAt.plus(interval.toJavaDuration())
+
+    fun isDue(now: Instant): Boolean = !dueAt.isAfter(now)
+
+    val isMemorized: Boolean get() = interval >= VocabularySchedule.MEMORIZED_INTERVAL
+}
+
+/**
+ * 単語の出題の予定。暗記アプリ（Anki など）と同じ SM-2 という方式。
+ *
+ * 文法や長文（[ReviewSchedule]）は「続けて何回正解したか」だけで決まった間隔を使うが、
+ * 単語は覚えたかどうかがはっきり分かれるので、単語ごとに間隔の広がり方を変える。
+ *
+ * - 答えの質（0〜5）を、正解かどうかと答えるまでの速さで決める（[quality]）。
+ *   すぐ答えられた単語は「しっかり覚えている」とみなし、間隔が早く広がる
+ * - 正解：1回目は1日後、2回目は6日後、それ以降は前の間隔 × 覚えやすさ（初めは 2.5 倍）
+ * - まちがい・「わからない」：最初に戻り、10分後にもう一度（同じ日のうちに思い出し直す）
+ * - 間隔が3週間以上になったら「覚えた」
+ */
+object VocabularySchedule {
+    const val INITIAL_EASINESS = 2.5
+    const val MIN_EASINESS = 1.3
+
+    val RELEARN_INTERVAL: Duration = 10.minutes
+    val FIRST_INTERVAL: Duration = 1.days
+    val SECOND_INTERVAL: Duration = 6.days
+    val MEMORIZED_INTERVAL: Duration = 21.days
+
+    /** これより速く正解したら、迷わず思い出せた（質 5） */
+    val FAST_ANSWER: Duration = 4.seconds
+
+    /** これより時間がかかった正解は、思い出すのに苦労した（質 3） */
+    val SLOW_ANSWER: Duration = 8.seconds
+
+    /**
+     * 答えの質。SM-2 の 0〜5 の評価に合わせる。
+     * - 5：すぐ正解 / 4：ふつうに正解 / 3：時間がかかって正解 / 2：まちがい・わからない
+     * - 答える時間を記録する前の正解は 4 とみなす
+     */
+    fun quality(correct: Boolean, responseTime: Duration?): Int = when {
+        !correct -> 2
+        responseTime == null -> 4
+        responseTime <= FAST_ANSWER -> 5
+        responseTime <= SLOW_ANSWER -> 4
+        else -> 3
+    }
+
+    /** 1回答えたあとの覚え具合。[memory] は答える前（初めてなら null） */
+    fun next(memory: WordMemory?, answer: AnswerRecord): WordMemory {
+        val quality = quality(answer.correct, answer.responseTime)
+        val miss = 5 - quality
+        val easiness = ((memory?.easiness ?: INITIAL_EASINESS) + 0.1 - miss * (0.08 + miss * 0.02))
+            .coerceAtLeast(MIN_EASINESS)
+        val repetitions = if (quality < 3) 0 else (memory?.repetitions ?: 0) + 1
+        val interval = when (repetitions) {
+            0 -> RELEARN_INTERVAL
+            1 -> FIRST_INTERVAL
+            2 -> SECOND_INTERVAL
+            else -> ((memory?.interval ?: SECOND_INTERVAL).inWholeSeconds * easiness).roundToLong().seconds
+        }
+        return WordMemory(
+            questionId = answer.questionId,
+            repetitions = repetitions,
+            easiness = easiness,
+            interval = interval,
+            lastAnsweredAt = answer.answeredAt,
+            lastCorrect = answer.correct,
+        )
+    }
+
+    /** 解答の記録（[questionIds] の単語の分だけ）を古い順にたどって、単語ごとの覚え具合を作る */
+    fun memories(answers: List<AnswerRecord>, questionIds: Set<String>): Map<String, WordMemory> {
+        val memories = mutableMapOf<String, WordMemory>()
+        answers.filter { it.questionId in questionIds }.sortedBy { it.answeredAt }.forEach { answer ->
+            memories[answer.questionId] = next(memories[answer.questionId], answer)
+        }
+        return memories
+    }
+}

@@ -52,6 +52,8 @@ data class AnswerEntity(
     @ColumnInfo(name = "answered_at_ms") val answeredAtMs: Long,
     val correct: Boolean,
     val tier: String,
+    /** 問題が出てから答えるまでの時間（ミリ秒）。DB の version 2 で追加したので、それより前の解答は null */
+    @ColumnInfo(name = "response_ms") val responseMs: Long? = null,
 )
 
 fun TimeAccount.toEntity() = TimeAccountEntity(
@@ -95,6 +97,7 @@ fun AnswerRecord.toEntity() = AnswerEntity(
     answeredAtMs = answeredAt.toEpochMilli(),
     correct = correct,
     tier = tier.name,
+    responseMs = responseTime?.inWholeMilliseconds,
 )
 
 fun AnswerEntity.toModel() = AnswerRecord(
@@ -102,4 +105,5 @@ fun AnswerEntity.toModel() = AnswerRecord(
     answeredAt = Instant.ofEpochMilli(answeredAtMs),
     correct = correct,
     tier = RecoveryTier.valueOf(tier),
+    responseTime = responseMs?.milliseconds,
 )

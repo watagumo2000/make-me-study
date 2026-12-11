@@ -7,10 +7,12 @@ import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.ReviewSchedule
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
+import com.makemestudy.core.domain.quiz.VocabularySchedule
 import com.makemestudy.core.domain.stats.StudyStatsCalculator
 import com.makemestudy.core.model.AnswerRecord
 import com.makemestudy.core.model.QuestionHistory
 import com.makemestudy.core.model.ReviewStats
+import com.makemestudy.core.model.Skill
 import com.makemestudy.core.model.StudyStats
 import java.time.Clock
 import javax.inject.Inject
@@ -52,12 +54,26 @@ internal class DefaultStatsRepository @Inject constructor(
                     now = clock.instant(),
                 )
                 val skillLevels = skillLevelCalculator.calculate(records, questions.associateBy { it.id })
+                val (words, others) = questions.partition { it.type.skill == Skill.VOCABULARY }
                 stats.copy(
                     skillLevels = skillLevels.values.sortedBy { it.skill },
-                    review = reviewStats(records, questions.map { it.id }.toSet()),
+                    review = reviewStats(records, others.map { it.id }.toSet()),
+                    vocabulary = vocabularyStats(records, words.map { it.id }.toSet()),
                 )
             }
         }
+
+    private fun vocabularyStats(records: List<AnswerRecord>, wordIds: Set<String>): ReviewStats {
+        val memories = VocabularySchedule.memories(records, wordIds).values
+        val now = clock.instant()
+        val memorized = memories.count { it.isMemorized }
+        return ReviewStats(
+            due = memories.count { it.isDue(now) },
+            learning = memories.size - memorized,
+            memorized = memorized,
+            total = wordIds.size,
+        )
+    }
 
     /** 問題データにない問題（パックの入れ替えで消えた問題）の記録は数えない */
     private fun reviewStats(records: List<AnswerRecord>, questionIds: Set<String>): ReviewStats {

@@ -90,6 +90,7 @@ fun QuizContent(
         uiState = uiState,
         actions = QuizActions(
             onSelectChoice = viewModel::selectChoice,
+            onGiveUp = viewModel::giveUp,
             onPlaceToken = viewModel::placeToken,
             onRemoveToken = viewModel::removeToken,
             onSubmitOrder = viewModel::submitOrder,
@@ -105,6 +106,7 @@ fun QuizContent(
 /** 出題画面で起きる操作。引数が多くなりすぎないよう、まとめて渡す */
 data class QuizActions(
     val onSelectChoice: (Int) -> Unit = {},
+    val onGiveUp: () -> Unit = {},
     val onPlaceToken: (Int) -> Unit = {},
     val onRemoveToken: (Int) -> Unit = {},
     val onSubmitOrder: () -> Unit = {},
@@ -280,6 +282,11 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                         onClick = { actions.onSelectChoice(index) },
                     )
                 }
+                if (state.canGiveUp) {
+                    TextButton(onClick = actions.onGiveUp, modifier = Modifier.fillMaxWidth()) {
+                        Text("わからない（答えを見る）")
+                    }
+                }
             }
 
             if (state.isAnswered) {
@@ -387,7 +394,11 @@ private fun AnswerFeedback(state: QuizUiState.Answering) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = if (state.isCorrect) "正解！" else "不正解… 正解は「${state.question.question.answer}」",
+                text = when {
+                    state.isCorrect -> "正解！"
+                    state.gaveUp -> "正解は「${state.question.question.answer}」。次に出るときに覚えていれば大丈夫"
+                    else -> "不正解… 正解は「${state.question.question.answer}」"
+                },
                 style = MaterialTheme.typography.titleMedium,
                 color = if (state.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             )

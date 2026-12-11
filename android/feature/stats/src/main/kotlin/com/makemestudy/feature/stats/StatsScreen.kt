@@ -78,6 +78,7 @@ private fun StatsContent(stats: StudyStats) {
         item { StreakCard(stats) }
         item { AccuracyCard(stats) }
         if (stats.skillLevels.isNotEmpty()) item { SkillLevelsCard(stats.skillLevels) }
+        if (stats.vocabulary.total > 0) item { VocabularyCard(stats.vocabulary) }
         if (stats.review.total > 0) item { ReviewCard(stats.review) }
         item { RecentDaysCard(stats.recentDays) }
         item { TimeBalanceCard(stats) }
@@ -202,21 +203,38 @@ private fun LabeledValue(label: String, value: String, color: androidx.compose.u
 
 @Composable
 private fun ReviewCard(review: ReviewStats) {
-    StatCard("復習（忘れかけたころに出し直す）") {
+    ReviewSummaryCard(
+        title = "文法・長文の復習",
+        review = review,
+        unit = "問",
+        note = "正解が続くほど、次に出るまでの間隔が広がります（1日 → 3日 → 7日 → 14日 → 30日 → 60日）。" +
+            "まちがえると30分後にもう一度出ます",
+    )
+}
+
+@Composable
+private fun VocabularyCard(vocabulary: ReviewStats) {
+    ReviewSummaryCard(
+        title = "単語の暗記",
+        review = vocabulary,
+        unit = "語",
+        note = "単語ごとに間隔が変わります。すぐ正解した単語ほど、次に出るまでの間隔が早く広がります" +
+            "（1日 → 6日 → 約2週間 → …）。まちがえたり「わからない」を押したりすると、10分後にもう一度出ます",
+    )
+}
+
+@Composable
+private fun ReviewSummaryCard(title: String, review: ReviewStats, unit: String, note: String) {
+    StatCard(title) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text("${review.due}", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
-            Text(" 問が復習の時期です", style = MaterialTheme.typography.bodyLarge)
+            Text(" $unit が復習の時期です", style = MaterialTheme.typography.bodyLarge)
         }
-        Text(
-            text = "正解が続くほど、次に出るまでの間隔が広がります（1日 → 3日 → 7日 → 14日 → 30日 → 60日）。" +
-                "まちがえると30分後にもう一度出ます",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ReviewBar(review)
-        LabeledValue("覚えた", "${review.memorized}問", MaterialTheme.colorScheme.primary)
-        LabeledValue("学習中", "${review.learning}問", MaterialTheme.colorScheme.tertiary)
-        LabeledValue("まだ解いていない", "${review.unseen}問", MaterialTheme.colorScheme.onSurfaceVariant)
+        LabeledValue("覚えた", "${review.memorized}$unit", MaterialTheme.colorScheme.primary)
+        LabeledValue("学習中", "${review.learning}$unit", MaterialTheme.colorScheme.tertiary)
+        LabeledValue("まだ出ていない", "${review.unseen}$unit", MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -350,7 +368,8 @@ private fun StatsScreenPreview() {
                         TagStats("reading", 30, 20),
                     ),
                     weakTags = listOf(TagStats("preposition", 6, 2), TagStats("inference", 4, 2)),
-                    review = ReviewStats(due = 12, learning = 140, memorized = 35, total = 427),
+                    review = ReviewStats(due = 12, learning = 140, memorized = 35, total = 300),
+                    vocabulary = ReviewStats(due = 8, learning = 60, memorized = 20, total = 160),
                     skillLevels = listOf(
                         SkillLevel(Skill.VOCABULARY, rating = 2.6, answers = 80),
                         SkillLevel(Skill.GRAMMAR, rating = 1.8, answers = 60),

@@ -1,9 +1,20 @@
 package com.makemestudy.core.model
 
 import java.time.Instant
+import kotlin.time.Duration
 
-/** 問題に答えた記録1件。出題の優先順位や統計に使う */
-data class AnswerRecord(val questionId: String, val answeredAt: Instant, val correct: Boolean, val tier: RecoveryTier)
+/**
+ * 問題に答えた記録1件。出題の優先順位や統計に使う。
+ *
+ * @property responseTime 問題が出てから答えるまでの時間。単語の覚え具合に使う。記録を始める前の解答は null
+ */
+data class AnswerRecord(
+    val questionId: String,
+    val answeredAt: Instant,
+    val correct: Boolean,
+    val tier: RecoveryTier,
+    val responseTime: Duration? = null,
+)
 
 /**
  * 問題ごとに集計した解答履歴。

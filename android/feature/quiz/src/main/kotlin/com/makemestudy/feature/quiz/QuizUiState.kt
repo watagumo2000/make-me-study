@@ -2,6 +2,7 @@ package com.makemestudy.feature.quiz
 
 import com.makemestudy.core.domain.quiz.PresentedQuestion
 import com.makemestudy.core.model.RecoveryTier
+import com.makemestudy.core.model.Skill
 import kotlin.time.Duration
 
 sealed interface QuizUiState {
@@ -19,6 +20,7 @@ sealed interface QuizUiState {
      * @property selectedIndex 4択で選んだ選択肢。null ならまだ選んでいない
      * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
      * @property result 答え合わせの結果。null ならまだ答えていない
+     * @property gaveUp 単語で「わからない」を押した
      * @property correctCount ここまでの正解数（この問題を含む）
      */
     data class Answering(
@@ -30,8 +32,12 @@ sealed interface QuizUiState {
         val selectedIndex: Int? = null,
         val arrangement: List<Int> = emptyList(),
         val result: Boolean? = null,
+        val gaveUp: Boolean = false,
         val correctCount: Int,
     ) : QuizUiState {
+        /** 「わからない」を押せる（単語の問題だけ） */
+        val canGiveUp: Boolean get() = !isAnswered && question.question.type.skill == Skill.VOCABULARY
+
         val isAnswered: Boolean get() = result != null
         val isCorrect: Boolean get() = result == true
         val isLastQuestion: Boolean get() = questionNumber == questionCount

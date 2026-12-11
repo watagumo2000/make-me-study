@@ -28,6 +28,7 @@ import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.feature.quiz.QuizContent
 import com.makemestudy.feature.quiz.QuizViewModel
+import java.time.Clock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -51,6 +52,7 @@ internal class BlockOverlay(
     private val questionRepository: QuestionRepository,
     private val timeAccountRepository: TimeAccountRepository,
     private val economy: TimeEconomy,
+    private val clock: Clock,
 ) {
     private val windowManager = checkNotNull(context.getSystemService<WindowManager>())
     private var view: ComposeView? = null
@@ -129,7 +131,7 @@ internal class BlockOverlay(
                             key = "quiz-${m.session}",
                             factory = viewModelFactory {
                                 initializer {
-                                    QuizViewModel(m.tier, questionRepository, timeAccountRepository, economy)
+                                    QuizViewModel(m.tier, questionRepository, timeAccountRepository, economy, clock)
                                 }
                             },
                         )

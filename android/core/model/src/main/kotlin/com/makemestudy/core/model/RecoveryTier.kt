@@ -13,4 +13,7 @@ enum class RecoveryTier {
 
     /** じっくり：長文2つ */
     LARGE,
+
+    /** 単語：10語。ほかの量には単語を出さず、暗記向けの間隔（[Question] の単語だけの予定）で出す */
+    WORDS,
 }

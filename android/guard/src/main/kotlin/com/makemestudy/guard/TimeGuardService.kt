@@ -28,6 +28,7 @@ import com.makemestudy.guard.policy.GuardPolicy
 import com.makemestudy.guard.policy.UsageAccumulator
 import com.makemestudy.guard.policy.UsageChunk
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.Clock
 import javax.inject.Inject
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -77,6 +78,8 @@ class TimeGuardService : AccessibilityService() {
 
     @Inject lateinit var unsavedUsage: UnsavedUsage
 
+    @Inject lateinit var clock: Clock
+
     private var scope: CoroutineScope? = null
     private val accumulator = UsageAccumulator()
 
@@ -115,7 +118,7 @@ class TimeGuardService : AccessibilityService() {
             withContext(Dispatchers.IO) { buildClassifier(excluded) }
         }.stateIn(serviceScope, SharingStarted.Eagerly, null)
         account = timeAccountRepository.account.stateIn(serviceScope, SharingStarted.Eagerly, null)
-        overlay = BlockOverlay(this, questionRepository, timeAccountRepository, economy)
+        overlay = BlockOverlay(this, questionRepository, timeAccountRepository, economy, clock)
 
         ContextCompat.registerReceiver(
             this,

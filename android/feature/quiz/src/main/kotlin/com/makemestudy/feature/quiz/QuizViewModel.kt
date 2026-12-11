@@ -14,6 +14,10 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import kotlin.time.toKotlinDuration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +35,7 @@ class QuizViewModel @AssistedInject constructor(
     private val questionRepository: QuestionRepository,
     private val timeAccountRepository: TimeAccountRepository,
     private val economy: TimeEconomy,
+    private val clock: Clock,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -45,6 +50,9 @@ class QuizViewModel @AssistedInject constructor(
 
     /** 答えた問題と結果。最後にまとめて報酬を計算する */
     private val results = mutableListOf<AnsweredQuestion>()
+
+    /** 今の問題を出した時刻。答えるまでの時間を測る（単語の覚え具合に使う） */
+    private var shownAt: Instant = clock.instant()
 
     init {
         start()
@@ -69,6 +77,13 @@ class QuizViewModel @AssistedInject constructor(
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (state.isAnswered || state.question.isWordOrder) return
         complete(state.copy(selectedIndex = index), correct = state.question.isCorrect(index))
+    }
+
+    /** 単語の「わからない」。当てずっぽうで正解して「覚えた」と記録されないよう、不正解として答えを見せる */
+    fun giveUp() {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (state.isAnswered || !state.canGiveUp) return
+        complete(state.copy(gaveUp = true), correct = false)
     }
 
     /** 並べ替え：語句（[QuizUiState.Answering.question] の choices の位置）を、文の最後に置く */
@@ -98,8 +113,9 @@ class QuizViewModel @AssistedInject constructor(
             correctCount = state.correctCount + if (correct) 1 else 0,
         )
         results += AnsweredQuestion(state.question.question, correct)
+        val responseTime = Duration.between(shownAt, clock.instant()).toKotlinDuration()
         viewModelScope.launch {
-            questionRepository.recordAnswer(state.question.question.id, correct, tier)
+            questionRepository.recordAnswer(state.question.question.id, correct, tier, responseTime)
         }
     }
 
@@ -130,12 +146,15 @@ class QuizViewModel @AssistedInject constructor(
         }
     }
 
-    private fun answering(index: Int, correctCount: Int) = QuizUiState.Answering(
-        tier = tier,
-        questionNumber = index + 1,
-        questionCount = questions.size,
-        question = questions[index].present(),
-        reward = economy.rewardOf(questions[index]),
-        correctCount = correctCount,
-    )
+    private fun answering(index: Int, correctCount: Int): QuizUiState.Answering {
+        shownAt = clock.instant()
+        return QuizUiState.Answering(
+            tier = tier,
+            questionNumber = index + 1,
+            questionCount = questions.size,
+            question = questions[index].present(),
+            reward = economy.rewardOf(questions[index]),
+            correctCount = correctCount,
+        )
+    }
 }

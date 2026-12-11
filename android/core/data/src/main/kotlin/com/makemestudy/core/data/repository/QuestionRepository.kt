@@ -9,6 +9,7 @@ import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.QuizFormat
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.quiz.SkillRating
+import com.makemestudy.core.domain.quiz.VocabularySchedule
 import com.makemestudy.core.model.AnswerRecord
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionHistory
@@ -24,7 +25,8 @@ interface QuestionRepository {
     /** [tier]（回復の種類）に合わせて、次に出す問題を選ぶ（出し方は [QuizFormat]）。難しさは分野ごとの実力に合わせる */
     suspend fun pickQuestions(tier: RecoveryTier): List<Question>
 
-    suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier)
+    /** 答えを記録する。[responseTime] は問題が出てから答えるまでの時間（単語の覚え具合に使う） */
+    suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier, responseTime: Duration? = null)
 
     /** 回復メニューの量ごとに、全問正解でもらえる時間の目安。出せる問題がない量は含まない */
     suspend fun estimatedRewards(): Map<RecoveryTier, Duration>
@@ -48,12 +50,21 @@ internal class DefaultQuestionRepository @Inject constructor(
         val now = clock.instant()
         return when (val format = QuizFormat.of(tier)) {
             is QuizFormat.SingleQuestions -> picker.pick(questions, history, format.count, ratings, now)
+            is QuizFormat.Words -> {
+                val wordIds = questions.filter { it.type.skill == Skill.VOCABULARY }.map { it.id }.toSet()
+                picker.pickWords(questions, VocabularySchedule.memories(answers, wordIds), format.count, ratings, now)
+            }
             is QuizFormat.Passages -> picker.pickPassages(questions, history, format.passageCount, ratings, now)
         }
     }
 
-    override suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier) {
-        answerDao.insert(AnswerRecord(questionId, clock.instant(), correct, tier).toEntity())
+    override suspend fun recordAnswer(
+        questionId: String,
+        correct: Boolean,
+        tier: RecoveryTier,
+        responseTime: Duration?,
+    ) {
+        answerDao.insert(AnswerRecord(questionId, clock.instant(), correct, tier, responseTime).toEntity())
     }
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> {

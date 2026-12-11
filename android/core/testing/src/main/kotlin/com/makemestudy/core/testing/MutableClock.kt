@@ -1,4 +1,4 @@
-package com.makemestudy.core.data
+package com.makemestudy.core.testing
 
 import java.time.Clock
 import java.time.Instant

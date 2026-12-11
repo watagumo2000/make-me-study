@@ -180,6 +180,7 @@ private val previewState = BlockUiState(
         RecoveryTier.SMALL to 3.minutes,
         RecoveryTier.MEDIUM to 18.minutes,
         RecoveryTier.LARGE to 62.minutes,
+        RecoveryTier.WORDS to 24.minutes,
     ),
 )
 

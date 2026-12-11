@@ -8,6 +8,8 @@ import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.testing.FakeQuestionRepository
 import com.makemestudy.core.testing.FakeTimeAccountRepository
 import com.makemestudy.core.testing.MainDispatcherRule
+import com.makemestudy.core.testing.MutableClock
+import java.time.Instant
 import java.time.ZoneId
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -28,7 +30,9 @@ class QuizViewModelTest {
     private val questions = FakeQuestionRepository()
     private val account = FakeTimeAccountRepository(economy = economy)
 
-    private fun viewModel(tier: RecoveryTier) = QuizViewModel(tier, questions, account, economy)
+    private val clock = MutableClock(Instant.parse("2026-12-11T00:00:00Z"))
+
+    private fun viewModel(tier: RecoveryTier) = QuizViewModel(tier, questions, account, economy, clock)
 
     private val QuizViewModel.answering get() = uiState.value as QuizUiState.Answering
 
@@ -200,4 +204,51 @@ class QuizViewModelTest {
 
         assertEquals(QuizUiState.NoQuestions, vm.uiState.value)
     }
+
+    @Test
+    fun `答えるまでの時間を記録する`() {
+        val vm = viewModel(RecoveryTier.SMALL)
+        clock.advance(7.seconds)
+
+        vm.answer(correct = true)
+
+        assertEquals(7.seconds, questions.recordedAnswers.single().responseTime)
+    }
+
+    @Test
+    fun `単語の「わからない」は不正解として記録し、答えを見せる`() {
+        questions.questions = List(10) { word("w$it") }
+        val vm = viewModel(RecoveryTier.WORDS)
+        assertTrue(vm.answering.canGiveUp)
+
+        vm.giveUp()
+
+        val state = vm.answering
+        assertTrue(state.gaveUp)
+        assertEquals(false, state.result)
+        assertEquals(null, state.selectedIndex)
+        assertFalse(questions.recordedAnswers.single().correct)
+        // 答えたあとは選べない
+        vm.selectChoice(state.question.correctIndex)
+        assertEquals(false, vm.answering.result)
+    }
+
+    @Test
+    fun `単語以外では「わからない」は使えない`() {
+        val vm = viewModel(RecoveryTier.SMALL)
+
+        assertFalse(vm.answering.canGiveUp)
+        vm.giveUp()
+        assertEquals(null, vm.answering.result)
+    }
+
+    private fun word(id: String) = Question(
+        id = id,
+        type = QuestionType.VOCABULARY_EN_JA,
+        level = 1,
+        prompt = "word $id",
+        choices = listOf("a", "b", "c", "d"),
+        answerIndex = 0,
+        explanation = "",
+    )
 }

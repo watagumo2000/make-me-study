@@ -7,6 +7,7 @@ import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.Skill
 import java.time.Instant
 import kotlin.random.Random
+import kotlin.time.Duration.Companion.days
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -157,14 +158,56 @@ class QuestionPickerTest {
 
     @Test
     fun `実力値は分野ごとに見る`() {
-        val vocabulary = List(5) { question("v$it", level = 3).copy(type = QuestionType.VOCABULARY_EN_JA) }
-        val grammar = List(5) { question("g$it", level = 3) }
-        val ratings = mapOf(Skill.VOCABULARY to 3.0, Skill.GRAMMAR to 1.0)
+        val easy = List(5) { question("easy$it", level = 1) }
+        val hard = List(5) { question("hard$it", level = 3) }
 
-        val picked = picker.pick(vocabulary + grammar, emptyMap(), count = 5, ratings, now, Random(1))
+        // 文法が L3 の実力なら L3 が先に出る（単語の実力値は関係ない）
+        val strong = mapOf(Skill.GRAMMAR to 3.0, Skill.VOCABULARY to 1.0)
+        assertTrue(picker.pick(easy + hard, emptyMap(), count = 5, strong, now, Random(1)).all { it.level == 3 })
 
-        // 単語は L3 が実力に合うので先に出て、文法の L3 は難しすぎるので後に回る
-        assertTrue(picked.all { it.type == QuestionType.VOCABULARY_EN_JA })
+        // 文法が L1 の実力なら、L3 は難しすぎるので後に回る（単語の実力値が高くても関係ない）
+        val weak = mapOf(Skill.GRAMMAR to 1.0, Skill.VOCABULARY to 3.0)
+        assertTrue(picker.pick(easy + hard, emptyMap(), count = 5, weak, now, Random(1)).all { it.level == 1 })
+    }
+
+    @Test
+    fun `さっと・しっかりには単語を出さない`() {
+        val questions = listOf(question("word").copy(type = QuestionType.VOCABULARY_EN_JA), question("grammar"))
+
+        assertEquals(listOf("grammar"), pickIds(questions, emptyMap(), count = 2))
+    }
+
+    private fun word(id: String, level: Int = 1) = question(id, level).copy(type = QuestionType.VOCABULARY_EN_JA)
+
+    private fun memory(id: String, minutesAgo: Long, interval: kotlin.time.Duration, lastCorrect: Boolean = true) =
+        id to WordMemory(
+            questionId = id,
+            repetitions = if (lastCorrect) 1 else 0,
+            easiness = VocabularySchedule.INITIAL_EASINESS,
+            interval = interval,
+            lastAnsweredAt = now.minusSeconds(minutesAgo * 60),
+            lastCorrect = lastCorrect,
+        )
+
+    @Test
+    fun `単語は、まちがえた単語、予定日が来た単語、新しい単語、予定日がまだの単語の順`() {
+        val questions = listOf(word("notDue"), word("new"), word("due"), word("wrong"), question("grammar"))
+        val memories = mapOf(
+            memory("notDue", minutesAgo = 60, interval = 1.days),
+            memory("due", minutesAgo = 3 * DAY, interval = 1.days),
+            memory("wrong", minutesAgo = 15, interval = VocabularySchedule.RELEARN_INTERVAL, lastCorrect = false),
+        )
+
+        val picked = picker.pickWords(questions, memories, count = 10, ratingsOf(STRONG), now, Random(3)).map { it.id }
+
+        assertEquals(listOf("wrong", "due", "new", "notDue"), picked)
+    }
+
+    @Test
+    fun `単語は決まった数だけ選ぶ`() {
+        val questions = List(30) { word("w$it") }
+
+        assertEquals(10, picker.pickWords(questions, emptyMap(), count = 10, ratingsOf(STRONG), now).size)
     }
 
     @Test

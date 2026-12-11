@@ -3,12 +3,16 @@ package com.makemestudy.core.domain.quiz
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.RecoveryTier
+import com.makemestudy.core.model.Skill
 import kotlin.time.Duration
 
 /** 回復メニューの量ごとの、出題のしかた */
 sealed interface QuizFormat {
-    /** 単独の問題（単語、短文穴埋め、語順並べ替え）を [count] 問 */
+    /** 単独の問題（短文穴埋め、語順並べ替え）を [count] 問 */
     data class SingleQuestions(val count: Int) : QuizFormat
+
+    /** 単語を [count] 語（暗記向けの予定で出す） */
+    data class Words(val count: Int) : QuizFormat
 
     /** 長文（Part 6 の穴埋め、Part 7 の読解）を本文 [passageCount] 個分。設問はすべて出す */
     data class Passages(val passageCount: Int) : QuizFormat
@@ -19,7 +23,12 @@ sealed interface QuizFormat {
      */
     fun estimatedPerfectReward(pool: List<Question>, economy: TimeEconomy): Duration? = when (this) {
         is SingleQuestions -> {
-            val rewards = pool.filter { it.passage == null }.map(economy::rewardOf)
+            val rewards = pool.filter { it.passage == null && it.type.skill != Skill.VOCABULARY }.map(economy::rewardOf)
+            if (rewards.isEmpty()) null else economy.perfectRewardFor(List(count) { rewards.average() })
+        }
+
+        is Words -> {
+            val rewards = pool.filter { it.type.skill == Skill.VOCABULARY }.map(economy::rewardOf)
             if (rewards.isEmpty()) null else economy.perfectRewardFor(List(count) { rewards.average() })
         }
 
@@ -41,6 +50,7 @@ sealed interface QuizFormat {
             RecoveryTier.SMALL -> SingleQuestions(count = 1)
             RecoveryTier.MEDIUM -> SingleQuestions(count = 5)
             RecoveryTier.LARGE -> Passages(passageCount = 2)
+            RecoveryTier.WORDS -> Words(count = 10)
         }
     }
 }

@@ -12,12 +12,18 @@ import kotlin.time.Duration.Companion.minutes
 class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQuestion("q$it") }) :
     QuestionRepository {
 
-    data class RecordedAnswer(val questionId: String, val correct: Boolean, val tier: RecoveryTier)
+    data class RecordedAnswer(
+        val questionId: String,
+        val correct: Boolean,
+        val tier: RecoveryTier,
+        val responseTime: Duration? = null,
+    )
 
     val recordedAnswers = mutableListOf<RecordedAnswer>()
 
     override suspend fun pickQuestions(tier: RecoveryTier): List<Question> = when (val format = QuizFormat.of(tier)) {
         is QuizFormat.SingleQuestions -> questions.take(format.count)
+        is QuizFormat.Words -> questions.take(format.count)
         is QuizFormat.Passages -> questions.take(format.passageCount * 3)
     }
 
@@ -25,12 +31,18 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         RecoveryTier.SMALL to 3.minutes,
         RecoveryTier.MEDIUM to 18.minutes,
         RecoveryTier.LARGE to 60.minutes,
+        RecoveryTier.WORDS to 24.minutes,
     )
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> = estimates
 
-    override suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier) {
-        recordedAnswers += RecordedAnswer(questionId, correct, tier)
+    override suspend fun recordAnswer(
+        questionId: String,
+        correct: Boolean,
+        tier: RecoveryTier,
+        responseTime: Duration?,
+    ) {
+        recordedAnswers += RecordedAnswer(questionId, correct, tier, responseTime)
     }
 }
 

@@ -1,5 +1,6 @@
 package com.makemestudy.core.data.database
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 
@@ -7,6 +8,10 @@ import androidx.room.RoomDatabase
  * アプリのデータベース。
  * テーブルの構造を変えたら version を上げ、マイグレーション（既存データの移行）を書くこと。
  * 構造は schemas/ に JSON で書き出される。
+ *
+ * - version 2：解答に、答えるまでの時間（answers.response_ms）を追加。
+ *   列を足すだけなので、Room が schemas/ の JSON を見比べて移行を自動で作る（AutoMigration）。
+ *   Web でいう、ORM のマイグレーションファイルを自動生成するのと同じ
  */
 @Database(
     entities = [
@@ -14,8 +19,9 @@ import androidx.room.RoomDatabase
         LedgerEntryEntity::class,
         AnswerEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class MakeMeStudyDatabase : RoomDatabase() {
     abstract fun timeAccountDao(): TimeAccountDao

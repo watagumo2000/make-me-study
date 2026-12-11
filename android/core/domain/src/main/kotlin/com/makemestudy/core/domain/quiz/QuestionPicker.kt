@@ -27,7 +27,7 @@ import kotlin.time.toJavaDuration
  */
 class QuestionPicker @Inject constructor() {
 
-    /** 単独の問題（読解以外）を [count] 問選ぶ */
+    /** 単独の問題（文法・語順並べ替え。単語と長文は除く）を [count] 問選ぶ */
     fun pick(
         questions: List<Question>,
         history: Map<String, QuestionHistory>,
@@ -38,8 +38,40 @@ class QuestionPicker @Inject constructor() {
         cooldown: Duration = DEFAULT_COOLDOWN,
     ): List<Question> {
         require(count > 0) { "出題数は1以上: $count" }
-        val units = questions.filter { it.passage == null }.map { listOf(it) }
+        val units = questions.filter { it.passage == null && it.type.skill != Skill.VOCABULARY }.map { listOf(it) }
         return order(units, history, ratings, now, random, cooldown).take(count).flatten()
+    }
+
+    /**
+     * 単語を [count] 語選ぶ。単語は暗記向けの予定（[VocabularySchedule]、[memories]）で出す。
+     * 1. 予定日が来た単語（まちがえた単語 → 予定日を過ぎているものほど先）
+     * 2. まだ出していない単語（実力値に合うレベルほど先に出やすい）
+     * 3. 予定日がまだの単語（予定日が近い順。ほかに出す単語がないとき）
+     * 4. 今の実力では難しすぎる単語
+     */
+    fun pickWords(
+        questions: List<Question>,
+        memories: Map<String, WordMemory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random = Random.Default,
+    ): List<Question> {
+        require(count > 0) { "出題数は1以上: $count" }
+        val rating = ratings[Skill.VOCABULARY] ?: SkillRating.INITIAL
+        fun fit(question: Question) = SkillRating.fit(rating, question.level)
+
+        val words = questions.filter { it.type.skill == Skill.VOCABULARY }
+        val (reachable, tooHard) = words.partition { fit(it) > 0.0 }
+        val (seen, unseen) = reachable.partition { it.id in memories }
+        val (due, notDue) = seen.partition { memories.getValue(it.id).isDue(now) }
+
+        return (
+            due.sortedWith(compareBy({ memories.getValue(it.id).lastCorrect }, { memories.getValue(it.id).dueAt })) +
+                unseen.weightedShuffle(random, ::fit) +
+                notDue.sortedBy { memories.getValue(it.id).dueAt } +
+                tooHard.sortedBy { it.level }
+            ).take(count)
     }
 
     /** 長文を本文 [passageCount] 個分選ぶ。設問は本文ごとに、データに書いた順で並ぶ */
