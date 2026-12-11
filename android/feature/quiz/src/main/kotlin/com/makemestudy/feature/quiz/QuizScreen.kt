@@ -1,5 +1,7 @@
 package com.makemestudy.feature.quiz
 
+import android.content.Context
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -25,6 +28,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,10 +38,13 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -86,6 +93,7 @@ fun QuizContent(
     exitLabel: String = "ホームに戻る",
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     QuizScreen(
         uiState = uiState,
         actions = QuizActions(
@@ -95,6 +103,10 @@ fun QuizContent(
             onPlaceToken = viewModel::placeToken,
             onRemoveToken = viewModel::removeToken,
             onSubmitOrder = viewModel::submitOrder,
+            onUpdateTranslation = viewModel::updateTranslation,
+            onCheckTranslation = viewModel::checkTranslation,
+            onSelfGrade = viewModel::selfGrade,
+            onShareForReview = { (uiState as? QuizUiState.Answering)?.let { shareForReview(context, it) } },
             onNext = viewModel::next,
             onRetry = viewModel::start,
             onExit = onExit,
@@ -112,10 +124,24 @@ data class QuizActions(
     val onPlaceToken: (Int) -> Unit = {},
     val onRemoveToken: (Int) -> Unit = {},
     val onSubmitOrder: () -> Unit = {},
+    val onUpdateTranslation: (String) -> Unit = {},
+    val onCheckTranslation: () -> Unit = {},
+    val onSelfGrade: (Boolean) -> Unit = {},
+    val onShareForReview: () -> Unit = {},
     val onNext: () -> Unit = {},
     val onRetry: () -> Unit = {},
     val onExit: () -> Unit = {},
 )
+
+/**
+ * 英訳・和訳の答えを、共有メニューでほかのアプリ（Claude など）に送って採点してもらう。
+ * ブロック画面（サービスの中）から呼ばれても開けるよう、新しいタスクとして開く
+ */
+private fun shareForReview(context: Context, state: QuizUiState.Answering) {
+    val text = TranslationReviewRequest.build(state.question.question, state.written)
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    context.startActivity(Intent.createChooser(send, "採点を頼むアプリ").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+}
 
 @Composable
 fun QuizScreen(
@@ -269,7 +295,10 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                 text = if (question.type == QuestionType.TEXT_COMPLETION) "空欄 ${question.prompt}" else question.prompt,
                 style = when (question.type) {
                     QuestionType.SENTENCE_COMPLETION -> MaterialTheme.typography.headlineSmall
-                    QuestionType.WORD_ORDER -> MaterialTheme.typography.titleLarge
+                    QuestionType.WORD_ORDER,
+                    QuestionType.TRANSLATION_JA_EN,
+                    QuestionType.TRANSLATION_EN_JA,
+                    -> MaterialTheme.typography.titleLarge
                     QuestionType.READING_COMPREHENSION,
                     QuestionType.TEXT_COMPLETION,
                     -> MaterialTheme.typography.titleMedium
@@ -280,7 +309,9 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                 modifier = Modifier.padding(bottom = 8.dp),
             )
 
-            if (state.question.isWordOrder) {
+            if (state.isTranslation) {
+                TranslationArea(state, actions)
+            } else if (state.question.isWordOrder) {
                 WordOrderArea(state, actions)
             } else {
                 state.question.choices.forEachIndexed { index, choice ->
@@ -304,7 +335,7 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
             }
 
             if (state.isAnswered) {
-                AnswerFeedback(state)
+                if (state.isTranslation) TranslationResult(state) else AnswerFeedback(state)
                 Button(onClick = actions.onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                     Text(if (state.isLastQuestion) "結果を見る" else "次へ")
                 }
@@ -373,6 +404,102 @@ private fun WordOrderArea(state: QuizUiState.Answering, actions: QuizActions) {
             Text("答え合わせ")
         }
     }
+}
+
+/**
+ * 英訳・和訳。訳を書いて答え合わせ → 模範訳と見比べて、自分で採点する。
+ * 見比べるところで、Claude などに送って採点してもらうこともできる
+ */
+@Composable
+private fun TranslationArea(state: QuizUiState.Answering, actions: QuizActions) {
+    val question = state.question.question
+    val toEnglish = question.type == QuestionType.TRANSLATION_JA_EN
+    if (!state.revealed && !state.isAnswered) {
+        OutlinedTextField(
+            value = state.written,
+            onValueChange = actions.onUpdateTranslation,
+            label = { Text(if (toEnglish) "英語で書く" else "日本語で書く") },
+            minLines = 3,
+            // 英訳なら英語のキーボードを出してもらう（キーボードアプリが対応していれば）
+            keyboardOptions = KeyboardOptions(
+                capitalization = if (toEnglish) KeyboardCapitalization.Sentences else KeyboardCapitalization.None,
+                hintLocales = LocaleList(if (toEnglish) "en" else "ja"),
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Button(
+            onClick = actions.onCheckTranslation,
+            enabled = state.canCheckTranslation,
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+        ) {
+            Text("答え合わせ")
+        }
+        if (!state.canCheckTranslation) {
+            Text(
+                text = "訳を書くと答え合わせできます（自己採点に関係なく、書けば時間は満額もらえます）",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TextButton(onClick = actions.onGiveUp, modifier = Modifier.fillMaxWidth()) {
+            Text("わからない（答えを見る）")
+        }
+        return
+    }
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (state.written.isNotBlank()) {
+                SmallLabel("あなたの訳")
+                Text(state.written.trim(), style = MaterialTheme.typography.bodyLarge)
+            }
+            SmallLabel("模範訳")
+            Text(question.answer, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (question.explanation.isNotBlank()) {
+                Text(question.explanation, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+    if (state.written.isNotBlank()) {
+        OutlinedButton(onClick = actions.onShareForReview, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Text("Claude に採点してもらう")
+        }
+    }
+    if (state.canSelfGrade) {
+        Text(
+            text = "言い回しが模範訳とちがっても、意味と文法が合っていれば「できた」でOK。" +
+                "採点は、次にこの文を出す時期にだけ使います",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = { actions.onSelfGrade(false) }, modifier = Modifier.weight(1f).height(52.dp)) {
+                Text("できなかった")
+            }
+            Button(onClick = { actions.onSelfGrade(true) }, modifier = Modifier.weight(1f).height(52.dp)) {
+                Text("できた")
+            }
+        }
+    }
+}
+
+@Composable
+private fun SmallLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+}
+
+/** 英訳・和訳を自分で採点した（または「わからない」を押した）あとの一言 */
+@Composable
+private fun TranslationResult(state: QuizUiState.Answering) {
+    Text(
+        text = when {
+            state.isCorrect -> "できた！ この文は間をあけて復習します"
+            state.gaveUp -> "次にこの文が出たときに、書けるようにしましょう"
+            else -> "できなかった文は、早めにまた出します"
+        },
+        style = MaterialTheme.typography.titleMedium,
+        color = if (state.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+    )
 }
 
 private enum class ChoiceResult { NONE, CORRECT, WRONG }
@@ -476,6 +603,8 @@ private fun QuestionType.instruction(): String = when (this) {
     QuestionType.WORD_ORDER -> "日本語に合うように並べかえましょう"
     QuestionType.TEXT_COMPLETION -> "本文の空欄に入るものは？"
     QuestionType.READING_COMPREHENSION -> "本文を読んで答えましょう"
+    QuestionType.TRANSLATION_JA_EN -> "英語に訳しましょう"
+    QuestionType.TRANSLATION_EN_JA -> "日本語に訳しましょう"
 }
 
 private val previewQuestion = Question(
@@ -569,6 +698,36 @@ private fun PassagePreview() {
                 questionCount = 6,
                 question = PresentedQuestion(previewReading, previewReading.choices, correctIndex = 0),
                 reward = 6.minutes + 40.seconds,
+                correctCount = 0,
+            ),
+            actions = QuizActions(),
+        )
+    }
+}
+
+private val previewTranslation = Question(
+    id = "preview-t~ja-en",
+    type = QuestionType.TRANSLATION_JA_EN,
+    level = 2,
+    prompt = "ご都合のよい日をお知らせいただけますか。",
+    choices = listOf("Could you let me know which day is convenient for you?"),
+    answerIndex = 0,
+    explanation = "let me know ～ で「～を知らせる」。which day is convenient for you は間接疑問。",
+)
+
+@Preview(showBackground = true)
+@Composable
+private fun TranslationPreview() {
+    MakeMeStudyTheme(dynamicColor = false) {
+        QuizScreen(
+            uiState = QuizUiState.Answering(
+                tier = RecoveryTier.TRANSLATION,
+                questionNumber = 1,
+                questionCount = 3,
+                question = PresentedQuestion(previewTranslation, previewTranslation.choices, correctIndex = 0),
+                reward = 9.minutes,
+                written = "Could you tell me what day is good for you?",
+                revealed = true,
                 correctCount = 0,
             ),
             actions = QuizActions(),

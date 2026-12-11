@@ -27,6 +27,7 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
             is QuizFormat.SingleQuestions -> candidates.take(format.count)
             is QuizFormat.Words -> candidates.take(format.count)
             is QuizFormat.Passages -> candidates.take(format.passageCount * 3)
+            is QuizFormat.Translations -> candidates.take(format.count)
         }
     }
 
@@ -36,6 +37,7 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         RecoveryTier.LARGE to 60.minutes,
         RecoveryTier.WORDS to 24.minutes,
         RecoveryTier.WORDS_ENDLESS to 2.minutes,
+        RecoveryTier.TRANSLATION to 30.minutes,
     )
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> = estimates

@@ -73,7 +73,8 @@ internal fun BlockScreen(
                 )
             }
 
-            RecoveryTier.entries.forEach { tier ->
+            // この画面ではキーボードを出せないので、文字を入力する量（英訳・和訳）はアプリで選んでもらう
+            RecoveryTier.entries.filterNot { it.needsKeyboard }.forEach { tier ->
                 val estimate = state.rewardEstimates[tier]
                 Button(
                     onClick = { onStartQuiz(tier) },

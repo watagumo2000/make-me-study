@@ -5,6 +5,7 @@ package com.makemestudy.core.model
  *
  * 4択の問題は [choices] から1つ選ぶ。語順並べ替え（[QuestionType.WORD_ORDER]）は、
  * [choices] に正しい順で語句を持ち、表示するときにシャッフルする（[answerIndex] は使わない）。
+ * 英訳・和訳（[QuestionType.isTranslation]）は、[choices] に模範訳を1つだけ持つ（自分で書いて見比べる）。
  *
  * @property level 難しさ。1 = 中3／英検3級、2 = 英検準2級／TOEIC 450、3 = TOEIC 600、4 = TOEIC 730
  * @property prompt 問題文。穴埋めは空欄を "_____" で表す。長文穴埋めは本文中の空欄の印（"[1]" など）
@@ -26,7 +27,11 @@ data class Question(
     val passage: Passage? = null,
 ) {
     init {
-        require(choices.size >= 2) { "$id: 選択肢は2つ以上" }
+        if (type.isTranslation) {
+            require(choices.size == 1) { "$id: 英訳・和訳の模範訳は1つ" }
+        } else {
+            require(choices.size >= 2) { "$id: 選択肢は2つ以上" }
+        }
         require(answerIndex in choices.indices) { "$id: 正解の位置が選択肢の範囲外" }
         // 並べ替えは同じ語（the など）が2回出てもよい
         if (type != QuestionType.WORD_ORDER) {
@@ -64,4 +69,14 @@ enum class QuestionType(val skill: Skill, val usesPassage: Boolean = false) {
 
     /** 読解（TOEIC Part 7 形式）。[Question.passage] の本文について答える */
     READING_COMPREHENSION(Skill.READING, usesPassage = true),
+
+    /** 和文英訳。日本語の文を英語に訳して書き、模範訳と見比べて自分で採点する */
+    TRANSLATION_JA_EN(Skill.TRANSLATION),
+
+    /** 英文和訳。英語の文を日本語に訳して書き、模範訳と見比べて自分で採点する */
+    TRANSLATION_EN_JA(Skill.TRANSLATION),
+    ;
+
+    /** 自分で訳を書く問題（選択肢がなく、自分で採点する） */
+    val isTranslation: Boolean get() = skill == Skill.TRANSLATION
 }

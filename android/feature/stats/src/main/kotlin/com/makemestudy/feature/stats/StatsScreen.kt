@@ -292,6 +292,7 @@ private fun Skill.label(): String = when (this) {
     Skill.VOCABULARY -> "単語"
     Skill.GRAMMAR -> "文法（Part 5・並べ替え）"
     Skill.READING -> "長文（Part 6・7）"
+    Skill.TRANSLATION -> "英訳・和訳（自己採点）"
 }
 
 /** レベルの目安。問題データの level と同じ（docs/QUESTION_FORMAT.md） */

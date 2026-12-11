@@ -252,6 +252,66 @@ class QuizViewModelTest {
         explanation = "",
     )
 
+    private fun translation(id: String) = Question(
+        id = "$id~ja-en",
+        type = QuestionType.TRANSLATION_JA_EN,
+        level = 1,
+        prompt = "私は京都に行ったことがありません。",
+        choices = listOf("I have never been to Kyoto."),
+        answerIndex = 0,
+        explanation = "",
+    )
+
+    @Test
+    fun `英訳は、訳を書いてから答え合わせし、自分で採点する`() {
+        questions.questions = List(3) { translation("s$it") }
+        val vm = viewModel(RecoveryTier.TRANSLATION)
+        assertEquals(3, vm.answering.questionCount)
+
+        // ほとんど書いていなければ答え合わせできない
+        vm.updateTranslation("I")
+        assertFalse(vm.answering.canCheckTranslation)
+        vm.checkTranslation()
+        assertFalse(vm.answering.revealed)
+
+        vm.updateTranslation("I have never visited Kyoto.")
+        vm.checkTranslation()
+        assertTrue(vm.answering.revealed)
+        assertTrue(vm.answering.canSelfGrade)
+        assertFalse(vm.answering.canGiveUp)
+        // 模範訳を見たあとは書き直せない
+        vm.updateTranslation("I have never been to Kyoto.")
+        assertEquals("I have never visited Kyoto.", vm.answering.written)
+
+        vm.selfGrade(correct = false)
+
+        assertEquals(false, vm.answering.result)
+        assertFalse(questions.recordedAnswers.single().correct)
+    }
+
+    @Test
+    fun `英訳和訳は、自己採点に関係なく書けば満額、書かずに答えを見ると不正解の分だけ`() {
+        questions.questions = List(3) { translation("s$it") }
+        val vm = viewModel(RecoveryTier.TRANSLATION)
+        val reward = vm.answering.reward
+
+        repeat(2) { i ->
+            vm.updateTranslation("I have never visited Kyoto.")
+            vm.checkTranslation()
+            vm.selfGrade(correct = i == 0)
+            vm.next()
+        }
+        vm.giveUp()
+        assertTrue(vm.answering.gaveUp)
+        vm.next()
+
+        val finished = vm.uiState.value as QuizUiState.Finished
+        assertEquals(1, finished.correctCount)
+        // 満額2問 ＋ 不正解の2割1問（ボーナスなし）
+        assertEquals(reward * 2 + reward * 20 / 100, finished.earned)
+        assertEquals(listOf(true, false, false), questions.recordedAnswers.map { it.correct })
+    }
+
     @Test
     fun `好きなだけは、用意した問題を出し切っても続きを出す`() {
         questions.questions = List(25) { word("w$it") }

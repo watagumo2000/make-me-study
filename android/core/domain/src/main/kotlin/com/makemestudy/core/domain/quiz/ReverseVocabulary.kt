@@ -16,6 +16,7 @@ import kotlin.random.Random
  * 選択肢（正解以外の3つ）は、ほかの単語から選ぶ（[pickDistractors]）。
  */
 object ReverseVocabulary {
+    /** 逆向きの問題の id につける（[QuestionIds]） */
     const val REVERSE_SUFFIX = "~rev"
 
     /** 単語リストから作った問題の id の頭につける（例：acquire → "w-acquire"） */
@@ -25,9 +26,6 @@ object ReverseVocabulary {
 
     /** レベルは1〜4なので、差は最大3 */
     private const val MAX_LEVEL_DISTANCE = 3
-
-    /** 逆向きの問題なら元の問題の id、そうでなければそのまま（表と裏を同じ単語として見るため） */
-    fun baseIdOf(questionId: String): String = questionId.removeSuffix(REVERSE_SUFFIX)
 
     /** 単語リストの単語の問題の id。英語から決まるので、どのパックに書いても同じ単語は同じ id になる */
     fun idOf(word: Word): String = WORD_ID_PREFIX + word.english.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')

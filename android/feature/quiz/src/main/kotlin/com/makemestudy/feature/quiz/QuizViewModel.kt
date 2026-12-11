@@ -75,15 +75,42 @@ class QuizViewModel @AssistedInject constructor(
     /** 4択の選択肢を選ぶ。1問につき最初の1回だけ有効 */
     fun selectChoice(index: Int) {
         val state = _uiState.value as? QuizUiState.Answering ?: return
-        if (state.isAnswered || state.question.isWordOrder) return
+        if (state.isAnswered || state.question.isWordOrder || state.isTranslation) return
         complete(state.copy(selectedIndex = index), correct = state.question.isCorrect(index))
     }
 
-    /** 単語の「わからない」。当てずっぽうで正解して「覚えた」と記録されないよう、不正解として答えを見せる */
+    /**
+     * 単語・英訳・和訳の「わからない」。当てずっぽうで正解して「覚えた」と記録されないよう、不正解として答えを見せる。
+     * 英訳・和訳では、訳を書かずに模範訳を見ることになるので、報酬も不正解と同じ
+     */
     fun giveUp() {
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (state.isAnswered || !state.canGiveUp) return
         complete(state.copy(gaveUp = true), correct = false)
+    }
+
+    /** 英訳・和訳：書いている訳を変える */
+    fun updateTranslation(text: String) {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (!state.isTranslation || state.revealed || state.isAnswered) return
+        _uiState.value = state.copy(written = text)
+    }
+
+    /** 英訳・和訳：書いた訳の答え合わせ（模範訳を見せる）。このあと自分で採点する（[selfGrade]） */
+    fun checkTranslation() {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (!state.canCheckTranslation) return
+        _uiState.value = state.copy(revealed = true)
+    }
+
+    /**
+     * 英訳・和訳：模範訳と見比べて、自分で採点する。[correct] は復習の予定（まちがえた文は早めにまた出る）に使う。
+     * 訳を書いて答え合わせしたので、時間は採点に関係なく満額もらえる（TranslationAttempt）
+     */
+    fun selfGrade(correct: Boolean) {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (!state.canSelfGrade) return
+        complete(state, correct, fullReward = true)
     }
 
     /** 並べ替え：語句（[QuizUiState.Answering.question] の choices の位置）を、文の最後に置く */
@@ -107,12 +134,13 @@ class QuizViewModel @AssistedInject constructor(
         complete(state, correct = state.question.isCorrectOrder(state.arrangement))
     }
 
-    private fun complete(state: QuizUiState.Answering, correct: Boolean) {
+    /** 答えを確定する。[fullReward] なら満額、そうでなければ不正解の分の時間をもらう */
+    private fun complete(state: QuizUiState.Answering, correct: Boolean, fullReward: Boolean = correct) {
         _uiState.value = state.copy(
             result = correct,
             correctCount = state.correctCount + if (correct) 1 else 0,
         )
-        results += AnsweredQuestion(state.question.question, correct)
+        results += AnsweredQuestion(state.question.question, correct = fullReward)
         val responseTime = Duration.between(shownAt, clock.instant()).toKotlinDuration()
         viewModelScope.launch {
             questionRepository.recordAnswer(state.question.question.id, correct, tier, responseTime)

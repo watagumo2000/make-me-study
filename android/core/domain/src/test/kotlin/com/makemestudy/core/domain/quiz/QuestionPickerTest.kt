@@ -53,6 +53,32 @@ class QuestionPickerTest {
 
     private fun ratingsOf(rating: Double) = Skill.entries.associateWith { rating }
 
+    private fun translation(id: String, type: QuestionType) = question(id).copy(type = type, choices = listOf("model"))
+
+    @Test
+    fun `単独の問題に、単語・長文・英訳和訳は出さない`() {
+        val questions = listOf(question("grammar")) + reading("p1") +
+            question("word").copy(type = QuestionType.VOCABULARY_EN_JA) +
+            translation("s~ja-en", QuestionType.TRANSLATION_JA_EN)
+
+        assertEquals(listOf("grammar"), pickIds(questions, emptyMap(), count = 5))
+    }
+
+    @Test
+    fun `英訳和訳は、同じ文の英訳と和訳を同じ回に出さない`() {
+        val questions = listOf(
+            translation("a~ja-en", QuestionType.TRANSLATION_JA_EN),
+            translation("a~en-ja", QuestionType.TRANSLATION_EN_JA),
+            translation("b~ja-en", QuestionType.TRANSLATION_JA_EN),
+            question("grammar"),
+        )
+
+        val picked = picker.pickTranslations(questions, emptyMap(), 3, ratingsOf(STRONG), now, Random(1))
+
+        assertEquals(2, picked.size)
+        assertEquals(setOf("a", "b"), picked.map { QuestionIds.baseIdOf(it.id) }.toSet())
+    }
+
     @Test
     fun `まちがえた問題、未出題、正解済みの順に選ぶ`() {
         val questions = listOf(question("correct"), question("new"), question("wrong"))

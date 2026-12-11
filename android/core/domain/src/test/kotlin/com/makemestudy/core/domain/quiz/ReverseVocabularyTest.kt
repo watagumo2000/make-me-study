@@ -125,10 +125,10 @@ class ReverseVocabularyTest {
         val all = ReverseVocabulary.complete(words, list)
 
         // similar に書いた obtain は、acquire の選択肢にも、obtain の選択肢にも出ない
-        all.filter { ReverseVocabulary.baseIdOf(it.id) == "w-acquire" }.forEach { q ->
+        all.filter { QuestionIds.baseIdOf(it.id) == "w-acquire" }.forEach { q ->
             assertTrue(q.choices.none { it == "obtain" || it == "手に入れる" })
         }
-        all.filter { ReverseVocabulary.baseIdOf(it.id) == "w-obtain" }.forEach { q ->
+        all.filter { QuestionIds.baseIdOf(it.id) == "w-obtain" }.forEach { q ->
             assertTrue(q.choices.none { it == "acquire" || it == "獲得する、買収する" })
         }
     }

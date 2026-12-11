@@ -1,6 +1,7 @@
 package com.makemestudy.feature.quiz
 
 import com.makemestudy.core.domain.quiz.PresentedQuestion
+import com.makemestudy.core.domain.quiz.TranslationAttempt
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.model.Skill
 import kotlin.time.Duration
@@ -20,7 +21,9 @@ sealed interface QuizUiState {
      * @property selectedIndex 4択で選んだ選択肢。null ならまだ選んでいない
      * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
      * @property result 答え合わせの結果。null ならまだ答えていない
-     * @property gaveUp 単語で「わからない」を押した
+     * @property gaveUp 単語・英訳・和訳で「わからない」を押した
+     * @property written 英訳・和訳で書いている訳
+     * @property revealed 英訳・和訳で、答え合わせして模範訳を見た（このあと自分で採点する）
      * @property endless 「好きなだけ」（[questionCount] は今用意できている数で、出し切ると増える）
      * @property answeredCount この問題を出した時点で答え終わった数
      * @property correctCount ここまでの正解数（この問題を含む）
@@ -35,6 +38,8 @@ sealed interface QuizUiState {
         val arrangement: List<Int> = emptyList(),
         val result: Boolean? = null,
         val gaveUp: Boolean = false,
+        val written: String = "",
+        val revealed: Boolean = false,
         val correctCount: Int,
         val endless: Boolean = false,
         val answeredCount: Int = questionNumber - 1,
@@ -42,8 +47,21 @@ sealed interface QuizUiState {
         /** 「好きなだけ」で、ここで終わって受け取れる（1問以上答えている） */
         val canStop: Boolean get() = endless && (answeredCount > 0 || isAnswered)
 
-        /** 「わからない」を押せる（単語の問題だけ） */
-        val canGiveUp: Boolean get() = !isAnswered && question.question.type.skill == Skill.VOCABULARY
+        /** 「わからない」を押せる（単語と、模範訳を見る前の英訳・和訳） */
+        val canGiveUp: Boolean
+            get() = !isAnswered && (question.question.type.skill == Skill.VOCABULARY || (isTranslation && !revealed))
+
+        val isTranslation: Boolean get() = question.question.type.isTranslation
+
+        /** 英訳・和訳で、答え合わせできる（訳を十分に書いた） */
+        val canCheckTranslation: Boolean
+            get() = isTranslation &&
+                !revealed &&
+                !isAnswered &&
+                TranslationAttempt.isEnough(written, question.question.answer)
+
+        /** 英訳・和訳で、模範訳を見て自分で採点するところ */
+        val canSelfGrade: Boolean get() = revealed && !isAnswered
 
         val isAnswered: Boolean get() = result != null
         val isCorrect: Boolean get() = result == true

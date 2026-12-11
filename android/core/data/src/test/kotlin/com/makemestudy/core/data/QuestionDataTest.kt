@@ -86,6 +86,12 @@ class QuestionDataTest {
                     assertTrue("${q.id}: 並べ替えの文は記号で終える", q.choices.last().last() in ".?!")
                 }
 
+                QuestionType.TRANSLATION_JA_EN, QuestionType.TRANSLATION_EN_JA -> {
+                    val english = if (q.type == QuestionType.TRANSLATION_JA_EN) q.answer else q.prompt
+                    assertTrue("${q.id}: 英文は大文字で始める", english.first().isUpperCase())
+                    assertTrue("${q.id}: 英文は記号で終える", english.last() in ".?!")
+                }
+
                 else -> assertEquals("${q.id}: 選択肢は4つ", 4, q.choices.size)
             }
             if (q.type == QuestionType.SENTENCE_COMPLETION) {

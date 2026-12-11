@@ -12,6 +12,9 @@ enum class Skill {
 
     /** 長文（Part 6 の長文穴埋め、Part 7 の読解） */
     READING,
+
+    /** 英訳・和訳（自分で採点する） */
+    TRANSLATION,
 }
 
 /**

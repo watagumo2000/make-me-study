@@ -1,9 +1,11 @@
 package com.makemestudy.core.data.question
 
 import com.makemestudy.core.domain.quiz.ReverseVocabulary
+import com.makemestudy.core.domain.quiz.Translations
 import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
+import com.makemestudy.core.model.Sentence
 import com.makemestudy.core.model.Word
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
@@ -14,15 +16,18 @@ import kotlinx.serialization.json.Json
  * 読み込んだ問題パック1つ。
  *
  * @property words 単語リスト。問題（英→日・日→英）はアプリが作る（[ReverseVocabulary.complete]）
+ * @property sentences 英訳・和訳の文。問題はアプリが作る（[Translations.complete]）
  */
 data class QuestionPack(
     val packId: String,
     val schemaVersion: Int,
     val questions: List<Question>,
     val words: List<Word> = emptyList(),
+    val sentences: List<Sentence> = emptyList(),
 ) {
-    /** このパックが使う id（問題の id と、単語リストから作る問題の id） */
-    val ids: List<String> get() = questions.map { it.id } + words.map(ReverseVocabulary::idOf)
+    /** このパックが使う id（問題の id と、単語リスト・文から作る問題の id） */
+    val ids: List<String>
+        get() = questions.map { it.id } + words.map(ReverseVocabulary::idOf) + sentences.flatMap(Translations::idsOf)
 }
 
 /** 問題パックの形式がまちがっている */
@@ -48,7 +53,13 @@ class QuestionPackParser @Inject constructor(private val json: Json) {
         }
         if (!PACK_ID.matches(dto.packId)) throw InvalidQuestionPackException("packId に使えない文字がある: ${dto.packId}")
         val pack = try {
-            QuestionPack(dto.packId, dto.schemaVersion, dto.toModels(), dto.words.map { it.toModel() })
+            QuestionPack(
+                packId = dto.packId,
+                schemaVersion = dto.schemaVersion,
+                questions = dto.toModels(),
+                words = dto.words.map { it.toModel() },
+                sentences = dto.sentences.map { it.toModel() },
+            )
         } catch (e: IllegalArgumentException) {
             // 知らない問題の種類（valueOf）や、Question・Word の検査（選択肢の数など）に引っかかった
             throw InvalidQuestionPackException("${dto.packId}: ${e.message}", e)
@@ -69,8 +80,9 @@ class QuestionPackParser @Inject constructor(private val json: Json) {
 
 /**
  * 問題パック（JSON ファイル1つ）の形式。
- * 単独の問題は questions に、読解問題は passages に（本文ごとに設問をまとめて）、単語リストは words に書く。
- * （words は後から足した。古いアプリは知らない項目を読み飛ばすので、schemaVersion は 1 のまま）
+ * 単独の問題は questions に、読解問題は passages に（本文ごとに設問をまとめて）、単語リストは words に、
+ * 英訳・和訳の文は sentences に書く。
+ * （words と sentences は後から足した。古いアプリは知らない項目を読み飛ばすので、schemaVersion は 1 のまま）
  */
 @Serializable
 internal data class QuestionPackDto(
@@ -79,6 +91,7 @@ internal data class QuestionPackDto(
     val questions: List<QuestionDto> = emptyList(),
     val passages: List<PassageDto> = emptyList(),
     val words: List<WordDto> = emptyList(),
+    val sentences: List<SentenceDto> = emptyList(),
 ) {
     fun toModels(): List<Question> = questions.map { it.toModel() } + passages.flatMap { it.toModels() }
 }
@@ -138,6 +151,18 @@ internal data class WordDto(
     val similar: List<String> = emptyList(),
 ) {
     fun toModel() = Word(english = en, japanese = ja, level = level, note = note, similar = similar)
+}
+
+/** 英訳・和訳の文 */
+@Serializable
+internal data class SentenceDto(
+    val id: String,
+    val en: String,
+    val ja: String,
+    val level: Int,
+    val note: String? = null,
+) {
+    fun toModel() = Sentence(id = id, english = en, japanese = ja, level = level, note = note)
 }
 
 @Serializable

@@ -4,7 +4,9 @@ import android.content.Context
 import android.util.Log
 import com.makemestudy.core.data.di.IoDispatcher
 import com.makemestudy.core.domain.quiz.ReverseVocabulary
+import com.makemestudy.core.domain.quiz.Translations
 import com.makemestudy.core.model.Question
+import com.makemestudy.core.model.Sentence
 import com.makemestudy.core.model.Word
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -77,12 +79,14 @@ internal class DefaultQuestionSource @Inject constructor(
 
         val questions = mutableListOf<Question>()
         val words = mutableListOf<Word>()
+        val sentences = mutableListOf<Sentence>()
         val ids = mutableSetOf<String>()
         bundled.filter { it.packId !in replaced }.forEach { pack ->
             val duplicated = pack.ids.filter { it in ids }
             check(duplicated.isEmpty()) { "問題の id が重複している: $duplicated" }
             questions += pack.questions
             words += pack.words
+            sentences += pack.sentences
             ids += pack.ids
         }
         downloaded.forEach { pack ->
@@ -90,6 +94,7 @@ internal class DefaultQuestionSource @Inject constructor(
             if (duplicated.isEmpty()) {
                 questions += pack.questions
                 words += pack.words
+                sentences += pack.sentences
                 ids += pack.ids
             } else {
                 skipped += "${pack.packId}: ほかのパックと問題の id が重なっている: ${duplicated.take(MAX_LISTED)}"
@@ -98,7 +103,9 @@ internal class DefaultQuestionSource @Inject constructor(
         skipped.forEach { Log.w(TAG, "問題パックを読み込まなかった: $it") }
         // 単語は、問題データにない逆向き（英→日 なら 日→英）も作って、両方向で覚えられるようにする
         // 単語リストからも問題を作る
-        return Loaded(ReverseVocabulary.complete(questions, words), skipped)
+        // 英訳・和訳は、文のリストと語順並べ替えの問題から作る
+        val completed = Translations.complete(ReverseVocabulary.complete(questions, words), sentences)
+        return Loaded(completed, skipped)
     }
 
     private fun bundledPacks(): List<QuestionPack> {

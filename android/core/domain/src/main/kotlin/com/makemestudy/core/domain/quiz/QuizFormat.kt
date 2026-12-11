@@ -17,6 +17,9 @@ sealed interface QuizFormat {
      */
     data class Words(val count: Int, val endless: Boolean = false) : QuizFormat
 
+    /** 英訳・和訳を [count] 問 */
+    data class Translations(val count: Int) : QuizFormat
+
     /** 長文（Part 6 の穴埋め、Part 7 の読解）を本文 [passageCount] 個分。設問はすべて出す */
     data class Passages(val passageCount: Int) : QuizFormat
 
@@ -26,7 +29,12 @@ sealed interface QuizFormat {
      */
     fun estimatedPerfectReward(pool: List<Question>, economy: TimeEconomy): Duration? = when (this) {
         is SingleQuestions -> {
-            val rewards = pool.filter { it.passage == null && it.type.skill != Skill.VOCABULARY }.map(economy::rewardOf)
+            val rewards = pool.filter { it.type.skill == Skill.GRAMMAR }.map(economy::rewardOf)
+            if (rewards.isEmpty()) null else economy.perfectRewardFor(List(count) { rewards.average() })
+        }
+
+        is Translations -> {
+            val rewards = pool.filter { it.type.isTranslation }.map(economy::rewardOf)
             if (rewards.isEmpty()) null else economy.perfectRewardFor(List(count) { rewards.average() })
         }
 
@@ -56,6 +64,7 @@ sealed interface QuizFormat {
             RecoveryTier.LARGE -> Passages(passageCount = 2)
             RecoveryTier.WORDS -> Words(count = 10)
             RecoveryTier.WORDS_ENDLESS -> Words(count = 10, endless = true)
+            RecoveryTier.TRANSLATION -> Translations(count = 3)
         }
     }
 }

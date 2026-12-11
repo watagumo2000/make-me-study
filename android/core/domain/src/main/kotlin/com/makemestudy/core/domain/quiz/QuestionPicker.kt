@@ -27,7 +27,7 @@ import kotlin.time.toJavaDuration
  */
 class QuestionPicker @Inject constructor() {
 
-    /** 単独の問題（文法・語順並べ替え。単語と長文は除く）を [count] 問選ぶ */
+    /** 単独の問題（文法・語順並べ替え。単語、長文、英訳・和訳は除く）を [count] 問選ぶ */
     fun pick(
         questions: List<Question>,
         history: Map<String, QuestionHistory>,
@@ -38,8 +38,28 @@ class QuestionPicker @Inject constructor() {
         cooldown: Duration = DEFAULT_COOLDOWN,
     ): List<Question> {
         require(count > 0) { "出題数は1以上: $count" }
-        val units = questions.filter { it.passage == null && it.type.skill != Skill.VOCABULARY }.map { listOf(it) }
+        val units = questions.filter { it.type.skill == Skill.GRAMMAR }.map { listOf(it) }
         return order(units, history, ratings, now, random, cooldown).take(count).flatten()
+    }
+
+    /**
+     * 英訳・和訳を [count] 問選ぶ。順番の決め方は文法の問題と同じ（自分でつけた採点で、復習の予定が決まる）。
+     * 同じ文の英訳と和訳は、同じ回に出すと答えがわかってしまうので片方だけ
+     */
+    fun pickTranslations(
+        questions: List<Question>,
+        history: Map<String, QuestionHistory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random = Random.Default,
+        cooldown: Duration = DEFAULT_COOLDOWN,
+    ): List<Question> {
+        require(count > 0) { "出題数は1以上: $count" }
+        val units = questions.filter { it.type.isTranslation }.map { listOf(it) }
+        return order(units, history, ratings, now, random, cooldown).flatten()
+            .distinctBy { QuestionIds.baseIdOf(it.id) }
+            .take(count)
     }
 
     /**
@@ -73,7 +93,7 @@ class QuestionPicker @Inject constructor() {
                 tooHard.sortedBy { it.level }
             )
             // 同じ単語の表と裏（英→日 と 日→英）は、同じ回に出すと答えがわかってしまうので片方だけ
-            .distinctBy { ReverseVocabulary.baseIdOf(it.id) }
+            .distinctBy { QuestionIds.baseIdOf(it.id) }
             .take(count)
     }
 

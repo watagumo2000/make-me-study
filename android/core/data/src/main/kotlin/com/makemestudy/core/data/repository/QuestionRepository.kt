@@ -5,9 +5,9 @@ import com.makemestudy.core.data.database.toEntity
 import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.QuestionIds
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.QuizFormat
-import com.makemestudy.core.domain.quiz.ReverseVocabulary
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.quiz.SkillRating
 import com.makemestudy.core.domain.quiz.VocabularySchedule
@@ -53,8 +53,8 @@ internal class DefaultQuestionRepository @Inject constructor(
         val ratings = skillLevels(questions, answers).mapValues { it.value.rating }
         val now = clock.instant()
         // 単語の表と裏（英→日 と 日→英）は、同じ回に出すと答えがわかってしまうので、片方を出したらもう片方は出さない
-        val excludedWords = exclude.map(ReverseVocabulary::baseIdOf).toSet()
-        val candidates = questions.filter { it.id !in exclude && ReverseVocabulary.baseIdOf(it.id) !in excludedWords }
+        val excludedBases = exclude.map(QuestionIds::baseIdOf).toSet()
+        val candidates = questions.filter { it.id !in exclude && QuestionIds.baseIdOf(it.id) !in excludedBases }
         return when (val format = QuizFormat.of(tier)) {
             is QuizFormat.SingleQuestions -> picker.pick(candidates, history, format.count, ratings, now)
             is QuizFormat.Words -> {
@@ -62,6 +62,7 @@ internal class DefaultQuestionRepository @Inject constructor(
                 picker.pickWords(candidates, VocabularySchedule.memories(answers, wordIds), format.count, ratings, now)
             }
             is QuizFormat.Passages -> picker.pickPassages(candidates, history, format.passageCount, ratings, now)
+            is QuizFormat.Translations -> picker.pickTranslations(candidates, history, format.count, ratings, now)
         }
     }
 
