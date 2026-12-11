@@ -183,6 +183,7 @@ class TimeGuardService : AccessibilityService() {
         val lastAlive = heartbeat.lastAliveAt()
         // 計算の途中で落ちても、同じ区間を2回引かないよう、先に「今は動いている」と書いておく
         heartbeat.markAlive(now)
+        Log.i(TAG, "監視が止まっていた区間: $lastAlive 〜 $now")
         if (lastAlive == null || java.time.Duration.between(lastAlive, now) < MIN_UNTRACKED_GAP) return
 
         val classifier = classifier.filterNotNull().first()
@@ -194,7 +195,9 @@ class TimeGuardService : AccessibilityService() {
             Log.w(TAG, "使用状況へのアクセスがないので、監視がオフだった間の使用時間を計算できません")
             return
         }
-        UntrackedUsage.calculate(events, lastAlive, now, classifier).forEach { (packageName, amount) ->
+        val usage = UntrackedUsage.calculate(events, lastAlive, now, classifier)
+        Log.i(TAG, "利用記録 ${events.size}件から計算した、監視がオフの間の使用: $usage")
+        usage.forEach { (packageName, amount) ->
             val seconds = amount.inWholeSeconds.seconds
             if (seconds > Duration.ZERO) timeAccountRepository.chargeUntracked(seconds, packageName)
         }
@@ -319,9 +322,9 @@ class TimeGuardService : AccessibilityService() {
         val HEARTBEAT_INTERVAL = 15.seconds
 
         /** これより短い停止（サービスの再起動など）は、監視がオフだったとみなさない */
-        val MIN_UNTRACKED_GAP: java.time.Duration = java.time.Duration.ofMinutes(1)
+        val MIN_UNTRACKED_GAP: java.time.Duration = java.time.Duration.ofSeconds(10)
 
         /** 監視がオフになった瞬間の様子を知るため、利用記録をどれだけ前から読むか */
-        val EVENT_LOOKBACK: java.time.Duration = java.time.Duration.ofHours(3)
+        val EVENT_LOOKBACK: java.time.Duration = java.time.Duration.ofHours(12)
     }
 }

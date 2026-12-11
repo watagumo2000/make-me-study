@@ -99,4 +99,30 @@ class UntrackedUsageTest {
 
         assertEquals(mapOf("sns" to 5.minutes, "video" to 10.minutes), usage)
     }
+
+    @Test
+    fun `小窓で見えている対象アプリは、ほかのアプリを操作していても数える`() {
+        // 9時台から音楽アプリを小窓で出したまま、10:05〜10:20 に設定アプリを操作した
+        val usage = calculate(
+            ForegroundEvent(base.minusSeconds(3600), Type.APP_RESUMED, "music", "Player"),
+            resumed(5, "dialer"),
+            paused(20, "dialer"),
+            paused(30, "music", "Player"),
+        )
+
+        assertEquals(mapOf("music" to 30.minutes), usage)
+    }
+
+    @Test
+    fun `対象アプリが2つ同時に見えていても2倍にはしない`() {
+        val usage = calculate(
+            resumed(0, "music", "Player"),
+            resumed(10, "sns"),
+            paused(20, "sns"),
+            paused(30, "music", "Player"),
+        )
+
+        // 10〜20分は、あとから前に出た sns の時間にする
+        assertEquals(mapOf("music" to 20.minutes, "sns" to 10.minutes), usage)
+    }
 }
