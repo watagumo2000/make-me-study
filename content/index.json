@@ -32,9 +32,19 @@
       "sha256": "6770743b43332661babad77135a5f5db07e1848f418e3bcb97981fd8686ff44e"
     },
     {
+      "packId": "words-l2-2",
+      "path": "packs/words-l2-2.json",
+      "sha256": "372d7a4ca1690901b8e4cd7d4b584223f00d071f12081783808caad9359e342a"
+    },
+    {
       "packId": "words-l3-1",
       "path": "packs/words-l3-1.json",
       "sha256": "b7728aaf0177a577b8cc80cf5197fe771293dea3d62926d2e3fb81a7da19f0b4"
+    },
+    {
+      "packId": "words-l3-2",
+      "path": "packs/words-l3-2.json",
+      "sha256": "a0505bd3dc6aca010bcf05240824a88144d89919f1d2d0e875a3ff40b670a545"
     }
   ]
 }

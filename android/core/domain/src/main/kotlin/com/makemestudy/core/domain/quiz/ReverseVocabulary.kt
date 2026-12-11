@@ -3,7 +3,6 @@ package com.makemestudy.core.domain.quiz
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.Word
-import kotlin.math.abs
 import kotlin.random.Random
 
 /**
@@ -24,6 +23,9 @@ object ReverseVocabulary {
 
     private const val DISTRACTOR_COUNT = 3
 
+    /** レベルは1〜4なので、差は最大3 */
+    private const val MAX_LEVEL_DISTANCE = 3
+
     /** 逆向きの問題なら元の問題の id、そうでなければそのまま（表と裏を同じ単語として見るため） */
     fun baseIdOf(questionId: String): String = questionId.removeSuffix(REVERSE_SUFFIX)
 
@@ -39,7 +41,7 @@ object ReverseVocabulary {
      */
     fun complete(questions: List<Question>, words: List<Word>): List<Question> {
         val written = questions.filter { it.type.isVocabulary }
-        val pool = written.map { it.toPair() } + words.map { it.toPair() }
+        val pool = Pool(written.map { it.toPair() } + words.map { it.toPair() })
 
         val fromWords = words.mapNotNull { word ->
             val id = idOf(word)
@@ -104,16 +106,37 @@ object ReverseVocabulary {
      *   （どちらも正解に見えてしまうため）
      * - 選び方は [seed]（問題の id）から決まる（起動のたびに選択肢が変わらない）
      */
-    private fun pickDistractors(pair: Pair, pool: List<Pair>, toEnglish: Boolean, seed: String): List<String>? {
+    private fun pickDistractors(pair: Pair, pool: Pool, toEnglish: Boolean, seed: String): List<String>? {
         fun Pair.answerSide() = if (toEnglish) english else japanese
-        val distractors = pool
-            .filter { it.isDistinctFrom(pair) }
-            .distinctBy { it.answerSide().normalized() }
-            .shuffled(Random(seed.hashCode()))
-            .sortedWith(compareBy({ it.partOfSpeech != pair.partOfSpeech }, { abs(it.level - pair.level) }))
-            .map { it.answerSide() }
-            .take(DISTRACTOR_COUNT)
-        return distractors.takeIf { it.size == DISTRACTOR_COUNT }
+        val random = Random(seed.hashCode())
+        val chosen = mutableListOf<String>()
+        val chosenKeys = mutableSetOf<String>()
+        // 同じ品詞 → ほかの品詞 の順に、レベルの差が小さいグループから、ランダムな順で見ていく
+        val partsOfSpeech = listOf(pair.partOfSpeech) + PartOfSpeech.entries.filter { it != pair.partOfSpeech }
+        for (partOfSpeech in partsOfSpeech) {
+            for (distance in 0..MAX_LEVEL_DISTANCE) {
+                val levels = setOf(pair.level - distance, pair.level + distance)
+                val group = levels.flatMap { pool.group(partOfSpeech, it) }.shuffled(random)
+                for (candidate in group) {
+                    val key = candidate.answerSide().normalized()
+                    if (key in chosenKeys || !candidate.isDistinctFrom(pair)) continue
+                    chosen += candidate.answerSide()
+                    chosenKeys += key
+                    if (chosen.size == DISTRACTOR_COUNT) return chosen
+                }
+            }
+        }
+        return null
+    }
+
+    /**
+     * 選択肢の候補。品詞とレベルでグループに分けておく。
+     * 単語が数千あっても、1問ごとに全部を見比べずにすむ（近いグループから見ていけばよい）
+     */
+    private class Pool(pairs: List<Pair>) {
+        private val groups = pairs.groupBy { it.partOfSpeech to it.level }
+
+        fun group(partOfSpeech: PartOfSpeech, level: Int): List<Pair> = groups[partOfSpeech to level].orEmpty()
     }
 
     private fun Pair.isDistinctFrom(answer: Pair): Boolean {
@@ -159,8 +182,10 @@ object ReverseVocabulary {
                     ' ' !in en && en.length > 4 && en.endsWith("ly") && !en.endsWith("ply") -> ADVERB
                     NOUN_SUFFIXES.any { en.endsWith(it) } -> NOUN
                     ADJECTIVE_SUFFIXES.any { en.endsWith(it) } -> ADJECTIVE
+                    // qualified、experienced など（need、exceed のような -eed の動詞は除く）
+                    ' ' !in en && en.endsWith("ed") && !en.endsWith("eed") -> ADJECTIVE
                     VERB_ENDINGS.any { word.endsWith(it) } -> VERB
-                    word.endsWith("い") || word.endsWith("の") -> ADJECTIVE
+                    word.endsWith("い") || word.endsWith("の") || word.endsWith("た") -> ADJECTIVE
                     else -> NOUN
                 }
             }
