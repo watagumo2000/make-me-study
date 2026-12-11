@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.designsystem.format.contentDescription
+import com.makemestudy.core.designsystem.format.estimateLabel
 import com.makemestudy.core.designsystem.format.title
 import com.makemestudy.core.designsystem.format.toApproximateText
 import com.makemestudy.core.designsystem.format.toClockText
@@ -286,7 +287,7 @@ private fun RecoveryCard(tier: RecoveryTier, estimate: Duration?, onClick: () ->
                 Text(tier.contentDescription(), style = MaterialTheme.typography.bodyMedium)
             }
             Text(
-                text = estimate?.let { "全問正解で ${it.toApproximateText()}" } ?: "準備中",
+                text = estimate?.let { "${tier.estimateLabel()} ${it.toApproximateText()}" } ?: "準備中",
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

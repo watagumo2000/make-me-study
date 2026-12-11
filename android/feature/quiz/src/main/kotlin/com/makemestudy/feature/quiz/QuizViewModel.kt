@@ -63,7 +63,7 @@ class QuizViewModel @AssistedInject constructor(
         _uiState.value = QuizUiState.Loading
         results.clear()
         viewModelScope.launch {
-            questions = questionRepository.pickQuestions(tier)
+            questions = questionRepository.pickQuestions(tier, exclude = emptySet())
             _uiState.value = if (questions.isEmpty()) {
                 QuizUiState.NoQuestions
             } else {
@@ -119,26 +119,54 @@ class QuizViewModel @AssistedInject constructor(
         }
     }
 
-    /** 次の問題へ。最後の問題なら報酬を受け取って結果を出す */
+    /**
+     * 次の問題へ。最後の問題なら報酬を受け取って結果を出す。
+     * 「好きなだけ」なら、用意した問題を出し切ったら続きを選ぶ（出す問題がなくなったら終わる）
+     */
     fun next() {
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (!state.isAnswered) return
 
-        if (!state.isLastQuestion) {
+        if (state.questionNumber < questions.size) {
             _uiState.value = answering(index = state.questionNumber, correctCount = state.correctCount)
             return
         }
+        if (!tier.endless) {
+            finish(state.correctCount)
+            return
+        }
 
-        // 保存中に「次へ」を連打されても、報酬を2回受け取らないよう先に状態を変える
         _uiState.value = QuizUiState.Loading
         viewModelScope.launch {
-            val transition = timeAccountRepository.reward(tier, results.toList())
+            val more = questionRepository.pickQuestions(tier, exclude = questions.map { it.id }.toSet())
+            if (more.isEmpty()) {
+                finish(state.correctCount)
+            } else {
+                questions = questions + more
+                _uiState.value = answering(index = state.questionNumber, correctCount = state.correctCount)
+            }
+        }
+    }
+
+    /** 「好きなだけ」をここで終わり、答えた分の時間を受け取る。答えていない今の問題は数えない */
+    fun stop() {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (!state.canStop) return
+        finish(state.correctCount)
+    }
+
+    private fun finish(correctCount: Int) {
+        // 保存中に「次へ」を連打されても、報酬を2回受け取らないよう先に状態を変える
+        _uiState.value = QuizUiState.Loading
+        val answered = results.toList()
+        viewModelScope.launch {
+            val transition = timeAccountRepository.reward(tier, answered)
             val entry = transition.entries.last { it.type == LedgerEntryType.QUIZ_REWARD }
             val repaid = -entry.debtChange
             _uiState.value = QuizUiState.Finished(
                 tier = tier,
-                correctCount = state.correctCount,
-                questionCount = state.questionCount,
+                correctCount = correctCount,
+                questionCount = answered.size,
                 earned = entry.balanceChange + repaid,
                 repaid = repaid,
                 balanceAfter = transition.account.balance,
@@ -155,6 +183,8 @@ class QuizViewModel @AssistedInject constructor(
             question = questions[index].present(),
             reward = economy.rewardOf(questions[index]),
             correctCount = correctCount,
+            endless = tier.endless,
+            answeredCount = results.size,
         )
     }
 }

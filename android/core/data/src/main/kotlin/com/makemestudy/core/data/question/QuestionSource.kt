@@ -3,6 +3,7 @@ package com.makemestudy.core.data.question
 import android.content.Context
 import android.util.Log
 import com.makemestudy.core.data.di.IoDispatcher
+import com.makemestudy.core.domain.quiz.ReverseVocabulary
 import com.makemestudy.core.model.Question
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -91,7 +92,8 @@ internal class DefaultQuestionSource @Inject constructor(
             }
         }
         skipped.forEach { Log.w(TAG, "問題パックを読み込まなかった: $it") }
-        return Loaded(questions, skipped)
+        // 単語は、問題データにない逆向き（英→日 なら 日→英）も作って、両方向で覚えられるようにする
+        return Loaded(ReverseVocabulary.withReverses(questions), skipped)
     }
 
     private fun bundledPacks(): List<QuestionPack> {

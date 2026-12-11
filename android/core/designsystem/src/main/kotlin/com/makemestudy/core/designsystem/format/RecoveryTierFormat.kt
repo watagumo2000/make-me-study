@@ -8,6 +8,7 @@ fun RecoveryTier.title(): String = when (this) {
     RecoveryTier.MEDIUM -> "しっかり"
     RecoveryTier.LARGE -> "じっくり"
     RecoveryTier.WORDS -> "単語"
+    RecoveryTier.WORDS_ENDLESS -> "単語・好きなだけ"
 }
 
 /** 量の説明（何が出るか） */
@@ -16,4 +17,8 @@ fun RecoveryTier.contentDescription(): String = when (this) {
     RecoveryTier.MEDIUM -> "5問"
     RecoveryTier.LARGE -> "長文2つ"
     RecoveryTier.WORDS -> "10語"
+    RecoveryTier.WORDS_ENDLESS -> "やめるまで"
 }
+
+/** もらえる時間の目安につける言葉（「全問正解で 約+18分」「1語ごとに 約+2分」） */
+fun RecoveryTier.estimateLabel(): String = if (endless) "1語ごとに" else "全問正解で"

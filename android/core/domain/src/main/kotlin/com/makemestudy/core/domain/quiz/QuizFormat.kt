@@ -11,8 +11,11 @@ sealed interface QuizFormat {
     /** 単独の問題（短文穴埋め、語順並べ替え）を [count] 問 */
     data class SingleQuestions(val count: Int) : QuizFormat
 
-    /** 単語を [count] 語（暗記向けの予定で出す） */
-    data class Words(val count: Int) : QuizFormat
+    /**
+     * 単語を [count] 語（暗記向けの予定で出す）。
+     * [endless] なら、[count] 語ずつ選んで、やめるまで続ける（目安は1語あたり）
+     */
+    data class Words(val count: Int, val endless: Boolean = false) : QuizFormat
 
     /** 長文（Part 6 の穴埋め、Part 7 の読解）を本文 [passageCount] 個分。設問はすべて出す */
     data class Passages(val passageCount: Int) : QuizFormat
@@ -29,7 +32,8 @@ sealed interface QuizFormat {
 
         is Words -> {
             val rewards = pool.filter { it.type.skill == Skill.VOCABULARY }.map(economy::rewardOf)
-            if (rewards.isEmpty()) null else economy.perfectRewardFor(List(count) { rewards.average() })
+            val perSession = if (endless) 1 else count
+            if (rewards.isEmpty()) null else economy.perfectRewardFor(List(perSession) { rewards.average() })
         }
 
         is Passages -> {
@@ -51,6 +55,7 @@ sealed interface QuizFormat {
             RecoveryTier.MEDIUM -> SingleQuestions(count = 5)
             RecoveryTier.LARGE -> Passages(passageCount = 2)
             RecoveryTier.WORDS -> Words(count = 10)
+            RecoveryTier.WORDS_ENDLESS -> Words(count = 10, endless = true)
         }
     }
 }

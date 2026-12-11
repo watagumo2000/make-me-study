@@ -21,10 +21,13 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
 
     val recordedAnswers = mutableListOf<RecordedAnswer>()
 
-    override suspend fun pickQuestions(tier: RecoveryTier): List<Question> = when (val format = QuizFormat.of(tier)) {
-        is QuizFormat.SingleQuestions -> questions.take(format.count)
-        is QuizFormat.Words -> questions.take(format.count)
-        is QuizFormat.Passages -> questions.take(format.passageCount * 3)
+    override suspend fun pickQuestions(tier: RecoveryTier, exclude: Set<String>): List<Question> {
+        val candidates = questions.filter { it.id !in exclude }
+        return when (val format = QuizFormat.of(tier)) {
+            is QuizFormat.SingleQuestions -> candidates.take(format.count)
+            is QuizFormat.Words -> candidates.take(format.count)
+            is QuizFormat.Passages -> candidates.take(format.passageCount * 3)
+        }
     }
 
     var estimates: Map<RecoveryTier, Duration> = mapOf(
@@ -32,6 +35,7 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         RecoveryTier.MEDIUM to 18.minutes,
         RecoveryTier.LARGE to 60.minutes,
         RecoveryTier.WORDS to 24.minutes,
+        RecoveryTier.WORDS_ENDLESS to 2.minutes,
     )
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> = estimates

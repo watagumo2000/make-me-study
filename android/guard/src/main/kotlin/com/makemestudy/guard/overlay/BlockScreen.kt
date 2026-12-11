@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.makemestudy.core.designsystem.format.contentDescription
+import com.makemestudy.core.designsystem.format.estimateLabel
 import com.makemestudy.core.designsystem.format.title
 import com.makemestudy.core.designsystem.format.toApproximateText
 import com.makemestudy.core.designsystem.format.toClockText
@@ -80,7 +81,7 @@ internal fun BlockScreen(
                 ) {
                     Text(
                         text = "${tier.title()}　${tier.contentDescription()}" +
-                            estimate?.let { "・全問正解で ${it.toApproximateText()}" }.orEmpty(),
+                            estimate?.let { "・${tier.estimateLabel()} ${it.toApproximateText()}" }.orEmpty(),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 }
@@ -181,6 +182,7 @@ private val previewState = BlockUiState(
         RecoveryTier.MEDIUM to 18.minutes,
         RecoveryTier.LARGE to 62.minutes,
         RecoveryTier.WORDS to 24.minutes,
+        RecoveryTier.WORDS_ENDLESS to 2.minutes,
     ),
 )
 

@@ -204,6 +204,16 @@ class QuestionPickerTest {
     }
 
     @Test
+    fun `同じ単語の表と裏は同じ回に出さない`() {
+        val questions = listOf(word("a"), word("a" + ReverseVocabulary.REVERSE_SUFFIX), word("b"))
+
+        val picked = picker.pickWords(questions, emptyMap(), count = 3, ratingsOf(STRONG), now, Random(1)).map { it.id }
+
+        assertEquals(2, picked.size)
+        assertTrue("b" in picked)
+    }
+
+    @Test
     fun `単語は決まった数だけ選ぶ`() {
         val questions = List(30) { word("w$it") }
 

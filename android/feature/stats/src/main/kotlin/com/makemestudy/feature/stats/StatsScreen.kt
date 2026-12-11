@@ -217,8 +217,8 @@ private fun VocabularyCard(vocabulary: ReviewStats) {
     ReviewSummaryCard(
         title = "単語の暗記",
         review = vocabulary,
-        unit = "語",
-        note = "単語ごとに間隔が変わります。すぐ正解した単語ほど、次に出るまでの間隔が早く広がります" +
+        unit = "問",
+        note = "英→日 と 日→英 は別々に数えます。単語ごとに間隔が変わります。すぐ正解した単語ほど、次に出るまでの間隔が早く広がります" +
             "（1日 → 6日 → 約2週間 → …）。まちがえたり「わからない」を押したりすると、10分後にもう一度出ます",
     )
 }

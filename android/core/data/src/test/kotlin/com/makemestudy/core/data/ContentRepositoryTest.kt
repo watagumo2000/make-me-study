@@ -100,7 +100,7 @@ class ContentRepositoryTest {
     """.trimIndent()
 
     private fun question(id: String) = """
-        { "id": "$id", "type": "VOCABULARY_EN_JA", "level": 3, "prompt": "word $id",
+        { "id": "$id", "type": "SENTENCE_COMPLETION", "level": 3, "prompt": "word $id _____.",
           "choices": ["a", "b", "c", "d"], "answer": 0, "explanation": "説明" }
     """.trimIndent()
 
@@ -207,7 +207,7 @@ class ContentRepositoryTest {
 
         val after = source.allQuestions()
         assertTrue(after.size < before)
-        assertEquals("word v-ej-001", after.single { it.id == "v-ej-001" }.prompt)
+        assertEquals("word v-ej-001 _____.", after.single { it.id == "v-ej-001" }.prompt)
         assertTrue(after.none { it.id == "v-ej-002" })
     }
 

@@ -1,0 +1,97 @@
+package com.makemestudy.core.domain.quiz
+
+import com.makemestudy.core.model.Question
+import com.makemestudy.core.model.QuestionType
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ReverseVocabularyTest {
+
+    private fun enJa(id: String, english: String, japanese: String, level: Int = 1) = Question(
+        id = id,
+        type = QuestionType.VOCABULARY_EN_JA,
+        level = level,
+        prompt = english,
+        choices = listOf(japanese, "ダミー1", "ダミー2", "ダミー3"),
+        answerIndex = 0,
+        explanation = "$english は「$japanese」",
+        tags = listOf("vocabulary"),
+    )
+
+    private fun jaEn(id: String, japanese: String, english: String) = Question(
+        id = id,
+        type = QuestionType.VOCABULARY_JA_EN,
+        level = 1,
+        prompt = japanese,
+        choices = listOf("dummy1", english, "dummy2", "dummy3"),
+        answerIndex = 1,
+        explanation = "",
+    )
+
+    private val words = listOf(
+        enJa("w1", "agenda", "議題"),
+        enJa("w2", "budget", "予算"),
+        enJa("w3", "submit", "提出する"),
+        enJa("w4", "contract", "契約"),
+        enJa("w5", "approve", "承認する"),
+        jaEn("w6", "出張", "business trip"),
+    )
+
+    @Test
+    fun `英→日 の問題から 日→英 を、日→英 の問題から 英→日 を作る`() {
+        val all = ReverseVocabulary.withReverses(words)
+        val reverse = all.single { it.id == "w1" + ReverseVocabulary.REVERSE_SUFFIX }
+
+        assertEquals(QuestionType.VOCABULARY_JA_EN, reverse.type)
+        assertEquals("議題", reverse.prompt)
+        assertEquals("agenda", reverse.answer)
+        assertEquals("agenda は「議題」", reverse.explanation)
+
+        val fromJaEn = all.single { it.id == "w6" + ReverseVocabulary.REVERSE_SUFFIX }
+        assertEquals(QuestionType.VOCABULARY_EN_JA, fromJaEn.type)
+        assertEquals("business trip", fromJaEn.prompt)
+        assertEquals("出張", fromJaEn.answer)
+    }
+
+    @Test
+    fun `選択肢はほかの単語から選び、正解と重ならない`() {
+        val reverses = ReverseVocabulary.withReverses(words).filter { it.id.endsWith(ReverseVocabulary.REVERSE_SUFFIX) }
+
+        assertEquals(words.size, reverses.size)
+        reverses.forEach { q ->
+            assertEquals(4, q.choices.toSet().size)
+            assertEquals(1, q.choices.count { it == q.answer })
+        }
+        // 日→英 の選択肢は英語、英→日 の選択肢は日本語
+        val english = words.map { it.toEnglish() }.toSet()
+        reverses.filter {
+            it.type == QuestionType.VOCABULARY_JA_EN
+        }.forEach { assertTrue(english.containsAll(it.choices)) }
+    }
+
+    @Test
+    fun `同じ品詞の単語を選択肢に優先する`() {
+        // 「提出する」の逆向きの選択肢には、動詞の approve が入る
+        val reverse = ReverseVocabulary.withReverses(words).single { it.id == "w3" + ReverseVocabulary.REVERSE_SUFFIX }
+
+        assertTrue("approve" in reverse.choices)
+    }
+
+    @Test
+    fun `逆向きの問題がすでにあれば作らない`() {
+        val both = listOf(enJa("a", "agenda", "議題"), jaEn("b", "議題", "agenda")) + words.drop(1)
+
+        val all = ReverseVocabulary.withReverses(both)
+
+        assertTrue(all.none { it.id == "a" + ReverseVocabulary.REVERSE_SUFFIX })
+        assertTrue(all.none { it.id == "b" + ReverseVocabulary.REVERSE_SUFFIX })
+    }
+
+    @Test
+    fun `選択肢は毎回同じ（起動のたびに変わらない）`() {
+        assertEquals(ReverseVocabulary.withReverses(words), ReverseVocabulary.withReverses(words))
+    }
+
+    private fun Question.toEnglish() = if (type == QuestionType.VOCABULARY_EN_JA) prompt else answer
+}

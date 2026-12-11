@@ -71,7 +71,10 @@ class QuestionPicker @Inject constructor() {
                 unseen.weightedShuffle(random, ::fit) +
                 notDue.sortedBy { memories.getValue(it.id).dueAt } +
                 tooHard.sortedBy { it.level }
-            ).take(count)
+            )
+            // 同じ単語の表と裏（英→日 と 日→英）は、同じ回に出すと答えがわかってしまうので片方だけ
+            .distinctBy { ReverseVocabulary.baseIdOf(it.id) }
+            .take(count)
     }
 
     /** 長文を本文 [passageCount] 個分選ぶ。設問は本文ごとに、データに書いた順で並ぶ */

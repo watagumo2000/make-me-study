@@ -251,4 +251,54 @@ class QuizViewModelTest {
         answerIndex = 0,
         explanation = "",
     )
+
+    @Test
+    fun `好きなだけは、用意した問題を出し切っても続きを出す`() {
+        questions.questions = List(25) { word("w$it") }
+        val vm = viewModel(RecoveryTier.WORDS_ENDLESS)
+
+        repeat(12) { vm.answer(correct = true) }
+
+        val state = vm.answering
+        assertEquals(13, state.questionNumber)
+        assertFalse(state.isLastQuestion)
+        // 同じ回に同じ単語は出さない
+        assertEquals(12, questions.recordedAnswers.map { it.questionId }.toSet().size)
+    }
+
+    @Test
+    fun `好きなだけは、終わったところまでの時間をもらえる`() {
+        questions.questions = List(25) { word("w$it") }
+        val vm = viewModel(RecoveryTier.WORDS_ENDLESS)
+        assertFalse(vm.answering.canStop)
+
+        repeat(3) { vm.answer(correct = true) }
+        assertTrue(vm.answering.canStop)
+        vm.stop()
+
+        val finished = vm.uiState.value as QuizUiState.Finished
+        assertEquals(3, finished.questionCount)
+        assertEquals(3, finished.correctCount)
+        assertTrue(finished.earned > Duration.ZERO)
+    }
+
+    @Test
+    fun `好きなだけで出す問題がなくなったら終わる`() {
+        questions.questions = List(3) { word("w$it") }
+        val vm = viewModel(RecoveryTier.WORDS_ENDLESS)
+
+        repeat(3) { vm.answer(correct = true) }
+
+        assertEquals(3, (vm.uiState.value as QuizUiState.Finished).questionCount)
+    }
+
+    @Test
+    fun `決まった数の回では途中で受け取れない`() {
+        val vm = viewModel(RecoveryTier.MEDIUM)
+        vm.answer(correct = true)
+
+        assertFalse(vm.answering.canStop)
+        vm.stop()
+        assertTrue(vm.uiState.value is QuizUiState.Answering)
+    }
 }

@@ -7,6 +7,7 @@ import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.QuizFormat
+import com.makemestudy.core.domain.quiz.ReverseVocabulary
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.quiz.SkillRating
 import com.makemestudy.core.domain.quiz.VocabularySchedule
@@ -23,7 +24,10 @@ import kotlin.time.Duration
 /** 出題と解答の記録 */
 interface QuestionRepository {
     /** [tier]（回復の種類）に合わせて、次に出す問題を選ぶ（出し方は [QuizFormat]）。難しさは分野ごとの実力に合わせる */
-    suspend fun pickQuestions(tier: RecoveryTier): List<Question>
+    suspend fun pickQuestions(tier: RecoveryTier): List<Question> = pickQuestions(tier, exclude = emptySet())
+
+    /** [exclude] の問題（「好きなだけ」で、この回にもう出した問題）を除いて選ぶ */
+    suspend fun pickQuestions(tier: RecoveryTier, exclude: Set<String>): List<Question>
 
     /** 答えを記録する。[responseTime] は問題が出てから答えるまでの時間（単語の覚え具合に使う） */
     suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier, responseTime: Duration? = null)
@@ -41,20 +45,23 @@ internal class DefaultQuestionRepository @Inject constructor(
     private val clock: Clock,
 ) : QuestionRepository {
 
-    override suspend fun pickQuestions(tier: RecoveryTier): List<Question> {
+    override suspend fun pickQuestions(tier: RecoveryTier, exclude: Set<String>): List<Question> {
         // 解答の記録から、問題ごとの履歴（復習の予定に使う）と分野ごとの実力値を作る
         val answers = answerDao.getAll().map { it.toModel() }
         val history = QuestionHistory.fromAnswers(answers)
         val questions = source.allQuestions()
         val ratings = skillLevels(questions, answers).mapValues { it.value.rating }
         val now = clock.instant()
+        // 単語の表と裏（英→日 と 日→英）は、同じ回に出すと答えがわかってしまうので、片方を出したらもう片方は出さない
+        val excludedWords = exclude.map(ReverseVocabulary::baseIdOf).toSet()
+        val candidates = questions.filter { it.id !in exclude && ReverseVocabulary.baseIdOf(it.id) !in excludedWords }
         return when (val format = QuizFormat.of(tier)) {
-            is QuizFormat.SingleQuestions -> picker.pick(questions, history, format.count, ratings, now)
+            is QuizFormat.SingleQuestions -> picker.pick(candidates, history, format.count, ratings, now)
             is QuizFormat.Words -> {
                 val wordIds = questions.filter { it.type.skill == Skill.VOCABULARY }.map { it.id }.toSet()
-                picker.pickWords(questions, VocabularySchedule.memories(answers, wordIds), format.count, ratings, now)
+                picker.pickWords(candidates, VocabularySchedule.memories(answers, wordIds), format.count, ratings, now)
             }
-            is QuizFormat.Passages -> picker.pickPassages(questions, history, format.passageCount, ratings, now)
+            is QuizFormat.Passages -> picker.pickPassages(candidates, history, format.passageCount, ratings, now)
         }
     }
 

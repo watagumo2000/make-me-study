@@ -91,6 +91,7 @@ fun QuizContent(
         actions = QuizActions(
             onSelectChoice = viewModel::selectChoice,
             onGiveUp = viewModel::giveUp,
+            onStop = viewModel::stop,
             onPlaceToken = viewModel::placeToken,
             onRemoveToken = viewModel::removeToken,
             onSubmitOrder = viewModel::submitOrder,
@@ -107,6 +108,7 @@ fun QuizContent(
 data class QuizActions(
     val onSelectChoice: (Int) -> Unit = {},
     val onGiveUp: () -> Unit = {},
+    val onStop: () -> Unit = {},
     val onPlaceToken: (Int) -> Unit = {},
     val onRemoveToken: (Int) -> Unit = {},
     val onSubmitOrder: () -> Unit = {},
@@ -144,7 +146,7 @@ private fun Answering(state: QuizUiState.Answering, actions: QuizActions) {
     val question = state.question.question
     val passage = question.passage
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        QuizHeader(state, actions.onExit)
+        QuizHeader(state, actions.onExit, actions.onStop)
         if (passage == null) {
             QuestionArea(state, actions, Modifier.weight(1f))
         } else {
@@ -157,12 +159,16 @@ private fun Answering(state: QuizUiState.Answering, actions: QuizActions) {
 }
 
 @Composable
-private fun QuizHeader(state: QuizUiState.Answering, onExit: () -> Unit) {
+private fun QuizHeader(state: QuizUiState.Answering, onExit: () -> Unit, onStop: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${state.tier.title()}　${state.questionNumber} / ${state.questionCount}",
+                    text = if (state.endless) {
+                        "${state.tier.title()}　${state.questionNumber}問目（正解 ${state.correctCount}）"
+                    } else {
+                        "${state.tier.title()}　${state.questionNumber} / ${state.questionCount}"
+                    },
                     style = MaterialTheme.typography.titleMedium,
                 )
                 // 問題によってもらえる時間が変わるので、答える前に見せる
@@ -172,15 +178,23 @@ private fun QuizHeader(state: QuizUiState.Answering, onExit: () -> Unit) {
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-            TextButton(onClick = onExit) { Text("やめる") }
+            // 「好きなだけ」で1問以上答えていれば、やめても答えた分の時間はもらえる
+            if (state.canStop) {
+                TextButton(onClick = onStop) { Text("終わる") }
+            } else {
+                TextButton(onClick = onExit) { Text("やめる") }
+            }
         }
-        LinearProgressIndicator(
-            progress = {
-                val done = state.questionNumber - 1 + if (state.isAnswered) 1 else 0
-                done.toFloat() / state.questionCount
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        // 「好きなだけ」は終わりがないので、進み具合の帯は出さない
+        if (!state.endless) {
+            LinearProgressIndicator(
+                progress = {
+                    val done = state.questionNumber - 1 + if (state.isAnswered) 1 else 0
+                    done.toFloat() / state.questionCount
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
@@ -293,6 +307,11 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                 AnswerFeedback(state)
                 Button(onClick = actions.onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                     Text(if (state.isLastQuestion) "結果を見る" else "次へ")
+                }
+                if (state.canStop) {
+                    OutlinedButton(onClick = actions.onStop, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                        Text("ここで終わって受け取る（${state.answeredCount + 1}問分）")
+                    }
                 }
             }
         }

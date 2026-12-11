@@ -21,6 +21,8 @@ sealed interface QuizUiState {
      * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
      * @property result 答え合わせの結果。null ならまだ答えていない
      * @property gaveUp 単語で「わからない」を押した
+     * @property endless 「好きなだけ」（[questionCount] は今用意できている数で、出し切ると増える）
+     * @property answeredCount この問題を出した時点で答え終わった数
      * @property correctCount ここまでの正解数（この問題を含む）
      */
     data class Answering(
@@ -34,13 +36,18 @@ sealed interface QuizUiState {
         val result: Boolean? = null,
         val gaveUp: Boolean = false,
         val correctCount: Int,
+        val endless: Boolean = false,
+        val answeredCount: Int = questionNumber - 1,
     ) : QuizUiState {
+        /** 「好きなだけ」で、ここで終わって受け取れる（1問以上答えている） */
+        val canStop: Boolean get() = endless && (answeredCount > 0 || isAnswered)
+
         /** 「わからない」を押せる（単語の問題だけ） */
         val canGiveUp: Boolean get() = !isAnswered && question.question.type.skill == Skill.VOCABULARY
 
         val isAnswered: Boolean get() = result != null
         val isCorrect: Boolean get() = result == true
-        val isLastQuestion: Boolean get() = questionNumber == questionCount
+        val isLastQuestion: Boolean get() = !endless && questionNumber == questionCount
 
         /** 並べ替えで、まだ置いていない語句の位置 */
         val remainingTokens: List<Int> get() = question.choices.indices.filter { it !in arrangement }
