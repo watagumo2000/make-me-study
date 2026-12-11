@@ -41,6 +41,7 @@ import com.makemestudy.core.designsystem.format.toApproximateText
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.format.toSignedClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
+import com.makemestudy.core.domain.stats.LedgerHistoryItem
 import com.makemestudy.core.model.LedgerEntry
 import com.makemestudy.core.model.LedgerEntryType
 import com.makemestudy.core.model.RecoveryTier
@@ -154,7 +155,7 @@ fun HomeScreen(
                         )
                     }
                 }
-                items(uiState.recentEntries) { entry -> LedgerRow(entry) }
+                items(uiState.recentEntries) { item -> LedgerRow(item, uiState.appLabels) }
                 item {
                     TextButton(onClick = onOpenExclusionSettings, modifier = Modifier.padding(top = 16.dp)) {
                         Text("除外アプリの設定（時間が減らないアプリ）")
@@ -293,19 +294,20 @@ private fun RecoveryCard(tier: RecoveryTier, estimate: Duration?, onClick: () ->
 }
 
 @Composable
-private fun LedgerRow(entry: LedgerEntry) {
+private fun LedgerRow(item: LedgerHistoryItem, appLabels: Map<String, String>) {
+    val entry = item.entry
     Column {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = TIME_FORMAT.format(entry.at.atZone(ZoneId.systemDefault())),
+                text = item.timeText(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = entry.label(),
+                text = entry.label(appLabels),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
             )
@@ -327,11 +329,21 @@ private fun LedgerRow(entry: LedgerEntry) {
 }
 
 private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("M/d HH:mm")
+private val CLOCK_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-private fun LedgerEntry.label(): String = when (type) {
+/** 使用の行は「12/11 10:02〜10:15」のように使っていた時間帯、それ以外は時刻 */
+private fun LedgerHistoryItem.timeText(): String {
+    val zone = ZoneId.systemDefault()
+    val end = entry.at.atZone(zone)
+    val start = startedAt?.atZone(zone) ?: return TIME_FORMAT.format(end)
+    if (CLOCK_FORMAT.format(start) == CLOCK_FORMAT.format(end)) return TIME_FORMAT.format(end)
+    return "${TIME_FORMAT.format(start)}〜${CLOCK_FORMAT.format(end)}"
+}
+
+private fun LedgerEntry.label(appLabels: Map<String, String>): String = when (type) {
     LedgerEntryType.DAILY_GRANT -> "毎朝の無料時間"
     LedgerEntryType.QUIZ_REWARD -> "問題の報酬" + note?.let { "（${it.toRewardNote()}）" }.orEmpty()
-    LedgerEntryType.USAGE -> "使用" + note?.let { "（$it）" }.orEmpty()
+    LedgerEntryType.USAGE -> "使用" + note?.let { "（${appLabels[it] ?: it}）" }.orEmpty()
     LedgerEntryType.LOAN -> "緊急借入"
     LedgerEntryType.INTEREST -> "利子" + note?.let { "（$it）" }.orEmpty()
 }
@@ -353,17 +365,34 @@ private fun HomeScreenPreview() {
                 balance = 12.minutes + 34.seconds,
                 debt = 3.minutes,
                 recentEntries = listOf(
-                    LedgerEntry(
-                        now,
-                        LedgerEntryType.QUIZ_REWARD,
-                        2.minutes,
-                        (-1).minutes,
-                        12.minutes,
-                        3.minutes,
-                        "SMALL 1/1",
+                    LedgerHistoryItem(
+                        LedgerEntry(
+                            now,
+                            LedgerEntryType.USAGE,
+                            -(12.minutes),
+                            Duration.ZERO,
+                            0.minutes,
+                            3.minutes,
+                            "yt",
+                        ),
+                        startedAt = now.minusSeconds(12 * 60),
                     ),
-                    LedgerEntry(now, LedgerEntryType.DAILY_GRANT, 10.minutes, Duration.ZERO, 10.minutes, 4.minutes),
+                    LedgerHistoryItem(
+                        LedgerEntry(
+                            now,
+                            LedgerEntryType.QUIZ_REWARD,
+                            2.minutes,
+                            (-1).minutes,
+                            12.minutes,
+                            3.minutes,
+                            "SMALL 1/1",
+                        ),
+                    ),
+                    LedgerHistoryItem(
+                        LedgerEntry(now, LedgerEntryType.DAILY_GRANT, 10.minutes, Duration.ZERO, 10.minutes, 4.minutes),
+                    ),
                 ),
+                appLabels = mapOf("yt" to "YouTube"),
                 guardEnabled = false,
             ),
             onStartQuiz = {},

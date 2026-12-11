@@ -1,6 +1,6 @@
 package com.makemestudy.feature.home
 
-import com.makemestudy.core.model.LedgerEntry
+import com.makemestudy.core.domain.stats.LedgerHistoryItem
 import com.makemestudy.core.model.RecoveryTier
 import kotlin.time.Duration
 
@@ -14,7 +14,10 @@ sealed interface HomeUiState {
     data class Ready(
         val balance: Duration,
         val debt: Duration,
-        val recentEntries: List<LedgerEntry>,
+        /** 最近の履歴（使用時間は続けて使った分をまとめてある） */
+        val recentEntries: List<LedgerHistoryItem>,
+        /** パッケージ名 → アプリの表示名（使用の行に出す） */
+        val appLabels: Map<String, String> = emptyMap(),
         /** 時間の監視（ユーザー補助サービス）がオンか */
         val guardEnabled: Boolean,
         /** 回復メニューの量ごとの、全問正解でもらえる時間の目安 */
