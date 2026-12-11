@@ -16,7 +16,6 @@ import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.model.Skill
 import com.makemestudy.core.model.SkillLevel
 import java.time.Clock
-import java.time.Instant
 import javax.inject.Inject
 import kotlin.time.Duration
 
@@ -41,17 +40,11 @@ internal class DefaultQuestionRepository @Inject constructor(
 ) : QuestionRepository {
 
     override suspend fun pickQuestions(tier: RecoveryTier): List<Question> {
-        val history = answerDao.getHistory().associate { row ->
-            row.questionId to QuestionHistory(
-                questionId = row.questionId,
-                attempts = row.attempts,
-                correctCount = row.correctCount,
-                lastAnsweredAt = Instant.ofEpochMilli(row.lastAnsweredAtMs),
-                lastCorrect = row.lastCorrect,
-            )
-        }
+        // 解答の記録から、問題ごとの履歴（復習の予定に使う）と分野ごとの実力値を作る
+        val answers = answerDao.getAll().map { it.toModel() }
+        val history = QuestionHistory.fromAnswers(answers)
         val questions = source.allQuestions()
-        val ratings = skillLevels(questions).mapValues { it.value.rating }
+        val ratings = skillLevels(questions, answers).mapValues { it.value.rating }
         val now = clock.instant()
         return when (val format = QuizFormat.of(tier)) {
             is QuizFormat.SingleQuestions -> picker.pick(questions, history, format.count, ratings, now)
@@ -65,7 +58,7 @@ internal class DefaultQuestionRepository @Inject constructor(
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> {
         val questions = source.allQuestions()
-        val levels = skillLevels(questions)
+        val levels = skillLevels(questions, answerDao.getAll().map { it.toModel() })
         // 今の実力で出る問題だけで見積もる（実力が上がると難しい問題が増え、報酬も増える）
         val pool = questions.filter { SkillRating.isWithinReach(levels.getValue(it.type.skill).rating, it.level) }
         return RecoveryTier.entries.mapNotNull { tier ->
@@ -73,8 +66,6 @@ internal class DefaultQuestionRepository @Inject constructor(
         }.toMap()
     }
 
-    private suspend fun skillLevels(questions: List<Question>): Map<Skill, SkillLevel> = skillLevelCalculator.calculate(
-        answers = answerDao.getAll().map { it.toModel() },
-        questions = questions.associateBy { it.id },
-    )
+    private fun skillLevels(questions: List<Question>, answers: List<AnswerRecord>): Map<Skill, SkillLevel> =
+        skillLevelCalculator.calculate(answers = answers, questions = questions.associateBy { it.id })
 }

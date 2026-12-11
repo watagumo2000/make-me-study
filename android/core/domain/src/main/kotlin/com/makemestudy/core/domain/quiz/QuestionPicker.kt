@@ -15,9 +15,11 @@ import kotlin.time.toJavaDuration
  * 次に出す問題を選ぶ。
  *
  * 単独の問題は1問ずつ、長文は本文ごと（本文1つと、その設問すべて）に、次の優先順位で選ぶ。
- * 1. 前回まちがえた問題（復習）。本文なら、設問を1つでもまちがえたもの
- * 2. まだ解いていない問題。分野ごとの実力値（[ratings]）に合うレベルほど先に出やすい（[SkillRating.fit]）
- * 3. 前回正解した問題（解いたのが古い順）
+ * 1. 前回まちがえた問題（出し直し）。本文なら、設問を1つでもまちがえたもの
+ * 2. 復習の予定日が来た問題（[ReviewSchedule]）と、まだ解いていない問題を、半々くらいで混ぜる。
+ *    復習は予定日を過ぎているものほど先。まだ解いていない問題は、分野ごとの実力値（[ratings]）に
+ *    合うレベルほど先に出やすい（[SkillRating.fit]）
+ * 3. 復習の予定日がまだ来ていない問題（予定日が近い順。ほかに出す問題がないとき）
  * 4. 直近 [cooldown] 以内に解いた問題（同じ問題が続かないよう後に回す）
  * 5. 今の実力では難しすぎる問題（ほかに出す問題がないときだけ）
  *
@@ -68,6 +70,9 @@ class QuestionPicker @Inject constructor() {
         fun answered(unit: List<Question>) = unit.mapNotNull { history[it.id] }
         fun lastAnsweredAt(unit: List<Question>) = answered(unit).maxOf { it.lastAnsweredAt }
 
+        // 本文は、設問のうちいちばん早く復習の予定日が来るものに合わせる
+        fun dueAt(unit: List<Question>) = answered(unit).minOf(ReviewSchedule::dueAt)
+
         // まとまりの中の問題は、同じ分野・同じレベル（本文の設問はすべて本文のレベル）
         fun fit(unit: List<Question>): Double {
             val first = unit.first()
@@ -77,13 +82,28 @@ class QuestionPicker @Inject constructor() {
         val (reachable, tooHard) = units.partition { fit(it) > 0.0 }
         val (seen, unseen) = reachable.partition { answered(it).isNotEmpty() }
         val (recent, notRecent) = seen.partition { lastAnsweredAt(it).isAfter(cooldownStart) }
-        val (review, mastered) = notRecent.partition { unit -> answered(unit).any { !it.lastCorrect } }
+        val (relearn, reviewed) = notRecent.partition { unit -> answered(unit).any { !it.lastCorrect } }
+        val (due, notDue) = reviewed.partition { !dueAt(it).isAfter(now) }
 
-        return review.sortedBy(::lastAnsweredAt) +
-            unseen.weightedShuffle(random, ::fit) +
-            mastered.sortedBy(::lastAnsweredAt) +
+        return relearn.sortedBy(::lastAnsweredAt) +
+            mix(due.sortedBy(::dueAt), unseen.weightedShuffle(random, ::fit), random) +
+            notDue.sortedBy(::dueAt) +
             recent.sortedBy(::lastAnsweredAt) +
             tooHard.sortedBy { unit -> unit.first().level }
+    }
+
+    /**
+     * 復習（[reviews]）と新しい問題（[fresh]）を、[REVIEW_SHARE] の割合で混ぜる。それぞれの中の順は変えない。
+     * 復習ばかり、または新しい問題ばかりにならないようにする。
+     */
+    private fun <T> mix(reviews: List<T>, fresh: List<T>, random: Random): List<T> {
+        val result = ArrayList<T>(reviews.size + fresh.size)
+        var r = 0
+        var f = 0
+        while (r < reviews.size && f < fresh.size) {
+            if (random.nextDouble() < REVIEW_SHARE) result += reviews[r++] else result += fresh[f++]
+        }
+        return result + reviews.drop(r) + fresh.drop(f)
     }
 
     /**
@@ -98,5 +118,8 @@ class QuestionPicker @Inject constructor() {
 
     companion object {
         val DEFAULT_COOLDOWN: Duration = 30.minutes
+
+        /** 復習の予定日が来た問題と新しい問題を混ぜるときの、復習の割合 */
+        const val REVIEW_SHARE = 0.5
     }
 }

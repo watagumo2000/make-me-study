@@ -66,6 +66,7 @@
 | 逃げ道 | なし。残高0のあいだは、ホーム画面に戻ってもブロック画面が出続ける |
 | 除外アプリ | 電話・緊急通報などは常に使える。地図や決済なども、設定で対象から外せる |
 | 難易度 | 単語・文法・長文の分野ごとに、正解が続くと難しくなり、まちがいが続くとやさしくなる。難しい問題ほどもらえる時間も多い |
+| 復習 | 解いた問題は、正解が続くほど間をあけて出し直す（1日 → 3日 → 7日 → 14日 → 30日 → 60日）。まちがえた問題は30分後にもう一度 |
 
 細かい仕様は [docs/PLAN.md](docs/PLAN.md) にまとめています。
 ルールの計算は [`TimeEconomy`](android/core/domain/src/main/kotlin/com/makemestudy/core/domain/economy/TimeEconomy.kt)、数値は [`EconomyRules`](android/core/domain/src/main/kotlin/com/makemestudy/core/domain/economy/EconomyRules.kt) にあります。

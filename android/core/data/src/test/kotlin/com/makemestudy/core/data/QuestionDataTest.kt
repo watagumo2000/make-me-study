@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.makemestudy.core.data.database.MakeMeStudyDatabase
+import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.DefaultQuestionSource
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
+import com.makemestudy.core.model.QuestionHistory
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import java.io.File
@@ -121,17 +123,18 @@ class QuestionDataTest {
     }
 
     @Test
-    fun `最後に正解した問題は復習の対象から外れる`() = testScope.runTest {
+    fun `まちがえたあと正解した問題は、復習の予定日（1日後）まで出さない`() = testScope.runTest {
         val q = repository.pickQuestions(RecoveryTier.SMALL).single()
         repository.recordAnswer(q.id, correct = false, tier = RecoveryTier.SMALL)
         clock.advance(1.hours)
         repository.recordAnswer(q.id, correct = true, tier = RecoveryTier.SMALL)
         clock.advance(1.hours)
 
-        val history = database.answerDao().getHistory().single()
+        val history = QuestionHistory.fromAnswers(database.answerDao().getAll().map { it.toModel() }).values.single()
         assertEquals(2, history.attempts)
         assertEquals(1, history.correctCount)
         assertTrue(history.lastCorrect)
+        assertEquals(1, history.correctStreak)
         assertFalse(repository.pickQuestions(RecoveryTier.SMALL).single().id == q.id)
     }
 

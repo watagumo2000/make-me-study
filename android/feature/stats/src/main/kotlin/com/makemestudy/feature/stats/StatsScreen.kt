@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.model.DayStats
+import com.makemestudy.core.model.ReviewStats
 import com.makemestudy.core.model.Skill
 import com.makemestudy.core.model.SkillLevel
 import com.makemestudy.core.model.StudyStats
@@ -76,6 +78,7 @@ private fun StatsContent(stats: StudyStats) {
         item { StreakCard(stats) }
         item { AccuracyCard(stats) }
         if (stats.skillLevels.isNotEmpty()) item { SkillLevelsCard(stats.skillLevels) }
+        if (stats.review.total > 0) item { ReviewCard(stats.review) }
         item { RecentDaysCard(stats.recentDays) }
         item { TimeBalanceCard(stats) }
         item { CategoriesCard(stats.categories) }
@@ -198,6 +201,41 @@ private fun LabeledValue(label: String, value: String, color: androidx.compose.u
 }
 
 @Composable
+private fun ReviewCard(review: ReviewStats) {
+    StatCard("復習（忘れかけたころに出し直す）") {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text("${review.due}", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            Text(" 問が復習の時期です", style = MaterialTheme.typography.bodyLarge)
+        }
+        Text(
+            text = "正解が続くほど、次に出るまでの間隔が広がります（1日 → 3日 → 7日 → 14日 → 30日 → 60日）。" +
+                "まちがえると30分後にもう一度出ます",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        ReviewBar(review)
+        LabeledValue("覚えた", "${review.memorized}問", MaterialTheme.colorScheme.primary)
+        LabeledValue("学習中", "${review.learning}問", MaterialTheme.colorScheme.tertiary)
+        LabeledValue("まだ解いていない", "${review.unseen}問", MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** 覚えた・学習中・まだ の割合を1本の帯で表す */
+@Composable
+private fun ReviewBar(review: ReviewStats) {
+    val total = review.total.coerceAtLeast(1).toFloat()
+    Row(modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp))) {
+        listOf(
+            review.memorized to MaterialTheme.colorScheme.primary,
+            review.learning to MaterialTheme.colorScheme.tertiary,
+            review.unseen to MaterialTheme.colorScheme.surfaceVariant,
+        ).filter { it.first > 0 }.forEach { (count, color) ->
+            Box(modifier = Modifier.weight(count / total).fillMaxHeight().background(color))
+        }
+    }
+}
+
+@Composable
 private fun SkillLevelsCard(levels: List<SkillLevel>) {
     StatCard("分野ごとのレベル") {
         Text(
@@ -312,6 +350,7 @@ private fun StatsScreenPreview() {
                         TagStats("reading", 30, 20),
                     ),
                     weakTags = listOf(TagStats("preposition", 6, 2), TagStats("inference", 4, 2)),
+                    review = ReviewStats(due = 12, learning = 140, memorized = 35, total = 427),
                     skillLevels = listOf(
                         SkillLevel(Skill.VOCABULARY, rating = 2.6, answers = 80),
                         SkillLevel(Skill.GRAMMAR, rating = 1.8, answers = 60),

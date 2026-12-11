@@ -101,5 +101,10 @@ class StatsRepositoryTest {
         // 分野ごとの実力：答えた問題の分野だけ、3問ぶん動いている
         assertEquals(Skill.entries, result.skillLevels.map { it.skill })
         assertEquals(3, result.skillLevels.single { it.skill == question.type.skill }.answers)
+        // 復習：まちがえたばかりの1問は「学習中」で、出し直しは30分後なので、まだ予定日は来ていない
+        assertEquals(1, result.review.learning)
+        assertEquals(0, result.review.due)
+        assertEquals(0, result.review.memorized)
+        assertTrue(result.review.total > 100)
     }
 }

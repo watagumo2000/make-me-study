@@ -47,26 +47,6 @@ interface AnswerDao {
     @Insert
     suspend fun insert(answer: AnswerEntity)
 
-    /** 問題ごとに、解いた回数・正解数・最後に解いた日時・最後に正解したかを集計する */
-    @Query(
-        """
-        SELECT
-            a.question_id AS questionId,
-            COUNT(*) AS attempts,
-            SUM(a.correct) AS correctCount,
-            MAX(a.answered_at_ms) AS lastAnsweredAtMs,
-            (
-                SELECT latest.correct FROM answers AS latest
-                WHERE latest.question_id = a.question_id
-                ORDER BY latest.answered_at_ms DESC, latest.id DESC
-                LIMIT 1
-            ) AS lastCorrect
-        FROM answers AS a
-        GROUP BY a.question_id
-        """,
-    )
-    suspend fun getHistory(): List<QuestionHistoryRow>
-
     /** すべての解答（統計用）。1日に数百件程度なので、まとめて読んでも軽い */
     @Query("SELECT * FROM answers ORDER BY answered_at_ms ASC")
     fun observeAll(): Flow<List<AnswerEntity>>

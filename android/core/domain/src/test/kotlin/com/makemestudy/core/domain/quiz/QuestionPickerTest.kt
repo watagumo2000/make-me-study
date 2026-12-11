@@ -33,13 +33,15 @@ class QuestionPickerTest {
         }
     }
 
-    private fun history(id: String, minutesAgo: Long, lastCorrect: Boolean) = id to QuestionHistory(
-        questionId = id,
-        attempts = 1,
-        correctCount = if (lastCorrect) 1 else 0,
-        lastAnsweredAt = now.minusSeconds(minutesAgo * 60),
-        lastCorrect = lastCorrect,
-    )
+    private fun history(id: String, minutesAgo: Long, lastCorrect: Boolean, streak: Int = if (lastCorrect) 1 else 0) =
+        id to QuestionHistory(
+            questionId = id,
+            attempts = maxOf(streak, 1),
+            correctCount = streak,
+            lastAnsweredAt = now.minusSeconds(minutesAgo * 60),
+            lastCorrect = lastCorrect,
+            correctStreak = streak,
+        )
 
     private fun pickIds(
         questions: List<Question>,
@@ -70,7 +72,54 @@ class QuestionPickerTest {
     }
 
     @Test
-    fun `正解済みの問題は解いたのが古い順`() {
+    fun `復習の予定日が来た問題は、予定日がまだの問題より先に出す`() {
+        // 1回正解 → 1日後が予定日。2日前に解いた問題は予定日が来ていて、2時間前に解いた問題はまだ
+        val questions = listOf(question("notDue"), question("due"))
+        val history = mapOf(
+            history("notDue", minutesAgo = 120, lastCorrect = true),
+            history("due", minutesAgo = 2 * DAY, lastCorrect = true),
+        )
+
+        assertEquals(listOf("due", "notDue"), pickIds(questions, history, count = 2))
+    }
+
+    @Test
+    fun `続けて正解した回数が多いほど、次に出すまでの間隔が長い`() {
+        // どちらも10日前に解いた。3回続けて正解 → 7日後なので予定日が来ている。4回 → 14日後なのでまだ
+        val questions = listOf(question("streak4"), question("streak3"))
+        val history = mapOf(
+            history("streak4", minutesAgo = 10 * DAY, lastCorrect = true, streak = 4),
+            history("streak3", minutesAgo = 10 * DAY, lastCorrect = true, streak = 3),
+        )
+
+        assertEquals(listOf("streak3", "streak4"), pickIds(questions, history, count = 2))
+    }
+
+    @Test
+    fun `復習と新しい問題を混ぜて出す`() {
+        val reviews = List(20) { question("review-$it") }
+        val fresh = List(20) { question("new-$it") }
+        val history = reviews.associate { history(it.id, minutesAgo = 2 * DAY, lastCorrect = true) }
+
+        val picked = picker.pick(reviews + fresh, history, count = 10, ratingsOf(STRONG), now, Random(7)).map { it.id }
+
+        // 10問のうち、どちらかだけにならない
+        assertTrue(picked.toString(), picked.count { it.startsWith("review") } in 2..8)
+    }
+
+    @Test
+    fun `まちがえた問題は、予定日の来た復習よりも先に出し直す`() {
+        val questions = listOf(question("due"), question("wrong"))
+        val history = mapOf(
+            history("due", minutesAgo = 2 * DAY, lastCorrect = true),
+            history("wrong", minutesAgo = 60, lastCorrect = false),
+        )
+
+        assertEquals(listOf("wrong", "due"), pickIds(questions, history, count = 2))
+    }
+
+    @Test
+    fun `予定日がまだの問題は、予定日が近い順`() {
         val questions = listOf(question("newer"), question("older"))
         val history = mapOf(
             history("newer", minutesAgo = 60, lastCorrect = true),
@@ -193,6 +242,8 @@ class QuestionPickerTest {
     }
 
     private companion object {
+        const val DAY = 24 * 60L
+
         /** L1 の問題もちょうどよく出せる実力値（L1〜L2 の問題がどれも「出してよい」範囲に入る） */
         const val STRONG = 1.5
     }

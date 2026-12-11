@@ -5,8 +5,12 @@ import com.makemestudy.core.data.database.TimeAccountDao
 import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.ReviewSchedule
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.stats.StudyStatsCalculator
+import com.makemestudy.core.model.AnswerRecord
+import com.makemestudy.core.model.QuestionHistory
+import com.makemestudy.core.model.ReviewStats
 import com.makemestudy.core.model.StudyStats
 import java.time.Clock
 import javax.inject.Inject
@@ -48,7 +52,23 @@ internal class DefaultStatsRepository @Inject constructor(
                     now = clock.instant(),
                 )
                 val skillLevels = skillLevelCalculator.calculate(records, questions.associateBy { it.id })
-                stats.copy(skillLevels = skillLevels.values.sortedBy { it.skill })
+                stats.copy(
+                    skillLevels = skillLevels.values.sortedBy { it.skill },
+                    review = reviewStats(records, questions.map { it.id }.toSet()),
+                )
             }
         }
+
+    /** 問題データにない問題（パックの入れ替えで消えた問題）の記録は数えない */
+    private fun reviewStats(records: List<AnswerRecord>, questionIds: Set<String>): ReviewStats {
+        val histories = QuestionHistory.fromAnswers(records).filterKeys { it in questionIds }.values
+        val now = clock.instant()
+        val memorized = histories.count(ReviewSchedule::isMemorized)
+        return ReviewStats(
+            due = histories.count { ReviewSchedule.isDue(it, now) },
+            learning = histories.size - memorized,
+            memorized = memorized,
+            total = questionIds.size,
+        )
+    }
 }

@@ -54,15 +54,6 @@ data class AnswerEntity(
     val tier: String,
 )
 
-/** 問題ごとの集計結果（テーブルではなく、クエリの結果を受け取る入れ物） */
-data class QuestionHistoryRow(
-    val questionId: String,
-    val attempts: Int,
-    val correctCount: Int,
-    val lastAnsweredAtMs: Long,
-    val lastCorrect: Boolean,
-)
-
 fun TimeAccount.toEntity() = TimeAccountEntity(
     balanceMs = balance.inWholeMilliseconds,
     debtMs = debt.inWholeMilliseconds,
