@@ -2,9 +2,24 @@
   "schemaVersion": 1,
   "packs": [
     {
+      "packId": "grammar-2",
+      "path": "packs/grammar-2.json",
+      "sha256": "92e3d2fe6224eae159abba93e7a90d46b2f380449f4be3eecd953c1b0e95cc16"
+    },
+    {
       "packId": "toeic-l3-1",
       "path": "packs/toeic-l3-1.json",
       "sha256": "4eaa4fcdb6b63e36e8eaaab427b2f6f4e7093f447f8ac97b4f8c838f0a68f2e2"
+    },
+    {
+      "packId": "vocabulary-2",
+      "path": "packs/vocabulary-2.json",
+      "sha256": "b223deb653136f0944315420d6589a8fee5fc36a259f95647905e7ccd51f729e"
+    },
+    {
+      "packId": "word-order-2",
+      "path": "packs/word-order-2.json",
+      "sha256": "2dd9e353b3041942a7f84b49eb2afb6f989f2dd5359d0fc04004bca0b42cb2e2"
     }
   ]
 }
