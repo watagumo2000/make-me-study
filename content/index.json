@@ -25,6 +25,16 @@
       "packId": "word-order-2",
       "path": "packs/word-order-2.json",
       "sha256": "2dd9e353b3041942a7f84b49eb2afb6f989f2dd5359d0fc04004bca0b42cb2e2"
+    },
+    {
+      "packId": "words-l2-1",
+      "path": "packs/words-l2-1.json",
+      "sha256": "6770743b43332661babad77135a5f5db07e1848f418e3bcb97981fd8686ff44e"
+    },
+    {
+      "packId": "words-l3-1",
+      "path": "packs/words-l3-1.json",
+      "sha256": "b7728aaf0177a577b8cc80cf5197fe771293dea3d62926d2e3fb81a7da19f0b4"
     }
   ]
 }

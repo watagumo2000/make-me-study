@@ -2,32 +2,137 @@ package com.makemestudy.core.domain.quiz
 
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
+import com.makemestudy.core.model.Word
+import kotlin.math.abs
 import kotlin.random.Random
 
 /**
- * 単語の問題から、逆向きの問題を作る（英→日 の問題から 日→英 を、日→英 の問題から 英→日 を）。
+ * 単語カードを作る。
  *
- * 単語カードの表と裏の両方を覚えられるようにするため。問題データに書くのは片方だけでよい。
+ * - 単語リスト（[Word]：英語・意味・レベルだけ）から、英→日 の問題を作る
+ * - すべての単語の問題から、逆向きの問題を作る（英→日 の問題から 日→英 を、日→英 の問題から 英→日 を）。
+ *   単語カードの表と裏の両方を覚えられるようにするため。問題データに書くのは片方だけでよい
+ *
  * 逆向きの問題は id が別（[REVERSE_SUFFIX] つき）なので、出題の予定（[VocabularySchedule]）も別々に進む。
- *
- * - 選択肢（正解以外の3つ）は、ほかの単語から選ぶ。日本語の意味の終わり方（「〜する」「〜な」など）で
- *   品詞をおおまかに見分けて、同じ品詞の単語を優先する（品詞がちがうと、見ただけで答えがわかるため）
- * - 同じレベルの単語を優先する
- * - 選び方は id から決まる（起動のたびに選択肢が変わらない）
- * - 逆向きの問題がすでにあれば（同じ単語の 英→日 と 日→英 が両方書いてあれば）作らない
+ * 選択肢（正解以外の3つ）は、ほかの単語から選ぶ（[pickDistractors]）。
  */
 object ReverseVocabulary {
     const val REVERSE_SUFFIX = "~rev"
+
+    /** 単語リストから作った問題の id の頭につける（例：acquire → "w-acquire"） */
+    const val WORD_ID_PREFIX = "w-"
 
     private const val DISTRACTOR_COUNT = 3
 
     /** 逆向きの問題なら元の問題の id、そうでなければそのまま（表と裏を同じ単語として見るため） */
     fun baseIdOf(questionId: String): String = questionId.removeSuffix(REVERSE_SUFFIX)
 
-    /** 単語1つの 英語と日本語の組 */
-    private data class Pair(val english: String, val japanese: String, val level: Int) {
-        val partOfSpeech: PartOfSpeech get() = PartOfSpeech.of(japanese)
+    /** 単語リストの単語の問題の id。英語から決まるので、どのパックに書いても同じ単語は同じ id になる */
+    fun idOf(word: Word): String = WORD_ID_PREFIX + word.english.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+
+    /** [questions] に、単語の逆向きの問題を足したもの */
+    fun withReverses(questions: List<Question>): List<Question> = complete(questions, emptyList())
+
+    /**
+     * [questions] に、単語リスト [words] から作った問題と、すべての単語の逆向きの問題を足したもの。
+     * 選択肢は、[questions] の単語と [words] の両方から選ぶ。
+     */
+    fun complete(questions: List<Question>, words: List<Word>): List<Question> {
+        val written = questions.filter { it.type.isVocabulary }
+        val pool = written.map { it.toPair() } + words.map { it.toPair() }
+
+        val fromWords = words.mapNotNull { word ->
+            val id = idOf(word)
+            val distractors = pickDistractors(word.toPair(), pool, toEnglish = false, seed = id)
+                ?: return@mapNotNull null
+            Question(
+                id = id,
+                type = QuestionType.VOCABULARY_EN_JA,
+                level = word.level,
+                prompt = word.english,
+                choices = listOf(word.japanese) + distractors,
+                answerIndex = 0,
+                explanation = word.explanation(),
+                tags = listOf("vocabulary"),
+            )
+        }
+
+        val cards = written + fromWords
+        val existing = cards.map { it.type to it.prompt.normalized() }.toSet()
+        val similarByEnglish = words.associate { it.english.normalized() to it.toPair().similar }
+        val reverses = cards.mapNotNull { question ->
+            val reverseType = question.type.reversed()
+            val toEnglish = reverseType == QuestionType.VOCABULARY_JA_EN
+            val base = question.toPair()
+            val pair = base.copy(similar = base.similar + similarByEnglish[base.english.normalized()].orEmpty())
+            val reversePrompt = if (toEnglish) pair.japanese else pair.english
+            if ((reverseType to reversePrompt.normalized()) in existing) return@mapNotNull null
+            val id = question.id + REVERSE_SUFFIX
+            val distractors = pickDistractors(pair, pool, toEnglish, seed = id) ?: return@mapNotNull null
+            Question(
+                id = id,
+                type = reverseType,
+                level = question.level,
+                prompt = reversePrompt,
+                choices = listOf(if (toEnglish) pair.english else pair.japanese) + distractors,
+                answerIndex = 0,
+                explanation = question.explanation,
+                tags = question.tags,
+            )
+        }
+        return questions + fromWords + reverses
     }
+
+    /** 単語1つの 英語と日本語の組。[similar] は意味が似ている英単語（小文字） */
+    private data class Pair(
+        val english: String,
+        val japanese: String,
+        val level: Int,
+        val similar: Set<String> = emptySet(),
+    ) {
+        // 選択肢を選ぶたびに何度も使うので、作ったときに1回だけ計算しておく
+        val partOfSpeech: PartOfSpeech = PartOfSpeech.of(english, japanese)
+        val meanings: List<String> = meaningsOf(japanese)
+    }
+
+    /**
+     * 選択肢（正解以外）を [pool] から選ぶ。足りなければ null。
+     *
+     * - 同じ品詞（[PartOfSpeech.of] で見分ける）、近いレベルの単語を優先する
+     *   （品詞がちがうと、見ただけで答えがわかるため）
+     * - 正解と意味が重なる単語（似た意味の語として [Word.similar] に書いたもの、意味に同じ言葉を含むもの）は選ばない
+     *   （どちらも正解に見えてしまうため）
+     * - 選び方は [seed]（問題の id）から決まる（起動のたびに選択肢が変わらない）
+     */
+    private fun pickDistractors(pair: Pair, pool: List<Pair>, toEnglish: Boolean, seed: String): List<String>? {
+        fun Pair.answerSide() = if (toEnglish) english else japanese
+        val distractors = pool
+            .filter { it.isDistinctFrom(pair) }
+            .distinctBy { it.answerSide().normalized() }
+            .shuffled(Random(seed.hashCode()))
+            .sortedWith(compareBy({ it.partOfSpeech != pair.partOfSpeech }, { abs(it.level - pair.level) }))
+            .map { it.answerSide() }
+            .take(DISTRACTOR_COUNT)
+        return distractors.takeIf { it.size == DISTRACTOR_COUNT }
+    }
+
+    private fun Pair.isDistinctFrom(answer: Pair): Boolean {
+        val english = english.normalized()
+        val answerEnglish = answer.english.normalized()
+        if (english == answerEnglish || japanese == answer.japanese) return false
+        if (english in answer.similar || answerEnglish in similar) return false
+        // 「予定」と「予定表」のように、意味の言葉が重なるものは選ばない
+        return meanings.none { mine -> answer.meanings.any { theirs -> mine in theirs || theirs in mine } }
+    }
+
+    /** 「（会議の）議題、予定表」→ ["議題", "予定表"]（かっこの補足を除き、「、」で分ける。1文字の言葉は比べない） */
+    private fun meaningsOf(japanese: String): List<String> = japanese
+        .replace(PARENTHESES, "")
+        .split('、', '，', ',', '／', '/')
+        .map { it.trim().removeSuffix("する").removeSuffix("な").removeSuffix("の") }
+        .filter { it.length >= 2 }
+
+    private val PARENTHESES = Regex("（[^）]*）|\\([^)]*\\)")
 
     private enum class PartOfSpeech {
         VERB,
@@ -37,73 +142,38 @@ object ReverseVocabulary {
         ;
 
         companion object {
-            /** 日本語の意味の終わり方で、品詞をおおまかに見分ける */
-            fun of(japanese: String): PartOfSpeech {
+            /**
+             * 品詞をおおまかに見分ける。
+             * 1. 日本語の意味がはっきりした終わり方（「〜する」「〜な」「〜に」）なら、それで決める
+             * 2. 英語の語尾（-ly、-tion、-ous など）で決める
+             * 3. 日本語の意味の終わり方（「〜る」「〜い」など）で決める
+             */
+            fun of(english: String, japanese: String): PartOfSpeech {
                 // 「（値段が）手ごろな」のような補足のかっこを除き、「、」で並べた最初の意味で見る
-                val word = japanese.replace(Regex("（[^）]*）|\\([^)]*\\)"), "").substringBefore('、').trim()
+                val word = japanese.replace(PARENTHESES, "").substringBefore('、').trim()
+                val en = english.trim().lowercase()
                 return when {
-                    word.endsWith("する") ||
-                        word.endsWith("る") ||
-                        word.endsWith("う") ||
-                        word.endsWith("す") ||
-                        word.endsWith("く") ||
-                        word.endsWith("む") ||
-                        word.endsWith("ぶ") ||
-                        word.endsWith("つ") -> VERB
-                    word.endsWith("な") || word.endsWith("い") || word.endsWith("の") || word.endsWith("的") -> ADJECTIVE
+                    word.endsWith("する") -> VERB
+                    word.endsWith("な") -> ADJECTIVE
                     word.endsWith("に") || word.endsWith("と") -> ADVERB
+                    ' ' !in en && en.length > 4 && en.endsWith("ly") && !en.endsWith("ply") -> ADVERB
+                    NOUN_SUFFIXES.any { en.endsWith(it) } -> NOUN
+                    ADJECTIVE_SUFFIXES.any { en.endsWith(it) } -> ADJECTIVE
+                    VERB_ENDINGS.any { word.endsWith(it) } -> VERB
+                    word.endsWith("い") || word.endsWith("の") -> ADJECTIVE
                     else -> NOUN
                 }
             }
+
+            private val VERB_ENDINGS = listOf("る", "う", "す", "く", "ぐ", "む", "ぶ", "つ", "ぬ")
+            private val NOUN_SUFFIXES = listOf("tion", "sion", "ment", "ness", "ity", "ance", "ence", "ship")
+            private val ADJECTIVE_SUFFIXES = listOf("ous", "ful", "ible", "able", "less")
         }
     }
 
-    /** [questions] に、単語の逆向きの問題を足したもの */
-    fun withReverses(questions: List<Question>): List<Question> {
-        val words = questions.filter { it.type.isVocabulary }
-        val pairs = words.map { it.toPair() }
-        val existing = words.map { it.type to it.prompt.normalized() }.toSet()
+    private fun Word.toPair() = Pair(english, japanese, level, similar.map { it.normalized() }.toSet())
 
-        val reverses = words.mapNotNull { question ->
-            val reverseType = question.type.reversed()
-            val pair = question.toPair()
-            val reversePrompt = if (reverseType == QuestionType.VOCABULARY_JA_EN) pair.japanese else pair.english
-            if ((reverseType to reversePrompt.normalized()) in existing) return@mapNotNull null
-            reverseOf(question, pair, pairs)
-        }
-        return questions + reverses
-    }
-
-    private fun reverseOf(question: Question, pair: Pair, pairs: List<Pair>): Question? {
-        val reverseType = question.type.reversed()
-        val toEnglish = reverseType == QuestionType.VOCABULARY_JA_EN
-        fun Pair.answerSide() = if (toEnglish) english else japanese
-
-        val random = Random(question.id.hashCode())
-        val candidates = pairs
-            .filter { it.english.normalized() != pair.english.normalized() && it.japanese != pair.japanese }
-            .distinctBy { it.answerSide().normalized() }
-            .shuffled(random)
-            .sortedWith(
-                compareBy(
-                    { it.partOfSpeech != pair.partOfSpeech },
-                    { kotlin.math.abs(it.level - pair.level) },
-                ),
-            )
-        val distractors = candidates.map { it.answerSide() }.take(DISTRACTOR_COUNT)
-        if (distractors.size < DISTRACTOR_COUNT) return null
-
-        return Question(
-            id = question.id + REVERSE_SUFFIX,
-            type = reverseType,
-            level = question.level,
-            prompt = if (toEnglish) pair.japanese else pair.english,
-            choices = listOf(pair.answerSide()) + distractors,
-            answerIndex = 0,
-            explanation = question.explanation,
-            tags = question.tags,
-        )
-    }
+    private fun Word.explanation(): String = "$english は「$japanese」。" + note.orEmpty()
 
     private fun Question.toPair(): Pair = when (type) {
         QuestionType.VOCABULARY_EN_JA -> Pair(english = prompt, japanese = answer, level = level)

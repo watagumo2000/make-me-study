@@ -1,15 +1,29 @@
 package com.makemestudy.core.data.question
 
+import com.makemestudy.core.domain.quiz.ReverseVocabulary
 import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
+import com.makemestudy.core.model.Word
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-/** 読み込んだ問題パック1つ */
-data class QuestionPack(val packId: String, val schemaVersion: Int, val questions: List<Question>)
+/**
+ * 読み込んだ問題パック1つ。
+ *
+ * @property words 単語リスト。問題（英→日・日→英）はアプリが作る（[ReverseVocabulary.complete]）
+ */
+data class QuestionPack(
+    val packId: String,
+    val schemaVersion: Int,
+    val questions: List<Question>,
+    val words: List<Word> = emptyList(),
+) {
+    /** このパックが使う id（問題の id と、単語リストから作る問題の id） */
+    val ids: List<String> get() = questions.map { it.id } + words.map(ReverseVocabulary::idOf)
+}
 
 /** 問題パックの形式がまちがっている */
 class InvalidQuestionPackException(message: String, cause: Throwable? = null) : Exception(message, cause)
@@ -33,15 +47,15 @@ class QuestionPackParser @Inject constructor(private val json: Json) {
             throw InvalidQuestionPackException("${dto.packId}: このアプリが読めない新しい形式（schemaVersion ${dto.schemaVersion}）")
         }
         if (!PACK_ID.matches(dto.packId)) throw InvalidQuestionPackException("packId に使えない文字がある: ${dto.packId}")
-        val questions = try {
-            dto.toModels()
+        val pack = try {
+            QuestionPack(dto.packId, dto.schemaVersion, dto.toModels(), dto.words.map { it.toModel() })
         } catch (e: IllegalArgumentException) {
-            // 知らない問題の種類（valueOf）や、Question の検査（選択肢の数など）に引っかかった
+            // 知らない問題の種類（valueOf）や、Question・Word の検査（選択肢の数など）に引っかかった
             throw InvalidQuestionPackException("${dto.packId}: ${e.message}", e)
         }
-        val duplicated = questions.groupBy { it.id }.filterValues { it.size > 1 }.keys
+        val duplicated = pack.ids.groupBy { it }.filterValues { it.size > 1 }.keys
         if (duplicated.isNotEmpty()) throw InvalidQuestionPackException("${dto.packId}: id が重複している: $duplicated")
-        return QuestionPack(dto.packId, dto.schemaVersion, questions)
+        return pack
     }
 
     companion object {
@@ -55,7 +69,8 @@ class QuestionPackParser @Inject constructor(private val json: Json) {
 
 /**
  * 問題パック（JSON ファイル1つ）の形式。
- * 単独の問題は questions に、読解問題は passages に（本文ごとに設問をまとめて）書く。
+ * 単独の問題は questions に、読解問題は passages に（本文ごとに設問をまとめて）、単語リストは words に書く。
+ * （words は後から足した。古いアプリは知らない項目を読み飛ばすので、schemaVersion は 1 のまま）
  */
 @Serializable
 internal data class QuestionPackDto(
@@ -63,6 +78,7 @@ internal data class QuestionPackDto(
     val packId: String,
     val questions: List<QuestionDto> = emptyList(),
     val passages: List<PassageDto> = emptyList(),
+    val words: List<WordDto> = emptyList(),
 ) {
     fun toModels(): List<Question> = questions.map { it.toModel() } + passages.flatMap { it.toModels() }
 }
@@ -111,6 +127,18 @@ internal data class PassageQuestionDto(
     val explanation: String,
     val tags: List<String> = emptyList(),
 )
+
+/** 単語リストの単語。項目名は短くする（数千語を書くので） */
+@Serializable
+internal data class WordDto(
+    val en: String,
+    val ja: String,
+    val level: Int,
+    val note: String? = null,
+    val similar: List<String> = emptyList(),
+) {
+    fun toModel() = Word(english = en, japanese = ja, level = level, note = note, similar = similar)
+}
 
 @Serializable
 internal data class QuestionDto(

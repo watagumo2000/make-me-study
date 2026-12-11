@@ -5,6 +5,7 @@ import android.util.Log
 import com.makemestudy.core.data.di.IoDispatcher
 import com.makemestudy.core.domain.quiz.ReverseVocabulary
 import com.makemestudy.core.model.Question
+import com.makemestudy.core.model.Word
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -75,25 +76,29 @@ internal class DefaultQuestionSource @Inject constructor(
         val replaced = downloaded.map { it.packId }.toSet()
 
         val questions = mutableListOf<Question>()
+        val words = mutableListOf<Word>()
         val ids = mutableSetOf<String>()
         bundled.filter { it.packId !in replaced }.forEach { pack ->
-            val duplicated = pack.questions.map { it.id }.filter { it in ids }
+            val duplicated = pack.ids.filter { it in ids }
             check(duplicated.isEmpty()) { "問題の id が重複している: $duplicated" }
             questions += pack.questions
-            ids += pack.questions.map { it.id }
+            words += pack.words
+            ids += pack.ids
         }
         downloaded.forEach { pack ->
-            val duplicated = pack.questions.map { it.id }.filter { it in ids }
+            val duplicated = pack.ids.filter { it in ids }
             if (duplicated.isEmpty()) {
                 questions += pack.questions
-                ids += pack.questions.map { it.id }
+                words += pack.words
+                ids += pack.ids
             } else {
                 skipped += "${pack.packId}: ほかのパックと問題の id が重なっている: ${duplicated.take(MAX_LISTED)}"
             }
         }
         skipped.forEach { Log.w(TAG, "問題パックを読み込まなかった: $it") }
         // 単語は、問題データにない逆向き（英→日 なら 日→英）も作って、両方向で覚えられるようにする
-        return Loaded(ReverseVocabulary.withReverses(questions), skipped)
+        // 単語リストからも問題を作る
+        return Loaded(ReverseVocabulary.complete(questions, words), skipped)
     }
 
     private fun bundledPacks(): List<QuestionPack> {

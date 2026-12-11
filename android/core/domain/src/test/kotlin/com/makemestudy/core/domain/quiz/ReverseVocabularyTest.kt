@@ -2,6 +2,7 @@ package com.makemestudy.core.domain.quiz
 
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
+import com.makemestudy.core.model.Word
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -94,4 +95,55 @@ class ReverseVocabularyTest {
     }
 
     private fun Question.toEnglish() = if (type == QuestionType.VOCABULARY_EN_JA) prompt else answer
+
+    private val list = listOf(
+        Word("acquire", "獲得する、買収する", level = 3, note = "acquire a company（会社を買収する）", similar = listOf("obtain")),
+        Word("obtain", "手に入れる", level = 3),
+        Word("postpone", "延期する", level = 2),
+        Word("estimate", "見積もる", level = 2),
+        Word("budget", "予算案", level = 2),
+    )
+
+    @Test
+    fun `単語リストから 英→日 と 日→英 の問題を作る`() {
+        val all = ReverseVocabulary.complete(words, list)
+
+        val enJa = all.single { it.id == "w-acquire" }
+        assertEquals(QuestionType.VOCABULARY_EN_JA, enJa.type)
+        assertEquals("acquire", enJa.prompt)
+        assertEquals("獲得する、買収する", enJa.answer)
+        assertEquals(3, enJa.level)
+        assertEquals("acquire は「獲得する、買収する」。acquire a company（会社を買収する）", enJa.explanation)
+
+        val jaEn = all.single { it.id == "w-acquire" + ReverseVocabulary.REVERSE_SUFFIX }
+        assertEquals("獲得する、買収する", jaEn.prompt)
+        assertEquals("acquire", jaEn.answer)
+    }
+
+    @Test
+    fun `似た意味の単語は選択肢に出さない`() {
+        val all = ReverseVocabulary.complete(words, list)
+
+        // similar に書いた obtain は、acquire の選択肢にも、obtain の選択肢にも出ない
+        all.filter { ReverseVocabulary.baseIdOf(it.id) == "w-acquire" }.forEach { q ->
+            assertTrue(q.choices.none { it == "obtain" || it == "手に入れる" })
+        }
+        all.filter { ReverseVocabulary.baseIdOf(it.id) == "w-obtain" }.forEach { q ->
+            assertTrue(q.choices.none { it == "acquire" || it == "獲得する、買収する" })
+        }
+    }
+
+    @Test
+    fun `意味に同じ言葉を含む単語は選択肢に出さない`() {
+        // budget の「予算」と budget（単語リスト）の「予算案」は重なる
+        val all = ReverseVocabulary.complete(words, list)
+
+        val budgetPlan = all.single { it.id == "w-budget" }
+        assertTrue(budgetPlan.choices.none { it == "予算" })
+    }
+
+    @Test
+    fun `単語の id は英語から決まる`() {
+        assertEquals("w-business-trip", ReverseVocabulary.idOf(Word("Business trip", "出張", level = 1)))
+    }
 }
