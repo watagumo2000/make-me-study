@@ -17,6 +17,7 @@ import com.makemestudy.core.data.apps.InstalledAppsSource
 import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
+import com.makemestudy.core.data.usage.GuardHeartbeat
 import com.makemestudy.core.data.usage.UnsavedUsage
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.TimeAccount
@@ -25,6 +26,7 @@ import com.makemestudy.guard.policy.AppClassifier
 import com.makemestudy.guard.policy.DeviceState
 import com.makemestudy.guard.policy.ForegroundState
 import com.makemestudy.guard.policy.GuardPolicy
+import com.makemestudy.guard.policy.UntrackedUsage
 import com.makemestudy.guard.policy.UsageAccumulator
 import com.makemestudy.guard.policy.UsageChunk
 import dagger.hilt.android.AndroidEntryPoint
@@ -59,6 +61,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * - 画面に見えているアプリを調べ、対象アプリを使っている間だけ残高を減らす
  * - 残高が0になったら、ブロック画面を重ねて表示する
  * - ロック解除のときに、毎朝の無料時間を受け取る
+ * - ズル対策：監視がオフだった間に使っていた時間を、オンに戻ったときに差し引く（[chargeUntrackedUsage]）
  *
  * 「何を数えるか・いつブロックするか」の判断は [GuardPolicy] と [UsageAccumulator] に任せ、
  * このクラスは Android から情報を集めることと、結果を実行することに専念する。
@@ -79,6 +82,10 @@ class TimeGuardService : AccessibilityService() {
     @Inject lateinit var unsavedUsage: UnsavedUsage
 
     @Inject lateinit var clock: Clock
+
+    @Inject lateinit var heartbeat: GuardHeartbeat
+
+    @Inject internal lateinit var usageEvents: UsageEventsSource
 
     private var scope: CoroutineScope? = null
     private val accumulator = UsageAccumulator()
@@ -134,6 +141,10 @@ class TimeGuardService : AccessibilityService() {
         refreshForeground()
 
         serviceScope.launch { timeAccountRepository.claimDailyGrant() }
+        serviceScope.launch {
+            chargeUntrackedUsage()
+            heartbeatLoop()
+        }
         serviceScope.launch { meterLoop() }
         serviceScope.launch { overlayLoop() }
         Log.i(TAG, "時間の監視を開始しました")
@@ -159,6 +170,41 @@ class TimeGuardService : AccessibilityService() {
             val consuming = GuardPolicy.consumingPackage(foregroundState.value, deviceState.value, classifier)
             accumulator.record(consuming, elapsed, balance).forEach(::saveUsage)
             publishUnsavedUsage()
+        }
+    }
+
+    /**
+     * ズル対策：監視が最後に動いていた時刻から今までの間（監視がオフだった間）に、対象アプリを使っていた時間を
+     * 端末の利用記録から計算して差し引く。残高で足りない分は借金になる。
+     * 「使用状況へのアクセス」が許可されていなければ計算できないので、何もしない（ホーム画面で許可を案内する）
+     */
+    private suspend fun chargeUntrackedUsage() {
+        val now = clock.instant()
+        val lastAlive = heartbeat.lastAliveAt()
+        // 計算の途中で落ちても、同じ区間を2回引かないよう、先に「今は動いている」と書いておく
+        heartbeat.markAlive(now)
+        if (lastAlive == null || java.time.Duration.between(lastAlive, now) < MIN_UNTRACKED_GAP) return
+
+        val classifier = classifier.filterNotNull().first()
+        val events = withContext(Dispatchers.IO) {
+            // 監視がオフになった瞬間にすでに使っていたアプリを知るため、少し前から読む
+            usageEvents.events(lastAlive.minus(EVENT_LOOKBACK), now)
+        }
+        if (events == null) {
+            Log.w(TAG, "使用状況へのアクセスがないので、監視がオフだった間の使用時間を計算できません")
+            return
+        }
+        UntrackedUsage.calculate(events, lastAlive, now, classifier).forEach { (packageName, amount) ->
+            val seconds = amount.inWholeSeconds.seconds
+            if (seconds > Duration.ZERO) timeAccountRepository.chargeUntracked(seconds, packageName)
+        }
+    }
+
+    /** 監視が動いていることを、ときどき記録する（止まった時刻を、あとで知るため） */
+    private suspend fun heartbeatLoop() {
+        while (currentCoroutineContext().isActive) {
+            delay(HEARTBEAT_INTERVAL)
+            heartbeat.markAlive(clock.instant())
         }
     }
 
@@ -191,6 +237,9 @@ class TimeGuardService : AccessibilityService() {
 
     override fun onDestroy() {
         saveUsage(accumulator.flush())
+        // 監視をオフにした時刻を記録する（オンに戻ったとき、ここからの使用時間を差し引く）
+        val stoppedAt = clock.instant()
+        CoroutineScope(Dispatchers.IO).launch { withContext(NonCancellable) { heartbeat.markAlive(stoppedAt) } }
         if (::overlay.isInitialized) overlay.hide()
         if (scope != null) unregisterReceiver(screenReceiver)
         scope?.cancel()
@@ -265,5 +314,14 @@ class TimeGuardService : AccessibilityService() {
 
         /** 何秒ごとに、イベントとは別に画面のアプリを調べ直すか */
         const val FOREGROUND_REFRESH_TICKS = 5
+
+        /** 監視が動いていることを記録する間隔 */
+        val HEARTBEAT_INTERVAL = 15.seconds
+
+        /** これより短い停止（サービスの再起動など）は、監視がオフだったとみなさない */
+        val MIN_UNTRACKED_GAP: java.time.Duration = java.time.Duration.ofMinutes(1)
+
+        /** 監視がオフになった瞬間の様子を知るため、利用記録をどれだけ前から読むか */
+        val EVENT_LOOKBACK: java.time.Duration = java.time.Duration.ofHours(3)
     }
 }

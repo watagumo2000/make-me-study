@@ -55,7 +55,12 @@ class HomeViewModel @Inject constructor(
     private val recentHistory = timeAccountRepository.recentEntries(limit = RECENT_LEDGER_READ_COUNT)
         .map { LedgerHistory.group(it).take(RECENT_ENTRY_COUNT) }
 
-    private val guardState = combine(guardStatusRepository.isGuardEnabled, unsavedUsage.amount, ::Pair)
+    private val guardState = combine(
+        guardStatusRepository.isGuardEnabled,
+        guardStatusRepository.isUsageAccessGranted,
+        unsavedUsage.amount,
+        ::Triple,
+    )
 
     /**
      * 口座・履歴・監視の状態と未保存の使用時間・回復メニューの目安・アプリ名の Flow を合わせて、画面の状態を作る。
@@ -67,13 +72,14 @@ class HomeViewModel @Inject constructor(
         guardState,
         rewardEstimates,
         appLabels,
-    ) { account, entries, (guardEnabled, unsaved), estimates, labels ->
+    ) { account, entries, (guardEnabled, usageAccess, unsaved), estimates, labels ->
         HomeUiState.Ready(
             // 保存は30秒ごとなので、まだ保存していない使用時間も引いて、1秒ごとに減って見えるようにする
             balance = (account.balance - unsaved).coerceAtLeast(Duration.ZERO),
             debt = account.debt,
             recentEntries = entries,
             guardEnabled = guardEnabled,
+            usageAccessGranted = usageAccess,
             rewardEstimates = estimates,
             appLabels = labels,
         )

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      ズル対策：監視がオフだった間の使用時間を、端末の利用記録から計算するため。
+      ふつうの権限とちがい、ユーザーが設定アプリの「使用状況へのアクセス」で許可する
+    -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
 
     <application>
         <!-- 時間の監視。ユーザーが「ユーザー補助」の設定でオンにすると、システムが起動する -->

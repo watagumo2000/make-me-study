@@ -20,6 +20,8 @@ sealed interface HomeUiState {
         val appLabels: Map<String, String> = emptyMap(),
         /** 時間の監視（ユーザー補助サービス）がオンか */
         val guardEnabled: Boolean,
+        /** 「使用状況へのアクセス」が許可されているか（ズル対策に使う） */
+        val usageAccessGranted: Boolean = true,
         /** 回復メニューの量ごとの、全問正解でもらえる時間の目安 */
         val rewardEstimates: Map<RecoveryTier, Duration> = emptyMap(),
     ) : HomeUiState {

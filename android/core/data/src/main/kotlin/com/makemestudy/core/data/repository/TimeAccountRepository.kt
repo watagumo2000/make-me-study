@@ -31,6 +31,9 @@ interface TimeAccountRepository {
 
     suspend fun spend(amount: Duration, packageName: String): Transition
 
+    /** 時間の監視がオフだった間の使用時間を差し引く。残高で足りない分は借金になる */
+    suspend fun chargeUntracked(amount: Duration, packageName: String): Transition
+
     suspend fun borrow(amount: Duration): BorrowResult
 
     suspend fun borrowableToday(): Duration

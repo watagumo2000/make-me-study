@@ -235,6 +235,27 @@ class TimeEconomyTest {
     }
 
     @Test
+    fun `監視がオフの間の使用は、残高から引き、足りない分は借金になる`() {
+        val result = economy.chargeUntracked(account(balance = 5.minutes), 12.minutes, morning, "com.example.sns")
+
+        assertEquals(Duration.ZERO, result.account.balance)
+        assertEquals(7.minutes, result.account.debt)
+        val entry = result.entries.single()
+        assertEquals(LedgerEntryType.UNTRACKED_USAGE, entry.type)
+        assertEquals((-5).minutes, entry.balanceChange)
+        assertEquals(7.minutes, entry.debtChange)
+        assertEquals("com.example.sns", entry.note)
+    }
+
+    @Test
+    fun `監視がオフの間の使用が残高で足りれば、借金にはならない`() {
+        val result = economy.chargeUntracked(account(balance = 10.minutes), 4.minutes, morning, "com.example.sns")
+
+        assertEquals(6.minutes, result.account.balance)
+        assertEquals(Duration.ZERO, result.account.debt)
+    }
+
+    @Test
     fun `残高より多く使っても0で止まりブロックされる`() {
         val result = economy.spend(account(balance = 30.seconds), 1.minutes, morning, "com.example.sns")
 

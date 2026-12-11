@@ -143,6 +143,27 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
             Transition(after, listOf(entryOf(at, LedgerEntryType.USAGE, -consumed, Duration.ZERO, after, packageName)))
     }
 
+    /**
+     * 時間の監視がオフだった間の使用時間を差し引く（ズル対策）。
+     * ふつうの使用（[spend]）は残高が0になった時点でブロックするが、監視がオフの間は止められなかったので、
+     * 残高で足りない分は借金にする。
+     */
+    fun chargeUntracked(account: TimeAccount, amount: Duration, at: Instant, packageName: String): Transition {
+        require(!amount.isNegative()) { "消費量はマイナスにならない: $amount" }
+
+        val settled = settle(account, at)
+        if (amount == Duration.ZERO) return settled
+        val fromBalance = minOf(amount, settled.account.balance)
+        val newDebt = (settled.account.debt + (amount - fromBalance)).coerceAtMost(rules.debtCeiling)
+        val after = settled.account.copy(balance = settled.account.balance - fromBalance, debt = newDebt)
+        val debtChange = newDebt - settled.account.debt
+        return settled +
+            Transition(
+                after,
+                listOf(entryOf(at, LedgerEntryType.UNTRACKED_USAGE, -fromBalance, debtChange, after, packageName)),
+            )
+    }
+
     /** 1回に借りられる量の選択肢 */
     val borrowOptions: List<Duration> get() = rules.borrowOptions
 

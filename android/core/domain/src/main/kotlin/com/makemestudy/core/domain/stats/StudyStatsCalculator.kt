@@ -46,7 +46,10 @@ class StudyStatsCalculator @Inject constructor(private val economy: TimeEconomy)
                     // 借金の返済に回った分（debtChange はマイナス）も「稼いだ時間」に含める
                     .sumOf { it.balanceChange - it.debtChange },
                 used = dayLedger.filter { it.type == LedgerEntryType.USAGE && it.note != DEBUG_USAGE_NOTE }
-                    .sumOf { -it.balanceChange },
+                    .sumOf { -it.balanceChange } +
+                    // 監視がオフの間の使用は、借金になった分も使った時間に含める
+                    dayLedger.filter { it.type == LedgerEntryType.UNTRACKED_USAGE }
+                        .sumOf { it.debtChange - it.balanceChange },
             )
         }
 

@@ -112,6 +112,8 @@ fun HomeScreen(
             ) {
                 if (!uiState.guardEnabled) {
                     item { GuardSetupCard() }
+                } else if (!uiState.usageAccessGranted) {
+                    item { UsageAccessCard() }
                 }
                 item { BalanceCard(uiState) }
                 if (onDrainBalanceForDebug != null) {
@@ -189,6 +191,11 @@ private fun GuardSetupCard() {
         ) {
             Text("時間の監視がオフです", style = MaterialTheme.typography.titleMedium)
             Text(
+                text = "オフの間に使った時間は、オンに戻したときにまとめて差し引かれます（足りない分は借金になります）。",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+            Text(
                 text = "1.「ユーザー補助の設定」で「make-me-study 時間の監視」を選び、オンにしてください。",
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -218,6 +225,45 @@ private fun GuardSetupCard() {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("アプリ情報を開く")
+            }
+        }
+    }
+}
+
+/**
+ * 「使用状況へのアクセス」の許可を案内する。
+ * 監視がオフだった間に使っていた時間を、端末の利用記録からあとで計算するのに使う（ズル対策）
+ */
+@Composable
+private fun UsageAccessCard() {
+    val context = LocalContext.current
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("「使用状況へのアクセス」を許可してください", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "時間の監視が止まっていた間（オフにした、アプリが止まったなど）に使っていた時間を、" +
+                    "あとから計算して差し引くために使います。一覧から「make-me-study」を選び、許可をオンにしてください。",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(
+                onClick = {
+                    // Android 10 以降は、package: をつけるとこのアプリの画面を直接開ける（開けない端末では一覧が開く）
+                    val direct = Intent(
+                        Settings.ACTION_USAGE_ACCESS_SETTINGS,
+                        Uri.fromParts("package", context.packageName, null),
+                    )
+                    runCatching { context.startActivity(direct) }
+                        .onFailure { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("使用状況へのアクセスを開く")
             }
         }
     }
@@ -345,6 +391,7 @@ private fun LedgerEntry.label(appLabels: Map<String, String>): String = when (ty
     LedgerEntryType.DAILY_GRANT -> "毎朝の無料時間"
     LedgerEntryType.QUIZ_REWARD -> "問題の報酬" + note?.let { "（${it.toRewardNote()}）" }.orEmpty()
     LedgerEntryType.USAGE -> "使用" + note?.let { "（${appLabels[it] ?: it}）" }.orEmpty()
+    LedgerEntryType.UNTRACKED_USAGE -> "監視オフ中の使用" + note?.let { "（${appLabels[it] ?: it}）" }.orEmpty()
     LedgerEntryType.LOAN -> "緊急借入"
     LedgerEntryType.INTEREST -> "利子" + note?.let { "（$it）" }.orEmpty()
 }

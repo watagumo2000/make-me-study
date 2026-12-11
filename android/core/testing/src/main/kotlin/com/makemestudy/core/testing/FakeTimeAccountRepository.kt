@@ -49,6 +49,9 @@ class FakeTimeAccountRepository(
     override suspend fun spend(amount: Duration, packageName: String): Transition =
         apply(economy.spend(state.value, amount, now, packageName))
 
+    override suspend fun chargeUntracked(amount: Duration, packageName: String): Transition =
+        apply(economy.chargeUntracked(state.value, amount, now, packageName))
+
     override suspend fun borrow(amount: Duration): BorrowResult =
         economy.borrow(state.value, amount, now).also { apply(it.transition) }
 

@@ -8,4 +8,10 @@ import kotlinx.coroutines.flow.Flow
  */
 interface GuardStatusRepository {
     val isGuardEnabled: Flow<Boolean>
+
+    /**
+     * 「使用状況へのアクセス」が許可されているか。
+     * ズル対策（監視がオフだった間の使用時間を、あとから計算する）に使う
+     */
+    val isUsageAccessGranted: Flow<Boolean>
 }

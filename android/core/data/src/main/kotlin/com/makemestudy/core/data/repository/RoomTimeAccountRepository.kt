@@ -55,6 +55,9 @@ internal class RoomTimeAccountRepository @Inject constructor(
     override suspend fun spend(amount: Duration, packageName: String): Transition =
         update { account, now -> economy.spend(account, amount, now, packageName) }
 
+    override suspend fun chargeUntracked(amount: Duration, packageName: String): Transition =
+        update { account, now -> economy.chargeUntracked(account, amount, now, packageName) }
+
     override suspend fun borrow(amount: Duration): BorrowResult {
         var result: BorrowResult? = null
         update { account, now ->
