@@ -17,6 +17,7 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         val correct: Boolean,
         val tier: RecoveryTier,
         val responseTime: Duration? = null,
+        val score: Int? = null,
     )
 
     val recordedAnswers = mutableListOf<RecordedAnswer>()
@@ -32,12 +33,10 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
     }
 
     var estimates: Map<RecoveryTier, Duration> = mapOf(
-        RecoveryTier.SMALL to 3.minutes,
-        RecoveryTier.MEDIUM to 18.minutes,
-        RecoveryTier.LARGE to 60.minutes,
-        RecoveryTier.WORDS to 24.minutes,
         RecoveryTier.WORDS_ENDLESS to 2.minutes,
-        RecoveryTier.TRANSLATION to 30.minutes,
+        RecoveryTier.GRAMMAR to 4.minutes,
+        RecoveryTier.READING to 8.minutes,
+        RecoveryTier.TRANSLATION to 9.minutes,
     )
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> = estimates
@@ -47,8 +46,9 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         correct: Boolean,
         tier: RecoveryTier,
         responseTime: Duration?,
+        score: Int?,
     ) {
-        recordedAnswers += RecordedAnswer(questionId, correct, tier, responseTime)
+        recordedAnswers += RecordedAnswer(questionId, correct, tier, responseTime, score)
     }
 }
 

@@ -130,7 +130,7 @@ fun HomeScreen(
                         modifier = Modifier.padding(top = 12.dp),
                     )
                 }
-                items(RecoveryTier.entries) { tier ->
+                items(RecoveryTier.menu) { tier ->
                     RecoveryCard(
                         tier = tier,
                         estimate = uiState.rewardEstimates[tier],

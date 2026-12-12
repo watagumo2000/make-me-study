@@ -73,8 +73,8 @@ internal fun BlockScreen(
                 )
             }
 
-            // この画面ではキーボードを出せないので、文字を入力する量（英訳・和訳）はアプリで選んでもらう
-            RecoveryTier.entries.filterNot { it.needsKeyboard }.forEach { tier ->
+            // この画面ではキーボードを出せないので、文字を入力する種類（英訳・和訳）はアプリで選んでもらう
+            RecoveryTier.menu.filterNot { it.needsKeyboard }.forEach { tier ->
                 val estimate = state.rewardEstimates[tier]
                 Button(
                     onClick = { onStartQuiz(tier) },
@@ -179,11 +179,9 @@ private val previewState = BlockUiState(
     confirming = null,
     dailyInterestPercent = 10,
     rewardEstimates = mapOf(
-        RecoveryTier.SMALL to 3.minutes,
-        RecoveryTier.MEDIUM to 18.minutes,
-        RecoveryTier.LARGE to 62.minutes,
-        RecoveryTier.WORDS to 24.minutes,
         RecoveryTier.WORDS_ENDLESS to 2.minutes,
+        RecoveryTier.GRAMMAR to 4.minutes,
+        RecoveryTier.READING to 8.minutes,
     ),
 )
 

@@ -78,6 +78,22 @@ class StatsRepositoryTest {
     }
 
     @Test
+    fun `英訳和訳の点数を保存し、復習の状況に反映する`() = testScope.runTest {
+        val (low, high) = questions.pickQuestions(RecoveryTier.TRANSLATION)
+        questions.recordAnswer(low.id, correct = false, tier = RecoveryTier.TRANSLATION, score = 4)
+        questions.recordAnswer(high.id, correct = true, tier = RecoveryTier.TRANSLATION, score = 9)
+        assertEquals(listOf(4, 9), database.answerDao().getAll().map { it.score })
+
+        clock.advance(15.minutes)
+
+        // 点が低い文だけ、10分後に予定日が来る
+        val review = stats.stats.first().review
+        assertEquals(2, review.learning)
+        assertEquals(1, review.due)
+        assertEquals(low.id, questions.pickQuestions(RecoveryTier.TRANSLATION).first().id)
+    }
+
+    @Test
     fun `解答と家計簿から統計を作る`() = testScope.runTest {
         // 昨日1問、今日2問（1問まちがい）
         val question = questions.pickQuestions(RecoveryTier.SMALL).single()

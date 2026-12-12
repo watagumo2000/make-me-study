@@ -54,6 +54,8 @@ data class AnswerEntity(
     val tier: String,
     /** 問題が出てから答えるまでの時間（ミリ秒）。DB の version 2 で追加したので、それより前の解答は null */
     @ColumnInfo(name = "response_ms") val responseMs: Long? = null,
+    /** 英訳・和訳の採点（1〜10点）。DB の version 3 で追加。ほかの問題は null */
+    val score: Int? = null,
 )
 
 fun TimeAccount.toEntity() = TimeAccountEntity(
@@ -98,6 +100,7 @@ fun AnswerRecord.toEntity() = AnswerEntity(
     correct = correct,
     tier = tier.name,
     responseMs = responseTime?.inWholeMilliseconds,
+    score = score,
 )
 
 fun AnswerEntity.toModel() = AnswerRecord(
@@ -106,4 +109,5 @@ fun AnswerEntity.toModel() = AnswerRecord(
     correct = correct,
     tier = RecoveryTier.valueOf(tier),
     responseTime = responseMs?.milliseconds,
+    score = score,
 )

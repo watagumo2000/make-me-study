@@ -111,12 +111,6 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
         return withPerfectBonus(totalMs, results.size, allCorrect = results.all { it.correct })
     }
 
-    /**
-     * 1問ずつの報酬が [rewards] の問題を、全問正解したときの合計（ボーナス込み）。メニューに目安を出すのに使う。
-     */
-    fun perfectRewardFor(rewards: List<Duration>): Duration =
-        withPerfectBonus(rewards.sumOf { it.inWholeMilliseconds }, rewards.size, allCorrect = true)
-
     private fun withPerfectBonus(totalMs: Long, questionCount: Int, allCorrect: Boolean): Duration {
         val bonusMs = if (allCorrect && questionCount >= rules.perfectBonusMinQuestions) {
             totalMs * rules.perfectBonusPercent / 100

@@ -204,7 +204,7 @@ private fun LabeledValue(label: String, value: String, color: androidx.compose.u
 @Composable
 private fun ReviewCard(review: ReviewStats) {
     ReviewSummaryCard(
-        title = "文法・長文の復習",
+        title = "文法・長文・英訳和訳の復習",
         review = review,
         unit = "問",
         note = "正解が続くほど、次に出るまでの間隔が広がります（1日 → 3日 → 7日 → 14日 → 30日 → 60日）。" +

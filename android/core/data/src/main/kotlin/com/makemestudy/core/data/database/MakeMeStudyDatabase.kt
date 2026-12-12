@@ -12,6 +12,7 @@ import androidx.room.RoomDatabase
  * - version 2：解答に、答えるまでの時間（answers.response_ms）を追加。
  *   列を足すだけなので、Room が schemas/ の JSON を見比べて移行を自動で作る（AutoMigration）。
  *   Web でいう、ORM のマイグレーションファイルを自動生成するのと同じ
+ * - version 3：英訳・和訳の10点満点の採点（answers.score）を追加
  */
 @Database(
     entities = [
@@ -19,9 +20,9 @@ import androidx.room.RoomDatabase
         LedgerEntryEntity::class,
         AnswerEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class MakeMeStudyDatabase : RoomDatabase() {
     abstract fun timeAccountDao(): TimeAccountDao

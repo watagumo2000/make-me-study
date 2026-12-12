@@ -11,7 +11,7 @@ import kotlin.time.Duration
  * @property categories 大きな分野（単語、文法、読解）ごとの正答率
  * @property weakTags 苦手なところ（細かい分野のうち、正答率が低いもの。低い順）
  * @property skillLevels 分野ごとの実力（[Skill] の順）。出題の難しさはこれに合わせて変わる
- * @property review 文法・長文の、間隔反復（復習）の状況
+ * @property review 文法・長文・英訳和訳の、間隔反復（復習）の状況
  * @property vocabulary 単語の暗記の状況（単語は別の予定で出す）
  */
 data class StudyStats(
@@ -55,9 +55,16 @@ data class TagStats(val tag: String, val attempts: Int, val correct: Int) {
  *
  * @property due 復習の予定日が来ている問題（まちがえて出し直しを待っている問題を含む）
  * @property learning 解いたことがあり、まだ覚えていない問題
- * @property memorized 覚えた問題（文法・長文は続けて4回正解、単語は次に出るのが3週間以上先）
+ * @property memorized 覚えた問題（文法・長文は続けて4回正解、単語・英訳和訳は次に出るのが3週間以上先）
  * @property total 出せる問題の数
  */
 data class ReviewStats(val due: Int = 0, val learning: Int = 0, val memorized: Int = 0, val total: Int = 0) {
     val unseen: Int get() = (total - learning - memorized).coerceAtLeast(0)
+
+    operator fun plus(other: ReviewStats) = ReviewStats(
+        due = due + other.due,
+        learning = learning + other.learning,
+        memorized = memorized + other.memorized,
+        total = total + other.total,
+    )
 }

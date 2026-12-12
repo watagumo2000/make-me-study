@@ -9,6 +9,7 @@ import com.makemestudy.core.testing.FakeQuestionRepository
 import com.makemestudy.core.testing.FakeTimeAccountRepository
 import com.makemestudy.core.testing.MainDispatcherRule
 import com.makemestudy.core.testing.MutableClock
+import com.makemestudy.core.testing.sampleQuestion
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.time.Duration
@@ -263,7 +264,7 @@ class QuizViewModelTest {
     )
 
     @Test
-    fun `英訳は、訳を書いてから答え合わせし、自分で採点する`() {
+    fun `英訳は、訳を書いてから答え合わせし、10点満点で採点する`() {
         questions.questions = List(3) { translation("s$it") }
         val vm = viewModel(RecoveryTier.TRANSLATION)
         assertEquals(3, vm.answering.questionCount)
@@ -277,20 +278,50 @@ class QuizViewModelTest {
         vm.updateTranslation("I have never visited Kyoto.")
         vm.checkTranslation()
         assertTrue(vm.answering.revealed)
-        assertTrue(vm.answering.canSelfGrade)
+        assertTrue(vm.answering.canScore)
         assertFalse(vm.answering.canGiveUp)
         // 模範訳を見たあとは書き直せない
         vm.updateTranslation("I have never been to Kyoto.")
         assertEquals("I have never visited Kyoto.", vm.answering.written)
 
-        vm.selfGrade(correct = false)
+        // 点を選ぶまでは次へ進めない
+        vm.next()
+        assertEquals(1, vm.answering.questionNumber)
+        // 次へ進むまでは選び直せて、記録もしない
+        vm.selectScore(11)
+        assertEquals(null, vm.answering.score)
+        vm.selectScore(9)
+        vm.selectScore(5)
+        assertTrue(questions.recordedAnswers.isEmpty())
+        vm.next()
 
-        assertEquals(false, vm.answering.result)
-        assertFalse(questions.recordedAnswers.single().correct)
+        assertEquals(2, vm.answering.questionNumber)
+        assertEquals(null, vm.answering.score)
+        val recorded = questions.recordedAnswers.single()
+        assertEquals(5, recorded.score)
+        assertFalse(recorded.correct)
     }
 
     @Test
-    fun `英訳和訳は、自己採点に関係なく書けば満額、書かずに答えを見ると不正解の分だけ`() {
+    fun `英訳和訳は、点を選んだところで終わると、その文も数える`() {
+        questions.questions = List(5) { translation("s$it") }
+        val vm = viewModel(RecoveryTier.TRANSLATION)
+        assertFalse(vm.answering.canStop)
+        vm.updateTranslation("I have never visited Kyoto.")
+        vm.checkTranslation()
+        vm.selectScore(8)
+
+        vm.stop()
+
+        val finished = vm.uiState.value as QuizUiState.Finished
+        assertEquals(1, finished.questionCount)
+        assertEquals(8.0, finished.averageScore!!, 0.0)
+        assertEquals(8, questions.recordedAnswers.single().score)
+        assertTrue(questions.recordedAnswers.single().correct)
+    }
+
+    @Test
+    fun `英訳和訳は、点に関係なく書けば満額、書かずに答えを見ると不正解の分だけ`() {
         questions.questions = List(3) { translation("s$it") }
         val vm = viewModel(RecoveryTier.TRANSLATION)
         val reward = vm.answering.reward
@@ -298,7 +329,7 @@ class QuizViewModelTest {
         repeat(2) { i ->
             vm.updateTranslation("I have never visited Kyoto.")
             vm.checkTranslation()
-            vm.selfGrade(correct = i == 0)
+            vm.selectScore(if (i == 0) 10 else 2)
             vm.next()
         }
         vm.giveUp()
@@ -307,6 +338,7 @@ class QuizViewModelTest {
 
         val finished = vm.uiState.value as QuizUiState.Finished
         assertEquals(1, finished.correctCount)
+        assertEquals(6.0, finished.averageScore!!, 0.0)
         // 満額2問 ＋ 不正解の2割1問（ボーナスなし）
         assertEquals(reward * 2 + reward * 20 / 100, finished.earned)
         assertEquals(listOf(true, false, false), questions.recordedAnswers.map { it.correct })
@@ -350,6 +382,18 @@ class QuizViewModelTest {
         repeat(3) { vm.answer(correct = true) }
 
         assertEquals(3, (vm.uiState.value as QuizUiState.Finished).questionCount)
+    }
+
+    @Test
+    fun `長文は設問の途中でもやめて受け取れる`() {
+        questions.questions = List(6) { sampleQuestion("q$it") }
+        val vm = viewModel(RecoveryTier.READING)
+        vm.answer(correct = true)
+        vm.stop()
+
+        val finished = vm.uiState.value as QuizUiState.Finished
+        assertEquals(1, finished.questionCount)
+        assertEquals(3.minutes, finished.earned)
     }
 
     @Test

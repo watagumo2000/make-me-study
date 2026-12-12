@@ -43,26 +43,6 @@ class QuestionPicker @Inject constructor() {
     }
 
     /**
-     * 英訳・和訳を [count] 問選ぶ。順番の決め方は文法の問題と同じ（自分でつけた採点で、復習の予定が決まる）。
-     * 同じ文の英訳と和訳は、同じ回に出すと答えがわかってしまうので片方だけ
-     */
-    fun pickTranslations(
-        questions: List<Question>,
-        history: Map<String, QuestionHistory>,
-        count: Int,
-        ratings: Map<Skill, Double>,
-        now: Instant,
-        random: Random = Random.Default,
-        cooldown: Duration = DEFAULT_COOLDOWN,
-    ): List<Question> {
-        require(count > 0) { "出題数は1以上: $count" }
-        val units = questions.filter { it.type.isTranslation }.map { listOf(it) }
-        return order(units, history, ratings, now, random, cooldown).flatten()
-            .distinctBy { QuestionIds.baseIdOf(it.id) }
-            .take(count)
-    }
-
-    /**
      * 単語を [count] 語選ぶ。単語は暗記向けの予定（[VocabularySchedule]、[memories]）で出す。
      * 1. 予定日が来た単語（まちがえた単語 → 予定日を過ぎているものほど先）
      * 2. まだ出していない単語（実力値に合うレベルほど先に出やすい）
@@ -76,13 +56,32 @@ class QuestionPicker @Inject constructor() {
         ratings: Map<Skill, Double>,
         now: Instant,
         random: Random = Random.Default,
+    ): List<Question> = pickByMemory(Skill.VOCABULARY, questions, memories, count, ratings, now, random)
+
+    /** 英訳・和訳を [count] 文選ぶ。順番の決め方は単語と同じ（[memories] は10点満点の採点から作る） */
+    fun pickTranslations(
+        questions: List<Question>,
+        memories: Map<String, WordMemory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random = Random.Default,
+    ): List<Question> = pickByMemory(Skill.TRANSLATION, questions, memories, count, ratings, now, random)
+
+    private fun pickByMemory(
+        skill: Skill,
+        questions: List<Question>,
+        memories: Map<String, WordMemory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random,
     ): List<Question> {
         require(count > 0) { "出題数は1以上: $count" }
-        val rating = ratings[Skill.VOCABULARY] ?: SkillRating.INITIAL
+        val rating = ratings[skill] ?: SkillRating.INITIAL
         fun fit(question: Question) = SkillRating.fit(rating, question.level)
 
-        val words = questions.filter { it.type.skill == Skill.VOCABULARY }
-        val (reachable, tooHard) = words.partition { fit(it) > 0.0 }
+        val (reachable, tooHard) = questions.filter { it.type.skill == skill }.partition { fit(it) > 0.0 }
         val (seen, unseen) = reachable.partition { it.id in memories }
         val (due, notDue) = seen.partition { memories.getValue(it.id).isDue(now) }
 
@@ -92,7 +91,7 @@ class QuestionPicker @Inject constructor() {
                 notDue.sortedBy { memories.getValue(it.id).dueAt } +
                 tooHard.sortedBy { it.level }
             )
-            // 同じ単語の表と裏（英→日 と 日→英）は、同じ回に出すと答えがわかってしまうので片方だけ
+            // 同じ単語の表と裏（英→日 と 日→英）、同じ文の英訳と和訳は、同じ回に出すと答えがわかってしまうので片方だけ
             .distinctBy { QuestionIds.baseIdOf(it.id) }
             .take(count)
     }

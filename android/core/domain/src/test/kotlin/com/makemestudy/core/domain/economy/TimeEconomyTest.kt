@@ -180,12 +180,6 @@ class TimeEconomyTest {
         assertEquals(30.seconds, stingy.rewardOf(vocabulary()))
     }
 
-    @Test
-    fun `全問正解の目安は、1問ずつの報酬とボーナスから計算する`() {
-        assertEquals(7.minutes + 12.seconds, economy.perfectRewardFor(List(3) { 2.minutes }))
-        assertEquals(2.minutes, economy.perfectRewardFor(listOf(2.minutes)))
-    }
-
     @Test(expected = IllegalArgumentException::class)
     fun `1問も答えていなければエラー`() {
         economy.rewardFor(emptyList())

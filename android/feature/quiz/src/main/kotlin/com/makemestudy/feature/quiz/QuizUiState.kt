@@ -23,7 +23,8 @@ sealed interface QuizUiState {
      * @property result 答え合わせの結果。null ならまだ答えていない
      * @property gaveUp 単語・英訳・和訳で「わからない」を押した
      * @property written 英訳・和訳で書いている訳
-     * @property revealed 英訳・和訳で、答え合わせして模範訳を見た（このあと自分で採点する）
+     * @property revealed 英訳・和訳で、答え合わせして模範訳を見た（このあと10点満点で採点する）
+     * @property score 英訳・和訳で選んでいる点（1〜10）。次へ進む（または終わる）まで選び直せる
      * @property endless 「好きなだけ」（[questionCount] は今用意できている数で、出し切ると増える）
      * @property answeredCount この問題を出した時点で答え終わった数
      * @property correctCount ここまでの正解数（この問題を含む）
@@ -40,12 +41,16 @@ sealed interface QuizUiState {
         val gaveUp: Boolean = false,
         val written: String = "",
         val revealed: Boolean = false,
+        val score: Int? = null,
         val correctCount: Int,
         val endless: Boolean = false,
         val answeredCount: Int = questionNumber - 1,
     ) : QuizUiState {
         /** 「好きなだけ」で、ここで終わって受け取れる（1問以上答えている） */
-        val canStop: Boolean get() = endless && (answeredCount > 0 || isAnswered)
+        val canStop: Boolean get() = endless && completedCount > 0
+
+        /** 今終わったら受け取れる問題の数（この問題に答えたか、点を選んでいれば含む） */
+        val completedCount: Int get() = answeredCount + if (isAnswered || canSubmitScore) 1 else 0
 
         /** 「わからない」を押せる（単語と、模範訳を見る前の英訳・和訳） */
         val canGiveUp: Boolean
@@ -60,8 +65,11 @@ sealed interface QuizUiState {
                 !isAnswered &&
                 TranslationAttempt.isEnough(written, question.question.answer)
 
-        /** 英訳・和訳で、模範訳を見て自分で採点するところ */
-        val canSelfGrade: Boolean get() = revealed && !isAnswered
+        /** 英訳・和訳で、模範訳を見て採点するところ */
+        val canScore: Boolean get() = revealed && !isAnswered
+
+        /** 点を選んだので、次へ進める */
+        val canSubmitScore: Boolean get() = canScore && score != null
 
         val isAnswered: Boolean get() = result != null
         val isCorrect: Boolean get() = result == true
@@ -79,6 +87,7 @@ sealed interface QuizUiState {
      *
      * @property earned 回復した時間（返済に回った分も含む）
      * @property repaid そのうち借金の返済に回った時間
+     * @property averageScore 英訳・和訳の採点の平均。採点した文がなければ null
      */
     data class Finished(
         val tier: RecoveryTier,
@@ -87,5 +96,6 @@ sealed interface QuizUiState {
         val earned: Duration,
         val repaid: Duration,
         val balanceAfter: Duration,
+        val averageScore: Double? = null,
     ) : QuizUiState
 }

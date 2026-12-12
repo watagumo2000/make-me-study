@@ -10,7 +10,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
 
 /**
- * 単語1つの覚え具合。
+ * 単語1つ（または英訳・和訳の文1つ）の覚え具合。
  *
  * @property repetitions 続けて正しく思い出せた回数（まちがえると 0 に戻る）
  * @property easiness 覚えやすさ（SM-2 の EF）。速く正解するほど上がり、間隔が早く広がる
@@ -32,13 +32,14 @@ data class WordMemory(
 }
 
 /**
- * 単語の出題の予定。暗記アプリ（Anki など）と同じ SM-2 という方式。
+ * 単語と英訳・和訳の出題の予定。暗記アプリ（Anki など）と同じ SM-2 という方式。
  *
  * 文法や長文（[ReviewSchedule]）は「続けて何回正解したか」だけで決まった間隔を使うが、
  * 単語は覚えたかどうかがはっきり分かれるので、単語ごとに間隔の広がり方を変える。
  *
  * - 答えの質（0〜5）を、正解かどうかと答えるまでの速さで決める（[quality]）。
- *   すぐ答えられた単語は「しっかり覚えている」とみなし、間隔が早く広がる
+ *   すぐ答えられた単語は「しっかり覚えている」とみなし、間隔が早く広がる。
+ *   英訳・和訳は速さではなく、10点満点の採点で決める（[TranslationScore]）
  * - 正解：1回目は1日後、2回目は6日後、それ以降は前の間隔 × 覚えやすさ（初めは 2.5 倍）
  * - まちがい・「わからない」：最初に戻り、10分後にもう一度（同じ日のうちに思い出し直す）
  * - 間隔が3週間以上になったら「覚えた」
@@ -73,7 +74,8 @@ object VocabularySchedule {
 
     /** 1回答えたあとの覚え具合。[memory] は答える前（初めてなら null） */
     fun next(memory: WordMemory?, answer: AnswerRecord): WordMemory {
-        val quality = quality(answer.correct, answer.responseTime)
+        val quality = answer.score?.let { TranslationScore.bandOf(it).quality }
+            ?: quality(answer.correct, answer.responseTime)
         val miss = 5 - quality
         val easiness = ((memory?.easiness ?: INITIAL_EASINESS) + 0.1 - miss * (0.08 + miss * 0.02))
             .coerceAtLeast(MIN_EASINESS)
@@ -94,7 +96,7 @@ object VocabularySchedule {
         )
     }
 
-    /** 解答の記録（[questionIds] の単語の分だけ）を古い順にたどって、単語ごとの覚え具合を作る */
+    /** 解答の記録（[questionIds] の問題の分だけ）を古い順にたどって、問題ごとの覚え具合を作る */
     fun memories(answers: List<AnswerRecord>, questionIds: Set<String>): Map<String, WordMemory> {
         val memories = mutableMapOf<String, WordMemory>()
         answers.filter { it.questionId in questionIds }.sortedBy { it.answeredAt }.forEach { answer ->

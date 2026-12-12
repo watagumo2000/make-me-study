@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -23,6 +26,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +58,7 @@ import com.makemestudy.core.designsystem.format.title
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.domain.quiz.PresentedQuestion
+import com.makemestudy.core.domain.quiz.TranslationScore
 import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
@@ -75,7 +80,11 @@ fun QuizRoute(
         creationCallback = { factory -> factory.create(tier) },
     ),
 ) {
-    BackHandler(onBack = onExit)
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // 戻るボタンで、答えた分の時間をなくさないようにする（1問以上答えていれば、受け取ってから結果を出す）
+    BackHandler {
+        if ((uiState as? QuizUiState.Answering)?.canStop == true) viewModel.stop() else onExit()
+    }
     QuizContent(viewModel = viewModel, onExit = onExit, modifier = modifier)
 }
 
@@ -105,7 +114,7 @@ fun QuizContent(
             onSubmitOrder = viewModel::submitOrder,
             onUpdateTranslation = viewModel::updateTranslation,
             onCheckTranslation = viewModel::checkTranslation,
-            onSelfGrade = viewModel::selfGrade,
+            onSelectScore = viewModel::selectScore,
             onShareForReview = { (uiState as? QuizUiState.Answering)?.let { shareForReview(context, it) } },
             onNext = viewModel::next,
             onRetry = viewModel::start,
@@ -126,7 +135,7 @@ data class QuizActions(
     val onSubmitOrder: () -> Unit = {},
     val onUpdateTranslation: (String) -> Unit = {},
     val onCheckTranslation: () -> Unit = {},
-    val onSelfGrade: (Boolean) -> Unit = {},
+    val onSelectScore: (Int) -> Unit = {},
     val onShareForReview: () -> Unit = {},
     val onNext: () -> Unit = {},
     val onRetry: () -> Unit = {},
@@ -155,6 +164,9 @@ fun QuizScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                // キーボードが出ている間は、その上の部分だけを使う（「答え合わせ」ボタンが隠れないように）
+                .consumeWindowInsets(innerPadding)
+                .imePadding()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         ) {
             when (uiState) {
@@ -190,10 +202,11 @@ private fun QuizHeader(state: QuizUiState.Answering, onExit: () -> Unit, onStop:
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (state.endless) {
-                        "${state.tier.title()}　${state.questionNumber}問目（正解 ${state.correctCount}）"
-                    } else {
-                        "${state.tier.title()}　${state.questionNumber} / ${state.questionCount}"
+                    text = when {
+                        state.isTranslation && state.endless -> "${state.tier.title()}　${state.questionNumber}文目"
+                        state.endless ->
+                            "${state.tier.title()}　${state.questionNumber}問目（正解 ${state.correctCount}）"
+                        else -> "${state.tier.title()}　${state.questionNumber} / ${state.questionCount}"
                     },
                     style = MaterialTheme.typography.titleMedium,
                 )
@@ -334,14 +347,15 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                 }
             }
 
-            if (state.isAnswered) {
-                if (state.isTranslation) TranslationResult(state) else AnswerFeedback(state)
+            if (state.isAnswered && !state.isTranslation) AnswerFeedback(state)
+            // 英訳・和訳は点を選んだら進める（点は「次へ」で確定する）
+            if (state.isAnswered || state.canSubmitScore) {
                 Button(onClick = actions.onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                    Text(if (state.isLastQuestion) "結果を見る" else "次へ")
+                    Text(if (state.isLastQuestion) "結果を見る" else state.score?.let { "${it}点で次へ" } ?: "次へ")
                 }
                 if (state.canStop) {
                     OutlinedButton(onClick = actions.onStop, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                        Text("ここで終わって受け取る（${state.answeredCount + 1}問分）")
+                        Text("ここで終わって受け取る（${state.completedCount}問分）")
                     }
                 }
             }
@@ -407,8 +421,8 @@ private fun WordOrderArea(state: QuizUiState.Answering, actions: QuizActions) {
 }
 
 /**
- * 英訳・和訳。訳を書いて答え合わせ → 模範訳と見比べて、自分で採点する。
- * 見比べるところで、Claude などに送って採点してもらうこともできる
+ * 英訳・和訳。訳を書いて答え合わせ → 模範訳と見比べて、10点満点で採点する。
+ * 見比べるところで、Claude などに送って点をつけてもらうこともできる
  */
 @Composable
 private fun TranslationArea(state: QuizUiState.Answering, actions: QuizActions) {
@@ -436,7 +450,7 @@ private fun TranslationArea(state: QuizUiState.Answering, actions: QuizActions) 
         }
         if (!state.canCheckTranslation) {
             Text(
-                text = "訳を書くと答え合わせできます（自己採点に関係なく、書けば時間は満額もらえます）",
+                text = "訳を書くと答え合わせできます（点数に関係なく、書けば時間は満額もらえます）",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -465,41 +479,43 @@ private fun TranslationArea(state: QuizUiState.Answering, actions: QuizActions) 
             Text("Claude に採点してもらう")
         }
     }
-    if (state.canSelfGrade) {
+    if (state.canScore) ScorePicker(state.score, actions.onSelectScore)
+}
+
+/** 10点満点の点を選ぶ。選ぶと、その点の目安を下に出す */
+@Composable
+private fun ScorePicker(selected: Int?, onSelect: (Int) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SmallLabel("何点？（10点満点）")
+        (TranslationScore.MIN..TranslationScore.MAX).chunked(SCORES_PER_ROW).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { score ->
+                    val modifier = Modifier.weight(1f).height(48.dp)
+                    // 幅が狭いので、ボタンの中の余白をなくして「10」も1行に収める
+                    if (score == selected) {
+                        Button({ onSelect(score) }, modifier, contentPadding = PaddingValues(0.dp)) { Text("$score") }
+                    } else {
+                        FilledTonalButton({ onSelect(score) }, modifier, contentPadding = PaddingValues(0.dp)) {
+                            Text("$score")
+                        }
+                    }
+                }
+            }
+        }
         Text(
-            text = "言い回しが模範訳とちがっても、意味と文法が合っていれば「できた」でOK。" +
-                "採点は、次にこの文を出す時期にだけ使います",
+            text = selected?.let(TranslationScore::bandOf)?.let { "${it.label()}：${it.description}" }
+                ?: "言い回しが模範訳とちがっても、意味と文法が合っていれば高い点でOK。点が低い文ほど、早くまた出ます",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = { actions.onSelfGrade(false) }, modifier = Modifier.weight(1f).height(52.dp)) {
-                Text("できなかった")
-            }
-            Button(onClick = { actions.onSelfGrade(true) }, modifier = Modifier.weight(1f).height(52.dp)) {
-                Text("できた")
-            }
-        }
     }
 }
+
+private const val SCORES_PER_ROW = 5
 
 @Composable
 private fun SmallLabel(text: String) {
     Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-}
-
-/** 英訳・和訳を自分で採点した（または「わからない」を押した）あとの一言 */
-@Composable
-private fun TranslationResult(state: QuizUiState.Answering) {
-    Text(
-        text = when {
-            state.isCorrect -> "できた！ この文は間をあけて復習します"
-            state.gaveUp -> "次にこの文が出たときに、書けるようにしましょう"
-            else -> "できなかった文は、早めにまた出します"
-        },
-        style = MaterialTheme.typography.titleMedium,
-        color = if (state.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-    )
 }
 
 private enum class ChoiceResult { NONE, CORRECT, WRONG }
@@ -560,7 +576,14 @@ private fun Finished(state: QuizUiState.Finished, actions: QuizActions, exitLabe
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-        Text("${state.questionCount}問中 ${state.correctCount}問 正解", style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = if (state.tier == RecoveryTier.TRANSLATION) {
+                "${state.questionCount}文" + state.averageScore?.let { "　平均 %.1f点".format(it) }.orEmpty()
+            } else {
+                "${state.questionCount}問中 ${state.correctCount}問 正解"
+            },
+            style = MaterialTheme.typography.titleLarge,
+        )
         Text(
             text = "+${state.earned.toClockText()}",
             style = MaterialTheme.typography.displayLarge,
@@ -728,7 +751,9 @@ private fun TranslationPreview() {
                 reward = 9.minutes,
                 written = "Could you tell me what day is good for you?",
                 revealed = true,
+                score = 8,
                 correctCount = 0,
+                endless = true,
             ),
             actions = QuizActions(),
         )

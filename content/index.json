@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "packs": [
     {
+      "packId": "basics-l1-1",
+      "path": "packs/basics-l1-1.json",
+      "sha256": "187b55a96a6e705d5a1a3e91362d0f74b3bfe95249d326ea658408d553cb4514"
+    },
+    {
       "packId": "grammar-2",
       "path": "packs/grammar-2.json",
       "sha256": "92e3d2fe6224eae159abba93e7a90d46b2f380449f4be3eecd953c1b0e95cc16"
@@ -17,6 +22,11 @@
       "sha256": "c2dec7094fde127b0a7dcb9df1c20386732d86d5288d36c4e3e6fdfb3b368ecd"
     },
     {
+      "packId": "sentences-l1-1",
+      "path": "packs/sentences-l1-1.json",
+      "sha256": "e22b79d8c769d0c1de8c52a6c8e85adbc2957427687f6f37ee1a93f2ad5f158e"
+    },
+    {
       "packId": "toeic-l3-1",
       "path": "packs/toeic-l3-1.json",
       "sha256": "4eaa4fcdb6b63e36e8eaaab427b2f6f4e7093f447f8ac97b4f8c838f0a68f2e2"
@@ -30,6 +40,11 @@
       "packId": "word-order-2",
       "path": "packs/word-order-2.json",
       "sha256": "2dd9e353b3041942a7f84b49eb2afb6f989f2dd5359d0fc04004bca0b42cb2e2"
+    },
+    {
+      "packId": "words-l1-1",
+      "path": "packs/words-l1-1.json",
+      "sha256": "f155f07b0dc28964b430c80086c82db9c9110ba6b9a887b62f6f38f9cd66bcdf"
     },
     {
       "packId": "words-l2-1",

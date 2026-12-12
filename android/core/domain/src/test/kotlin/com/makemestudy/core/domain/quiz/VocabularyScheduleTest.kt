@@ -35,6 +35,29 @@ class VocabularyScheduleTest {
     }
 
     @Test
+    fun `英訳和訳は、答える速さではなく点数で間隔が決まる`() {
+        fun memory(vararg scores: Int) = scores.foldIndexed(null as WordMemory?) { day, memory, score ->
+            val at = start.plusSeconds(day * 86_400L)
+            val correct = TranslationScore.isPass(score)
+            VocabularySchedule.next(memory, AnswerRecord("s", at, correct, RecoveryTier.TRANSLATION, 90.seconds, score))
+        }!!
+
+        // 5点以下は10分後にもう一度、6点以上は1日後
+        assertEquals(VocabularySchedule.RELEARN_INTERVAL, memory(5).interval)
+        assertEquals(1.days, memory(6).interval)
+        // 3回目からは、点が高いほど間隔が早く広がる
+        assertTrue(memory(10, 10, 10).interval > memory(8, 8, 8).interval)
+        assertTrue(memory(8, 8, 8).interval > memory(6, 6, 6).interval)
+    }
+
+    @Test
+    fun `1点から10点まで、どの点にも目安がある`() {
+        val scores = TranslationScore.Band.entries.flatMap { it.scores }.sorted()
+
+        assertEquals((TranslationScore.MIN..TranslationScore.MAX).toList(), scores)
+    }
+
+    @Test
     fun `正解が続くと、1日、6日、そのあとは覚えやすさの倍率で広がる`() {
         val normal = 6.seconds
         assertEquals(1.days, memoryAfter(true to normal).interval)

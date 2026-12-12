@@ -29,10 +29,19 @@ interface QuestionRepository {
     /** [exclude] の問題（「好きなだけ」で、この回にもう出した問題）を除いて選ぶ */
     suspend fun pickQuestions(tier: RecoveryTier, exclude: Set<String>): List<Question>
 
-    /** 答えを記録する。[responseTime] は問題が出てから答えるまでの時間（単語の覚え具合に使う） */
-    suspend fun recordAnswer(questionId: String, correct: Boolean, tier: RecoveryTier, responseTime: Duration? = null)
+    /**
+     * 答えを記録する。[responseTime] は問題が出てから答えるまでの時間（単語の覚え具合に使う）。
+     * [score] は英訳・和訳の採点（1〜10点）
+     */
+    suspend fun recordAnswer(
+        questionId: String,
+        correct: Boolean,
+        tier: RecoveryTier,
+        responseTime: Duration? = null,
+        score: Int? = null,
+    )
 
-    /** 回復メニューの量ごとに、全問正解でもらえる時間の目安。出せる問題がない量は含まない */
+    /** 回復メニューの種類ごとに、1問正解するともらえる時間の目安。出せる問題がない種類は含まない */
     suspend fun estimatedRewards(): Map<RecoveryTier, Duration>
 }
 
@@ -58,21 +67,28 @@ internal class DefaultQuestionRepository @Inject constructor(
         return when (val format = QuizFormat.of(tier)) {
             is QuizFormat.SingleQuestions -> picker.pick(candidates, history, format.count, ratings, now)
             is QuizFormat.Words -> {
-                val wordIds = questions.filter { it.type.skill == Skill.VOCABULARY }.map { it.id }.toSet()
-                picker.pickWords(candidates, VocabularySchedule.memories(answers, wordIds), format.count, ratings, now)
+                val memories = memories(questions, answers, Skill.VOCABULARY)
+                picker.pickWords(candidates, memories, format.count, ratings, now)
             }
             is QuizFormat.Passages -> picker.pickPassages(candidates, history, format.passageCount, ratings, now)
-            is QuizFormat.Translations -> picker.pickTranslations(candidates, history, format.count, ratings, now)
+            is QuizFormat.Translations -> {
+                val memories = memories(questions, answers, Skill.TRANSLATION)
+                picker.pickTranslations(candidates, memories, format.count, ratings, now)
+            }
         }
     }
+
+    private fun memories(questions: List<Question>, answers: List<AnswerRecord>, skill: Skill) =
+        VocabularySchedule.memories(answers, questions.filter { it.type.skill == skill }.map { it.id }.toSet())
 
     override suspend fun recordAnswer(
         questionId: String,
         correct: Boolean,
         tier: RecoveryTier,
         responseTime: Duration?,
+        score: Int?,
     ) {
-        answerDao.insert(AnswerRecord(questionId, clock.instant(), correct, tier, responseTime).toEntity())
+        answerDao.insert(AnswerRecord(questionId, clock.instant(), correct, tier, responseTime, score).toEntity())
     }
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> {
@@ -80,8 +96,8 @@ internal class DefaultQuestionRepository @Inject constructor(
         val levels = skillLevels(questions, answerDao.getAll().map { it.toModel() })
         // 今の実力で出る問題だけで見積もる（実力が上がると難しい問題が増え、報酬も増える）
         val pool = questions.filter { SkillRating.isWithinReach(levels.getValue(it.type.skill).rating, it.level) }
-        return RecoveryTier.entries.mapNotNull { tier ->
-            QuizFormat.of(tier).estimatedPerfectReward(pool, economy)?.let { tier to it }
+        return RecoveryTier.menu.mapNotNull { tier ->
+            QuizFormat.estimatedRewardPerQuestion(tier, pool, economy)?.let { tier to it }
         }.toMap()
     }
 

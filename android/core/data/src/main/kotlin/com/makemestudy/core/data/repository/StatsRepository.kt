@@ -54,24 +54,28 @@ internal class DefaultStatsRepository @Inject constructor(
                     now = clock.instant(),
                 )
                 val skillLevels = skillLevelCalculator.calculate(records, questions.associateBy { it.id })
-                val (words, others) = questions.partition { it.type.skill == Skill.VOCABULARY }
+                val idsBySkill = questions.groupBy({ it.type.skill }, { it.id }).mapValues { it.value.toSet() }
+                fun idsOf(vararg skills: Skill) = skills.flatMap { idsBySkill[it].orEmpty() }.toSet()
                 stats.copy(
                     skillLevels = skillLevels.values.sortedBy { it.skill },
-                    review = reviewStats(records, others.map { it.id }.toSet()),
-                    vocabulary = vocabularyStats(records, words.map { it.id }.toSet()),
+                    // 英訳・和訳は、予定の決め方が単語と同じなので別に数えて足す
+                    review = reviewStats(records, idsOf(Skill.GRAMMAR, Skill.READING)) +
+                        memoryStats(records, idsOf(Skill.TRANSLATION)),
+                    vocabulary = memoryStats(records, idsOf(Skill.VOCABULARY)),
                 )
             }
         }
 
-    private fun vocabularyStats(records: List<AnswerRecord>, wordIds: Set<String>): ReviewStats {
-        val memories = VocabularySchedule.memories(records, wordIds).values
+    /** 単語と英訳・和訳（[VocabularySchedule] で予定を決める問題）の状況 */
+    private fun memoryStats(records: List<AnswerRecord>, questionIds: Set<String>): ReviewStats {
+        val memories = VocabularySchedule.memories(records, questionIds).values
         val now = clock.instant()
         val memorized = memories.count { it.isMemorized }
         return ReviewStats(
             due = memories.count { it.isDue(now) },
             learning = memories.size - memorized,
             memorized = memorized,
-            total = wordIds.size,
+            total = questionIds.size,
         )
     }
 

@@ -6,6 +6,7 @@ import kotlin.time.Duration
 /**
  * 問題に答えた記録1件。出題の優先順位や統計に使う。
  *
+ * @property score 英訳・和訳の採点（1〜10点）。ほかの問題と、「わからない」を押したときは null
  * @property responseTime 問題が出てから答えるまでの時間。単語の覚え具合に使う。記録を始める前の解答は null
  */
 data class AnswerRecord(
@@ -14,6 +15,7 @@ data class AnswerRecord(
     val correct: Boolean,
     val tier: RecoveryTier,
     val responseTime: Duration? = null,
+    val score: Int? = null,
 )
 
 /**

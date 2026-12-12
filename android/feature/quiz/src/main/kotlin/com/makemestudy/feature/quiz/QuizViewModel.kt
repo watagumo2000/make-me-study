@@ -6,6 +6,7 @@ import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.TranslationScore
 import com.makemestudy.core.domain.quiz.present
 import com.makemestudy.core.model.LedgerEntryType
 import com.makemestudy.core.model.Question
@@ -51,6 +52,9 @@ class QuizViewModel @AssistedInject constructor(
     /** 答えた問題と結果。最後にまとめて報酬を計算する */
     private val results = mutableListOf<AnsweredQuestion>()
 
+    /** 英訳・和訳でつけた点。結果の画面に平均を出す */
+    private val scores = mutableListOf<Int>()
+
     /** 今の問題を出した時刻。答えるまでの時間を測る（単語の覚え具合に使う） */
     private var shownAt: Instant = clock.instant()
 
@@ -62,6 +66,7 @@ class QuizViewModel @AssistedInject constructor(
     fun start() {
         _uiState.value = QuizUiState.Loading
         results.clear()
+        scores.clear()
         viewModelScope.launch {
             questions = questionRepository.pickQuestions(tier, exclude = emptySet())
             _uiState.value = if (questions.isEmpty()) {
@@ -96,7 +101,7 @@ class QuizViewModel @AssistedInject constructor(
         _uiState.value = state.copy(written = text)
     }
 
-    /** 英訳・和訳：書いた訳の答え合わせ（模範訳を見せる）。このあと自分で採点する（[selfGrade]） */
+    /** 英訳・和訳：書いた訳の答え合わせ（模範訳を見せる）。このあと10点満点で採点する（[selectScore]） */
     fun checkTranslation() {
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (!state.canCheckTranslation) return
@@ -104,13 +109,24 @@ class QuizViewModel @AssistedInject constructor(
     }
 
     /**
-     * 英訳・和訳：模範訳と見比べて、自分で採点する。[correct] は復習の予定（まちがえた文は早めにまた出る）に使う。
-     * 訳を書いて答え合わせしたので、時間は採点に関係なく満額もらえる（TranslationAttempt）
+     * 英訳・和訳：10点満点の点を選ぶ（自分でつけるか、Claude につけてもらった点）。
+     * 押しまちがえても選び直せるよう、次へ進む（[next]）か終わる（[stop]）までは記録しない
      */
-    fun selfGrade(correct: Boolean) {
+    fun selectScore(score: Int) {
         val state = _uiState.value as? QuizUiState.Answering ?: return
-        if (!state.canSelfGrade) return
-        complete(state, correct, fullReward = true)
+        if (!state.canScore || score !in TranslationScore.MIN..TranslationScore.MAX) return
+        _uiState.value = state.copy(score = score)
+    }
+
+    /**
+     * 選んだ点があれば記録する。点は復習の予定（低い文ほど早くまた出る）と実力に使う。
+     * 訳を書いて答え合わせしたので、時間は点に関係なく満額もらえる（TranslationAttempt）
+     */
+    private fun submitScore(state: QuizUiState.Answering): QuizUiState.Answering {
+        val score = state.score
+        if (score == null || !state.canSubmitScore) return state
+        scores += score
+        return complete(state, correct = TranslationScore.isPass(score), fullReward = true)
     }
 
     /** 並べ替え：語句（[QuizUiState.Answering.question] の choices の位置）を、文の最後に置く */
@@ -135,16 +151,22 @@ class QuizViewModel @AssistedInject constructor(
     }
 
     /** 答えを確定する。[fullReward] なら満額、そうでなければ不正解の分の時間をもらう */
-    private fun complete(state: QuizUiState.Answering, correct: Boolean, fullReward: Boolean = correct) {
-        _uiState.value = state.copy(
+    private fun complete(
+        state: QuizUiState.Answering,
+        correct: Boolean,
+        fullReward: Boolean = correct,
+    ): QuizUiState.Answering {
+        val completed = state.copy(
             result = correct,
             correctCount = state.correctCount + if (correct) 1 else 0,
         )
+        _uiState.value = completed
         results += AnsweredQuestion(state.question.question, correct = fullReward)
         val responseTime = Duration.between(shownAt, clock.instant()).toKotlinDuration()
         viewModelScope.launch {
-            questionRepository.recordAnswer(state.question.question.id, correct, tier, responseTime)
+            questionRepository.recordAnswer(state.question.question.id, correct, tier, responseTime, state.score)
         }
+        return completed
     }
 
     /**
@@ -152,7 +174,7 @@ class QuizViewModel @AssistedInject constructor(
      * 「好きなだけ」なら、用意した問題を出し切ったら続きを選ぶ（出す問題がなくなったら終わる）
      */
     fun next() {
-        val state = _uiState.value as? QuizUiState.Answering ?: return
+        val state = submitScore(_uiState.value as? QuizUiState.Answering ?: return)
         if (!state.isAnswered) return
 
         if (state.questionNumber < questions.size) {
@@ -180,7 +202,7 @@ class QuizViewModel @AssistedInject constructor(
     fun stop() {
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (!state.canStop) return
-        finish(state.correctCount)
+        finish(submitScore(state).correctCount)
     }
 
     private fun finish(correctCount: Int) {
@@ -198,6 +220,7 @@ class QuizViewModel @AssistedInject constructor(
                 earned = entry.balanceChange + repaid,
                 repaid = repaid,
                 balanceAfter = transition.account.balance,
+                averageScore = scores.takeIf { it.isNotEmpty() }?.average(),
             )
         }
     }
