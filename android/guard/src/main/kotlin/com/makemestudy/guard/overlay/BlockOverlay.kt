@@ -2,8 +2,6 @@ package com.makemestudy.guard.overlay
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.PixelFormat
-import android.view.WindowManager
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -12,15 +10,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ComposeView
-import androidx.core.content.getSystemService
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.setViewTreeLifecycleOwner
-import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
@@ -42,10 +35,7 @@ internal sealed interface BlockMode {
 }
 
 /**
- * ブロック画面を、他のアプリの上に重ねて表示する。
- *
- * ユーザー補助サービスだけが使える TYPE_ACCESSIBILITY_OVERLAY という種類の窓を使うので、
- * 「他のアプリの上に重ねて表示」の権限は要らない。
+ * ブロック画面を、他のアプリの上に重ねて表示する（[OverlayWindow]）。
  */
 internal class BlockOverlay(
     private val context: Context,
@@ -54,9 +44,7 @@ internal class BlockOverlay(
     private val economy: TimeEconomy,
     private val clock: Clock,
 ) {
-    private val windowManager = checkNotNull(context.getSystemService<WindowManager>())
-    private var view: ComposeView? = null
-    private var owner: OverlayLifecycleOwner? = null
+    private val window = OverlayWindow(context) { OverlayContent() }
     private var sessionCounter = 0
 
     private val mode = MutableStateFlow<BlockMode>(BlockMode.Menu)
@@ -65,28 +53,10 @@ internal class BlockOverlay(
     private val _quizOpen = MutableStateFlow(false)
     val quizOpen: StateFlow<Boolean> = _quizOpen.asStateFlow()
 
-    val isShowing: Boolean get() = view != null
-
-    fun show() {
-        if (view != null) return
-
-        val lifecycleOwner = OverlayLifecycleOwner().also { it.start() }
-        val composeView = ComposeView(context).apply {
-            setViewTreeLifecycleOwner(lifecycleOwner)
-            setViewTreeSavedStateRegistryOwner(lifecycleOwner)
-            setViewTreeViewModelStoreOwner(lifecycleOwner)
-            setContent { OverlayContent() }
-        }
-        windowManager.addView(composeView, layoutParams())
-        view = composeView
-        owner = lifecycleOwner
-    }
+    fun show() = window.show()
 
     fun hide() {
-        view?.let(windowManager::removeView)
-        owner?.destroy()
-        view = null
-        owner = null
+        window.hide()
         setMode(BlockMode.Menu)
     }
 
@@ -149,17 +119,5 @@ internal class BlockOverlay(
 
     private fun launch(intent: Intent) {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
-
-    private fun layoutParams() = WindowManager.LayoutParams(
-        WindowManager.LayoutParams.MATCH_PARENT,
-        WindowManager.LayoutParams.MATCH_PARENT,
-        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-        // フォーカスを取らない：下のアプリが「操作中のアプリ」のままになり、判定がぶれない。
-        // 画面全体を覆うので、タッチはすべてこの窓が受け取る
-        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-        PixelFormat.OPAQUE,
-    ).apply {
-        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
     }
 }

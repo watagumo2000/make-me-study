@@ -6,26 +6,35 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioManager
 import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
+import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
+import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.data.apps.InstalledAppsSource
 import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.data.usage.GuardHeartbeat
 import com.makemestudy.core.data.usage.UnsavedUsage
+import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.model.TimeAccount
 import com.makemestudy.guard.overlay.BlockOverlay
+import com.makemestudy.guard.overlay.IdleScreen
+import com.makemestudy.guard.overlay.OverlayWindow
+import com.makemestudy.guard.overlay.TouchWatcher
 import com.makemestudy.guard.policy.AppClassifier
 import com.makemestudy.guard.policy.DeviceState
 import com.makemestudy.guard.policy.ForegroundState
 import com.makemestudy.guard.policy.GuardPolicy
+import com.makemestudy.guard.policy.IdleMonitor
 import com.makemestudy.guard.policy.UntrackedUsage
 import com.makemestudy.guard.policy.UsageAccumulator
 import com.makemestudy.guard.policy.UsageChunk
@@ -61,6 +70,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * - 画面に見えているアプリを調べ、対象アプリを使っている間だけ残高を減らす
  * - 残高が0になったら、ブロック画面を重ねて表示する
  * - ロック解除のときに、毎朝の無料時間を受け取る
+ * - 寝落ちやつけっぱなし：しばらく操作がなければ確認画面を出し、答えるまで時間を止める（[IdleMonitor]）
  * - ズル対策：監視がオフだった間に使っていた時間を、オンに戻ったときに差し引く（[chargeUntrackedUsage]）
  *
  * 「何を数えるか・いつブロックするか」の判断は [GuardPolicy] と [UsageAccumulator] に任せ、
@@ -101,11 +111,27 @@ class TimeGuardService : AccessibilityService() {
     private lateinit var account: StateFlow<TimeAccount?>
     private lateinit var overlay: BlockOverlay
 
+    private val idleMonitor = IdleMonitor()
+
+    /** 「まだ使っていますか？」の確認画面を出すか */
+    private val idleAsking = MutableStateFlow(false)
+    private val touchWatcher by lazy { TouchWatcher(this, idleMonitor::onTouch) }
+    private val idleOverlay by lazy {
+        OverlayWindow(this) {
+            val current by account.collectAsStateWithLifecycle()
+            MakeMeStudyTheme { IdleScreen(balance = current?.balance, onContinue = ::continueUsing) }
+        }
+    }
+
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             refreshDeviceState()
             when (intent.action) {
-                Intent.ACTION_SCREEN_OFF -> saveUsage(accumulator.flush())
+                Intent.ACTION_SCREEN_OFF -> {
+                    saveUsage(accumulator.flush())
+                    idleMonitor.reset()
+                    idleAsking.value = false
+                }
                 Intent.ACTION_USER_PRESENT -> {
                     // ロック解除：毎朝の無料時間（その日の2回目以降は何も起きない）。
                     // 新しく入れたアプリやキーボードに対応するため、端末のアプリも調べ直す
@@ -139,6 +165,7 @@ class TimeGuardService : AccessibilityService() {
         )
         refreshDeviceState()
         refreshForeground()
+        touchWatcher.start()
 
         serviceScope.launch { timeAccountRepository.claimDailyGrant() }
         serviceScope.launch {
@@ -147,6 +174,7 @@ class TimeGuardService : AccessibilityService() {
         }
         serviceScope.launch { meterLoop() }
         serviceScope.launch { overlayLoop() }
+        serviceScope.launch { idleOverlayLoop() }
         Log.i(TAG, "時間の監視を開始しました")
     }
 
@@ -167,8 +195,13 @@ class TimeGuardService : AccessibilityService() {
 
             val balance = account.value?.balance ?: continue
             val classifier = classifier.value ?: continue
+            if (!deviceState.value.inUse) idleMonitor.reset()
+            // ブロック画面で問題を解いている間は、下に対象アプリがあっても時間を減らさない
             val consuming = GuardPolicy.consumingPackage(foregroundState.value, deviceState.value, classifier)
-            accumulator.record(consuming, elapsed, balance).forEach(::saveUsage)
+                ?.takeIf { balance > Duration.ZERO && !overlay.quizOpen.value }
+            val asking = idleMonitor.tick(consuming, elapsed)
+            idleAsking.value = asking
+            accumulator.record(consuming.takeUnless { asking }, elapsed, balance).forEach(::saveUsage)
             publishUnsavedUsage()
         }
     }
@@ -226,6 +259,32 @@ class TimeGuardService : AccessibilityService() {
             .collect { show -> if (show) overlay.show() else overlay.hide() }
     }
 
+    /** 操作がないときの確認画面を、出すか閉じるか */
+    private suspend fun idleOverlayLoop() {
+        idleAsking.collect { asking ->
+            if (asking) {
+                Log.i(TAG, "しばらく操作がないので、時間を止めて確認します")
+                pauseMedia()
+                idleOverlay.show()
+            } else {
+                idleOverlay.hide()
+            }
+        }
+    }
+
+    private fun continueUsing(nextLimit: Duration) {
+        idleMonitor.confirm(nextLimit)
+        idleAsking.value = false
+    }
+
+    /** 確認画面の下で動画や音楽が流れ続けないよう、ヘッドホンの停止ボタンと同じ合図を送って止める */
+    private fun pauseMedia() {
+        val audio = getSystemService<AudioManager>() ?: return
+        if (!audio.isMusicActive) return
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PAUSE))
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PAUSE))
+    }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         when (event.eventType) {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
@@ -244,7 +303,11 @@ class TimeGuardService : AccessibilityService() {
         val stoppedAt = clock.instant()
         CoroutineScope(Dispatchers.IO).launch { withContext(NonCancellable) { heartbeat.markAlive(stoppedAt) } }
         if (::overlay.isInitialized) overlay.hide()
-        if (scope != null) unregisterReceiver(screenReceiver)
+        if (scope != null) {
+            unregisterReceiver(screenReceiver)
+            idleOverlay.hide()
+            touchWatcher.stop()
+        }
         scope?.cancel()
         scope = null
         Log.i(TAG, "時間の監視を終了しました")
