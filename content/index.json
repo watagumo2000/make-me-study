@@ -17,6 +17,11 @@
       "sha256": "66a539342c7e42a3cb5bbebc7f090a9a2a191f941a9f18037e7fc5164a44b9c6"
     },
     {
+      "packId": "grammar-4",
+      "path": "packs/grammar-4.json",
+      "sha256": "2d819d2fa0f9348aa8106442e16ae5e2436542d1b611dd498ca5e3ca4477d6ab"
+    },
+    {
       "packId": "passages-2",
       "path": "packs/passages-2.json",
       "sha256": "7b1ef360c2f4719bdc864c4b73197ce5962fa1f6aaf00d704c53f48ef3037ea7"
