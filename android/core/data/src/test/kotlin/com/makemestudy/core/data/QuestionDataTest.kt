@@ -11,6 +11,7 @@ import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
+import com.makemestudy.core.domain.quiz.wordOrderTokens
 import com.makemestudy.core.model.QuestionHistory
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
@@ -85,6 +86,12 @@ class QuestionDataTest {
                     assertTrue("${q.id}: 並べ替えの語句は3つ以上", q.choices.size >= 3)
                     assertTrue("${q.id}: 並べ替えの文は大文字で始める", q.choices.first().first().isUpperCase())
                     assertTrue("${q.id}: 並べ替えの文は記号で終える", q.choices.last().last() in ".?!")
+                    // ほかの正しい並びは、同じ語句を並べ替えたもの（書きまちがいがあると、正解にならない）
+                    fun wordsOf(sentence: String) = sentence.lowercase().split(" ").sorted()
+                    val tokens = q.wordOrderTokens().joinToString(" ")
+                    q.alternatives.forEach {
+                        assertEquals("${q.id}: ほかの並びの語句がちがう", wordsOf(tokens), wordsOf(it))
+                    }
                 }
 
                 QuestionType.TRANSLATION_JA_EN, QuestionType.TRANSLATION_EN_JA -> {

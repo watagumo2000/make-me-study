@@ -1794,6 +1794,7 @@
         "the",
         "airport."
       ],
+      "alternatives": ["when you arrive at the airport let me know"],
       "explanation": "let me know で「知らせる」。when のあとは、未来のことでも現在形 arrive。",
       "tags": [
         "grammar",
@@ -1817,6 +1818,7 @@
         "our",
         "company."
       ],
+      "alternatives": ["in our company she is one of the best engineers"],
       "explanation": "one of the ＋ 最上級 ＋ 複数名詞で「最も～な…の1人（1つ）」。",
       "tags": [
         "grammar",
@@ -1862,6 +1864,7 @@
         "to",
         "lift."
       ],
+      "alternatives": ["for me the box was too heavy to lift"],
       "explanation": "too ～ for 人 to ... で「～すぎて人には…できない」。lift のあとに it はつけない。",
       "tags": [
         "grammar",
@@ -1950,6 +1953,7 @@
         "the",
         "shop."
       ],
+      "alternatives": ["at the shop I had my bicycle repaired"],
       "explanation": "have ＋ 物 ＋ 過去分詞で「～を…してもらう」。",
       "tags": [
         "grammar",
@@ -1993,6 +1997,7 @@
         "new",
         "manager."
       ],
+      "alternatives": ["our new manager is the man standing by the door"],
       "explanation": "standing by the door が、後ろから The man を説明する。",
       "tags": [
         "grammar",
@@ -2080,6 +2085,7 @@
         "our",
         "stay."
       ],
+      "alternatives": ["during our stay the staff were very kind to us"],
       "explanation": "be kind to 人で「人に親切だ」。during our stay は「滞在中」。",
       "tags": [
         "grammar",
@@ -2126,6 +2132,7 @@
         "by",
         "tomorrow."
       ],
+      "alternatives": ["if you could reply by tomorrow we would appreciate it"],
       "explanation": "We would appreciate it if you could ～ は、ていねいな依頼の決まり文句。it を忘れないこと。",
       "tags": [
         "grammar",
@@ -2146,6 +2153,7 @@
         "the",
         "season."
       ],
+      "alternatives": ["depending on the season the price varies"],
       "explanation": "vary は「変わる、さまざまである」。depending on ～ は「～によって、～しだいで」。",
       "tags": [
         "grammar",
@@ -2169,6 +2177,7 @@
         "the",
         "factory."
       ],
+      "alternatives": ["the size of the factory was what surprised me most"],
       "explanation": "What surprised me most（私を最も驚かせたこと）が主語。",
       "tags": [
         "grammar",
@@ -2212,6 +2221,7 @@
         "an",
         "hour."
       ],
+      "alternatives": ["for over an hour she was made to wait"],
       "explanation": "make 人 ～（人に～させる）を受け身にすると be made to ～。to が必要になる。",
       "tags": [
         "grammar",
@@ -2298,6 +2308,7 @@
         "before",
         "cleaning."
       ],
+      "alternatives": ["before cleaning the machine must be turned off"],
       "explanation": "turn off（電源を切る）の受け身に must がついた形 must be turned off。",
       "tags": [
         "grammar",
@@ -2456,6 +2467,7 @@
         "a",
         "year."
       ],
+      "alternatives": ["once a year you should have the machine checked"],
       "explanation": "have ＋ 物 ＋ 過去分詞で「～を…してもらう」。",
       "tags": [
         "grammar",
@@ -2547,6 +2559,7 @@
         "the",
         "appointment."
       ],
+      "alternatives": ["I did not remember the appointment until he called", "until he called I did not remember the appointment"],
       "explanation": "Not until ～ が文の最初に来ると、後ろは疑問文と同じ語順（did I remember）になる。",
       "tags": [
         "grammar",

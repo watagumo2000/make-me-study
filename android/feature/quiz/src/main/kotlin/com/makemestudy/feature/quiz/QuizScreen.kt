@@ -399,6 +399,14 @@ private fun WordOrderArea(state: QuizUiState.Answering, actions: QuizActions) {
                     label = { Text(tokens[tokenIndex], style = MaterialTheme.typography.titleMedium) },
                 )
             }
+            // 文の終わりの記号は、語句につけずにいつも最後に出す
+            if (state.arrangement.isNotEmpty()) {
+                Text(
+                    text = state.question.endMark,
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                )
+            }
         }
     }
     FlowRow(
@@ -703,7 +711,7 @@ private fun WordOrderPreview() {
                 questionCount = 1,
                 question = PresentedQuestion(
                     previewWordOrder,
-                    listOf("been", "I", "Kyoto.", "never", "to", "have"),
+                    listOf("been", "I", "Kyoto", "never", "to", "have"),
                     correctIndex = -1,
                 ),
                 reward = 5.minutes,

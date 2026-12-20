@@ -3166,6 +3166,7 @@
         "to",
         "read."
       ],
+      "alternatives": ["for children this book is too difficult to read"],
       "explanation": "too ～ for 人 to ... で「～すぎて人には…できない」。read のあとに it はつけない。",
       "tags": [
         "grammar",
@@ -3208,6 +3209,7 @@
         "last",
         "night."
       ],
+      "alternatives": ["since last night it has been raining"],
       "explanation": "天気は It を主語にする。過去から今まで続いているので現在完了進行形。",
       "tags": [
         "grammar",
@@ -3270,6 +3272,7 @@
         "last",
         "summer."
       ],
+      "alternatives": ["last summer my parents let me travel alone"],
       "explanation": "let 人 ＋ 動詞の原形で「（したいことを）させてあげる」。let は過去形も let。",
       "tags": [
         "grammar",
@@ -3421,6 +3424,7 @@
         "the",
         "storm."
       ],
+      "alternatives": ["because of the storm we had to cancel the trip"],
       "explanation": "have to の過去形 had to。because of のあとは名詞。",
       "tags": [
         "grammar",
@@ -3507,6 +3511,7 @@
         "the",
         "airport?"
       ],
+      "alternatives": ["to get to the airport which train should I take"],
       "explanation": "Which train が take の目的語。to get to ～ は「～に着くために」。",
       "tags": [
         "grammar",
@@ -3528,6 +3533,7 @@
         "the",
         "baby."
       ],
+      "alternatives": ["be careful not to wake the baby please"],
       "explanation": "「～しないように」は not を to の前に置いて not to ～。",
       "tags": [
         "grammar",
@@ -3592,6 +3598,7 @@
         "is",
         "here."
       ],
+      "alternatives": ["unless the manager is here the meeting cannot start"],
       "explanation": "unless ～ で「～でなければ」。unless の中に not は入れない。",
       "tags": [
         "grammar",
@@ -3658,6 +3665,7 @@
         "by",
         "tomorrow."
       ],
+      "alternatives": ["by tomorrow the report is supposed to be finished"],
       "explanation": "be supposed to ～ で「～することになっている」。報告書は「仕上げられる」ので受け身。",
       "tags": [
         "grammar",
@@ -3700,6 +3708,7 @@
         "at",
         "night."
       ],
+      "alternatives": ["when driving at night you can't be too careful"],
       "explanation": "can't ～ too ... で「いくら…してもしすぎることはない」。",
       "tags": [
         "grammar",
@@ -3743,6 +3752,7 @@
         "repaired",
         "soon."
       ],
+      "alternatives": ["the building whose windows are broken will soon be repaired", "soon the building whose windows are broken will be repaired"],
       "explanation": "whose windows are broken が The building を説明する。",
       "tags": [
         "grammar",
@@ -3895,6 +3905,7 @@
         "for",
         "years."
       ],
+      "alternatives": ["she is said to have lived for years in Paris"],
       "explanation": "be said to have ＋ 過去分詞で「～した（していた）と言われている」。",
       "tags": [
         "grammar",
@@ -3984,6 +3995,7 @@
         "the",
         "city."
       ],
+      "alternatives": ["in the city this is by far the best hotel"],
       "explanation": "by far は最上級を強めて「群を抜いて、断然」。",
       "tags": [
         "grammar",

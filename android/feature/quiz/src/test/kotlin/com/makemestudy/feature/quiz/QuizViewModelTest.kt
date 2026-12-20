@@ -2,6 +2,7 @@ package com.makemestudy.feature.quiz
 
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.wordOrderTokens
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
@@ -98,7 +99,7 @@ class QuizViewModelTest {
     /** 並べ替えで、正しい順になるようにシャッフル後の語句を置いていく */
     private fun QuizViewModel.placeInCorrectOrder() {
         val presented = answering.question.choices
-        wordOrder.choices.forEach { word -> placeToken(presented.indexOf(word)) }
+        wordOrder.wordOrderTokens().forEach { word -> placeToken(presented.indexOf(word)) }
     }
 
     @Test
@@ -135,7 +136,7 @@ class QuizViewModelTest {
         val vm = viewModel(RecoveryTier.SMALL)
         val presented = vm.answering.question.choices
 
-        wordOrder.choices.reversed().forEach { word -> vm.placeToken(presented.indexOf(word)) }
+        wordOrder.wordOrderTokens().reversed().forEach { word -> vm.placeToken(presented.indexOf(word)) }
         vm.submitOrder()
 
         assertTrue(vm.answering.isAnswered)

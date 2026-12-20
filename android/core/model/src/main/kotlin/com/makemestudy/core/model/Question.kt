@@ -14,6 +14,7 @@ package com.makemestudy.core.model
  * @property explanation 解説（日本語）
  * @property tags 分野（"vocabulary"、"tense"、"preposition" など）。苦手分野の分析に使う
  * @property passage 長文の本文。単独の問題なら null
+ * @property alternatives 語順並べ替えの、[choices] の順のほかにも正しい並び（"every morning I drink coffee" など）
  */
 data class Question(
     val id: String,
@@ -25,6 +26,7 @@ data class Question(
     val explanation: String,
     val tags: List<String> = emptyList(),
     val passage: Passage? = null,
+    val alternatives: List<String> = emptyList(),
 ) {
     init {
         if (type.isTranslation) {

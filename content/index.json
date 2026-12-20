@@ -4,7 +4,7 @@
     {
       "packId": "basics-l1-1",
       "path": "packs/basics-l1-1.json",
-      "sha256": "187b55a96a6e705d5a1a3e91362d0f74b3bfe95249d326ea658408d553cb4514"
+      "sha256": "3c1403da7e5cec58818a93bfee0a42eaf1a1793a5e593a39e62763e08783389b"
     },
     {
       "packId": "grammar-2",
@@ -14,12 +14,12 @@
     {
       "packId": "grammar-3",
       "path": "packs/grammar-3.json",
-      "sha256": "66a539342c7e42a3cb5bbebc7f090a9a2a191f941a9f18037e7fc5164a44b9c6"
+      "sha256": "eedbb2ae33e9945a08b3f002d4735fd47a9d7cddcf283485fae2d56201b1b1a6"
     },
     {
       "packId": "grammar-4",
       "path": "packs/grammar-4.json",
-      "sha256": "2d819d2fa0f9348aa8106442e16ae5e2436542d1b611dd498ca5e3ca4477d6ab"
+      "sha256": "64696807f9603ffd260bf7157fff00f1f9769dee636ea7392dcd2e8cafc674c5"
     },
     {
       "packId": "passages-2",
@@ -49,7 +49,7 @@
     {
       "packId": "toeic-l3-1",
       "path": "packs/toeic-l3-1.json",
-      "sha256": "4eaa4fcdb6b63e36e8eaaab427b2f6f4e7093f447f8ac97b4f8c838f0a68f2e2"
+      "sha256": "ec11697f9338bd417b346d3659373fd4be63dc9404438c096fa322af0bde2978"
     },
     {
       "packId": "vocabulary-2",
@@ -59,7 +59,7 @@
     {
       "packId": "word-order-2",
       "path": "packs/word-order-2.json",
-      "sha256": "2dd9e353b3041942a7f84b49eb2afb6f989f2dd5359d0fc04004bca0b42cb2e2"
+      "sha256": "503ef81da20f22b3ecfb14df741b183c3804fc4c6565243e4b869c64176ffa52"
     },
     {
       "packId": "words-l1-1",

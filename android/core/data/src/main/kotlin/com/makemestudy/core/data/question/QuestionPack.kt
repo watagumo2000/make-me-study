@@ -176,6 +176,8 @@ internal data class QuestionDto(
     val answer: Int = 0,
     val explanation: String,
     val tags: List<String> = emptyList(),
+    /** 語順並べ替えの、ほかの正しい並び */
+    val alternatives: List<String> = emptyList(),
 ) {
     fun toModel() = Question(
         id = id,
@@ -186,5 +188,6 @@ internal data class QuestionDto(
         answerIndex = answer,
         explanation = explanation,
         tags = tags,
+        alternatives = alternatives,
     )
 }
