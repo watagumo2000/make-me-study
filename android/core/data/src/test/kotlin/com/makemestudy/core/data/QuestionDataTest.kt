@@ -100,6 +100,15 @@ class QuestionDataTest {
                     assertTrue("${q.id}: 英文は記号で終える", english.last() in ".?!")
                 }
 
+                QuestionType.LISTENING_RESPONSE -> {
+                    assertEquals("${q.id}: 応答問題の選択肢は3つ", 3, q.choices.size)
+                    assertFalse("${q.id}: 日本語訳がない", q.translation.isNullOrBlank())
+                    assertEquals("${q.id}: 選択肢の訳がない", 3, q.choiceNotes.count { it.isNotBlank() })
+                    (q.choices + q.prompt).forEach {
+                        assertTrue("${q.id}: 読み上げる文は記号で終える（$it）", it.last() in ".?!")
+                    }
+                }
+
                 else -> assertEquals("${q.id}: 選択肢は4つ", 4, q.choices.size)
             }
             if (q.type == QuestionType.SENTENCE_COMPLETION) {
@@ -200,6 +209,15 @@ class QuestionDataTest {
         assertEquals(2, passageIds.distinct().size)
         // 1つ目の本文の設問がすべて終わってから、2つ目の本文に進む
         assertEquals(1, passageIds.zipWithNext().count { (a, b) -> a != b })
+    }
+
+    @Test
+    fun `リスニングは応答問題だけを出す`() = testScope.runTest {
+        val questions = repository.pickQuestions(RecoveryTier.LISTENING)
+
+        assertEquals(5, questions.size)
+        assertTrue(questions.all { it.type == QuestionType.LISTENING_RESPONSE })
+        assertTrue(repository.pickQuestions(RecoveryTier.GRAMMAR).none { it.type.isListening })
     }
 
     @Test

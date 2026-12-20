@@ -113,13 +113,21 @@ fun QuizContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val autoSpeak by viewModel.autoSpeak.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val speaker = rememberWordSpeaker()
-    // 新しい単語が出たら（日本語 → 英語 なら答えたら）、前の読み上げを止めて、自動なら読み上げる
+    val speaker = rememberEnglishSpeaker()
     val answering = uiState as? QuizUiState.Answering
     val spokenWord = answering?.spokenWord
-    LaunchedEffect(answering?.questionNumber, spokenWord, autoSpeak) {
+    val listening = answering?.takeIf { it.isListening }
+    fun playListening(state: QuizUiState.Answering, rate: Float) =
+        speaker.play(state.question.listeningScript(), state.voiceSeed, rate)
+
+    // 問題が変わったら、前の読み上げを止める。リスニングは問題が出たら流し、答えたら止める。
+    // 単語は、自動なら読み上げる（日本語 → 英語 は答えたあと）
+    LaunchedEffect(answering?.voiceSeed, spokenWord, autoSpeak, listening?.isAnswered) {
         speaker.stop()
-        if (autoSpeak && spokenWord != null) speaker.speak(spokenWord)
+        when {
+            listening != null && !listening.isAnswered -> playListening(listening, listening.examRate())
+            autoSpeak && spokenWord != null -> speaker.speak(spokenWord)
+        }
     }
     QuizScreen(
         uiState = uiState,
@@ -139,13 +147,29 @@ fun QuizContent(
             onRetry = viewModel::start,
             onSpeak = speaker::speak,
             onSetAutoSpeak = viewModel::setAutoSpeak,
+            onReplay = {
+                // 音量が0などで聞こえなかったときは、聞き直しの回数に入れない
+                if (listening != null && (speaker.problem != null || viewModel.replay())) {
+                    playListening(listening, listening.examRate())
+                }
+            },
+            onListenAgain = { slow ->
+                listening?.let { playListening(it, if (slow) SLOW_RATE else it.examRate()) }
+            },
             onExit = onExit,
         ),
         modifier = modifier,
         exitLabel = exitLabel,
-        speech = SpeechUiState(autoSpeak = autoSpeak, problem = speaker.problem),
+        speech = SpeechUiState(
+            autoSpeak = autoSpeak,
+            problem = speaker.problem,
+            isPlaying = speaker.isPlaying,
+            accents = speaker.accents,
+        ),
     )
 }
+
+private fun QuizUiState.Answering.examRate(): Float = listeningRate(question.question.level, voiceSeed)
 
 /** 出題画面で起きる操作。引数が多くなりすぎないよう、まとめて渡す */
 data class QuizActions(
@@ -164,6 +188,10 @@ data class QuizActions(
     val onRetry: () -> Unit = {},
     val onSpeak: (String) -> Unit = {},
     val onSetAutoSpeak: (Boolean) -> Unit = {},
+    /** リスニング：答える前に聞き直す */
+    val onReplay: () -> Unit = {},
+    /** リスニング：答えたあとに聞く（true ならゆっくり） */
+    val onListenAgain: (Boolean) -> Unit = {},
     val onExit: () -> Unit = {},
 )
 
@@ -172,8 +200,15 @@ data class QuizActions(
  *
  * @property autoSpeak 自動で読み上げる
  * @property problem 読み上げられない理由（音声が入っていない、音量が0など）
+ * @property isPlaying 読み上げている途中
+ * @property accents リスニングの、話し手ごとの国（質問、返事の順）
  */
-data class SpeechUiState(val autoSpeak: Boolean = false, val problem: String? = null)
+data class SpeechUiState(
+    val autoSpeak: Boolean = false,
+    val problem: String? = null,
+    val isPlaying: Boolean = false,
+    val accents: List<String> = emptyList(),
+)
 
 /**
  * 英訳・和訳の答えを、共有メニューでほかのアプリ（Claude など）に送って採点してもらう。
@@ -344,7 +379,11 @@ private fun QuestionArea(
                 modifier = Modifier.padding(top = if (question.passage == null) 16.dp else 0.dp),
             )
             Text(
-                text = if (question.type == QuestionType.TEXT_COMPLETION) "空欄 ${question.prompt}" else question.prompt,
+                text = when {
+                    question.type == QuestionType.TEXT_COMPLETION -> "空欄 ${question.prompt}"
+                    state.isListening && !state.isAnswered -> "質問と3つの返事が流れます"
+                    else -> question.prompt
+                },
                 style = when (question.type) {
                     QuestionType.SENTENCE_COMPLETION -> MaterialTheme.typography.headlineSmall
                     QuestionType.WORD_ORDER,
@@ -353,6 +392,7 @@ private fun QuestionArea(
                     -> MaterialTheme.typography.titleLarge
                     QuestionType.READING_COMPREHENSION,
                     QuestionType.TEXT_COMPLETION,
+                    QuestionType.LISTENING_RESPONSE,
                     -> MaterialTheme.typography.titleMedium
                     QuestionType.VOCABULARY_EN_JA,
                     QuestionType.VOCABULARY_JA_EN,
@@ -361,6 +401,7 @@ private fun QuestionArea(
                 modifier = Modifier.padding(bottom = 8.dp),
             )
             if (question.type.skill == Skill.VOCABULARY) SpeechButtons(state.spokenWord, speech, actions)
+            if (state.isListening) ListeningButtons(state, speech, actions)
 
             if (state.isTranslation) {
                 TranslationArea(state, actions)
@@ -369,7 +410,12 @@ private fun QuestionArea(
             } else {
                 state.question.choices.forEachIndexed { index, choice ->
                     ChoiceButton(
-                        text = choice,
+                        text = when {
+                            !state.isListening -> choice
+                            // 本番と同じく、答えるまでは記号だけ
+                            state.isAnswered -> "${choiceLetter(index)}. $choice"
+                            else -> choiceLetter(index)
+                        },
                         note = state.question.noteOf(index),
                         result = when {
                             !state.isAnswered -> ChoiceResult.NONE
@@ -422,6 +468,49 @@ private fun SpeechButtons(word: String?, speech: SpeechUiState, actions: QuizAct
                 selected = speech.autoSpeak,
                 onClick = { actions.onSetAutoSpeak(!speech.autoSpeak) },
                 label = { Text(if (speech.autoSpeak) "✓ 自動で再生" else "自動で再生") },
+            )
+        }
+        speech.problem?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        }
+    }
+}
+
+/** リスニングの聞き直し。答える前は回数を限って報酬を減らし、答えたあとは何度でも、ゆっくりでも聞ける */
+@Composable
+private fun ListeningButtons(state: QuizUiState.Answering, speech: SpeechUiState, actions: QuizActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (state.isAnswered) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FilledTonalButton(onClick = { actions.onListenAgain(false) }) { Text("🔊 もう一度聞く") }
+                FilledTonalButton(onClick = { actions.onListenAgain(true) }) { Text("🔊 ゆっくり") }
+            }
+            if (speech.accents.isNotEmpty()) {
+                Text(
+                    text = "声の発音：" + speech.accents.zip(listOf("質問", "返事")) { country, part ->
+                        "$part ${accentLabel(country)}"
+                    }.joinToString("・"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            // 音が出なかったときの聞き直しは、回数に入らない
+            val free = speech.problem != null
+            FilledTonalButton(onClick = actions.onReplay, enabled = !speech.isPlaying && (free || state.canReplay)) {
+                Text(
+                    when {
+                        speech.isPlaying -> "🔊 再生中…"
+                        free -> "🔊 もう一度流す"
+                        state.canReplay -> "🔊 聞き直す（あと${state.maxReplays - state.replays}回）"
+                        else -> "聞き直しは終わりです"
+                    },
+                )
+            }
+            Text(
+                text = "本番は1回しか聞けません。聞き直すと、もらえる時間が少し減ります",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         speech.problem?.let {
@@ -776,6 +865,7 @@ private fun QuestionType.instruction(): String = when (this) {
     QuestionType.WORD_ORDER -> "日本語に合うように並べかえましょう"
     QuestionType.TEXT_COMPLETION -> "本文の空欄に入るものは？"
     QuestionType.READING_COMPREHENSION -> "本文を読んで答えましょう"
+    QuestionType.LISTENING_RESPONSE -> "合う返事を選びましょう"
     QuestionType.TRANSLATION_JA_EN -> "英語に訳しましょう"
     QuestionType.TRANSLATION_EN_JA -> "日本語に訳しましょう"
 }

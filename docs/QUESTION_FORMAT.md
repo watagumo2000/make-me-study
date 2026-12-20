@@ -55,6 +55,7 @@
 | `WORD_ORDER` | 語順並べ替え。日本語の文に合うように英語の語句を並べる（下を参照） | 日本語に合うように並べかえましょう |
 | `TEXT_COMPLETION` | 長文穴埋め（TOEIC Part 6 形式）。`passages` に書く（下を参照） | 本文の空欄に入るものは？ |
 | `READING_COMPREHENSION` | 読解（TOEIC Part 7 形式）。`passages` に書く（下を参照） | 本文を読んで答えましょう |
+| `LISTENING_RESPONSE` | 応答問題（TOEIC Part 2 形式）。質問と返事を音声で流す（下を参照） | 合う返事を選びましょう |
 
 ## 語順並べ替え
 
@@ -179,6 +180,31 @@
 - 設問は4つが目安（本番の Part 6 と同じ）。文法・語彙・つなぎの言葉（However など）・文を入れる問題を混ぜる
 - 文を入れる問題は、選択肢に文をそのまま書く。前後の流れで1つに決まるようにする
 - 空欄の印は本文の中に必ずある（テストで確かめている）
+
+## リスニングの応答問題（Part 2）
+
+音声ファイルは要りません。端末の読み上げ機能が、`prompt`（質問）と `choices`（返事）をちがう声で読みます。答えるまで、英文は画面に出ません。
+
+```json
+{
+  "id": "lr1-007",
+  "type": "LISTENING_RESPONSE",
+  "level": 1,
+  "prompt": "How do you go to work?",
+  "choices": ["By bicycle.", "At eight in the morning.", "It works well."],
+  "answer": 0,
+  "translation": "どうやって仕事に行きますか。",
+  "choiceNotes": ["自転車でです。", "朝の8時です。", "それはうまく動きます。"],
+  "explanation": "How は方法をたずねる。By ＋ 乗り物 で交通手段を答える。work を使った文は音のひっかけ。",
+  "tags": ["listening", "wh-question"]
+}
+```
+
+- `choices` は**3つ**。`translation` と、3つ分の `choiceNotes` が必要
+- 読み上げるので、文は必ず `.` `?` `!` で終える。記号（A・B・C）はアプリがつける
+- 誤答には、質問と同じ単語や似た音の単語、聞いている疑問詞とちがう答え（When に場所など）を入れる。**会話として通じてしまう誤答がないか**を必ず確かめる
+- レベル2以上では、`I'm not sure yet.` のような遠回しな返事を正解に多く入れる（本番の高得点の問題に多い）
+- タグ：`wh-question`、`yes-no-question`、`choice-question`、`request`、`tag-question`、`statement`、`indirect-response`（遠回しな返事）
 
 ## 単語リスト（words）
 

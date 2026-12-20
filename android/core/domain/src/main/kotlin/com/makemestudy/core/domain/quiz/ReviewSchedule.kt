@@ -7,7 +7,7 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.toJavaDuration
 
 /**
- * 文法と長文の間隔反復（忘れかけたころに出し直す）の予定。
+ * 文法・長文・リスニングの間隔反復（忘れかけたころに出し直す）の予定。
  *
  * 正解が続くほど、次に出すまでの間隔を広げ、まちがえたら最初に戻る。
  * 単語カードを箱に分けて、覚えたカードほど見直す回数を減らす「ライトナー方式」と同じ考え方。
@@ -45,6 +45,15 @@ enum class ReviewSchedule(
         learnedIntervals = listOf(30.days, 60.days, 120.days),
         memorizedInterval = 60.days,
         mix = ReviewMix(min = 0.25, max = 0.5, fullAt = 10),
+    ),
+
+    /** 短い会話は内容を覚えやすいので、文法より間をあける */
+    LISTENING(
+        relearnInterval = 5.days,
+        knownIntervals = listOf(21.days, 60.days, 120.days),
+        learnedIntervals = listOf(10.days, 21.days, 60.days, 120.days),
+        memorizedInterval = 60.days,
+        mix = ReviewMix(min = 0.25, max = 0.6, fullAt = 20),
     ),
     ;
 

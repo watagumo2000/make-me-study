@@ -31,6 +31,9 @@ enum class RecoveryTier(val endless: Boolean = false, val needsKeyboard: Boolean
     /** 長文：Part 6 の長文穴埋めと Part 7 の読解。設問を1問ずつ出し、途中でもやめられる */
     READING(endless = true),
 
+    /** リスニング：Part 2 の応答問題。質問も選択肢も音だけで出す */
+    LISTENING(endless = true),
+
     /** 英訳・和訳。自分で訳を書き、模範訳と見比べて10点満点で採点する */
     TRANSLATION(endless = true, needsKeyboard = true),
     ;

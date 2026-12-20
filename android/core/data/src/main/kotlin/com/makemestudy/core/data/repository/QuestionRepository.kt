@@ -77,6 +77,7 @@ internal class DefaultQuestionRepository @Inject constructor(
                 val memories = memories(questions, answers, Skill.VOCABULARY, MemoryPlan.WORDS)
                 picker.pickWords(candidates, memories, history, format.count, ratings, now)
             }
+            is QuizFormat.Listening -> picker.pickListening(candidates, history, format.count, ratings, now)
             is QuizFormat.Passages -> picker.pickPassages(candidates, history, format.passageCount, ratings, now)
             is QuizFormat.Translations -> {
                 val memories = memories(questions, answers, Skill.TRANSLATION, MemoryPlan.TRANSLATION)

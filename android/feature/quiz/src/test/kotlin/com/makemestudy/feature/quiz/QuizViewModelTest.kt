@@ -116,6 +116,39 @@ class QuizViewModelTest {
     }
 
     @Test
+    fun `リスニングは2回まで聞き直せて、そのたびに報酬が減る`() {
+        questions.questions = List(2) {
+            sampleQuestion("l$it").copy(
+                type = QuestionType.LISTENING_RESPONSE,
+                prompt = "Where is it?",
+                choices = listOf("Here.", "Today.", "Yes."),
+            )
+        }
+        val vm = viewModel(RecoveryTier.LISTENING)
+        val full = vm.answering.reward
+        val seed = vm.answering.voiceSeed
+
+        assertTrue(vm.replay())
+        assertTrue(vm.replay())
+        assertFalse(vm.replay())
+        assertEquals(full * 0.6, vm.answering.reward)
+        assertEquals("聞き直しても声は同じ", seed, vm.answering.voiceSeed)
+
+        vm.selectChoice(vm.answering.question.correctIndex)
+        assertFalse("答えたあとは回数に入れない", vm.answering.canReplay)
+        vm.stop()
+
+        assertEquals(full * 0.6, (vm.uiState.value as QuizUiState.Finished).earned)
+    }
+
+    @Test
+    fun `リスニング以外は聞き直せない`() {
+        val vm = viewModel(RecoveryTier.GRAMMAR)
+
+        assertFalse(vm.replay())
+    }
+
+    @Test
     fun `自動の読み上げを切り替えると、次の問題セットでも保たれる`() {
         viewModel(RecoveryTier.WORDS_ENDLESS).setAutoSpeak(true)
 

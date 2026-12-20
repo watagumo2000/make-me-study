@@ -15,6 +15,9 @@ enum class Skill {
 
     /** 英訳・和訳（自分で採点する） */
     TRANSLATION,
+
+    /** リスニング（Part 2 の応答問題） */
+    LISTENING,
 }
 
 /**

@@ -62,6 +62,7 @@ internal class DefaultStatsRepository @Inject constructor(
                     // 英訳・和訳は、予定の決め方が単語と同じなので別に数えて足す
                     review = reviewStats(records, idsOf(Skill.GRAMMAR), ReviewSchedule.GRAMMAR) +
                         reviewStats(records, idsOf(Skill.READING), ReviewSchedule.READING) +
+                        reviewStats(records, idsOf(Skill.LISTENING), ReviewSchedule.LISTENING) +
                         memoryStats(records, idsOf(Skill.TRANSLATION), MemoryPlan.TRANSLATION),
                     vocabulary = memoryStats(records, idsOf(Skill.VOCABULARY), MemoryPlan.WORDS),
                 )

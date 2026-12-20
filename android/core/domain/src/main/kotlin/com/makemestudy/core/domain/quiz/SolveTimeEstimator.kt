@@ -18,6 +18,7 @@ import kotlin.time.Duration.Companion.seconds
  * | 読解（Part 7） | 本文を読む時間 ÷ 設問の数 ＋ 30秒 |
  * | 英訳（日本語 → 英語） | 15秒 ＋ 英文1語につき4秒（考えて打つ時間） |
  * | 和訳（英語 → 日本語） | 10秒 ＋ 英文1語につき2.5秒 |
+ * | 応答問題（Part 2） | 10秒 ＋ 質問と選択肢の1語につき0.5秒（聞く時間） |
  *
  * 本文は1語0.6秒（1分に100語）で読むとする。レベルが上がるほど時間を長く見積もる（L2 は1.15倍など）。
  */
@@ -30,6 +31,8 @@ object SolveTimeEstimator {
             QuestionType.WORD_ORDER -> WORD_ORDER_BASE + WORD_ORDER_PER_TOKEN * question.choices.size
             QuestionType.TEXT_COMPLETION -> passageShare(question) + TEXT_COMPLETION_PER_BLANK
             QuestionType.READING_COMPREHENSION -> passageShare(question) + READING_PER_QUESTION
+            QuestionType.LISTENING_RESPONSE ->
+                LISTENING_BASE + LISTENING_PER_WORD * (wordCount(question.prompt) + question.choices.sumOf(::wordCount))
             QuestionType.TRANSLATION_JA_EN -> TO_ENGLISH_BASE + TO_ENGLISH_PER_WORD * wordCount(question.answer)
             QuestionType.TRANSLATION_EN_JA -> TO_JAPANESE_BASE + TO_JAPANESE_PER_WORD * wordCount(question.prompt)
         }
@@ -61,6 +64,8 @@ object SolveTimeEstimator {
     private val READING_PER_WORD = 600.milliseconds
     private val TEXT_COMPLETION_PER_BLANK = 20.seconds
     private val READING_PER_QUESTION = 30.seconds
+    private val LISTENING_BASE = 10.seconds
+    private val LISTENING_PER_WORD = 500.milliseconds
     private val TO_ENGLISH_BASE = 15.seconds
     private val TO_ENGLISH_PER_WORD = 4.seconds
     private val TO_JAPANESE_BASE = 10.seconds

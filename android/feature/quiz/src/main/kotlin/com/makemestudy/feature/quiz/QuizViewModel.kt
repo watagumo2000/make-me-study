@@ -19,6 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
+import kotlin.random.Random
 import kotlin.time.toKotlinDuration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -106,13 +107,29 @@ class QuizViewModel @AssistedInject constructor(
     }
 
     /**
-     * 単語・英訳・和訳の「わからない」。当てずっぽうで正解して「覚えた」と記録されないよう、不正解として答えを見せる。
+     * 単語・リスニング・英訳・和訳の「わからない」。当てずっぽうで正解して「覚えた」と記録されないよう、不正解として答えを見せる。
      * 英訳・和訳では、訳を書かずに模範訳を見ることになるので、報酬も不正解と同じ
      */
     fun giveUp() {
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (state.isAnswered || !state.canGiveUp) return
         complete(state.copy(gaveUp = true), correct = false)
+    }
+
+    /**
+     * リスニング：答える前に、もう一度聞く。本番は1回しか聞けないので、回数を限り、報酬を減らす。
+     *
+     * @return 聞き直せるなら true（読み上げは画面の側で行う）
+     */
+    fun replay(): Boolean {
+        val state = _uiState.value as? QuizUiState.Answering ?: return false
+        if (!state.canReplay) return false
+        val replays = state.replays + 1
+        _uiState.value = state.copy(
+            replays = replays,
+            reward = economy.nextRewardOf(state.question.question, results, replays),
+        )
+        return true
     }
 
     /** 英訳・和訳：書いている訳を変える */
@@ -182,7 +199,7 @@ class QuizViewModel @AssistedInject constructor(
             correctCount = state.correctCount + if (correct) 1 else 0,
         )
         _uiState.value = completed
-        results += AnsweredQuestion(state.question.question, correct = fullReward)
+        results += AnsweredQuestion(state.question.question, correct = fullReward, replays = state.replays)
         val responseTime = Duration.between(shownAt, clock.instant()).toKotlinDuration()
         write {
             answerId =
@@ -286,6 +303,8 @@ class QuizViewModel @AssistedInject constructor(
             correctCount = correctCount,
             endless = tier.endless,
             answeredCount = results.size,
+            maxReplays = economy.maxReplays,
+            voiceSeed = Random.nextInt(),
             lastOfPassage = passageId == null || questions.getOrNull(index + 1)?.passage?.id != passageId,
         )
     }

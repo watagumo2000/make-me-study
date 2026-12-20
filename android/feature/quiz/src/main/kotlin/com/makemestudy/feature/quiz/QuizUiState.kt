@@ -23,7 +23,7 @@ sealed interface QuizUiState {
      * @property selectedIndex 4択で選んだ選択肢。null ならまだ選んでいない
      * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
      * @property result 答え合わせの結果。null ならまだ答えていない
-     * @property gaveUp 単語・英訳・和訳で「わからない」を押した
+     * @property gaveUp 単語・リスニング・英訳・和訳で「わからない」を押した
      * @property guessed 正解した問題を「勘で当たった」と申告した。次へ進むまで取り消せる
      * @property written 英訳・和訳で書いている訳
      * @property revealed 英訳・和訳で、答え合わせして模範訳を見た（このあと10点満点で採点する）
@@ -31,6 +31,9 @@ sealed interface QuizUiState {
      * @property endless 「好きなだけ」（[questionCount] は今用意できている数で、出し切ると増える）
      * @property answeredCount この問題を出した時点で答え終わった数
      * @property correctCount ここまでの正解数（この問題を含む）
+     * @property replays リスニングで、答える前に聞き直した回数
+     * @property maxReplays リスニングで、答える前に聞き直せる回数
+     * @property voiceSeed リスニングの声と速さを決める数。聞き直しても同じ声になるよう、問題を出すときに決める
      * @property lastOfPassage 本文の最後の設問（または本文のない問題）
      */
     data class Answering(
@@ -52,6 +55,9 @@ sealed interface QuizUiState {
         val streakBonus: Boolean = false,
         val guessed: Boolean = false,
         val lastOfPassage: Boolean = true,
+        val replays: Int = 0,
+        val maxReplays: Int = 0,
+        val voiceSeed: Int = 0,
     ) : QuizUiState {
         /** 発音を聞ける英単語。日本語 → 英語 の問題では、答えがわかってしまうので、答えるまでは null */
         val spokenWord: String?
@@ -60,6 +66,11 @@ sealed interface QuizUiState {
                 QuestionType.VOCABULARY_JA_EN -> question.question.answer.takeIf { isAnswered }
                 else -> null
             }
+
+        val isListening: Boolean get() = question.question.type.isListening
+
+        /** リスニングで、答える前にもう一度聞ける */
+        val canReplay: Boolean get() = isListening && !isAnswered && replays < maxReplays
 
         /** 見せてよい本文の訳。残りの設問の答えがわかってしまうので、本文の最後の設問に答えるまでは出さない */
         val passageTranslation: String?
@@ -71,9 +82,14 @@ sealed interface QuizUiState {
         /** 今終わったら受け取れる問題の数（この問題に答えたか、点を選んでいれば含む） */
         val completedCount: Int get() = answeredCount + if (isAnswered || canSubmitScore) 1 else 0
 
-        /** 「わからない」を押せる（単語と、模範訳を見る前の英訳・和訳） */
+        /** 「わからない」を押せる（単語、リスニングと、模範訳を見る前の英訳・和訳） */
         val canGiveUp: Boolean
-            get() = !isAnswered && (question.question.type.skill == Skill.VOCABULARY || (isTranslation && !revealed))
+            get() = !isAnswered &&
+                when (question.question.type.skill) {
+                    Skill.VOCABULARY, Skill.LISTENING -> true
+                    Skill.TRANSLATION -> !revealed
+                    Skill.GRAMMAR, Skill.READING -> false
+                }
 
         /** 「勘で当たった」と申告できる（正解したあと。英訳・和訳は点で表せるので除く） */
         val canReportGuess: Boolean get() = isCorrect && !isTranslation

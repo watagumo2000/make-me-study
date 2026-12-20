@@ -27,6 +27,11 @@
       "sha256": "394a08c0d4fb9be4b87b148320c9b6d324ee161d95666b3b66102bc1104355fc"
     },
     {
+      "packId": "listening-1",
+      "path": "packs/listening-1.json",
+      "sha256": "0a05532d4d845b5764fc8604a3b723ee774b51d591422962f17332fa9590aa90"
+    },
+    {
       "packId": "passages-2",
       "path": "packs/passages-2.json",
       "sha256": "3021b63b1df23e0e0e7ce88220f1c2dbc5690733a6205c0df600272121119139"

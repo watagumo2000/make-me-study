@@ -40,11 +40,16 @@ data class EconomyRules(
     val streakBonusPercent: Int = 20,
     /** 何問続けて正解したら、その次の問題からボーナスがつくか */
     val streakBonusAfter: Int = 3,
+    /** リスニングで、答える前に聞き直せる回数（本番は1回しか聞けない） */
+    val maxReplays: Int = 2,
+    /** リスニングで1回聞き直すごとに減る報酬（その問題の報酬に対する%） */
+    val replayPenaltyPercent: Int = 20,
 ) {
     init {
         require(loanFeePercent >= 0 && dailyInterestPercent >= 0)
         require(borrowOptions.all { it.isPositive() && it <= dailyBorrowLimit })
         require(rewardMultiplier > 0 && minimumReward.isPositive())
+        require(maxReplays >= 0 && maxReplays * replayPenaltyPercent in 0..100)
         require(wrongAnswerPercent in 0..100 && streakBonusPercent >= 0 && streakBonusAfter > 0)
     }
 }

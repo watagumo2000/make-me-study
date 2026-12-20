@@ -28,7 +28,7 @@ import kotlin.time.toJavaDuration
  */
 class QuestionPicker @Inject constructor() {
 
-    /** 単独の問題（文法・語順並べ替え。単語、長文、英訳・和訳は除く）を [count] 問選ぶ */
+    /** 単独の問題（文法・語順並べ替え。単語、長文、リスニング、英訳・和訳は除く）を [count] 問選ぶ */
     fun pick(
         questions: List<Question>,
         history: Map<String, QuestionHistory>,
@@ -36,10 +36,33 @@ class QuestionPicker @Inject constructor() {
         ratings: Map<Skill, Double>,
         now: Instant,
         random: Random = Random.Default,
+    ): List<Question> =
+        pickSingles(Skill.GRAMMAR, ReviewSchedule.GRAMMAR, questions, history, count, ratings, now, random)
+
+    /** リスニング（応答問題）を [count] 問選ぶ */
+    fun pickListening(
+        questions: List<Question>,
+        history: Map<String, QuestionHistory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random = Random.Default,
+    ): List<Question> =
+        pickSingles(Skill.LISTENING, ReviewSchedule.LISTENING, questions, history, count, ratings, now, random)
+
+    private fun pickSingles(
+        skill: Skill,
+        schedule: ReviewSchedule,
+        questions: List<Question>,
+        history: Map<String, QuestionHistory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random,
     ): List<Question> {
         require(count > 0) { "出題数は1以上: $count" }
-        val units = questions.filter { it.type.skill == Skill.GRAMMAR }.map { listOf(it) }
-        return orderUnits(units, history, ReviewSchedule.GRAMMAR, ratings, now, random).take(count).flatten()
+        val units = questions.filter { it.type.skill == skill }.map { listOf(it) }
+        return orderUnits(units, history, schedule, ratings, now, random).take(count).flatten()
     }
 
     /** 長文を本文 [passageCount] 個分選ぶ。設問は本文ごとに、データに書いた順で並ぶ */

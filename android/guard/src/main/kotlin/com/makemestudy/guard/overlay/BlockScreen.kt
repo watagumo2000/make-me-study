@@ -182,6 +182,7 @@ private val previewState = BlockUiState(
         RecoveryTier.WORDS_ENDLESS to 2.minutes,
         RecoveryTier.GRAMMAR to 4.minutes,
         RecoveryTier.READING to 8.minutes,
+        RecoveryTier.LISTENING to 4.minutes,
     ),
 )
 

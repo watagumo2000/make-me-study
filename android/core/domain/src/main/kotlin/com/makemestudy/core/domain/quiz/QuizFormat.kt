@@ -18,6 +18,9 @@ sealed interface QuizFormat {
     /** 単語を [count] 語（暗記向けの予定で出す） */
     data class Words(val count: Int) : QuizFormat
 
+    /** リスニング（Part 2 の応答問題）を [count] 問 */
+    data class Listening(val count: Int) : QuizFormat
+
     /** 英訳・和訳を [count] 文 */
     data class Translations(val count: Int) : QuizFormat
 
@@ -31,6 +34,7 @@ sealed interface QuizFormat {
             RecoveryTier.LARGE -> Passages(passageCount = 2)
             RecoveryTier.READING -> Passages(passageCount = 1)
             RecoveryTier.WORDS, RecoveryTier.WORDS_ENDLESS -> Words(count = 10)
+            RecoveryTier.LISTENING -> Listening(count = 5)
             RecoveryTier.TRANSLATION -> Translations(count = 3)
         }
 
@@ -44,6 +48,7 @@ sealed interface QuizFormat {
                 is Words -> Skill.VOCABULARY
                 is Translations -> Skill.TRANSLATION
                 is Passages -> Skill.READING
+                is Listening -> Skill.LISTENING
             }
             val rewards = pool.filter { it.type.skill == skill }.map(economy::rewardOf)
             return if (rewards.isEmpty()) null else rewards.fold(Duration.ZERO) { sum, d -> sum + d } / rewards.size

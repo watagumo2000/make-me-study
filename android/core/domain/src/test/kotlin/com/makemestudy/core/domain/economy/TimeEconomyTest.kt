@@ -127,6 +127,24 @@ class TimeEconomyTest {
         }
     }
 
+    @Test
+    fun `リスニングは、聞き直すたびに正解の報酬が減り、不正解の報酬は変わらない`() {
+        val question = vocabulary().copy(
+            type = QuestionType.LISTENING_RESPONSE,
+            prompt = "Where is the meeting room?",
+            choices = listOf("On the third floor.", "At ten o'clock now.", "Yes, I met him."),
+        )
+        val full = economy.rewardOf(question)
+        fun reward(correct: Boolean, replays: Int) =
+            economy.rewardFor(listOf(AnsweredQuestion(question, correct, replays)))
+
+        assertEquals(full, reward(correct = true, replays = 0))
+        assertEquals(full * 0.8, reward(correct = true, replays = 1))
+        assertEquals(full * 0.6, reward(correct = true, replays = 2))
+        assertEquals(reward(correct = false, replays = 0), reward(correct = false, replays = 2))
+        assertEquals(full * 0.8, economy.nextRewardOf(question, emptyList(), replays = 1))
+    }
+
     private fun correct(vararg questions: Question) = questions.map { AnsweredQuestion(it, correct = true) }
 
     private val smallWin = correct(threeMinuteQuestion)

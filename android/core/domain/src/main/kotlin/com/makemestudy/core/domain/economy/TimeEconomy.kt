@@ -96,7 +96,7 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
 
     /**
      * 答えた問題の報酬の合計。
-     * - 正解：その問題の報酬（[rewardOf]）
+     * - 正解：その問題の報酬（[rewardOf]）。リスニングで聞き直していれば、その分減る（[rewardAfterReplays]）
      * - 不正解：その問題の報酬の [EconomyRules.wrongAnswerPercent]%
      * - 連続正解のボーナス：[EconomyRules.streakBonusAfter] 問続けて正解したら、その次の問題から、
      *   まちがえるまで、正解した問題の報酬に [EconomyRules.streakBonusPercent]% を足す
@@ -113,7 +113,8 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
         results.forEach { result ->
             val full = rewardOf(result.question).inWholeMilliseconds
             if (result.correct) {
-                totalMs += if (streak >= rules.streakBonusAfter) withStreakBonus(full) else full
+                val reward = rewardAfterReplays(full, result.replays)
+                totalMs += if (streak >= rules.streakBonusAfter) withStreakBonus(reward) else reward
                 streak++
             } else {
                 totalMs += full * rules.wrongAnswerPercent / 100
@@ -128,11 +129,19 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
         answered.takeLastWhile { it.correct }.size >= rules.streakBonusAfter
 
     /** ここまでの結果の続きで、次に [question] に正解するともらえる時間（連続正解のボーナスを含む） */
-    fun nextRewardOf(question: Question, answered: List<AnsweredQuestion>): Duration {
-        val full = rewardOf(question)
-        if (!hasStreakBonus(answered)) return full
-        return withStreakBonus(full.inWholeMilliseconds).milliseconds.roundToWholeSeconds()
+    fun nextRewardOf(question: Question, answered: List<AnsweredQuestion>, replays: Int = 0): Duration {
+        val reward = rewardAfterReplays(rewardOf(question).inWholeMilliseconds, replays)
+        return (if (hasStreakBonus(answered)) withStreakBonus(reward) else reward).milliseconds.roundToWholeSeconds()
     }
+
+    /** リスニングで、答える前に聞き直せる回数 */
+    val maxReplays: Int get() = rules.maxReplays
+
+    /** リスニングで1回聞き直すごとに減る報酬（%） */
+    val replayPenaltyPercent: Int get() = rules.replayPenaltyPercent
+
+    private fun rewardAfterReplays(rewardMs: Long, replays: Int): Long =
+        rewardMs * (100 - rules.replayPenaltyPercent * replays.coerceIn(0, rules.maxReplays)) / 100
 
     private fun withStreakBonus(rewardMs: Long): Long = rewardMs + rewardMs * rules.streakBonusPercent / 100
 

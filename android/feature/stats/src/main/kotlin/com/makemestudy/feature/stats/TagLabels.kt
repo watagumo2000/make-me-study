@@ -31,5 +31,13 @@ internal fun tagLabel(tag: String): String = when (tag) {
     "not-question" -> "NOT問題（本文にないもの）"
     "sentence-insertion" -> "文を入れる問題"
     "connector" -> "つなぎの言葉（However など）"
+    "listening" -> "リスニング"
+    "wh-question" -> "疑問詞の質問（When・Where など）"
+    "yes-no-question" -> "Yes / No の質問"
+    "choice-question" -> "A か B かの質問"
+    "request" -> "依頼・提案への返事"
+    "tag-question" -> "付加疑問・否定疑問"
+    "statement" -> "質問でない文への返事"
+    "indirect-response" -> "遠回しな返事"
     else -> tag
 }

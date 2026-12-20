@@ -83,8 +83,14 @@ enum class QuestionType(val skill: Skill, val usesPassage: Boolean = false) {
 
     /** 英文和訳。英語の文を日本語に訳して書き、模範訳と見比べて自分で採点する */
     TRANSLATION_EN_JA(Skill.TRANSLATION),
+
+    /** 応答問題（TOEIC Part 2 形式）。質問 [Question.prompt] を聞いて、合う返事を3つから選ぶ。答えるまで文字は見せない */
+    LISTENING_RESPONSE(Skill.LISTENING),
     ;
 
     /** 自分で訳を書く問題（選択肢がなく、自分で採点する） */
     val isTranslation: Boolean get() = skill == Skill.TRANSLATION
+
+    /** 音声を聞いて答える問題 */
+    val isListening: Boolean get() = skill == Skill.LISTENING
 }

@@ -1,0 +1,2389 @@
+{
+  "schemaVersion": 1,
+  "packId": "listening-1",
+  "questions": [
+    {
+      "id": "lr1-001",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Where is the meeting room?",
+      "choices": [
+        "It's on the third floor.",
+        "At ten o'clock.",
+        "Yes, I met him."
+      ],
+      "answer": 0,
+      "translation": "会議室はどこですか。",
+      "choiceNotes": [
+        "3階です。",
+        "10時です。",
+        "はい、彼に会いました。"
+      ],
+      "explanation": "Where は場所をたずねる。At ten o'clock は時刻なので When への返事。met は meeting と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-002",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "When does the bus leave?",
+      "choices": [
+        "In ten minutes.",
+        "To the station.",
+        "Yes, I live here."
+      ],
+      "answer": 0,
+      "translation": "バスはいつ出ますか。",
+      "choiceNotes": [
+        "10分後です。",
+        "駅へです。",
+        "はい、ここに住んでいます。"
+      ],
+      "explanation": "When は時をたずねる。In ten minutes で「10分後に」。live は leave と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-003",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Who made this cake?",
+      "choices": [
+        "My sister did.",
+        "With eggs and milk.",
+        "It's very good."
+      ],
+      "answer": 0,
+      "translation": "だれがこのケーキを作ったのですか。",
+      "choiceNotes": [
+        "私の姉です。",
+        "卵と牛乳でです。",
+        "とてもおいしいです。"
+      ],
+      "explanation": "Who は人をたずねる。did は made this cake の代わり。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-004",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "How much is this shirt?",
+      "choices": [
+        "Twenty dollars.",
+        "A size smaller, please.",
+        "Yes, I like it."
+      ],
+      "answer": 0,
+      "translation": "このシャツはいくらですか。",
+      "choiceNotes": [
+        "20ドルです。",
+        "1つ小さいサイズをお願いします。",
+        "はい、気に入っています。"
+      ],
+      "explanation": "How much は値段をたずねる。サイズや感想は答えにならない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-005",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "What time do you get up?",
+      "choices": [
+        "Around six thirty.",
+        "For two hours.",
+        "Yes, every day."
+      ],
+      "answer": 0,
+      "translation": "何時に起きますか。",
+      "choiceNotes": [
+        "6時半ごろです。",
+        "2時間です。",
+        "はい、毎日です。"
+      ],
+      "explanation": "What time は時刻をたずねる。For two hours は期間なので How long への返事。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-006",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Why are you late?",
+      "choices": [
+        "I missed the train.",
+        "At nine o'clock.",
+        "No, it's early."
+      ],
+      "answer": 0,
+      "translation": "なぜ遅れたのですか。",
+      "choiceNotes": [
+        "電車に乗り遅れました。",
+        "9時です。",
+        "いいえ、早いです。"
+      ],
+      "explanation": "Why は理由をたずねる。Because がなくても、理由を言っていれば返事になる。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-007",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "How do you go to work?",
+      "choices": [
+        "By bicycle.",
+        "At eight in the morning.",
+        "It works well."
+      ],
+      "answer": 0,
+      "translation": "どうやって仕事に行きますか。",
+      "choiceNotes": [
+        "自転車でです。",
+        "朝の8時です。",
+        "それはうまく動きます。"
+      ],
+      "explanation": "How は方法をたずねる。By ＋ 乗り物 で交通手段を答える。work を使った文は音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-008",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Whose umbrella is this?",
+      "choices": [
+        "I think it's Ken's.",
+        "It's raining now.",
+        "It's by the door."
+      ],
+      "answer": 0,
+      "translation": "これはだれの傘ですか。",
+      "choiceNotes": [
+        "ケンのだと思います。",
+        "今、雨が降っています。",
+        "ドアのそばにあります。"
+      ],
+      "explanation": "Whose は「だれの」。Ken's で「ケンのもの」。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-009",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Which color do you like?",
+      "choices": [
+        "I like the blue one.",
+        "Yes, I do.",
+        "It's a new car."
+      ],
+      "answer": 0,
+      "translation": "どの色が好きですか。",
+      "choiceNotes": [
+        "青いのが好きです。",
+        "はい、そうです。",
+        "新しい車です。"
+      ],
+      "explanation": "Which で始まる質問には、Yes / No で答えない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-010",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Do you have a pen?",
+      "choices": [
+        "Yes, here you are.",
+        "He has ten.",
+        "I opened it."
+      ],
+      "answer": 0,
+      "translation": "ペンを持っていますか。",
+      "choiceNotes": [
+        "はい、どうぞ。",
+        "彼は10個持っています。",
+        "私が開けました。"
+      ],
+      "explanation": "Here you are は物を渡すときの「どうぞ」。ten や open は pen と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-011",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Is Ms. Brown in her office?",
+      "choices": [
+        "No, she's out for lunch.",
+        "It's a big office.",
+        "Her name is Ellen."
+      ],
+      "answer": 0,
+      "translation": "ブラウンさんは事務所にいますか。",
+      "choiceNotes": [
+        "いいえ、昼食に出ています。",
+        "大きな事務所です。",
+        "彼女の名前はエレンです。"
+      ],
+      "explanation": "「いるかどうか」への返事。out for lunch で「昼食に出ている」。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-012",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Did you call the hotel?",
+      "choices": [
+        "Yes, this morning.",
+        "It's near the beach.",
+        "His name is Paul."
+      ],
+      "answer": 0,
+      "translation": "ホテルに電話しましたか。",
+      "choiceNotes": [
+        "はい、今朝しました。",
+        "ビーチの近くです。",
+        "彼の名前はポールです。"
+      ],
+      "explanation": "Did you ～? には Yes / No と、いつしたかで答えられる。Paul は call と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-013",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Are you ready to order?",
+      "choices": [
+        "Yes, I'll have the soup.",
+        "It was cheap.",
+        "I read it yesterday."
+      ],
+      "answer": 0,
+      "translation": "ご注文はお決まりですか。",
+      "choiceNotes": [
+        "はい、スープをお願いします。",
+        "安かったです。",
+        "昨日それを読みました。"
+      ],
+      "explanation": "レストランでの注文のやりとり。I'll have ～ で「～をください」。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-014",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Does this train go to the airport?",
+      "choices": [
+        "No, take the next one.",
+        "My flight was long.",
+        "It's raining today."
+      ],
+      "answer": 0,
+      "translation": "この電車は空港に行きますか。",
+      "choiceNotes": [
+        "いいえ、次の電車に乗ってください。",
+        "飛行機の時間は長かったです。",
+        "今日は雨が降っています。"
+      ],
+      "explanation": "the next one は「次の電車」。raining は train と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-015",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Can you help me with this box?",
+      "choices": [
+        "Sure, no problem.",
+        "It's full of books.",
+        "Twelve of them."
+      ],
+      "answer": 0,
+      "translation": "この箱を運ぶのを手伝ってくれますか。",
+      "choiceNotes": [
+        "もちろん、いいですよ。",
+        "本でいっぱいです。",
+        "12個です。"
+      ],
+      "explanation": "Can you ～? は頼む言い方。Sure, no problem で引き受けている。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-016",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Shall we have lunch together?",
+      "choices": [
+        "That sounds nice.",
+        "I had fish.",
+        "At the last table."
+      ],
+      "answer": 0,
+      "translation": "一緒に昼食を食べませんか。",
+      "choiceNotes": [
+        "いいですね。",
+        "魚を食べました。",
+        "最後のテーブルです。"
+      ],
+      "explanation": "Shall we ～? は「～しませんか」とさそう言い方。That sounds nice は賛成の決まり文句。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-017",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Could you open the window?",
+      "choices": [
+        "Of course.",
+        "It closes at five.",
+        "The wind was strong."
+      ],
+      "answer": 0,
+      "translation": "窓を開けてくださいますか。",
+      "choiceNotes": [
+        "もちろんです。",
+        "5時に閉まります。",
+        "風が強かったです。"
+      ],
+      "explanation": "Could you ～? は丁寧に頼む言い方。wind は window と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-018",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Would you like some tea?",
+      "choices": [
+        "Yes, please.",
+        "She likes me.",
+        "In the kitchen."
+      ],
+      "answer": 0,
+      "translation": "お茶はいかがですか。",
+      "choiceNotes": [
+        "はい、お願いします。",
+        "彼女は私のことが好きです。",
+        "台所です。"
+      ],
+      "explanation": "Would you like ～? は物をすすめる言い方。受けるときは Yes, please。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-019",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Do you want coffee or tea?",
+      "choices": [
+        "Coffee, please.",
+        "Yes, I want to.",
+        "At the new café."
+      ],
+      "answer": 0,
+      "translation": "コーヒーと紅茶、どちらがいいですか。",
+      "choiceNotes": [
+        "コーヒーをお願いします。",
+        "はい、そうしたいです。",
+        "新しいカフェでです。"
+      ],
+      "explanation": "A or B? と2つから選ぶ質問には、Yes / No ではなく、選んだほうを答える。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr1-020",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "How long did the movie last?",
+      "choices": [
+        "About two hours.",
+        "Last Friday.",
+        "Five of us."
+      ],
+      "answer": 0,
+      "translation": "映画はどのくらいの長さでしたか。",
+      "choiceNotes": [
+        "約2時間です。",
+        "先週の金曜日です。",
+        "私たち5人です。"
+      ],
+      "explanation": "How long は長さをたずねる。この last は「続く」という動詞で、Last Friday（先週の金曜日）は同じ音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-021",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "I can't find my glasses.",
+      "choices": [
+        "They're on your head.",
+        "Two glasses of water.",
+        "Yes, I can."
+      ],
+      "answer": 0,
+      "translation": "めがねが見つかりません。",
+      "choiceNotes": [
+        "頭にのっていますよ。",
+        "水を2杯です。",
+        "はい、できます。"
+      ],
+      "explanation": "質問ではないが、困っていることへの自然な返事を選ぶ。glasses は「めがね」と「コップ」の両方の意味がある。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr1-022",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "What did you do last weekend?",
+      "choices": [
+        "I visited my parents.",
+        "On Saturday morning.",
+        "It was last week."
+      ],
+      "answer": 0,
+      "translation": "先週末は何をしましたか。",
+      "choiceNotes": [
+        "両親を訪ねました。",
+        "土曜日の朝です。",
+        "先週でした。"
+      ],
+      "explanation": "What did you do ～? はしたことをたずねる。日時だけでは答えにならない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-023",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "You're from Canada, aren't you?",
+      "choices": [
+        "Yes, from Toronto.",
+        "A can of soup.",
+        "I'll go next year."
+      ],
+      "answer": 0,
+      "translation": "カナダのご出身ですよね。",
+      "choiceNotes": [
+        "はい、トロントの出身です。",
+        "スープの缶詰です。",
+        "来年行きます。"
+      ],
+      "explanation": "aren't you? は「～ですよね」と確かめる言い方。can of は Canada と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr1-024",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "How many people are coming tonight?",
+      "choices": [
+        "Seven or eight.",
+        "At seven or eight o'clock.",
+        "They came by bus."
+      ],
+      "answer": 0,
+      "translation": "今夜は何人来ますか。",
+      "choiceNotes": [
+        "7、8人です。",
+        "7時か8時です。",
+        "彼らはバスで来ました。"
+      ],
+      "explanation": "How many people は人数をたずねる。o'clock がつくと時刻になるので注意。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-025",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Who's in charge of the new project?",
+      "choices": [
+        "Ms. Rivera is.",
+        "There's no extra charge.",
+        "By the end of May."
+      ],
+      "answer": 0,
+      "translation": "新しいプロジェクトの責任者はだれですか。",
+      "choiceNotes": [
+        "リベラさんです。",
+        "追加料金はありません。",
+        "5月の終わりまでにです。"
+      ],
+      "explanation": "in charge of ～ で「～の責任者」。charge には「料金」の意味もあり、それを使ったひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-026",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "When will the report be finished?",
+      "choices": [
+        "I'm waiting for the sales figures.",
+        "It was a long report.",
+        "In the top drawer."
+      ],
+      "answer": 0,
+      "translation": "報告書はいつできあがりますか。",
+      "choiceNotes": [
+        "売上の数字を待っているところです。",
+        "長い報告書でした。",
+        "いちばん上の引き出しの中です。"
+      ],
+      "explanation": "時を直接答えず、「数字がまだ届かないので終わっていない」と事情を伝える遠回しの返事。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-027",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Where can I park my car?",
+      "choices": [
+        "There's a lot behind the building.",
+        "For about two hours.",
+        "The park is beautiful."
+      ],
+      "answer": 0,
+      "translation": "どこに車をとめられますか。",
+      "choiceNotes": [
+        "建物の裏に駐車場があります。",
+        "約2時間です。",
+        "公園はきれいです。"
+      ],
+      "explanation": "この lot は「駐車場（parking lot）」。park には「公園」の意味もあり、それを使ったひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-028",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Why was the picnic canceled?",
+      "choices": [
+        "Because heavy rain is expected.",
+        "Next Saturday at noon.",
+        "Yes, I can sell it."
+      ],
+      "answer": 0,
+      "translation": "なぜピクニックは中止になったのですか。",
+      "choiceNotes": [
+        "大雨の予報だからです。",
+        "次の土曜日の正午です。",
+        "はい、それを売れます。"
+      ],
+      "explanation": "Why への返事。can sell it は canceled と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-029",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "How often do you visit the Osaka office?",
+      "choices": [
+        "Once or twice a month.",
+        "It takes three hours.",
+        "With my manager."
+      ],
+      "answer": 0,
+      "translation": "大阪の事務所にはどのくらいの頻度で行きますか。",
+      "choiceNotes": [
+        "月に1、2回です。",
+        "3時間かかります。",
+        "部長と一緒にです。"
+      ],
+      "explanation": "How often は頻度をたずねる。かかる時間は How long への返事。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-030",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Is the copy machine working now?",
+      "choices": [
+        "The repair person just left.",
+        "I'd like two copies.",
+        "She works downtown."
+      ],
+      "answer": 0,
+      "translation": "コピー機はもう動きますか。",
+      "choiceNotes": [
+        "修理の人が今帰ったところです。",
+        "2部お願いします。",
+        "彼女は中心街で働いています。"
+      ],
+      "explanation": "「修理が終わったばかり」と言うことで、「もう使える」と遠回しに伝えている。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-031",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Have you seen the new movie?",
+      "choices": [
+        "I haven't had the time.",
+        "It's a nice scene.",
+        "I moved last year."
+      ],
+      "answer": 0,
+      "translation": "新しい映画は見ましたか。",
+      "choiceNotes": [
+        "時間がなくて。",
+        "いい場面です。",
+        "去年引っ越しました。"
+      ],
+      "explanation": "「見る時間がなかった」＝ まだ見ていない。scene は seen と、moved は movie と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-032",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Has the mail arrived yet?",
+      "choices": [
+        "No, it usually comes after lunch.",
+        "He's a tall man.",
+        "I'll drive there."
+      ],
+      "answer": 0,
+      "translation": "郵便はもう届きましたか。",
+      "choiceNotes": [
+        "いいえ、いつもは昼食のあとに来ます。",
+        "彼は背の高い男性です。",
+        "車でそこへ行きます。"
+      ],
+      "explanation": "Has ～ yet? で「もう～しましたか」。it は the mail を指す。drive は arrive と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-033",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Did anyone call while I was out?",
+      "choices": [
+        "Yes, Mr. Lopez left a message.",
+        "I'm going out tonight.",
+        "No, it's too cold."
+      ],
+      "answer": 0,
+      "translation": "外出中にだれかから電話がありましたか。",
+      "choiceNotes": [
+        "はい、ロペスさんが伝言を残しました。",
+        "今夜出かけます。",
+        "いいえ、寒すぎます。"
+      ],
+      "explanation": "left a message で「伝言を残した」。cold は call と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-034",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Could you send me the file again?",
+      "choices": [
+        "Sure, I'll do it right away.",
+        "Yes, it was a fine day.",
+        "At the post office."
+      ],
+      "answer": 0,
+      "translation": "もう一度ファイルを送っていただけますか。",
+      "choiceNotes": [
+        "はい、すぐにします。",
+        "はい、晴れた日でした。",
+        "郵便局でです。"
+      ],
+      "explanation": "依頼への返事。right away で「すぐに」。fine は file と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-035",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Would you mind closing the door?",
+      "choices": [
+        "Not at all.",
+        "It's not so close.",
+        "I don't have any."
+      ],
+      "answer": 0,
+      "translation": "ドアを閉めていただけませんか。",
+      "choiceNotes": [
+        "いいですよ。",
+        "そんなに近くありません。",
+        "1つも持っていません。"
+      ],
+      "explanation": "Would you mind ～ing? は「～するのはいやですか」なので、引き受けるときは Not at all（少しもいやではない）。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-036",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Why don't we take a taxi?",
+      "choices": [
+        "It's only a five-minute walk.",
+        "Because I took a bus.",
+        "The tax is included."
+      ],
+      "answer": 0,
+      "translation": "タクシーに乗りませんか。",
+      "choiceNotes": [
+        "歩いてたった5分ですよ。",
+        "バスに乗ったからです。",
+        "税金は含まれています。"
+      ],
+      "explanation": "Why don't we ～? は理由の質問ではなく「～しませんか」という提案。「近いから歩こう」と遠回しに断っている。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-037",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Would you like to join us for dinner?",
+      "choices": [
+        "I already have plans tonight.",
+        "She joined last year.",
+        "It was delicious, thanks."
+      ],
+      "answer": 0,
+      "translation": "夕食をご一緒しませんか。",
+      "choiceNotes": [
+        "今夜はもう予定があるんです。",
+        "彼女は去年入社しました。",
+        "おいしかったです、ありがとう。"
+      ],
+      "explanation": "さそいを、予定があると言って丁寧に断る返事。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-038",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Should we meet today or tomorrow?",
+      "choices": [
+        "Tomorrow works better for me.",
+        "Yes, we met before.",
+        "Meat and vegetables."
+      ],
+      "answer": 0,
+      "translation": "会うのは今日と明日、どちらにしましょうか。",
+      "choiceNotes": [
+        "明日のほうが都合がいいです。",
+        "はい、前に会いました。",
+        "肉と野菜です。"
+      ],
+      "explanation": "～ works for me で「～は都合がいい」。meat は meet と同じ音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr1-039",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Would you prefer a window seat or an aisle seat?",
+      "choices": [
+        "Either is fine.",
+        "Yes, I'd love to.",
+        "It's made of glass."
+      ],
+      "answer": 0,
+      "translation": "窓側の席と通路側の席、どちらがよろしいですか。",
+      "choiceNotes": [
+        "どちらでもいいです。",
+        "はい、ぜひ。",
+        "ガラスでできています。"
+      ],
+      "explanation": "2つから選ぶ質問に「どちらでもいい」と答えることもできる。Yes では答えにならない。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr1-040",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Are you paying by cash or credit card?",
+      "choices": [
+        "Do you take this card?",
+        "Yes, I paid yesterday.",
+        "It costs fifty dollars."
+      ],
+      "answer": 0,
+      "translation": "お支払いは現金ですか、カードですか。",
+      "choiceNotes": [
+        "このカードは使えますか。",
+        "はい、昨日払いました。",
+        "50ドルです。"
+      ],
+      "explanation": "質問で返す返事もよく出る。「このカードは使えますか」と聞くことで、カードで払いたいと伝えている。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr1-041",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "The store closes at nine, doesn't it?",
+      "choices": [
+        "Actually, it's open until ten.",
+        "Yes, the clothes are nice.",
+        "It's close to the bank."
+      ],
+      "answer": 0,
+      "translation": "お店は9時に閉まりますよね。",
+      "choiceNotes": [
+        "実は10時まで開いています。",
+        "はい、服はすてきです。",
+        "銀行の近くです。"
+      ],
+      "explanation": "付加疑問での確認に、Actually で「実は」と訂正する返事。clothes と close は似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr1-042",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Didn't you work at a bank before?",
+      "choices": [
+        "Yes, for about five years.",
+        "No, the bank is closed.",
+        "I walked along the river."
+      ],
+      "answer": 0,
+      "translation": "前は銀行で働いていませんでしたか。",
+      "choiceNotes": [
+        "はい、5年ほど働いていました。",
+        "いいえ、銀行は閉まっています。",
+        "川に沿って歩きました。"
+      ],
+      "explanation": "Didn't you ～? でも、答え方は Did you ～? と同じ。働いていたなら Yes。walked は work と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr1-043",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "You haven't met our new manager, have you?",
+      "choices": [
+        "No, not yet.",
+        "Yes, he can manage.",
+        "It's on the menu."
+      ],
+      "answer": 0,
+      "translation": "新しい部長にはまだ会っていませんよね。",
+      "choiceNotes": [
+        "はい、まだです。",
+        "はい、彼は何とかできます。",
+        "メニューにあります。"
+      ],
+      "explanation": "会っていなければ No。日本語の「はい、まだです」とは Yes / No が逆になる。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr1-044",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "The printer is out of paper again.",
+      "choices": [
+        "I'll get some from the storeroom.",
+        "The newspaper is on the desk.",
+        "It was printed last year."
+      ],
+      "answer": 0,
+      "translation": "プリンターの紙がまたなくなりました。",
+      "choiceNotes": [
+        "倉庫から取ってきます。",
+        "新聞は机の上にあります。",
+        "去年印刷されました。"
+      ],
+      "explanation": "困ったことを伝える文には、「自分が何とかする」という返事が自然。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr1-045",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "I really enjoyed your presentation.",
+      "choices": [
+        "Thanks, I was a little nervous.",
+        "It's a present for my son.",
+        "Yes, I'll join you."
+      ],
+      "answer": 0,
+      "translation": "あなたの発表はとてもよかったです。",
+      "choiceNotes": [
+        "ありがとう、少し緊張しました。",
+        "息子へのプレゼントです。",
+        "はい、参加します。"
+      ],
+      "explanation": "ほめ言葉にはお礼で返す。present は presentation と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr1-046",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "I think we should leave now.",
+      "choices": [
+        "You're right. Traffic may be heavy.",
+        "The leaves are turning red.",
+        "I lived there for a year."
+      ],
+      "answer": 0,
+      "translation": "もう出たほうがいいと思います。",
+      "choiceNotes": [
+        "そうですね。道が混んでいるかもしれません。",
+        "葉が赤くなってきています。",
+        "1年間そこに住んでいました。"
+      ],
+      "explanation": "提案に賛成する返事。leaves（葉）や lived は leave と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr1-047",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "What's the fastest way to the stadium?",
+      "choices": [
+        "Take the subway from here.",
+        "It was a great game.",
+        "It seats ten thousand people."
+      ],
+      "answer": 0,
+      "translation": "競技場へのいちばん速い行き方は何ですか。",
+      "choiceNotes": [
+        "ここから地下鉄に乗ってください。",
+        "すばらしい試合でした。",
+        "1万人が座れます。"
+      ],
+      "explanation": "way to ～ は「～への行き方」。競技場に関係する話でも、行き方を答えていなければ合わない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-048",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "How was your trip to Sydney?",
+      "choices": [
+        "I had a wonderful time.",
+        "By plane, I think.",
+        "For my sister's wedding."
+      ],
+      "answer": 0,
+      "translation": "シドニー旅行はどうでしたか。",
+      "choiceNotes": [
+        "とても楽しかったです。",
+        "飛行機だと思います。",
+        "姉の結婚式のためです。"
+      ],
+      "explanation": "How was ～? は感想をたずねる。交通手段は How did you go ～? への返事。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-049",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "What's the weather going to be like tomorrow?",
+      "choices": [
+        "Cloudy, but warm.",
+        "Yes, I'd like one.",
+        "I don't know whether he'll come."
+      ],
+      "answer": 0,
+      "translation": "明日の天気はどうなりそうですか。",
+      "choiceNotes": [
+        "曇りですが暖かいです。",
+        "はい、1つ欲しいです。",
+        "彼が来るかどうかわかりません。"
+      ],
+      "explanation": "What ～ like? は「どのような」。この like は「好き」ではない。whether は weather と同じ音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-050",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Where's the stapler that was on my desk?",
+      "choices": [
+        "Kate was using it earlier.",
+        "To hold the papers together.",
+        "No, the desk is new."
+      ],
+      "answer": 0,
+      "translation": "私の机の上にあったホチキスはどこですか。",
+      "choiceNotes": [
+        "さっきケイトが使っていました。",
+        "書類をとめるためです。",
+        "いいえ、机は新しいです。"
+      ],
+      "explanation": "場所を直接は知らなくても、「ケイトが使っていた」＝ 彼女に聞けばわかる、と伝えている。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-051",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Who's going to pick up the clients?",
+      "choices": [
+        "I thought you were.",
+        "At terminal two.",
+        "He picked the red one."
+      ],
+      "answer": 0,
+      "translation": "だれがお客様を迎えに行きますか。",
+      "choiceNotes": [
+        "あなたが行くのだと思っていました。",
+        "第2ターミナルです。",
+        "彼は赤いのを選びました。"
+      ],
+      "explanation": "I thought you were (going to pick them up) の省略。pick には「選ぶ」の意味もあり、それを使ったひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-052",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Do you know where the post office is?",
+      "choices": [
+        "I'm new here myself.",
+        "A package from London.",
+        "Yes, two stamps, please."
+      ],
+      "answer": 0,
+      "translation": "郵便局がどこにあるか知っていますか。",
+      "choiceNotes": [
+        "私もここは初めてなんです。",
+        "ロンドンからの小包です。",
+        "はい、切手を2枚ください。"
+      ],
+      "explanation": "「自分も来たばかり」と言うことで、知らないと遠回しに伝えている。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-053",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Is there a pharmacy near here?",
+      "choices": [
+        "There's one across the street.",
+        "He works on a farm.",
+        "Take it twice a day."
+      ],
+      "answer": 0,
+      "translation": "この近くに薬局はありますか。",
+      "choiceNotes": [
+        "通りの向かいにあります。",
+        "彼は農場で働いています。",
+        "1日2回飲んでください。"
+      ],
+      "explanation": "one は a pharmacy のこと。farm は pharmacy と似た音のひっかけで、薬の飲み方も質問に合わない。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-054",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Can I borrow your calculator for a minute?",
+      "choices": [
+        "Go ahead, I'm not using it.",
+        "It was ten minutes late.",
+        "Tomorrow at two."
+      ],
+      "answer": 0,
+      "translation": "ちょっと計算機を借りてもいいですか。",
+      "choiceNotes": [
+        "どうぞ、使っていませんから。",
+        "10分遅れました。",
+        "明日の2時です。"
+      ],
+      "explanation": "Go ahead は「どうぞ」と許可する言い方。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-055",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Let's take a short break.",
+      "choices": [
+        "Good idea. I'll make some coffee.",
+        "I didn't break it.",
+        "No, it's a long street."
+      ],
+      "answer": 0,
+      "translation": "少し休憩しましょう。",
+      "choiceNotes": [
+        "いいですね。コーヒーをいれます。",
+        "私が壊したのではありません。",
+        "いいえ、長い通りです。"
+      ],
+      "explanation": "Let's ～ はさそい。break には「休憩」と「壊す」の意味がある。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-056",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "How far is the hotel from the airport?",
+      "choices": [
+        "About fifteen minutes by taxi.",
+        "For three nights.",
+        "It has a nice pool."
+      ],
+      "answer": 0,
+      "translation": "ホテルは空港からどのくらいの距離ですか。",
+      "choiceNotes": [
+        "タクシーで15分ほどです。",
+        "3泊です。",
+        "すてきなプールがあります。"
+      ],
+      "explanation": "How far は距離をたずねるが、かかる時間で答えることも多い。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-057",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "What should I wear to the party?",
+      "choices": [
+        "Anything casual is fine.",
+        "At Maria's house.",
+        "I know where it is."
+      ],
+      "answer": 0,
+      "translation": "パーティーには何を着て行けばいいですか。",
+      "choiceNotes": [
+        "気軽な服なら何でもいいですよ。",
+        "マリアの家です。",
+        "どこにあるか知っています。"
+      ],
+      "explanation": "wear（着る）と where（どこ）は同じ音。文の流れで聞き分ける。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-058",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "The elevator isn't working.",
+      "choices": [
+        "The stairs are over there.",
+        "I work on Sundays.",
+        "It weighs ten kilos."
+      ],
+      "answer": 0,
+      "translation": "エレベーターが動いていません。",
+      "choiceNotes": [
+        "階段はあちらです。",
+        "私は日曜日に働いています。",
+        "10キロあります。"
+      ],
+      "explanation": "「階段を使えばいい」と、代わりの方法を伝える返事。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-059",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Should I turn off the lights?",
+      "choices": [
+        "No, Tim is still working.",
+        "Turn left at the corner.",
+        "This bag is light."
+      ],
+      "answer": 0,
+      "translation": "明かりを消しましょうか。",
+      "choiceNotes": [
+        "いいえ、ティムがまだ仕事をしています。",
+        "角を左に曲がってください。",
+        "このかばんは軽いです。"
+      ],
+      "explanation": "消さないでほしい理由を伝えている。light には「軽い」の意味もある。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-060",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Which bus goes to the museum?",
+      "choices": [
+        "Number twelve.",
+        "Every ten minutes.",
+        "It opened in April."
+      ],
+      "answer": 0,
+      "translation": "どのバスが博物館に行きますか。",
+      "choiceNotes": [
+        "12番です。",
+        "10分おきです。",
+        "4月に開館しました。"
+      ],
+      "explanation": "Which bus には番号で答える。10分おきは How often への返事。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-061",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Is the workshop on Monday or Tuesday?",
+      "choices": [
+        "Let me check the schedule.",
+        "No, it's a coffee shop.",
+        "I walked there."
+      ],
+      "answer": 0,
+      "translation": "講習会は月曜日ですか、火曜日ですか。",
+      "choiceNotes": [
+        "予定表を確かめてみます。",
+        "いいえ、喫茶店です。",
+        "そこまで歩きました。"
+      ],
+      "explanation": "「わからないので調べる」という返事は、どんな質問にも合うことが多い。shop は workshop と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-062",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Why is Julia moving to Chicago?",
+      "choices": [
+        "She found a job there.",
+        "Next month, I believe.",
+        "It was a moving story."
+      ],
+      "answer": 0,
+      "translation": "ジュリアはなぜシカゴに引っ越すのですか。",
+      "choiceNotes": [
+        "そこで仕事を見つけたんです。",
+        "来月だと思います。",
+        "感動的な話でした。"
+      ],
+      "explanation": "Why への返事。moving には「引っ越す」のほかに「感動的な」の意味もある。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-063",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "When is the deadline for the budget proposal?",
+      "choices": [
+        "Didn't you get the e-mail?",
+        "Yes, I proposed it.",
+        "About three thousand dollars."
+      ],
+      "answer": 0,
+      "translation": "予算案の締め切りはいつですか。",
+      "choiceNotes": [
+        "メールが届いていませんか。",
+        "はい、私が提案しました。",
+        "約3,000ドルです。"
+      ],
+      "explanation": "「メールに書いてあったはず」と質問で返す遠回しの返事。proposed は proposal と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-064",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Who's going to lead the training session?",
+      "choices": [
+        "It hasn't been decided yet.",
+        "On the second floor.",
+        "No, the train was late."
+      ],
+      "answer": 0,
+      "translation": "研修はだれが担当しますか。",
+      "choiceNotes": [
+        "まだ決まっていません。",
+        "2階です。",
+        "いいえ、電車が遅れました。"
+      ],
+      "explanation": "「まだ決まっていない」は、いろいろな質問への正解としてよく出る。train は training と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-065",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Why hasn't the shipment gone out yet?",
+      "choices": [
+        "We're still waiting for the labels.",
+        "To our Denver warehouse.",
+        "Yes, the ship is large."
+      ],
+      "answer": 0,
+      "translation": "荷物はなぜまだ発送されていないのですか。",
+      "choiceNotes": [
+        "まだラベルを待っているところです。",
+        "デンバーの倉庫へです。",
+        "はい、その船は大きいです。"
+      ],
+      "explanation": "Why への返事は Because がなくてもよい。行き先は Where への返事。ship は shipment と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-066",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "How did the interview go?",
+      "choices": [
+        "Better than I expected.",
+        "By subway.",
+        "A view of the ocean."
+      ],
+      "answer": 0,
+      "translation": "面接はどうでしたか。",
+      "choiceNotes": [
+        "思ったよりうまくいきました。",
+        "地下鉄でです。",
+        "海の眺めです。"
+      ],
+      "explanation": "How did ～ go? は「～はどうだった」と結果をたずねる。行き方の質問ではない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-067",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Did you finish reviewing the contract?",
+      "choices": [
+        "I have two more pages to go.",
+        "The view was amazing.",
+        "Contact me anytime."
+      ],
+      "answer": 0,
+      "translation": "契約書の確認は終わりましたか。",
+      "choiceNotes": [
+        "あと2ページ残っています。",
+        "眺めはすばらしかったです。",
+        "いつでもご連絡ください。"
+      ],
+      "explanation": "～ to go で「残り～」。「まだ終わっていない」と遠回しに伝えている。contact は contract と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-068",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Is Mr. Grant available this afternoon?",
+      "choices": [
+        "He's at a conference all day.",
+        "The table isn't available.",
+        "Yes, it was granted."
+      ],
+      "answer": 0,
+      "translation": "グラントさんは今日の午後、空いていますか。",
+      "choiceNotes": [
+        "彼は一日中、会議に出ています。",
+        "そのテーブルは使えません。",
+        "はい、それは認められました。"
+      ],
+      "explanation": "「一日中会議」＝ 空いていない。granted は人の名前 Grant と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-069",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Do you think we need more chairs?",
+      "choices": [
+        "Only a dozen people signed up.",
+        "She's the chairperson.",
+        "I need more time to think."
+      ],
+      "answer": 0,
+      "translation": "いすはもっと必要だと思いますか。",
+      "choiceNotes": [
+        "申し込んだのは12人ほどだけです。",
+        "彼女が議長です。",
+        "考える時間がもっと必要です。"
+      ],
+      "explanation": "「参加者は少ない」＝ いすは足りる、という遠回しの返事。質問の think や need をくり返す文はひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-070",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Could you cover my shift on Friday?",
+      "choices": [
+        "Sorry, I'll be out of town.",
+        "The cover is blue.",
+        "He was shifted to sales."
+      ],
+      "answer": 0,
+      "translation": "金曜日の勤務を代わっていただけませんか。",
+      "choiceNotes": [
+        "すみません、町を離れているんです。",
+        "カバーは青です。",
+        "彼は営業部に移されました。"
+      ],
+      "explanation": "cover ～'s shift で「～の勤務を代わる」。out of town で、できない理由を伝えている。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-071",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Would you mind if I opened the blinds?",
+      "choices": [
+        "No, go right ahead.",
+        "I haven't made up my mind.",
+        "They open at eight."
+      ],
+      "answer": 0,
+      "translation": "ブラインドを開けてもかまいませんか。",
+      "choiceNotes": [
+        "ええ、どうぞ。",
+        "まだ決心がついていません。",
+        "8時に開きます。"
+      ],
+      "explanation": "Would you mind if ～? は「～したらいやですか」なので、許可するときは No で答える。mind には「心」の意味もある。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr1-072",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Why don't you ask Helen for some advice?",
+      "choices": [
+        "I already did.",
+        "Yes, the device is new.",
+        "Yes, it's very nice."
+      ],
+      "answer": 0,
+      "translation": "ヘレンに助言をもらったらどうですか。",
+      "choiceNotes": [
+        "もうもらいました。",
+        "はい、その機器は新しいです。",
+        "はい、とてもすてきです。"
+      ],
+      "explanation": "Why don't you ～? は「～したらどうですか」という提案。理由をたずねる質問ではない。device は advice と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-073",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Should we hire a designer or do it ourselves?",
+      "choices": [
+        "It depends on the budget.",
+        "Yes, we should.",
+        "The sign is higher up."
+      ],
+      "answer": 0,
+      "translation": "デザイナーを雇いますか、それとも自分たちでしますか。",
+      "choiceNotes": [
+        "予算によります。",
+        "はい、そうすべきです。",
+        "看板はもっと上にあります。"
+      ],
+      "explanation": "「場合による」と答える形。A or B の質問に Yes では答えにならない。higher は hire と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr1-074",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Do you want the report printed out or sent by e-mail?",
+      "choices": [
+        "I'd rather have a paper copy.",
+        "Yes, that's what I want.",
+        "I reported it to the police."
+      ],
+      "answer": 0,
+      "translation": "報告書は印刷しますか、それともメールで送りますか。",
+      "choiceNotes": [
+        "紙でいただきたいです。",
+        "はい、それが私の欲しいものです。",
+        "警察に届けました。"
+      ],
+      "explanation": "printed out を a paper copy と言いかえている。質問と同じ単語を使わない選択肢が正解になることが多い。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr1-075",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "The client approved the design, didn't they?",
+      "choices": [
+        "They asked for a few changes.",
+        "I signed it at the bottom.",
+        "It was improved by hand."
+      ],
+      "answer": 0,
+      "translation": "お客様はデザインを承認しましたよね。",
+      "choiceNotes": [
+        "少し変更を頼まれました。",
+        "いちばん下に署名しました。",
+        "手作業で改良されました。"
+      ],
+      "explanation": "「変更を頼まれた」＝ まだ承認されていない。signed は design と、improved は approved と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-076",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Isn't the conference in Boston this year?",
+      "choices": [
+        "No, it was moved to Atlanta.",
+        "Last year was better.",
+        "About two hundred guests."
+      ],
+      "answer": 0,
+      "translation": "今年の会議はボストンではないのですか。",
+      "choiceNotes": [
+        "いいえ、アトランタに変わりました。",
+        "去年のほうがよかったです。",
+        "約200人の客です。"
+      ],
+      "explanation": "ボストンでなければ No。was moved to ～ で「～に変更された」。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr1-077",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "I heard the marketing director is leaving.",
+      "choices": [
+        "Really? Who told you that?",
+        "Turn right at the market.",
+        "No, he left a bag here."
+      ],
+      "answer": 0,
+      "translation": "マーケティング部長が辞めると聞きました。",
+      "choiceNotes": [
+        "本当ですか。だれに聞いたのですか。",
+        "市場で右に曲がってください。",
+        "いいえ、彼はここにかばんを忘れました。"
+      ],
+      "explanation": "ニュースを聞いたときの、驚いて聞き返す返事。leave には「辞める」と「置き忘れる」の意味がある。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-078",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "My computer keeps shutting down.",
+      "choices": [
+        "Have you called technical support?",
+        "Keep the change.",
+        "Please shut the window."
+      ],
+      "answer": 0,
+      "translation": "パソコンが何度も勝手に切れるんです。",
+      "choiceNotes": [
+        "技術サポートに電話しましたか。",
+        "おつりは取っておいてください。",
+        "窓を閉めてください。"
+      ],
+      "explanation": "困っている人に解決の方法を質問の形ですすめている。keep ～ing で「～し続ける」。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-079",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "We're running low on printer ink.",
+      "choices": [
+        "I'll order some more today.",
+        "I run every morning.",
+        "Yes, the price is low."
+      ],
+      "answer": 0,
+      "translation": "プリンターのインクが残り少なくなっています。",
+      "choiceNotes": [
+        "今日、追加で注文しておきます。",
+        "私は毎朝走ります。",
+        "はい、値段は安いです。"
+      ],
+      "explanation": "run low on ～ で「～が残り少なくなる」。run（走る）、low（安い）は別の意味を使ったひっかけ。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr1-080",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "What's the agenda for this afternoon's meeting?",
+      "choices": [
+        "Mainly the new product launch.",
+        "In conference room B.",
+        "It starts at two."
+      ],
+      "answer": 0,
+      "translation": "今日の午後の会議の議題は何ですか。",
+      "choiceNotes": [
+        "主に新製品の発売についてです。",
+        "会議室Bです。",
+        "2時に始まります。"
+      ],
+      "explanation": "agenda は「議題」。場所や時刻も会議の話だが、聞かれているのは内容。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-081",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "How soon can you deliver the furniture?",
+      "choices": [
+        "Within three business days.",
+        "Two sofas and a table.",
+        "He's a good driver."
+      ],
+      "answer": 0,
+      "translation": "家具はどのくらい早く配達できますか。",
+      "choiceNotes": [
+        "3営業日以内です。",
+        "ソファ2つとテーブル1つです。",
+        "彼は運転が上手です。"
+      ],
+      "explanation": "How soon は「あとどのくらいで」。Within ～ で「～以内に」。driver は deliver と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-082",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Where should I put these boxes?",
+      "choices": [
+        "Ask Martin. He's organizing the storeroom.",
+        "They're made of cardboard.",
+        "Just after lunch."
+      ],
+      "answer": 0,
+      "translation": "この箱はどこに置けばいいですか。",
+      "choiceNotes": [
+        "マーティンに聞いてください。倉庫を整理しているので。",
+        "段ボールでできています。",
+        "昼食のすぐあとです。"
+      ],
+      "explanation": "場所を答えずに、「知っている人に聞いて」と伝える返事もよく出る。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-083",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "How long have you been with this company?",
+      "choices": [
+        "Almost six years now.",
+        "With two of my colleagues.",
+        "It's a ten-minute walk."
+      ],
+      "answer": 0,
+      "translation": "この会社には何年お勤めですか。",
+      "choiceNotes": [
+        "もうすぐ6年になります。",
+        "同僚2人と一緒にです。",
+        "歩いて10分です。"
+      ],
+      "explanation": "be with a company で「会社に勤めている」。「だれと一緒に」の with とまちがえないように。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-084",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Are there any seats left for tonight's show?",
+      "choices": [
+        "It sold out last week.",
+        "No, turn right.",
+        "He showed me the seat."
+      ],
+      "answer": 0,
+      "translation": "今夜の公演の席はまだ残っていますか。",
+      "choiceNotes": [
+        "先週売り切れました。",
+        "いいえ、右に曲がってください。",
+        "彼が席を見せてくれました。"
+      ],
+      "explanation": "left は「残っている」。「左」の意味にとると、turn right を選んでしまう。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-085",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Would it be possible to reschedule our meeting?",
+      "choices": [
+        "Certainly. What day suits you?",
+        "It was a possible mistake.",
+        "My suit is at the cleaner's."
+      ],
+      "answer": 0,
+      "translation": "会議の日程を変えていただくことはできますか。",
+      "choiceNotes": [
+        "もちろんです。何曜日がご都合よろしいですか。",
+        "まちがいだったかもしれません。",
+        "スーツはクリーニングに出しています。"
+      ],
+      "explanation": "Would it be possible to ～? は丁寧な頼み方。suit には「都合がよい」と「スーツ」の意味がある。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr1-086",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Have the invitations been sent out?",
+      "choices": [
+        "Mei is working on the guest list.",
+        "Thank you for inviting me.",
+        "It cost fifty cents."
+      ],
+      "answer": 0,
+      "translation": "招待状はもう発送されましたか。",
+      "choiceNotes": [
+        "メイが招待客の一覧を作っているところです。",
+        "ご招待ありがとうございます。",
+        "50セントかかりました。"
+      ],
+      "explanation": "「まだ一覧を作っている」＝ まだ送っていない。cents は sent と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-087",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Can you give me a ride to the station after work?",
+      "choices": [
+        "My car is in the repair shop.",
+        "She can ride a horse.",
+        "The station was crowded."
+      ],
+      "answer": 0,
+      "translation": "仕事のあと、駅まで車に乗せてもらえますか。",
+      "choiceNotes": [
+        "車は修理に出しているんです。",
+        "彼女は馬に乗れます。",
+        "駅は混んでいました。"
+      ],
+      "explanation": "give ～ a ride で「～を車に乗せる」。「車がない」と言って、できないことを伝えている。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-088",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Would you rather meet at my office or yours?",
+      "choices": [
+        "How about the café across the street?",
+        "Yes, I'd rather not.",
+        "The officer was kind."
+      ],
+      "answer": 0,
+      "translation": "お会いするのは私の事務所とあなたの事務所、どちらがいいですか。",
+      "choiceNotes": [
+        "通りの向かいのカフェはどうですか。",
+        "はい、やめておきます。",
+        "その警察官は親切でした。"
+      ],
+      "explanation": "2つのどちらでもない案を出す返事もある。officer は office と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-089",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "You've already booked the venue, haven't you?",
+      "choices": [
+        "Yes, and I paid the deposit, too.",
+        "I returned the book.",
+        "No, the menu has changed."
+      ],
+      "answer": 0,
+      "translation": "会場はもう予約しましたよね。",
+      "choiceNotes": [
+        "はい、手付金も払いました。",
+        "その本を返しました。",
+        "いいえ、メニューが変わりました。"
+      ],
+      "explanation": "book は「予約する」という動詞でよく出る。venue は「会場」で、menu と似た音。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr1-090",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "This restaurant looks full.",
+      "choices": [
+        "There's another one around the corner.",
+        "I'm full, thank you.",
+        "It tastes delicious."
+      ],
+      "answer": 0,
+      "translation": "このレストランは満席のようですね。",
+      "choiceNotes": [
+        "角を曲がった所にもう1軒ありますよ。",
+        "おなかがいっぱいです、ありがとう。",
+        "おいしいです。"
+      ],
+      "explanation": "満席なので別の店をすすめている。full は「満席」と「満腹」の両方に使う。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-091",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "What did Mr. Sato think of the proposal?",
+      "choices": [
+        "He had some concerns about the cost.",
+        "Yes, I think so, too.",
+        "At yesterday's meeting."
+      ],
+      "answer": 0,
+      "translation": "佐藤さんは提案をどう思っていましたか。",
+      "choiceNotes": [
+        "費用が少し心配だと言っていました。",
+        "はい、私もそう思います。",
+        "昨日の会議でです。"
+      ],
+      "explanation": "What do you think of ～? は意見をたずねる。concern は「心配な点」。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr1-092",
+      "type": "LISTENING_RESPONSE",
+      "level": 3,
+      "prompt": "Which supplier are we going to use?",
+      "choices": [
+        "We're still comparing prices.",
+        "Office supplies, mostly.",
+        "I used it yesterday."
+      ],
+      "answer": 0,
+      "translation": "どの仕入れ先を使うことになりますか。",
+      "choiceNotes": [
+        "まだ値段を比べているところです。",
+        "主に事務用品です。",
+        "昨日それを使いました。"
+      ],
+      "explanation": "「比べている」＝ まだ決まっていない。supplies は supplier と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-093",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "When are they going to repave the parking lot?",
+      "choices": [
+        "I haven't heard anything about that.",
+        "There's a lot to do.",
+        "Yes, they repaid the loan."
+      ],
+      "answer": 0,
+      "translation": "駐車場の舗装工事はいつするのでしょうか。",
+      "choiceNotes": [
+        "それについては何も聞いていません。",
+        "することがたくさんあります。",
+        "はい、彼らは借金を返しました。"
+      ],
+      "explanation": "「聞いていない」＝ わからない。repaid は repave と、a lot は lot と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-094",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "Weren't the new brochures supposed to arrive today?",
+      "choices": [
+        "The printer is behind schedule.",
+        "I suppose it's a good approach.",
+        "Yes, three days ago."
+      ],
+      "answer": 0,
+      "translation": "新しいパンフレットは今日届くはずではなかったのですか。",
+      "choiceNotes": [
+        "印刷所の作業が遅れているんです。",
+        "よいやり方だと思います。",
+        "はい、3日前です。"
+      ],
+      "explanation": "be supposed to ～ で「～するはずだ」。behind schedule で「予定より遅れて」。printer は「印刷所」。approach は brochure と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-095",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "I can't make sense of these sales figures.",
+      "choices": [
+        "Let me walk you through them.",
+        "She's a famous figure skater.",
+        "It's fifty cents each."
+      ],
+      "answer": 0,
+      "translation": "この売上の数字が理解できません。",
+      "choiceNotes": [
+        "順を追って説明しましょう。",
+        "彼女は有名なフィギュアスケートの選手です。",
+        "1つ50セントです。"
+      ],
+      "explanation": "make sense of ～ で「～を理解する」。walk 人 through ～ は「人に～を順を追って説明する」。cents は sense と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-096",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "Could you look over my slides before the presentation?",
+      "choices": [
+        "I'm tied up until three.",
+        "The view overlooks the harbor.",
+        "He slid on the ice."
+      ],
+      "answer": 0,
+      "translation": "発表の前に、私のスライドを見ていただけますか。",
+      "choiceNotes": [
+        "3時まで手が離せません。",
+        "港を見渡せます。",
+        "彼は氷の上ですべりました。"
+      ],
+      "explanation": "look over は「ざっと確認する」。be tied up は「忙しくて手が離せない」で、3時以降ならできるという含みがある。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-097",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "The merger was announced this morning, wasn't it?",
+      "choices": [
+        "Check the front page of the business section.",
+        "Yes, it emerged from the water.",
+        "No, it weighs an ounce."
+      ],
+      "answer": 0,
+      "translation": "合併は今朝発表されましたよね。",
+      "choiceNotes": [
+        "ビジネス欄の1面を見てください。",
+        "はい、それは水の中から現れました。",
+        "いいえ、1オンスの重さです。"
+      ],
+      "explanation": "「新聞に載っている」＝ 発表された、という遠回しの返事。ounce は announced と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-098",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "Who should I see about getting a new ID badge?",
+      "choices": [
+        "Security handles those.",
+        "I saw him at the party.",
+        "A photo and your name."
+      ],
+      "answer": 0,
+      "translation": "新しい身分証を作るには、だれに会えばいいですか。",
+      "choiceNotes": [
+        "それは警備部の担当です。",
+        "パーティーで彼を見かけました。",
+        "写真とあなたの名前です。"
+      ],
+      "explanation": "see ～ about ... で「…のことで～に会う」。人の名前ではなく、担当の部署で答えている。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-099",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "Do you want to present first, or should I?",
+      "choices": [
+        "I could use a few more minutes to prepare.",
+        "Yes, it's a lovely present.",
+        "He came in first place."
+      ],
+      "answer": 0,
+      "translation": "先に発表したいですか、それとも私がしましょうか。",
+      "choiceNotes": [
+        "準備の時間がもう少し欲しいです。",
+        "はい、すてきなプレゼントです。",
+        "彼は1位になりました。"
+      ],
+      "explanation": "could use ～ で「～があるとありがたい」。「だから先にどうぞ」と伝えている。present には「発表する」と「プレゼント」の意味がある。",
+      "tags": [
+        "listening",
+        "choice-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-100",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "Has Ms. Ortiz signed off on the revised schedule?",
+      "choices": [
+        "It's still sitting on her desk.",
+        "Turn it off before you leave.",
+        "Yes, there's a sign by the gate."
+      ],
+      "answer": 0,
+      "translation": "オルティスさんは、修正した日程を承認しましたか。",
+      "choiceNotes": [
+        "まだ彼女の机の上に置いたままです。",
+        "帰る前に電源を切ってください。",
+        "はい、門のそばに看板があります。"
+      ],
+      "explanation": "sign off on ～ で「～を承認する」。「机の上に置いたまま」＝ まだ見ていない。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-101",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "The client wants the samples by tomorrow morning.",
+      "choices": [
+        "Then we'd better use overnight delivery.",
+        "It's a simple question.",
+        "I went there by myself."
+      ],
+      "answer": 0,
+      "translation": "お客様が明日の朝までに見本を欲しいそうです。",
+      "choiceNotes": [
+        "それなら翌日配達を使ったほうがいいですね。",
+        "簡単な質問です。",
+        "1人でそこへ行きました。"
+      ],
+      "explanation": "急ぎの要望に、方法を提案して返している。simple は sample と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr1-102",
+      "type": "LISTENING_RESPONSE",
+      "level": 4,
+      "prompt": "How come the lobby is so crowded?",
+      "choices": [
+        "There's a job fair going on upstairs.",
+        "I came by taxi.",
+        "It's a fairly large cloud."
+      ],
+      "answer": 0,
+      "translation": "ロビーはなぜこんなに混んでいるのですか。",
+      "choiceNotes": [
+        "上の階で就職説明会をやっているんです。",
+        "タクシーで来ました。",
+        "かなり大きな雲です。"
+      ],
+      "explanation": "How come ～? は Why と同じで理由をたずねる。「どうやって来たか」ではない。cloud は crowded と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    }
+  ]
+}

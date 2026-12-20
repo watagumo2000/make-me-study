@@ -11,6 +11,7 @@ fun RecoveryTier.title(): String = when (this) {
     RecoveryTier.WORDS, RecoveryTier.WORDS_ENDLESS -> "単語"
     RecoveryTier.GRAMMAR -> "文法"
     RecoveryTier.READING -> "長文"
+    RecoveryTier.LISTENING -> "リスニング"
     RecoveryTier.TRANSLATION -> "英訳・和訳"
 }
 
@@ -23,6 +24,7 @@ fun RecoveryTier.contentDescription(): String = when (this) {
     RecoveryTier.WORDS_ENDLESS -> "英→日・日→英"
     RecoveryTier.GRAMMAR -> "穴埋め・並べ替え"
     RecoveryTier.READING -> "穴埋め・読解"
+    RecoveryTier.LISTENING -> "応答問題・音あり"
     RecoveryTier.TRANSLATION -> "書いて10点満点で採点"
 }
 
