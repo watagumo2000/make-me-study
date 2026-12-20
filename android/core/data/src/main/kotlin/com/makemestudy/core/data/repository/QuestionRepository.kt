@@ -5,12 +5,14 @@ import com.makemestudy.core.data.database.toEntity
 import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.MemoryPlan
 import com.makemestudy.core.domain.quiz.QuestionIds
 import com.makemestudy.core.domain.quiz.QuestionPicker
 import com.makemestudy.core.domain.quiz.QuizFormat
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.quiz.SkillRating
 import com.makemestudy.core.domain.quiz.VocabularySchedule
+import com.makemestudy.core.domain.quiz.WordMemory
 import com.makemestudy.core.model.AnswerRecord
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionHistory
@@ -67,19 +69,26 @@ internal class DefaultQuestionRepository @Inject constructor(
         return when (val format = QuizFormat.of(tier)) {
             is QuizFormat.SingleQuestions -> picker.pick(candidates, history, format.count, ratings, now)
             is QuizFormat.Words -> {
-                val memories = memories(questions, answers, Skill.VOCABULARY)
-                picker.pickWords(candidates, memories, format.count, ratings, now)
+                val memories = memories(questions, answers, Skill.VOCABULARY, MemoryPlan.WORDS)
+                picker.pickWords(candidates, memories, history, format.count, ratings, now)
             }
             is QuizFormat.Passages -> picker.pickPassages(candidates, history, format.passageCount, ratings, now)
             is QuizFormat.Translations -> {
-                val memories = memories(questions, answers, Skill.TRANSLATION)
-                picker.pickTranslations(candidates, memories, format.count, ratings, now)
+                val memories = memories(questions, answers, Skill.TRANSLATION, MemoryPlan.TRANSLATION)
+                picker.pickTranslations(candidates, memories, history, format.count, ratings, now)
             }
         }
     }
 
-    private fun memories(questions: List<Question>, answers: List<AnswerRecord>, skill: Skill) =
-        VocabularySchedule.memories(answers, questions.filter { it.type.skill == skill }.map { it.id }.toSet())
+    private fun memories(
+        questions: List<Question>,
+        answers: List<AnswerRecord>,
+        skill: Skill,
+        plan: MemoryPlan,
+    ): Map<String, WordMemory> {
+        val ids = questions.filter { it.type.skill == skill }.map { it.id }.toSet()
+        return VocabularySchedule.memories(answers, ids, plan)
+    }
 
     override suspend fun recordAnswer(
         questionId: String,

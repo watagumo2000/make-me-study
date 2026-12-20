@@ -18,6 +18,7 @@ import com.makemestudy.core.testing.MutableClock
 import java.io.File
 import java.time.Instant
 import java.time.ZoneOffset
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -117,32 +118,44 @@ class QuestionDataTest {
     }
 
     @Test
-    fun `一度まちがえた問題は、時間をおくと優先して出る`() = testScope.runTest {
+    fun `一度まちがえた問題は、3日たつまで出さず、たつと復習として出る`() = testScope.runTest {
         val first = repository.pickQuestions(RecoveryTier.SMALL).single()
         repository.recordAnswer(first.id, correct = false, tier = RecoveryTier.SMALL)
 
-        // 直後は別の問題が出る
-        assertFalse(repository.pickQuestions(RecoveryTier.SMALL).single().id == first.id)
+        suspend fun appears() = List(40) { repository.pickQuestions(RecoveryTier.SMALL).single().id }.contains(first.id)
 
-        // 時間をおくと、まちがえた問題が最初に出る
-        clock.advance(1.hours)
-        assertEquals(first.id, repository.pickQuestions(RecoveryTier.SMALL).single().id)
+        clock.advance(2.days)
+        assertFalse(appears())
+
+        clock.advance(1.days)
+        assertTrue(appears())
     }
 
     @Test
-    fun `まちがえたあと正解した問題は、復習の予定日（1日後）まで出さない`() = testScope.runTest {
+    fun `長文は、まちがえた本文もすぐには出し直さない`() = testScope.runTest {
+        val seen = mutableListOf<String?>()
+        repeat(10) {
+            val passage = repository.pickQuestions(RecoveryTier.READING)
+            seen += passage.first().passage?.id
+            passage.forEach { repository.recordAnswer(it.id, correct = false, tier = RecoveryTier.READING) }
+            clock.advance(12.hours)
+        }
+
+        assertEquals("$seen", seen.size, seen.toSet().size)
+    }
+
+    @Test
+    fun `解答の記録から、正解の数と続けて正解した数を数える`() = testScope.runTest {
         val q = repository.pickQuestions(RecoveryTier.SMALL).single()
         repository.recordAnswer(q.id, correct = false, tier = RecoveryTier.SMALL)
         clock.advance(1.hours)
         repository.recordAnswer(q.id, correct = true, tier = RecoveryTier.SMALL)
-        clock.advance(1.hours)
 
         val history = QuestionHistory.fromAnswers(database.answerDao().getAll().map { it.toModel() }).values.single()
         assertEquals(2, history.attempts)
         assertEquals(1, history.correctCount)
         assertTrue(history.lastCorrect)
         assertEquals(1, history.correctStreak)
-        assertFalse(repository.pickQuestions(RecoveryTier.SMALL).single().id == q.id)
     }
 
     @Test

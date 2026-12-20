@@ -5,7 +5,6 @@ import com.makemestudy.core.model.QuestionHistory
 import com.makemestudy.core.model.RecoveryTier
 import java.time.Instant
 import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.minutes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -21,13 +20,21 @@ class ReviewScheduleTest {
 
     @Test
     fun `正解が続くほど間隔が広がり、まちがえると最初に戻る`() {
-        assertEquals(30.minutes, ReviewSchedule.interval(correctStreak = 0))
-        assertEquals(1.days, ReviewSchedule.interval(correctStreak = 1))
-        assertEquals(3.days, ReviewSchedule.interval(correctStreak = 2))
-        assertEquals(7.days, ReviewSchedule.interval(correctStreak = 3))
-        assertEquals(60.days, ReviewSchedule.interval(correctStreak = 6))
+        val grammar = ReviewSchedule.GRAMMAR
+        assertEquals(3.days, grammar.interval(correctStreak = 0))
+        assertEquals(7.days, grammar.interval(correctStreak = 1))
+        assertEquals(14.days, grammar.interval(correctStreak = 2))
+        assertEquals(120.days, grammar.interval(correctStreak = 5))
         // いちばん長い間隔より先には広げない
-        assertEquals(60.days, ReviewSchedule.interval(correctStreak = 20))
+        assertEquals(120.days, grammar.interval(correctStreak = 20))
+    }
+
+    @Test
+    fun `内容を覚えやすい長文は、文法より長く間をあける`() {
+        assertEquals(14.days, ReviewSchedule.READING.interval(correctStreak = 0))
+        (0..5).forEach { streak ->
+            assertTrue(ReviewSchedule.READING.interval(streak) >= ReviewSchedule.GRAMMAR.interval(streak))
+        }
     }
 
     @Test
@@ -51,13 +58,14 @@ class ReviewScheduleTest {
 
     @Test
     fun `予定日と、覚えたかどうか`() {
-        // 0日目・1日目に正解（2回続けて正解）→ 最後に解いた1日目から3日後の4日目が予定日
+        // 0日目・1日目に正解（2回続けて正解）→ 最後に解いた1日目から14日後の15日目が予定日
+        val grammar = ReviewSchedule.GRAMMAR
         val history = QuestionHistory.fromAnswers(answers("q", true, true)).getValue("q")
 
-        assertEquals(start.plusSeconds(4 * 86_400L), ReviewSchedule.dueAt(history))
-        assertFalse(ReviewSchedule.isDue(history, start.plusSeconds(3 * 86_400L)))
-        assertTrue(ReviewSchedule.isDue(history, start.plusSeconds(4 * 86_400L)))
-        assertFalse(ReviewSchedule.isMemorized(history))
-        assertTrue(ReviewSchedule.isMemorized(history.copy(correctStreak = ReviewSchedule.MEMORIZED_STREAK)))
+        assertEquals(start.plusSeconds(15 * 86_400L), grammar.dueAt(history))
+        assertFalse(grammar.isDue(history, start.plusSeconds(14 * 86_400L)))
+        assertTrue(grammar.isDue(history, start.plusSeconds(15 * 86_400L)))
+        assertFalse(grammar.isMemorized(history))
+        assertTrue(grammar.isMemorized(history.copy(correctStreak = grammar.memorizedStreak)))
     }
 }

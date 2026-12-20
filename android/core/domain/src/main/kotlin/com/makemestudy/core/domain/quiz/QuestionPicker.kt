@@ -8,22 +8,23 @@ import javax.inject.Inject
 import kotlin.math.ln
 import kotlin.random.Random
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toJavaDuration
 
 /**
  * 次に出す問題を選ぶ。
  *
  * 単独の問題は1問ずつ、長文は本文ごと（本文1つと、その設問すべて）に、次の優先順位で選ぶ。
- * 1. 前回まちがえた問題（出し直し）。本文なら、設問を1つでもまちがえたもの
- * 2. 復習の予定日が来た問題（[ReviewSchedule]）と、まだ解いていない問題を、半々くらいで混ぜる。
- *    復習は予定日を過ぎているものほど先。まだ解いていない問題は、分野ごとの実力値（[ratings]）に
- *    合うレベルほど先に出やすい（[SkillRating.fit]）
- * 3. 復習の予定日がまだ来ていない問題（予定日が近い順。ほかに出す問題がないとき）
- * 4. 直近 [cooldown] 以内に解いた問題（同じ問題が続かないよう後に回す）
- * 5. 今の実力では難しすぎる問題（ほかに出す問題がないときだけ）
+ * 1. 復習の予定日が来た問題と、まだ解いていない問題を、種類ごとの割合で混ぜる
+ *    - 復習は、前回まちがえた問題（本文なら、設問を1つでもまちがえたもの）が先。その中では予定日を過ぎているものほど先
+ *    - まだ解いていない問題は、分野ごとの実力値（ratings）に合うレベルほど先に出やすい（[SkillRating.fit]）
+ * 2. 予定日がまだ来ていない問題（ほかに出す問題がないとき）。覚えてしまわないよう、最後に見たのが古い順
+ * 3. 今の実力では難しすぎる問題（ほかに出す問題がないときだけ）
  *
- * [ratings] にない分野は、[SkillRating.INITIAL] とみなす。
+ * まちがえた問題も、予定日が来るまでは 2 に入る。予定日が来ても新しい問題と混ぜるので、復習ばかりにはならない。
+ * 同じ単語・文から作った別の問題（英→日 と 日→英、英訳と和訳、並べ替えとその英訳）を最近見た問題も、
+ * 答えがわかってしまうので 2 に回す。
+ *
+ * ratings にない分野は、[SkillRating.INITIAL] とみなす。
  */
 class QuestionPicker @Inject constructor() {
 
@@ -35,65 +36,10 @@ class QuestionPicker @Inject constructor() {
         ratings: Map<Skill, Double>,
         now: Instant,
         random: Random = Random.Default,
-        cooldown: Duration = DEFAULT_COOLDOWN,
     ): List<Question> {
         require(count > 0) { "出題数は1以上: $count" }
         val units = questions.filter { it.type.skill == Skill.GRAMMAR }.map { listOf(it) }
-        return order(units, history, ratings, now, random, cooldown).take(count).flatten()
-    }
-
-    /**
-     * 単語を [count] 語選ぶ。単語は暗記向けの予定（[VocabularySchedule]、[memories]）で出す。
-     * 1. 予定日が来た単語（まちがえた単語 → 予定日を過ぎているものほど先）
-     * 2. まだ出していない単語（実力値に合うレベルほど先に出やすい）
-     * 3. 予定日がまだの単語（予定日が近い順。ほかに出す単語がないとき）
-     * 4. 今の実力では難しすぎる単語
-     */
-    fun pickWords(
-        questions: List<Question>,
-        memories: Map<String, WordMemory>,
-        count: Int,
-        ratings: Map<Skill, Double>,
-        now: Instant,
-        random: Random = Random.Default,
-    ): List<Question> = pickByMemory(Skill.VOCABULARY, questions, memories, count, ratings, now, random)
-
-    /** 英訳・和訳を [count] 文選ぶ。順番の決め方は単語と同じ（[memories] は10点満点の採点から作る） */
-    fun pickTranslations(
-        questions: List<Question>,
-        memories: Map<String, WordMemory>,
-        count: Int,
-        ratings: Map<Skill, Double>,
-        now: Instant,
-        random: Random = Random.Default,
-    ): List<Question> = pickByMemory(Skill.TRANSLATION, questions, memories, count, ratings, now, random)
-
-    private fun pickByMemory(
-        skill: Skill,
-        questions: List<Question>,
-        memories: Map<String, WordMemory>,
-        count: Int,
-        ratings: Map<Skill, Double>,
-        now: Instant,
-        random: Random,
-    ): List<Question> {
-        require(count > 0) { "出題数は1以上: $count" }
-        val rating = ratings[skill] ?: SkillRating.INITIAL
-        fun fit(question: Question) = SkillRating.fit(rating, question.level)
-
-        val (reachable, tooHard) = questions.filter { it.type.skill == skill }.partition { fit(it) > 0.0 }
-        val (seen, unseen) = reachable.partition { it.id in memories }
-        val (due, notDue) = seen.partition { memories.getValue(it.id).isDue(now) }
-
-        return (
-            due.sortedWith(compareBy({ memories.getValue(it.id).lastCorrect }, { memories.getValue(it.id).dueAt })) +
-                unseen.weightedShuffle(random, ::fit) +
-                notDue.sortedBy { memories.getValue(it.id).dueAt } +
-                tooHard.sortedBy { it.level }
-            )
-            // 同じ単語の表と裏（英→日 と 日→英）、同じ文の英訳と和訳は、同じ回に出すと答えがわかってしまうので片方だけ
-            .distinctBy { QuestionIds.baseIdOf(it.id) }
-            .take(count)
+        return orderUnits(units, history, ReviewSchedule.GRAMMAR, ratings, now, random).take(count).flatten()
     }
 
     /** 長文を本文 [passageCount] 個分選ぶ。設問は本文ごとに、データに書いた順で並ぶ */
@@ -104,58 +50,141 @@ class QuestionPicker @Inject constructor() {
         ratings: Map<Skill, Double>,
         now: Instant,
         random: Random = Random.Default,
-        cooldown: Duration = DEFAULT_COOLDOWN,
     ): List<Question> {
         require(passageCount > 0) { "本文の数は1以上: $passageCount" }
         val units = questions.filter { it.passage != null }.groupBy { it.passage?.id }.values.toList()
-        return order(units, history, ratings, now, random, cooldown).take(passageCount).flatten()
-    }
-
-    /** 問題のまとまり（単独の問題1つ、または本文1つ分の設問）を、出す順に並べる */
-    private fun order(
-        units: List<List<Question>>,
-        history: Map<String, QuestionHistory>,
-        ratings: Map<Skill, Double>,
-        now: Instant,
-        random: Random,
-        cooldown: Duration,
-    ): List<List<Question>> {
-        val cooldownStart = now.minus(cooldown.toJavaDuration())
-        fun answered(unit: List<Question>) = unit.mapNotNull { history[it.id] }
-        fun lastAnsweredAt(unit: List<Question>) = answered(unit).maxOf { it.lastAnsweredAt }
-
-        // 本文は、設問のうちいちばん早く復習の予定日が来るものに合わせる
-        fun dueAt(unit: List<Question>) = answered(unit).minOf(ReviewSchedule::dueAt)
-
-        // まとまりの中の問題は、同じ分野・同じレベル（本文の設問はすべて本文のレベル）
-        fun fit(unit: List<Question>): Double {
-            val first = unit.first()
-            return SkillRating.fit(ratings[first.type.skill] ?: SkillRating.INITIAL, first.level)
-        }
-
-        val (reachable, tooHard) = units.partition { fit(it) > 0.0 }
-        val (seen, unseen) = reachable.partition { answered(it).isNotEmpty() }
-        val (recent, notRecent) = seen.partition { lastAnsweredAt(it).isAfter(cooldownStart) }
-        val (relearn, reviewed) = notRecent.partition { unit -> answered(unit).any { !it.lastCorrect } }
-        val (due, notDue) = reviewed.partition { !dueAt(it).isAfter(now) }
-
-        return relearn.sortedBy(::lastAnsweredAt) +
-            mix(due.sortedBy(::dueAt), unseen.weightedShuffle(random, ::fit), random) +
-            notDue.sortedBy(::dueAt) +
-            recent.sortedBy(::lastAnsweredAt) +
-            tooHard.sortedBy { unit -> unit.first().level }
+        return orderUnits(units, history, ReviewSchedule.READING, ratings, now, random).take(passageCount).flatten()
     }
 
     /**
-     * 復習（[reviews]）と新しい問題（[fresh]）を、[REVIEW_SHARE] の割合で混ぜる。それぞれの中の順は変えない。
+     * 単語を [count] 語選ぶ。復習の予定は暗記向けのもの（[VocabularySchedule]、[memories]）を使う。
+     * [history] は、同じ単語の逆向きの問題などを最近見たかどうかを調べるのに使う
+     */
+    fun pickWords(
+        questions: List<Question>,
+        memories: Map<String, WordMemory>,
+        history: Map<String, QuestionHistory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random = Random.Default,
+    ): List<Question> =
+        pickByMemory(Skill.VOCABULARY, MemoryPlan.WORDS, questions, memories, history, count, ratings, now, random)
+
+    /** 英訳・和訳を [count] 文選ぶ。順番の決め方は単語と同じ（[memories] は10点満点の採点から作る） */
+    fun pickTranslations(
+        questions: List<Question>,
+        memories: Map<String, WordMemory>,
+        history: Map<String, QuestionHistory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random = Random.Default,
+    ): List<Question> {
+        val plan = MemoryPlan.TRANSLATION
+        return pickByMemory(Skill.TRANSLATION, plan, questions, memories, history, count, ratings, now, random)
+    }
+
+    private fun pickByMemory(
+        skill: Skill,
+        plan: MemoryPlan,
+        questions: List<Question>,
+        memories: Map<String, WordMemory>,
+        history: Map<String, QuestionHistory>,
+        count: Int,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random,
+    ): List<Question> {
+        require(count > 0) { "出題数は1以上: $count" }
+        val items = questions.filter { it.type.skill == skill }.map { question ->
+            val memory = memories[question.id]
+            Candidate(listOf(question), memory?.let { Review(it.dueAt, it.lastCorrect) })
+        }
+        return order(items, history, plan.relearnInterval, plan.reviewShare, ratings, now, random)
+            .flatten()
+            // 同じ単語の表と裏（英→日 と 日→英）、同じ文の英訳と和訳は、同じ回に出すと答えがわかってしまうので片方だけ
+            .distinctBy { QuestionIds.baseIdOf(it.id) }
+            .take(count)
+    }
+
+    /** 問題のまとまり（単独の問題1つ、または本文1つ分の設問）を、出す順に並べる */
+    private fun orderUnits(
+        units: List<List<Question>>,
+        history: Map<String, QuestionHistory>,
+        schedule: ReviewSchedule,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random,
+    ): List<List<Question>> {
+        val candidates = units.map { unit ->
+            val answered = unit.mapNotNull { history[it.id] }
+            val review = if (answered.isEmpty()) {
+                null
+            } else {
+                // 本文は、設問のうちいちばん早く復習の予定日が来るものに合わせる
+                Review(answered.minOf(schedule::dueAt), lastCorrect = answered.all { it.lastCorrect })
+            }
+            Candidate(unit, review)
+        }
+        return order(candidates, history, schedule.relearnInterval, schedule.reviewShare, ratings, now, random)
+    }
+
+    /** 復習の予定。[lastCorrect] は、前回（本文ならすべての設問に）正解したか */
+    private data class Review(val dueAt: Instant, val lastCorrect: Boolean)
+
+    /** 出す候補（単独の問題1つ、または本文1つ分の設問）。[review] が null ならまだ解いていない */
+    private data class Candidate(val unit: List<Question>, val review: Review?) {
+        /** まとまりの中の問題は、同じ分野・同じレベル（本文の設問はすべて本文のレベル）なので、代表の1問で見る */
+        val question: Question get() = unit.first()
+    }
+
+    /** 候補を出す順に並べる。[siblingGap] は、同じ単語・文の別の問題を見てからあける間隔 */
+    private fun order(
+        candidates: List<Candidate>,
+        history: Map<String, QuestionHistory>,
+        siblingGap: Duration,
+        reviewShare: Double,
+        ratings: Map<Skill, Double>,
+        now: Instant,
+        random: Random,
+    ): List<List<Question>> {
+        val lastSeen = history.values.groupBy { QuestionIds.baseIdOf(it.questionId) }
+            .mapValues { (_, records) -> records.maxOf { it.lastAnsweredAt } }
+        fun lastSeenAt(candidate: Candidate): Instant =
+            lastSeen[QuestionIds.baseIdOf(candidate.question.id)] ?: Instant.MIN
+        fun fit(candidate: Candidate): Double {
+            val question = candidate.question
+            return SkillRating.fit(ratings[question.type.skill] ?: SkillRating.INITIAL, question.level)
+        }
+
+        val gapStart = now.minus(siblingGap.toJavaDuration())
+        val (reachable, tooHard) = candidates.partition { fit(it) > 0.0 }
+        val (ready, later) = reachable.partition {
+            val due = it.review == null || !it.review.dueAt.isAfter(now)
+            due && !lastSeenAt(it).isAfter(gapStart)
+        }
+        val reviews = ready.filter { it.review != null }
+            .sortedWith(compareBy({ it.review?.lastCorrect }, { it.review?.dueAt }))
+        val fresh = ready.filter { it.review == null }.weightedShuffle(random, ::fit)
+
+        return (
+            mix(reviews, fresh, reviewShare, random) +
+                later.sortedBy(::lastSeenAt) +
+                tooHard.sortedWith(compareBy({ it.question.level }, ::lastSeenAt))
+            ).map { it.unit }
+    }
+
+    /**
+     * 復習（[reviews]）と新しい問題（[fresh]）を、復習の割合 [share] で混ぜる。それぞれの中の順は変えない。
      * 復習ばかり、または新しい問題ばかりにならないようにする。
      */
-    private fun <T> mix(reviews: List<T>, fresh: List<T>, random: Random): List<T> {
+    private fun <T> mix(reviews: List<T>, fresh: List<T>, share: Double, random: Random): List<T> {
         val result = ArrayList<T>(reviews.size + fresh.size)
         var r = 0
         var f = 0
         while (r < reviews.size && f < fresh.size) {
-            if (random.nextDouble() < REVIEW_SHARE) result += reviews[r++] else result += fresh[f++]
+            if (random.nextDouble() < share) result += reviews[r++] else result += fresh[f++]
         }
         return result + reviews.drop(r) + fresh.drop(f)
     }
@@ -169,11 +198,4 @@ class QuestionPicker @Inject constructor() {
         map { it to ln(random.nextDouble().coerceAtLeast(Double.MIN_VALUE)) / weight(it) }
             .sortedByDescending { it.second }
             .map { it.first }
-
-    companion object {
-        val DEFAULT_COOLDOWN: Duration = 30.minutes
-
-        /** 復習の予定日が来た問題と新しい問題を混ぜるときの、復習の割合 */
-        const val REVIEW_SHARE = 0.5
-    }
 }

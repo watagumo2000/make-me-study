@@ -5,7 +5,6 @@ import com.makemestudy.core.model.RecoveryTier
 import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,7 +21,7 @@ class VocabularyScheduleTest {
     }
 
     private fun memoryAfter(vararg results: Pair<Boolean, Duration?>) =
-        VocabularySchedule.memories(answers(*results), setOf("w")).getValue("w")
+        VocabularySchedule.memories(answers(*results), setOf("w"), MemoryPlan.WORDS).getValue("w")
 
     @Test
     fun `答えの質は、正解かどうかと答えるまでの速さで決まる`() {
@@ -39,12 +38,13 @@ class VocabularyScheduleTest {
         fun memory(vararg scores: Int) = scores.foldIndexed(null as WordMemory?) { day, memory, score ->
             val at = start.plusSeconds(day * 86_400L)
             val correct = TranslationScore.isPass(score)
-            VocabularySchedule.next(memory, AnswerRecord("s", at, correct, RecoveryTier.TRANSLATION, 90.seconds, score))
+            val answer = AnswerRecord("s", at, correct, RecoveryTier.TRANSLATION, 90.seconds, score)
+            VocabularySchedule.next(memory, answer, MemoryPlan.TRANSLATION)
         }!!
 
-        // 5点以下は10分後にもう一度、6点以上は1日後
-        assertEquals(VocabularySchedule.RELEARN_INTERVAL, memory(5).interval)
-        assertEquals(1.days, memory(6).interval)
+        // 5点以下は3日後にもう一度、6点以上は7日後
+        assertEquals(3.days, memory(5).interval)
+        assertEquals(7.days, memory(6).interval)
         // 3回目からは、点が高いほど間隔が早く広がる
         assertTrue(memory(10, 10, 10).interval > memory(8, 8, 8).interval)
         assertTrue(memory(8, 8, 8).interval > memory(6, 6, 6).interval)
@@ -58,12 +58,12 @@ class VocabularyScheduleTest {
     }
 
     @Test
-    fun `正解が続くと、1日、6日、そのあとは覚えやすさの倍率で広がる`() {
+    fun `正解が続くと、3日、7日、そのあとは覚えやすさの倍率で広がる`() {
         val normal = 6.seconds
-        assertEquals(1.days, memoryAfter(true to normal).interval)
-        assertEquals(6.days, memoryAfter(true to normal, true to normal).interval)
-        // ふつうの速さなら覚えやすさは 2.5 のまま → 6日 × 2.5 = 15日
-        assertEquals(15.days, memoryAfter(true to normal, true to normal, true to normal).interval)
+        assertEquals(3.days, memoryAfter(true to normal).interval)
+        assertEquals(7.days, memoryAfter(true to normal, true to normal).interval)
+        // ふつうの速さなら覚えやすさは 2.5 のまま → 7日 × 2.5 = 17.5日
+        assertEquals(17.5.days, memoryAfter(true to normal, true to normal, true to normal).interval)
     }
 
     @Test
@@ -77,14 +77,14 @@ class VocabularyScheduleTest {
     }
 
     @Test
-    fun `まちがえると最初に戻り、10分後にもう一度出る`() {
+    fun `まちがえると最初に戻るが、1日は出ない`() {
         val memory = memoryAfter(true to 3.seconds, true to 3.seconds, false to 5.seconds)
 
         assertEquals(0, memory.repetitions)
-        assertEquals(10.minutes, memory.interval)
+        assertEquals(1.days, memory.interval)
         assertFalse(memory.lastCorrect)
-        assertFalse(memory.isDue(memory.lastAnsweredAt.plusSeconds(9 * 60)))
-        assertTrue(memory.isDue(memory.lastAnsweredAt.plusSeconds(10 * 60)))
+        assertFalse(memory.isDue(memory.lastAnsweredAt.plusSeconds(23 * 3600)))
+        assertTrue(memory.isDue(memory.lastAnsweredAt.plusSeconds(24 * 3600)))
     }
 
     @Test
@@ -97,14 +97,14 @@ class VocabularyScheduleTest {
     @Test
     fun `間隔が3週間以上になったら覚えた`() {
         val normal = 6.seconds
-        assertFalse(memoryAfter(true to normal, true to normal, true to normal).isMemorized) // 15日
-        assertTrue(memoryAfter(true to normal, true to normal, true to normal, true to normal).isMemorized) // 37.5日
+        assertFalse(memoryAfter(true to normal, true to normal, true to normal).isMemorized) // 17.5日
+        assertTrue(memoryAfter(true to normal, true to normal, true to normal, true to normal).isMemorized) // 43.75日
     }
 
     @Test
     fun `指定した単語の記録だけを使う`() {
         val records = answers(true to 3.seconds) + AnswerRecord("grammar", start, true, RecoveryTier.SMALL)
 
-        assertEquals(setOf("w"), VocabularySchedule.memories(records, setOf("w")).keys)
+        assertEquals(setOf("w"), VocabularySchedule.memories(records, setOf("w"), MemoryPlan.WORDS).keys)
     }
 }

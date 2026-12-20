@@ -5,6 +5,7 @@ import com.makemestudy.core.data.database.TimeAccountDao
 import com.makemestudy.core.data.database.toModel
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.domain.economy.TimeEconomy
+import com.makemestudy.core.domain.quiz.MemoryPlan
 import com.makemestudy.core.domain.quiz.ReviewSchedule
 import com.makemestudy.core.domain.quiz.SkillLevelCalculator
 import com.makemestudy.core.domain.quiz.VocabularySchedule
@@ -55,20 +56,21 @@ internal class DefaultStatsRepository @Inject constructor(
                 )
                 val skillLevels = skillLevelCalculator.calculate(records, questions.associateBy { it.id })
                 val idsBySkill = questions.groupBy({ it.type.skill }, { it.id }).mapValues { it.value.toSet() }
-                fun idsOf(vararg skills: Skill) = skills.flatMap { idsBySkill[it].orEmpty() }.toSet()
+                fun idsOf(skill: Skill) = idsBySkill[skill].orEmpty()
                 stats.copy(
                     skillLevels = skillLevels.values.sortedBy { it.skill },
                     // 英訳・和訳は、予定の決め方が単語と同じなので別に数えて足す
-                    review = reviewStats(records, idsOf(Skill.GRAMMAR, Skill.READING)) +
-                        memoryStats(records, idsOf(Skill.TRANSLATION)),
-                    vocabulary = memoryStats(records, idsOf(Skill.VOCABULARY)),
+                    review = reviewStats(records, idsOf(Skill.GRAMMAR), ReviewSchedule.GRAMMAR) +
+                        reviewStats(records, idsOf(Skill.READING), ReviewSchedule.READING) +
+                        memoryStats(records, idsOf(Skill.TRANSLATION), MemoryPlan.TRANSLATION),
+                    vocabulary = memoryStats(records, idsOf(Skill.VOCABULARY), MemoryPlan.WORDS),
                 )
             }
         }
 
     /** 単語と英訳・和訳（[VocabularySchedule] で予定を決める問題）の状況 */
-    private fun memoryStats(records: List<AnswerRecord>, questionIds: Set<String>): ReviewStats {
-        val memories = VocabularySchedule.memories(records, questionIds).values
+    private fun memoryStats(records: List<AnswerRecord>, questionIds: Set<String>, plan: MemoryPlan): ReviewStats {
+        val memories = VocabularySchedule.memories(records, questionIds, plan).values
         val now = clock.instant()
         val memorized = memories.count { it.isMemorized }
         return ReviewStats(
@@ -80,12 +82,16 @@ internal class DefaultStatsRepository @Inject constructor(
     }
 
     /** 問題データにない問題（パックの入れ替えで消えた問題）の記録は数えない */
-    private fun reviewStats(records: List<AnswerRecord>, questionIds: Set<String>): ReviewStats {
+    private fun reviewStats(
+        records: List<AnswerRecord>,
+        questionIds: Set<String>,
+        schedule: ReviewSchedule,
+    ): ReviewStats {
         val histories = QuestionHistory.fromAnswers(records).filterKeys { it in questionIds }.values
         val now = clock.instant()
-        val memorized = histories.count(ReviewSchedule::isMemorized)
+        val memorized = histories.count(schedule::isMemorized)
         return ReviewStats(
-            due = histories.count { ReviewSchedule.isDue(it, now) },
+            due = histories.count { schedule.isDue(it, now) },
             learning = histories.size - memorized,
             memorized = memorized,
             total = questionIds.size,
