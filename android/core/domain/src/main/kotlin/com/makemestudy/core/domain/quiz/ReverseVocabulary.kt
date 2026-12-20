@@ -50,10 +50,11 @@ object ReverseVocabulary {
                 type = QuestionType.VOCABULARY_EN_JA,
                 level = word.level,
                 prompt = word.english,
-                choices = listOf(word.japanese) + distractors,
+                choices = listOf(word.japanese) + distractors.map { it.japanese },
                 answerIndex = 0,
                 explanation = word.explanation(),
                 tags = listOf("vocabulary"),
+                choiceNotes = listOf(word.english) + distractors.map { it.english },
             )
         }
 
@@ -74,10 +75,11 @@ object ReverseVocabulary {
                 type = reverseType,
                 level = question.level,
                 prompt = reversePrompt,
-                choices = listOf(if (toEnglish) pair.english else pair.japanese) + distractors,
+                choices = (listOf(pair) + distractors).map { if (toEnglish) it.english else it.japanese },
                 answerIndex = 0,
                 explanation = question.explanation,
                 tags = question.tags,
+                choiceNotes = (listOf(pair) + distractors).map { if (toEnglish) it.japanese else it.english },
             )
         }
         return questions + fromWords + reverses
@@ -104,10 +106,10 @@ object ReverseVocabulary {
      *   （どちらも正解に見えてしまうため）
      * - 選び方は [seed]（問題の id）から決まる（起動のたびに選択肢が変わらない）
      */
-    private fun pickDistractors(pair: Pair, pool: Pool, toEnglish: Boolean, seed: String): List<String>? {
+    private fun pickDistractors(pair: Pair, pool: Pool, toEnglish: Boolean, seed: String): List<Pair>? {
         fun Pair.answerSide() = if (toEnglish) english else japanese
         val random = Random(seed.hashCode())
-        val chosen = mutableListOf<String>()
+        val chosen = mutableListOf<Pair>()
         val chosenKeys = mutableSetOf<String>()
         // 同じ品詞 → ほかの品詞 の順に、レベルの差が小さいグループから、ランダムな順で見ていく
         val partsOfSpeech = listOf(pair.partOfSpeech) + PartOfSpeech.entries.filter { it != pair.partOfSpeech }
@@ -118,7 +120,7 @@ object ReverseVocabulary {
                 for (candidate in group) {
                     val key = candidate.answerSide().normalized()
                     if (key in chosenKeys || !candidate.isDistinctFrom(pair)) continue
-                    chosen += candidate.answerSide()
+                    chosen += candidate
                     chosenKeys += key
                     if (chosen.size == DISTRACTOR_COUNT) return chosen
                 }

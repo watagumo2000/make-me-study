@@ -263,6 +263,7 @@ class QuizViewModel @AssistedInject constructor(
 
     private fun answering(index: Int, correctCount: Int): QuizUiState.Answering {
         shownAt = clock.instant()
+        val passageId = questions[index].passage?.id
         return QuizUiState.Answering(
             tier = tier,
             questionNumber = index + 1,
@@ -273,6 +274,7 @@ class QuizViewModel @AssistedInject constructor(
             correctCount = correctCount,
             endless = tier.endless,
             answeredCount = results.size,
+            lastOfPassage = passageId == null || questions.getOrNull(index + 1)?.passage?.id != passageId,
         )
     }
 }

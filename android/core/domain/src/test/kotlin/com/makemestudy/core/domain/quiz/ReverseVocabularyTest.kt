@@ -121,6 +121,26 @@ class ReverseVocabularyTest {
     }
 
     @Test
+    fun `選択肢ごとに、反対側の言葉（英語なら日本語、日本語なら英語）を持つ`() {
+        val all = ReverseVocabulary.complete(words, list)
+        // budget のように、意味の書き方が2つある単語もあるので、英語と日本語の組で比べる
+        val pairs = list.map { it.english to it.japanese } + words.map {
+            if (it.type == QuestionType.VOCABULARY_EN_JA) it.prompt to it.answer else it.answer to it.prompt
+        }
+
+        val made = all - words.toSet()
+        assertTrue(made.isNotEmpty())
+        made.forEach { q ->
+            assertEquals(q.id, q.choices.size, q.choiceNotes.size)
+            assertEquals(q.id, q.prompt, q.choiceNotes[q.answerIndex])
+            q.choices.zip(q.choiceNotes).forEach { (choice, note) ->
+                val pair = if (q.type == QuestionType.VOCABULARY_JA_EN) choice to note else note to choice
+                assertTrue("${q.id}: $pair", pair in pairs)
+            }
+        }
+    }
+
+    @Test
     fun `似た意味の単語は選択肢に出さない`() {
         val all = ReverseVocabulary.complete(words, list)
 

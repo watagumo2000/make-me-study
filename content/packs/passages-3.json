@@ -8,6 +8,7 @@
       "level": 2,
       "title": "Notice（お知らせ）",
       "text": "Dear Guests,\n\nThe hotel swimming pool will be [1] for cleaning on Tuesday, June 6. It will open again at 9 a.m. on Wednesday. [2] the pool is closed, you may use the fitness room on the second floor at no extra cost. [3]. We are sorry for the trouble and thank you for your [4].\n\nBayview Hotel",
+      "translation": "お客様へ\n\nホテルのプールは、6月6日（火）に清掃のため休業いたします。水曜日の午前9時に再開します。プールの休業中は、2階のフィットネスルームを追加料金なしでご利用いただけます。入室には部屋の鍵をお持ちください。ご迷惑をおかけして申し訳ございません。ご理解をお願いいたします。\n\nベイビューホテル",
       "questions": [
         {
           "id": "tc3-001-1",
@@ -35,6 +36,7 @@
             "Until"
           ],
           "answer": 0,
+          "choiceNotes": ["～する間", "～の間（後ろは名詞）", "～にもかかわらず", "～するまで"],
           "explanation": "後ろが「主語＋動詞」で「閉まっている間」なので接続詞 While。During の後ろは名詞。",
           "tags": [
             "grammar",
@@ -51,6 +53,7 @@
             "The fitness room was sold last year"
           ],
           "answer": 0,
+          "choiceNotes": ["入室には部屋の鍵をお持ちください", "プールは毎晩開いています", "今朝は朝食が出ました", "フィットネスルームは昨年売却されました"],
           "explanation": "前の文がフィットネスルームの案内なので、そこに入る方法（部屋の鍵を持ってくる）を伝える文が合う。it はフィットネスルームのこと。",
           "tags": [
             "reading",
@@ -81,6 +84,7 @@
       "level": 2,
       "title": "Email（Eメール）",
       "text": "To: Sarah Mills\nFrom: Brian Cho\nSubject: Lunch meeting\n\nHi Sarah,\n\nI'm afraid I have to [1] our lunch meeting tomorrow. A client has asked me to visit her office in the morning, and I will not be back [2] 2 p.m. Are you free on Thursday instead? [3]. They serve good pasta, and it is usually quiet there. Please let me know [4] that day works for you.\n\nBrian",
+      "translation": "宛先：サラ・ミルズ\n差出人：ブライアン・チョー\n件名：昼食の打ち合わせ\n\nサラさん\n\n申し訳ないのですが、明日の昼食の打ち合わせを延期しなければなりません。お客様から午前中に会社へ来てほしいと言われ、午後2時まで戻れません。代わりに木曜日は空いていますか。キング通りの新しいイタリア料理店に行ってみるのはどうでしょう。パスタがおいしくて、たいてい静かです。その日で都合がよいか教えてください。\n\nブライアン",
       "questions": [
         {
           "id": "tc3-002-1",
@@ -92,6 +96,7 @@
             "remember"
           ],
           "answer": 0,
+          "choiceNotes": ["延期する", "出席する", "楽しむ", "覚えている"],
           "explanation": "「別の日にできないか」と続くので postpone（延期する）。",
           "tags": [
             "vocabulary",
@@ -108,6 +113,7 @@
             "while"
           ],
           "answer": 0,
+          "choiceNotes": ["～まで", "～の間、～のために", "～以来", "～する間"],
           "explanation": "not ～ until ... で「…まで～ない」。「午後2時まで戻らない」。",
           "tags": [
             "grammar",
@@ -124,6 +130,7 @@
             "My office is closed on Thursday"
           ],
           "answer": 0,
+          "choiceNotes": ["キング通りの新しいイタリア料理店に行ってみるのはどうでしょう", "私は平日に昼食を食べません", "お客様は当社の製品をとても気に入りました", "私の会社は木曜日が休みです"],
           "explanation": "すぐ後の They serve good pasta（そこはおいしいパスタを出す）の They が指す店の話が必要。",
           "tags": [
             "reading",
@@ -140,6 +147,7 @@
             "so"
           ],
           "answer": 0,
+          "choiceNotes": ["～かどうか", "～でないかぎり", "しかし", "だから"],
           "explanation": "let me know if ～ で「～かどうか知らせて」。",
           "tags": [
             "grammar",
@@ -154,6 +162,7 @@
       "level": 2,
       "title": "Notice（お知らせ）",
       "text": "Maple Street Parking Lot — New Rules\n\nFrom October 1, all drivers must use the new ticket machine next to the entrance. Please take a ticket when you enter and pay at the machine before you return to your car. The first 30 minutes are free. After that, the price is $2 per hour.\n\nCustomers of Maple Street Bookstore can park for free for up to two hours. Show your parking ticket to a store clerk when you pay for your books.\n\nIf you lose your ticket, please call 555-0142.",
+      "translation": "メープル通り駐車場 — 新しい規則\n\n10月1日から、運転者の方は全員、入口の横にある新しい発券機をご利用ください。入るときに駐車券を取り、車に戻る前に機械でお支払いください。最初の30分は無料です。その後は1時間2ドルです。\n\nメープル通り書店のお客様は、2時間まで無料で駐車できます。本の代金を払うときに、駐車券を店員に見せてください。\n\n駐車券をなくした場合は、555-0142にお電話ください。",
       "questions": [
         {
           "id": "r3-001-1",
@@ -165,6 +174,8 @@
             "A job at a ticket office"
           ],
           "answer": 0,
+          "translation": "このお知らせは主に何についてですか。",
+          "choiceNotes": ["駐車場の使い方", "書店への行き方", "新しいバス路線", "切符売り場の仕事"],
           "explanation": "新しい券売機の使い方や料金を説明しているので、「駐車場の使い方」。",
           "tags": [
             "reading",
@@ -181,6 +192,8 @@
             "$4"
           ],
           "answer": 0,
+          "translation": "20分駐車するといくらかかりますか。",
+          "choiceNotes": ["無料", "", "", ""],
           "explanation": "「The first 30 minutes are free」とあるので、20分なら無料。",
           "tags": [
             "reading",
@@ -197,6 +210,8 @@
             "Buy a ticket online"
           ],
           "answer": 0,
+          "translation": "書店の客が無料で駐車するには、何をすべきですか。",
+          "choiceNotes": ["店で駐車券を見せる", "駐車場の事務所に電話する", "書店の裏に駐車する", "オンラインで券を買う"],
           "explanation": "「Show your parking ticket to a store clerk」とある。store clerk は店員。",
           "tags": [
             "reading",
@@ -211,6 +226,7 @@
       "level": 2,
       "title": "Email（Eメール）",
       "text": "To: All Staff\nFrom: Karen Holt, Office Manager\nSubject: New coffee machine\n\nGood morning, everyone.\n\nOur new coffee machine will arrive on Monday. It will be placed in the break room on the fourth floor, where the old one is now. The new machine makes coffee, tea, and hot chocolate, and all drinks will be free for employees.\n\nPlease clean the machine after you use it. There is a list of simple steps on the wall. Also, to cut down on waste, we will stop providing paper cups next week, so please bring your own cup.\n\nThank you,\nKaren",
+      "translation": "宛先：職員各位\n差出人：カレン・ホルト（総務部長）\n件名：新しいコーヒーマシン\n\nみなさん、おはようございます。\n\n月曜日に新しいコーヒーマシンが届きます。今、古いものがある4階の休憩室に置きます。新しい機械ではコーヒー、紅茶、ココアを作れて、従業員は飲み物がすべて無料です。\n\n使ったあとは、機械をきれいにしてください。簡単な手順の一覧が壁にあります。また、ごみを減らすため、来週から紙コップの提供をやめますので、自分のカップを持ってきてください。\n\nよろしくお願いします。\nカレン",
       "questions": [
         {
           "id": "r3-002-1",
@@ -222,6 +238,8 @@
             "On the first floor"
           ],
           "answer": 0,
+          "translation": "新しい機械はどこに置かれますか。",
+          "choiceNotes": ["休憩室", "ホルトさんの部屋", "ロビー", "1階"],
           "explanation": "「It will be placed in the break room on the fourth floor」とある。",
           "tags": [
             "reading",
@@ -238,6 +256,8 @@
             "Money for drinks"
           ],
           "answer": 0,
+          "translation": "従業員は何を持ってくるよう求められていますか。",
+          "choiceNotes": ["カップ", "紅茶", "掃除用の布", "飲み物代"],
           "explanation": "「please bring your own cup」とある。紙コップの提供をやめるため。",
           "tags": [
             "reading",
@@ -254,6 +274,8 @@
             "hide"
           ],
           "answer": 0,
+          "translation": "「cut down on」に最も意味が近いのはどれですか。",
+          "choiceNotes": ["減らす", "集める", "売る", "隠す"],
           "explanation": "cut down on waste は「ごみを減らす」。reduce と同じ意味。",
           "tags": [
             "reading",
@@ -268,6 +290,7 @@
       "level": 2,
       "title": "Online review（口コミ）",
       "text": "★★★★★ Perfect for a family trip\n\nWe stayed at Pine Lake Cabins for three nights in August. Our cabin was clean and had a small kitchen, so we cooked dinner there every night. The children loved swimming in the lake and riding the free bicycles.\n\nThe only problem was that the cabin was hard to find at night because there were few signs on the road. I told the owner about this, and she said she would put up more signs soon. We are already planning to go back next summer.\n\n— Helen Ortiz",
+      "translation": "★★★★★ 家族旅行にぴったり\n\n8月にパインレイク・キャビンに3泊しました。私たちのキャビンは清潔で小さな台所があったので、毎晩そこで夕食を作りました。子どもたちは、湖で泳いだり無料の自転車に乗ったりして、とても楽しんでいました。\n\nただ1つ困ったのは、道に案内板がほとんどなく、夜にキャビンを見つけにくかったことです。オーナーにそう伝えると、近いうちに案内板を増やすと言ってくれました。来年の夏もまた行くつもりで、もう計画しています。\n\n— ヘレン・オルティス",
       "questions": [
         {
           "id": "r3-003-1",
@@ -279,6 +302,8 @@
             "They ate with the owner"
           ],
           "answer": 0,
+          "translation": "家族は夕食をどうしましたか。",
+          "choiceNotes": ["自分たちで作った", "レストランで食べた", "電話で注文した", "オーナーと食べた"],
           "explanation": "「had a small kitchen, so we cooked dinner there every night」とある。",
           "tags": [
             "reading",
@@ -295,6 +320,8 @@
             "The lake was too cold"
           ],
           "answer": 0,
+          "translation": "オルティスさんはどんな問題を挙げていますか。",
+          "choiceNotes": ["キャビンを見つけにくかった", "キャビンが清潔ではなかった", "自転車の料金が高かった", "湖が冷たすぎた"],
           "explanation": "「the cabin was hard to find at night」とある。hard を difficult と言いかえている。",
           "tags": [
             "reading",
@@ -311,6 +338,8 @@
             "She travels alone"
           ],
           "answer": 0,
+          "translation": "オルティスさんについて何がわかりますか。",
+          "choiceNotes": ["滞在を楽しんだ", "湖の近くに住んでいる", "キャビンを持っている", "1人で旅行する"],
           "explanation": "星5つで、「来年の夏にまた行く予定」とあるので、滞在を楽しんだとわかる。",
           "tags": [
             "reading",
@@ -325,6 +354,7 @@
       "level": 3,
       "title": "Email（Eメール）",
       "text": "To: Martin Vogel\nFrom: Orders, Kestrel Office Supply\nSubject: Order 70218\n\nDear Mr. Vogel,\n\nThank you for your recent order of six desk lamps. Unfortunately, the model you selected is [1] out of stock because of unexpectedly high demand. We expect a new shipment by March 20. [2], we can send you a similar model, the Lumo 5, at the same price.\n\n[3]. If we do not hear from you by March 10, we will hold your original order until the lamps arrive. We apologize for the delay and appreciate your [4].\n\nKestrel Office Supply",
+      "translation": "宛先：マーティン・フォーゲル\n差出人：ケストレル・オフィス用品　注文係\n件名：注文番号70218\n\nフォーゲル様\n\n先日は卓上ライト6台をご注文いただき、ありがとうございます。申し訳ございませんが、お選びの型は、予想以上にご注文が多かったため、一時的に在庫切れとなっております。次の入荷は3月20日までの予定です。または、よく似た型のルモ5を同じ価格でお送りすることもできます。\n\nどちらをご希望か、お知らせください。3月10日までにご連絡がない場合は、ライトが入荷するまで元のご注文のままお待ちいただきます。遅れましたことをおわびし、お待ちいただけることに感謝いたします。\n\nケストレル・オフィス用品",
       "questions": [
         {
           "id": "tc3-101-1",
@@ -352,6 +382,7 @@
             "Nevertheless"
           ],
           "answer": 0,
+          "choiceNotes": ["その代わりに、または", "その結果", "同じように", "それにもかかわらず"],
           "explanation": "「入荷を待つ」か「似た商品を送る」かと、別の選択肢を出しているので Alternatively（または、代わりに）。",
           "tags": [
             "vocabulary",
@@ -368,6 +399,7 @@
             "The price of the Lumo 5 has doubled"
           ],
           "answer": 0,
+          "choiceNotes": ["どちらをご希望か、お知らせください", "ライトは今朝配達されました", "当店はもうオフィス家具を販売していません", "ルモ5の価格は2倍になりました"],
           "explanation": "2つの選択肢を示した直後で、次の文に「お返事がなければ」とあるので、希望をたずねる文が合う。",
           "tags": [
             "reading",
@@ -398,6 +430,7 @@
       "level": 3,
       "title": "Memo（社内連絡）",
       "text": "MEMO\n\nTo: All Department Heads\nFrom: Priya Nair, Human Resources\nSubject: Performance reviews\n\nAnnual performance reviews will take place between November 4 and November 22. Each manager is expected to meet [1] with every member of his or her team. Before the meeting, employees should complete a self-evaluation form, [2] can be downloaded from the staff website.\n\nCompleted reviews must be submitted to Human Resources [3] November 29. [4]. To sign up for one, please reply to this memo.\n\nPriya Nair",
+      "translation": "社内連絡\n\n宛先：各部長\n差出人：プリヤ・ネイア（人事部）\n件名：人事評価\n\n年に1度の人事評価を、11月4日から11月22日の間に行います。管理職は、チームの全員と1人ずつ面談してください。従業員は面談の前に自己評価表に記入します。用紙は職員用サイトからダウンロードできます。\n\n記入した評価は、遅くとも11月29日までに人事部へ提出してください。新任の管理職には、短い研修を行います。参加を希望する方は、この連絡に返信してください。\n\nプリヤ・ネイア",
       "questions": [
         {
           "id": "tc3-102-1",
@@ -441,6 +474,7 @@
             "as soon as"
           ],
           "answer": 0,
+          "choiceNotes": ["遅くとも～までに", "～するかぎり", "～にもかかわらず", "～するとすぐに"],
           "explanation": "no later than ＋ 日付で「～までに」。期限を表す決まった言い方。",
           "tags": [
             "vocabulary",
@@ -457,6 +491,7 @@
             "Employees do not need to fill out any forms"
           ],
           "answer": 0,
+          "choiceNotes": ["新任の管理職には、短い研修を行います", "職員用サイトは完全に閉鎖されました", "評価はすべて先月終わりました", "従業員は用紙に記入する必要がありません"],
           "explanation": "次の文の sign up for one（その1つに申し込む）の one が指すものが必要なので、研修会の文が合う。",
           "tags": [
             "reading",
@@ -471,6 +506,7 @@
       "level": 3,
       "title": "Article（記事）",
       "text": "Old Mill to Become Arts Center\n\nThe city of Danford has announced plans to turn the former Alder Paper Mill [1] an arts center. The building, which has been empty for nearly twenty years, will include a theater, two galleries, and studio space for local artists. [2].\n\n\"The mill is an important part of our history,\" said Mayor Joan Pike. \"We wanted to preserve it [3] build something new.\" Work is scheduled to begin in April, and the center is expected to open [4] the end of next year.",
+      "translation": "古い工場が芸術センターに\n\nダンフォード市は、旧アルダー製紙工場を芸術センターに変える計画を発表した。20年近く使われていないこの建物には、劇場、2つのギャラリー、地元の芸術家のための制作スペースができる。元のれんがの壁は残される。\n\n「この工場は、私たちの歴史の大切な一部です」とジョーン・パイク市長は述べた。「新しいものを建てるよりも、残したいと考えました」。工事は4月に始まる予定で、センターは来年の終わりまでに開館する見込みだ。",
       "questions": [
         {
           "id": "tc3-103-1",
@@ -498,6 +534,7 @@
             "Artists have decided to leave the city"
           ],
           "answer": 0,
+          "choiceNotes": ["元のれんがの壁は残される", "工場は今も毎日紙を作っている", "市長は劇場を閉鎖した", "芸術家たちは市を離れることにした"],
           "explanation": "建物の計画を説明している流れで、次の市長の「保存したかった」という言葉にもつながる「もとのれんがの壁は残される」が合う。",
           "tags": [
             "reading",
@@ -514,6 +551,7 @@
             "because of"
           ],
           "answer": 0,
+          "choiceNotes": ["～よりむしろ", "同様に", "たとえ～でも", "～のために"],
           "explanation": "preserve it rather than build something new で「新しいものを建てるよりも保存する」。",
           "tags": [
             "grammar",
@@ -530,6 +568,7 @@
             "among"
           ],
           "answer": 0,
+          "choiceNotes": ["～までに", "～までずっと", "～する間", "～の間で（3つ以上）"],
           "explanation": "「来年末までに」という期限なので by。until は「～までずっと」。",
           "tags": [
             "grammar",
@@ -544,6 +583,7 @@
       "level": 3,
       "title": "Letter（手紙）",
       "text": "Dear Ms. Lindqvist,\n\nI am writing to thank you for speaking at our annual marketing seminar last Friday. Your talk on customer loyalty was both practical and [1]. According to our survey, over 90 percent of the [2] rated your session \"excellent.\"\n\n[3]. We are planning a one-day workshop in September and would be delighted if you could lead it. I would be happy to discuss the details by phone at a time that is [4] for you.\n\nSincerely,\nOwen Baxter\nNorthern Business Association",
+      "translation": "リンドクビスト様\n\n先週金曜日の年次マーケティングセミナーでご講演いただき、ありがとうございました。顧客の愛着についてのお話は、実用的で、刺激にもなりました。アンケートによると、参加者の90パーセント以上があなたの講演を「大変よい」と評価しました。\n\n実は、ぜひもう一度お招きしたいと考えております。9月に1日の講習会を計画しており、講師をお引き受けいただければ大変うれしく思います。ご都合のよいときに、お電話でくわしくご相談できれば幸いです。\n\n敬具\nオーウェン・バクスター\n北部ビジネス協会",
       "questions": [
         {
           "id": "tc3-104-1",
@@ -571,6 +611,7 @@
             "participation"
           ],
           "answer": 0,
+          "choiceNotes": ["参加者", "参加している", "参加する", "参加（すること）"],
           "explanation": "the のあとで「参加者の90%以上」なので、人を表す名詞 participants。",
           "tags": [
             "grammar",
@@ -587,6 +628,7 @@
             "As requested, we have returned your payment"
           ],
           "answer": 0,
+          "choiceNotes": ["実は、ぜひもう一度お招きしたいと考えております", "しかし、セミナーは中止になりました", "残念ながら、ご講演に来た人はほとんどいませんでした", "ご要望どおり、お支払いいただいた代金を返しました"],
           "explanation": "後ろに「9月の講習会を担当してほしい」とあるので、また来てほしいという文が合う。",
           "tags": [
             "reading",
@@ -617,6 +659,7 @@
       "level": 3,
       "title": "Email（Eメール）",
       "text": "To: Daniel Osei\nFrom: Laura Finch, Finch & Cole Interiors\nSubject: Office redesign proposal\n\nDear Mr. Osei,\n\nThank you for meeting with me last Tuesday. I have attached our proposal for redesigning your office. As you requested, the plan adds two small meeting rooms and more natural light without moving any of the main walls.\n\nThe total cost is slightly higher than the amount we discussed. This is because the floor near the entrance is damaged and needs to be replaced. If you would rather leave the floor as it is for now, the cost would drop by about $4,000.\n\nWe could begin work on August 3 and finish within three weeks. However, to secure that date, I would need a signed agreement by July 15.\n\nBest regards,\nLaura Finch",
+      "translation": "宛先：ダニエル・オセイ\n差出人：ローラ・フィンチ（フィンチ＆コール・インテリア）\n件名：オフィス改装のご提案\n\nオセイ様\n\n先週の火曜日はお会いいただき、ありがとうございました。オフィスの改装案を添付しました。ご要望のとおり、主な壁は動かさずに、小さな会議室を2つ増やし、自然の光がもっと入るようにしています。\n\n費用の合計は、お話しした金額より少し高くなっています。入口近くの床が傷んでいて、取り替える必要があるためです。床を当面このままにされる場合は、費用は約4,000ドル下がります。\n\n工事は8月3日に始めて、3週間以内に終えられます。ただし、その日程を確保するには、7月15日までにご署名いただいた契約書が必要です。\n\nよろしくお願いいたします。\nローラ・フィンチ",
       "questions": [
         {
           "id": "r3-101-1",
@@ -628,6 +671,8 @@
             "To arrange a first meeting"
           ],
           "answer": 0,
+          "translation": "このEメールの主な目的は何ですか。",
+          "choiceNotes": ["オフィスの計画を示すこと", "遅れをわびること", "終わった仕事の支払いを求めること", "初めての打ち合わせを決めること"],
           "explanation": "「I have attached our proposal for redesigning your office」とあり、その内容を説明している。",
           "tags": [
             "reading",
@@ -644,6 +689,8 @@
             "A third meeting room was added"
           ],
           "answer": 0,
+          "translation": "費用が予想より高いのはなぜですか。",
+          "choiceNotes": ["床の一部を取り替えなければならない", "主な壁を動かす", "夜間に作業員が必要になる", "3つ目の会議室が加わった"],
           "explanation": "「the floor near the entrance is damaged and needs to be replaced」とある。",
           "tags": [
             "reading",
@@ -660,6 +707,8 @@
             "Remove the old furniture"
           ],
           "answer": 0,
+          "translation": "オセイさんは7月15日までに何をしなければなりませんか。",
+          "choiceNotes": ["契約書に署名する", "新しいオフィスを選ぶ", "4,000ドルを払う", "古い家具を片づける"],
           "explanation": "「I would need a signed agreement by July 15」とある。8月3日に始めるための条件。",
           "tags": [
             "reading",
@@ -676,6 +725,8 @@
             "delay"
           ],
           "answer": 0,
+          "translation": "「secure」に最も意味が近いのはどれですか。",
+          "choiceNotes": ["確実にする", "守る", "取りつける", "遅らせる"],
           "explanation": "secure that date は「その日を確保する」。ここでは guarantee（確実にする）が最も近い。protect（守る）は別の意味。",
           "tags": [
             "reading",
@@ -690,6 +741,7 @@
       "level": 3,
       "title": "Article（記事）",
       "text": "Local Bakery Finds Success Online\n\nWhen Nina Torres opened Torres Bakery twelve years ago, nearly all of her customers lived within a few blocks of the shop. Today, more than half of her sales come from people she has never met.\n\nThe change began three years ago, when road construction made it difficult for customers to reach the store. To make up for lost sales, Ms. Torres began shipping her almond cookies to customers who ordered through a simple website. A food writer mentioned the cookies in a popular magazine, and orders soon tripled.\n\nMs. Torres has since hired five employees and rented a second kitchen. Still, she has no plans to open more stores. \"I want to keep the quality high,\" she said. \"That is easier when I can taste everything myself.\"",
+      "translation": "地元のパン屋、オンラインで成功\n\nニーナ・トレスさんが12年前にトレス・ベーカリーを開いたとき、客のほとんどは店から数ブロック以内に住む人だった。今では、売上の半分以上が、一度も会ったことのない人々からのものだ。\n\n変化が始まったのは3年前。道路工事のため、客が店に来にくくなった。減った売上を補うため、トレスさんは簡単なウェブサイトで注文した客に、アーモンドクッキーを発送し始めた。ある料理記者が人気の雑誌でこのクッキーを取り上げると、注文はまもなく3倍になった。\n\nそれ以来、トレスさんは従業員を5人雇い、2つ目の調理場を借りた。それでも、店を増やす予定はない。「高い品質を保ちたいんです」と彼女は言う。「すべてを自分で味見できるほうが、それは簡単ですから」",
       "questions": [
         {
           "id": "r3-102-1",
@@ -701,6 +753,8 @@
             "How a road was repaired"
           ],
           "answer": 0,
+          "translation": "この記事は主に何についてですか。",
+          "choiceNotes": ["小さな店がどのように成長したか", "アーモンドクッキーの焼き方", "パン屋が閉店した理由", "道路がどのように修理されたか"],
           "explanation": "近所の客だけだったパン屋が、ネット販売で成長した話。",
           "tags": [
             "reading",
@@ -717,6 +771,8 @@
             "Her rent had increased"
           ],
           "answer": 0,
+          "translation": "トレスさんはなぜオンライン販売を始めましたか。",
+          "choiceNotes": ["店に来られる客が減った", "雑誌に頼まれた", "店を閉めたかった", "家賃が上がった"],
           "explanation": "道路工事で客が店に来にくくなり、減った売上を補うために始めた。",
           "tags": [
             "reading",
@@ -733,6 +789,8 @@
             "A new store was opened"
           ],
           "answer": 0,
+          "translation": "雑誌がクッキーを取り上げたあと、何が起こりましたか。",
+          "choiceNotes": ["注文の数が大きく増えた", "トレスさんが値上げをした", "ウェブサイトが動かなくなった", "新しい店が開いた"],
           "explanation": "「orders soon tripled」（注文はすぐに3倍になった）とある。",
           "tags": [
             "reading",
@@ -749,6 +807,8 @@
             "She used to be a food writer"
           ],
           "answer": 0,
+          "translation": "トレスさんについて何が示されていますか。",
+          "choiceNotes": ["品質を大切にしている", "店を増やす予定である", "従業員なしで働いている", "以前は料理記者だった"],
           "explanation": "「I want to keep the quality high」とある。店を増やす予定はなく、従業員は5人雇っている。",
           "tags": [
             "reading",
@@ -763,6 +823,7 @@
       "level": 3,
       "title": "Online chat（チャット）",
       "text": "Marcus Bell (1:15 p.m.): Hi, both. The client just called. They want to see the sample packages on Wednesday instead of Friday.\n\nYuki Mori (1:17 p.m.): That's tight. The boxes are ready, but the labels won't come back from the printer until Thursday.\n\nMarcus Bell (1:18 p.m.): Could we use a different printer?\n\nElena Ruiz (1:20 p.m.): Swift Print on 5th Avenue does same-day orders. We used them for the spring catalog, and the quality was good.\n\nYuki Mori (1:21 p.m.): It'll cost more, though. Marcus, are you OK with that?\n\nMarcus Bell (1:23 p.m.): This is our biggest client. Go ahead.\n\nYuki Mori (1:24 p.m.): All right. I'll send them the design file this afternoon.",
+      "translation": "マーカス・ベル（午後1:15）：2人とも、こんにちは。今お客様から電話があって、パッケージの見本を金曜日ではなく水曜日に見たいそうです。\n\n森ユキ（午後1:17）：それは厳しいですね。箱はできていますが、ラベルが印刷会社から届くのは木曜日です。\n\nマーカス・ベル（午後1:18）：別の印刷会社を使えませんか。\n\nエレナ・ルイス（午後1:20）：5番街のスウィフト・プリントなら、当日仕上げの注文を受けています。春のカタログで使いましたが、品質はよかったです。\n\n森ユキ（午後1:21）：でも、費用は高くなります。マーカス、それでいいですか。\n\nマーカス・ベル（午後1:23）：いちばん大事なお客様です。進めてください。\n\n森ユキ（午後1:24）：わかりました。今日の午後、デザインのファイルを送ります。",
       "questions": [
         {
           "id": "r3-103-1",
@@ -774,6 +835,8 @@
             "A printer has gone out of business"
           ],
           "answer": 0,
+          "translation": "問題は何ですか。",
+          "choiceNotes": ["締め切りが早まった", "客が注文を取り消した", "箱がいくつか壊れていた", "印刷会社が廃業した"],
           "explanation": "サンプルを見せる日が金曜から水曜に早まった。「締め切りが前倒しになった」。",
           "tags": [
             "reading",
@@ -790,6 +853,8 @@
             "It designed the new boxes"
           ],
           "answer": 0,
+          "translation": "ルイスさんはスウィフト・プリントについて何と言っていますか。",
+          "choiceNotes": ["チームで前に使ったことがある", "ほかの印刷会社より安い", "水曜日は休みである", "新しい箱をデザインした"],
           "explanation": "「We used them for the spring catalog」とある。値段は高くなると言われている。",
           "tags": [
             "reading",
@@ -806,6 +871,8 @@
             "He prefers to wait until Thursday"
           ],
           "answer": 0,
+          "translation": "午後1時23分に、ベルさんの「Go ahead」はどういう意味ですか。",
+          "choiceNotes": ["追加の費用を認めている", "森さんに先に出てほしい", "1人で客を訪問する", "木曜日まで待つほうがよい"],
           "explanation": "直前に「費用が高くなるけれど大丈夫？」と聞かれているので、追加の費用を認めている。",
           "tags": [
             "reading",
@@ -822,6 +889,8 @@
             "Print a catalog"
           ],
           "answer": 0,
+          "translation": "森さんは次におそらく何をしますか。",
+          "choiceNotes": ["スウィフト・プリントに連絡する", "客に電話する", "箱を受け取る", "カタログを印刷する"],
           "explanation": "「I'll send them the design file this afternoon」の them は Swift Print のこと。",
           "tags": [
             "reading",
@@ -836,6 +905,7 @@
       "level": 3,
       "title": "Job posting（求人広告）",
       "text": "Event Coordinator — Harborview Convention Center\n\nHarborview Convention Center is seeking an event coordinator to join our growing team. The successful candidate will plan business conferences and trade shows, communicate with clients, and supervise a team of up to ten part-time staff on event days.\n\nRequirements:\n• At least two years of experience in event planning or hospitality\n• Excellent written and spoken communication skills\n• Willingness to work some evenings and weekends\n\nKnowledge of a second language is an advantage but is not required.\n\nWe offer a competitive salary, health insurance, and free parking. To apply, e-mail your résumé and the names of two references to jobs@harborview.example by April 30. Interviews will be held during the second week of May.",
+      "translation": "イベント担当者 — ハーバービュー会議場\n\nハーバービュー会議場では、成長を続けるチームに加わるイベント担当者を募集しています。採用された方には、ビジネス会議や展示会の企画、お客様との連絡、催し当日の最大10人のパートタイム職員の監督をお願いします。\n\n応募条件：\n・イベントの企画または接客業で2年以上の経験\n・書く・話すの両方で優れたコミュニケーション能力\n・夜間や週末に働けること\n\n第二言語の知識があれば有利ですが、必須ではありません。\n\n他社に負けない給与、健康保険、無料の駐車場をご用意しています。応募するには、履歴書と、推薦者2名の名前を、4月30日までに jobs@harborview.example へEメールで送ってください。面接は5月の第2週に行います。",
       "questions": [
         {
           "id": "r3-104-1",
@@ -847,6 +917,8 @@
             "Designing a website"
           ],
           "answer": 0,
+          "translation": "この仕事の業務の1つは何ですか。",
+          "choiceNotes": ["パートタイム従業員を監督すること", "客の車を駐車すること", "語学を教えること", "ウェブサイトをデザインすること"],
           "explanation": "「supervise a team of up to ten part-time staff」とある。",
           "tags": [
             "reading",
@@ -863,6 +935,8 @@
             "A driver's license"
           ],
           "answer": 0,
+          "translation": "応募者に求められていることは何ですか。",
+          "choiceNotes": ["関連する分野での経験", "第二言語の知識", "経営学の学位", "運転免許証"],
           "explanation": "「At least two years of experience in event planning or hospitality」が条件。2つ目の言語は「あれば有利」なだけ。",
           "tags": [
             "reading",
@@ -879,6 +953,8 @@
             "A letter from a client"
           ],
           "answer": 0,
+          "translation": "応募者は何を送るべきですか。",
+          "choiceNotes": ["推薦者の名前", "写真", "過去の給与の一覧", "顧客からの手紙"],
           "explanation": "「e-mail your résumé and the names of two references」とある。reference は「推薦者、照会先」。",
           "tags": [
             "reading",
@@ -895,6 +971,8 @@
             "In June"
           ],
           "answer": 0,
+          "translation": "面接はいつ行われますか。",
+          "choiceNotes": ["5月", "4月の初め", "4月30日", "6月"],
           "explanation": "「Interviews will be held during the second week of May」とある。4月30日は応募の締め切り。",
           "tags": [
             "reading",
@@ -909,6 +987,7 @@
       "level": 3,
       "title": "Letter（手紙）",
       "text": "Dear Mr. Abbott,\n\nThank you for being a member of Fairway Fitness for the past five years. I am writing to let you know about some changes to our membership plans.\n\nBeginning January 1, the monthly fee for the Standard Plan will increase from $40 to $45. This is our first price increase in six years, and it will allow us to replace our older running machines and extend our weekend hours.\n\nAs a thank-you to long-term members, we are offering you the chance to keep your current price for another full year. To take advantage of this offer, simply renew your membership at the front desk or on our website before December 15.\n\nSincerely,\nGrace Yoon\nMembership Director",
+      "translation": "アボット様\n\n5年間にわたり、フェアウェイ・フィットネスの会員でいてくださり、ありがとうございます。会員プランの変更についてお知らせいたします。\n\n1月1日から、スタンダードプランの月会費を40ドルから45ドルに値上げいたします。値上げは6年ぶりで、これにより古いランニングマシンを取り替え、週末の営業時間を延ばすことができます。\n\n長く会員でいてくださる方へのお礼として、もう1年間、今の料金のままご利用いただける機会をご用意しました。ご希望の方は、12月15日より前に、受付またはウェブサイトで会員資格を更新するだけです。\n\n敬具\nグレース・ユン\n会員担当責任者",
       "questions": [
         {
           "id": "r3-105-1",
@@ -920,6 +999,8 @@
             "To introduce a new trainer"
           ],
           "answer": 0,
+          "translation": "ユンさんはなぜ手紙を書きましたか。",
+          "choiceNotes": ["料金の変更を知らせるため", "会員資格を取り消すため", "アボットさんをレースに招待するため", "新しいトレーナーを紹介するため"],
           "explanation": "「the monthly fee ... will increase」と、料金が変わることを知らせている。",
           "tags": [
             "reading",
@@ -936,6 +1017,8 @@
             "Give discounts to new members"
           ],
           "answer": 0,
+          "translation": "クラブは増えたお金で何をしますか。",
+          "choiceNotes": ["新しい設備を買う", "2つ目の店を開く", "新しい責任者を雇う", "新しい会員に割引をする"],
           "explanation": "「replace our older running machines」（古いランニングマシンを取りかえる）を言いかえている。",
           "tags": [
             "reading",
@@ -952,6 +1035,8 @@
             "By calling Ms. Yoon in January"
           ],
           "answer": 0,
+          "translation": "アボットさんはどうすれば月40ドルのままにできますか。",
+          "choiceNotes": ["12月15日より前に更新する", "週末だけ運動する", "友人を誘う", "1月にユンさんに電話する"],
           "explanation": "「renew your membership ... before December 15」とある。",
           "tags": [
             "reading",
@@ -968,6 +1053,8 @@
             "He has complained about the machines"
           ],
           "answer": 0,
+          "translation": "アボットさんについて何がわかりますか。",
+          "choiceNotes": ["スタンダードプランに入っている", "昨年クラブに入った", "受付で働いている", "機械について苦情を言った"],
           "explanation": "手紙は Standard Plan の値上げの話で、「今の料金のままにできる」と案内されているので、このプランの会員だとわかる。会員になって5年。",
           "tags": [
             "reading",
@@ -982,6 +1069,7 @@
       "level": 3,
       "title": "Web page（ウェブページ）",
       "text": "Cedar Valley Railway — Lost Property\n\nIf you have left something on one of our trains or at a station, please fill out the online form as soon as possible. Include the date and time of your trip, your train number if you know it, and a detailed description of the item.\n\nItems found on trains are first kept at the station where the train ends its trip. After three days, they are sent to our central office at Cedar Station and stored there for 60 days. Items that have not been claimed after this period are donated to charity.\n\nWhen you collect an item, you must show photo identification. We can also mail items to addresses within the country, but the owner must pay the shipping cost. Food and drinks are thrown away at the end of each day.",
+      "translation": "シーダーバレー鉄道 — 忘れ物\n\n電車や駅に忘れ物をされた方は、できるだけ早くオンラインのフォームにご記入ください。ご利用の日時、わかれば列車番号、そして品物のくわしい特徴をお書きください。\n\n電車で見つかった品物は、まずその電車の終着駅で保管します。3日後にシーダー駅の中央事務所へ送り、そこで60日間保管します。この期間を過ぎても引き取りのない品物は、慈善団体に寄付します。\n\n受け取りの際は、写真つきの身分証明書をお見せください。国内の住所へ郵送することもできますが、送料は持ち主の負担となります。食べ物と飲み物は、その日の終わりに処分します。",
       "questions": [
         {
           "id": "r3-106-1",
@@ -993,6 +1081,8 @@
             "Their seat number"
           ],
           "answer": 0,
+          "translation": "フォームにはどんな情報を書くべきですか。",
+          "choiceNotes": ["品物がどのような見た目か", "品物がいくらしたか", "生年月日", "座席番号"],
           "explanation": "「a detailed description of the item」（物のくわしい説明）を言いかえている。",
           "tags": [
             "reading",
@@ -1009,6 +1099,8 @@
             "At the station where the trip began"
           ],
           "answer": 0,
+          "translation": "見つかってから1週間後、かばんはおそらくどこにありますか。",
+          "choiceNotes": ["シーダー駅", "電車の中", "慈善団体", "電車の始発駅"],
           "explanation": "3日後に Cedar Station の中央事務所に送られ、60日間保管される。1週間後ならそこにある。",
           "tags": [
             "reading",
@@ -1025,6 +1117,8 @@
             "They are kept for a year"
           ],
           "answer": 0,
+          "translation": "だれも引き取らない品物はどうなりますか。",
+          "choiceNotes": ["慈善団体に贈られる", "オンラインで売られる", "警察に郵送される", "1年間保管される"],
           "explanation": "「Items that have not been claimed ... are donated to charity」とある。",
           "tags": [
             "reading",
@@ -1041,6 +1135,8 @@
             "described"
           ],
           "answer": 0,
+          "translation": "「claimed」に最も意味が近いのはどれですか。",
+          "choiceNotes": ["引き取られた", "主張された、議論された", "壊された", "説明された"],
           "explanation": "ここでの claim は「（自分の物だと言って）受け取る」。「主張する」の意味ではない。",
           "tags": [
             "reading",
@@ -1055,6 +1151,7 @@
       "level": 3,
       "title": "Memo（社内連絡）",
       "text": "MEMO\n\nTo: All Employees\nFrom: Victor Lang, IT Department\nDate: February 8\nSubject: E-mail system upgrade\n\nOn Saturday, February 17, we will move to a new e-mail system. E-mail will not be available from 8 a.m. to about 6 p.m. that day. If you need to contact clients during this time, please use your company phone.\n\nAll of your existing messages and contacts will be moved automatically, so there is no need to save copies. However, you will have to set a new password the first time you log in. Instructions will be handed out on Friday, February 16.\n\nMembers of the IT team will be in the cafeteria on Monday morning, February 19, to answer questions. If your problem is urgent, dial extension 220.",
+      "translation": "社内連絡\n\n宛先：従業員各位\n差出人：ビクター・ラング（IT部）\n日付：2月8日\n件名：Eメールシステムの更新\n\n2月17日（土）に、新しいEメールシステムへ移行します。当日は午前8時から午後6時ごろまで、Eメールが使えません。この間にお客様へ連絡する必要がある場合は、会社の電話を使ってください。\n\n今あるメッセージと連絡先はすべて自動で移されるので、コピーを保存する必要はありません。ただし、初めてログインするときに新しいパスワードを設定する必要があります。手順書は2月16日（金）に配ります。\n\n2月19日（月）の午前中、ITチームのメンバーが社員食堂で質問にお答えします。急ぎの問題は、内線220へお電話ください。",
       "questions": [
         {
           "id": "r3-107-1",
@@ -1066,6 +1163,8 @@
             "A training course will be held"
           ],
           "answer": 0,
+          "translation": "2月17日に何が起こりますか。",
+          "choiceNotes": ["Eメールが数時間使えなくなる", "会社が1週間休みになる", "新しい電話が配られる", "研修が開かれる"],
           "explanation": "「E-mail will not be available from 8 a.m. to about 6 p.m.」とある。",
           "tags": [
             "reading",
@@ -1082,6 +1181,8 @@
             "Read the instructions"
           ],
           "answer": 0,
+          "translation": "従業員がしなくてよいと言われていることは何ですか。",
+          "choiceNotes": ["メッセージのコピーを保存する", "新しいパスワードを設定する", "客に連絡する", "手順書を読む"],
           "explanation": "「there is no need to save copies」とある。パスワードは新しく設定する必要がある。",
           "tags": [
             "reading",
@@ -1098,6 +1199,8 @@
             "In Mr. Lang's office"
           ],
           "answer": 0,
+          "translation": "従業員は月曜日にどこで質問できますか。",
+          "choiceNotes": ["社員食堂", "IT部の部屋", "ロビー", "ラングさんの部屋"],
           "explanation": "「Members of the IT team will be in the cafeteria on Monday morning」とある。",
           "tags": [
             "reading",
@@ -1112,6 +1215,7 @@
       "level": 3,
       "title": "Emails（2通のEメール）",
       "text": "To: Customer Care, Trailhead Outdoor\nFrom: Simon Reyes\nDate: September 4\nSubject: Order 5529\n\nHello,\n\nI ordered a two-person tent and a sleeping bag from your website on August 28. The package arrived today, but the sleeping bag was missing. The packing list says that both items were included. I am leaving for a camping trip on September 12, so I need it before then.\n\nSimon Reyes\n\n———\n\nTo: Simon Reyes\nFrom: Trailhead Outdoor Customer Care\nDate: September 5\nSubject: Re: Order 5529\n\nDear Mr. Reyes,\n\nWe are very sorry about the mistake. A sleeping bag was sent to you this morning by express delivery, and it should arrive by September 8. There is no charge for this.\n\nWe have also added a $15 credit to your account. You can use it on any purchase before the end of the year.\n\nTrailhead Outdoor Customer Care",
+      "translation": "宛先：トレイルヘッド・アウトドア　お客様係\n差出人：サイモン・レイエス\n日付：9月4日\n件名：注文番号5529\n\nこんにちは。\n\n8月28日に、貴社のウェブサイトで2人用テントと寝袋を注文しました。今日荷物が届きましたが、寝袋が入っていませんでした。明細書には両方入っていると書いてあります。9月12日にキャンプ旅行に出発するので、それまでに必要です。\n\nサイモン・レイエス\n\n———\n\n宛先：サイモン・レイエス\n差出人：トレイルヘッド・アウトドア　お客様係\n日付：9月5日\n件名：Re: 注文番号5529\n\nレイエス様\n\nこのたびの手ちがいを深くおわび申し上げます。寝袋は今朝、速達でお送りしましたので、9月8日までに届く見込みです。料金はかかりません。\n\nまた、お客様のアカウントに15ドル分のクレジットを追加しました。年末まで、どのお買い物にもご利用いただけます。\n\nトレイルヘッド・アウトドア　お客様係",
       "questions": [
         {
           "id": "r3-108-1",
@@ -1123,6 +1227,8 @@
             "He was charged twice"
           ],
           "answer": 0,
+          "translation": "レイエスさんの注文にどんな問題がありましたか。",
+          "choiceNotes": ["品物の1つが荷物に入っていなかった", "テントが壊れていた", "荷物がちがう住所に送られた", "二重に請求された"],
           "explanation": "「the sleeping bag was missing」（寝袋が入っていなかった）とある。",
           "tags": [
             "reading",
@@ -1139,6 +1245,8 @@
             "On September 8"
           ],
           "answer": 0,
+          "translation": "レイエスさんはいつテントを受け取りましたか。",
+          "choiceNotes": ["9月4日", "8月28日", "9月5日", "9月8日"],
           "explanation": "1通目は9月4日付で、「The package arrived today」とある。足りなかったのは寝袋だけなので、テントはこの日に届いた。",
           "tags": [
             "reading",
@@ -1155,6 +1263,8 @@
             "It must be returned by September 12"
           ],
           "answer": 0,
+          "translation": "寝袋について何がわかりますか。",
+          "choiceNotes": ["キャンプ旅行の前に届くはずである", "もう販売されていない", "追加で15ドルかかる", "9月12日までに返さなければならない"],
           "explanation": "2通目に「9月8日までに届く」、1通目に「9月12日に出発」とある。2通を合わせると、旅行に間に合う。",
           "tags": [
             "reading",
@@ -1171,6 +1281,8 @@
             "A free camping trip"
           ],
           "answer": 0,
+          "translation": "会社はレイエスさんに何をあげましたか。",
+          "choiceNotes": ["今後の買い物に使えるクレジット", "2つ目のテント", "全額返金", "無料のキャンプ旅行"],
           "explanation": "「added a $15 credit to your account」「use it on any purchase」とある。",
           "tags": [
             "reading",
@@ -1185,6 +1297,7 @@
       "level": 3,
       "title": "Press release（プレスリリース）",
       "text": "FOR IMMEDIATE RELEASE\n\nSolvane Motors to Build Battery Plant in Ridgefield\n\nJune 12 — Solvane Motors announced today that it will build a battery plant in Ridgefield. Construction will begin in September, and the plant is expected to start production in two years. It will create about 600 jobs.\n\nThe company considered eleven cities before making its decision. \"Ridgefield offers excellent rail connections and a technical college with a strong engineering program,\" said company president Aisha Rahman. Solvane will work with the college to design a training course for future employees.\n\nSolvane currently buys all of its batteries from overseas suppliers. The new plant will supply about 70 percent of the batteries the company needs.",
+      "translation": "即日発表\n\nソルベーン・モーターズ、リッジフィールドに電池工場を建設\n\n6月12日 — ソルベーン・モーターズは本日、リッジフィールドに電池工場を建設すると発表した。建設は9月に始まり、工場は2年後に生産を始める見込みだ。約600人の雇用が生まれる。\n\n同社は決定までに11の都市を検討した。「リッジフィールドには優れた鉄道網と、工学に強い工科大学があります」と社長のアイシャ・ラーマン氏は述べた。ソルベーンは同大学と協力して、将来の従業員のための研修課程を作る。\n\nソルベーンは現在、電池をすべて海外の仕入れ先から買っている。新しい工場は、同社に必要な電池の約70パーセントを供給する。",
       "questions": [
         {
           "id": "r3-109-1",
@@ -1196,6 +1309,8 @@
             "The design of a new car"
           ],
           "answer": 0,
+          "translation": "何が発表されていますか。",
+          "choiceNotes": ["工場の建設", "大学の開校", "会社の売却", "新しい車のデザイン"],
           "explanation": "「it will build a battery plant」とある。plant はここでは「工場」。",
           "tags": [
             "reading",
@@ -1212,6 +1327,8 @@
             "It is the president's hometown"
           ],
           "answer": 0,
+          "translation": "なぜリッジフィールドが選ばれましたか。",
+          "choiceNotes": ["交通の便がよい", "海外の仕入れ先に近い", "税金が最も安かった", "社長の故郷である"],
           "explanation": "「excellent rail connections」（すぐれた鉄道網）を good transportation links と言いかえている。",
           "tags": [
             "reading",
@@ -1228,6 +1345,8 @@
             "Move its head office there"
           ],
           "answer": 0,
+          "translation": "ソルベーンは大学と何をしますか。",
+          "choiceNotes": ["研修課程を作る", "図書館を建てる", "電池を分け合う", "本社をそこへ移す"],
           "explanation": "「work with the college to design a training course」とある。",
           "tags": [
             "reading",
@@ -1244,6 +1363,8 @@
             "They are no longer needed"
           ],
           "answer": 0,
+          "translation": "ソルベーンの電池について何が示されていますか。",
+          "choiceNotes": ["今はソルベーンが作ったものは1つもない", "ほかの自動車会社に売られている", "すべてリッジフィールドで作られる予定である", "もう必要とされていない"],
           "explanation": "「currently buys all of its batteries from overseas suppliers」とあるので、今は自社で作っていない。新工場でまかなうのは約70%。",
           "tags": [
             "reading",
@@ -1258,6 +1379,7 @@
       "level": 4,
       "title": "Article（記事）",
       "text": "Rethinking the Open Office\n\nA decade ago, companies rushed to tear down walls. Open offices, they believed, would encourage employees to talk to one another and generate new ideas. Yet a growing number of firms are now reversing course.\n\nOne of them is Calloway Insurance, which converted its headquarters into a single open space in 2015. An internal survey later revealed that employees were actually speaking to one another less. Many wore headphones to block out noise and sent messages to colleagues sitting only a few meters away.\n\nLast year, Calloway introduced a mixed layout consisting of quiet rooms, small meeting spaces, and shared tables. Staff choose where to work according to the task at hand. Although the renovation was costly, the company says that fewer employees are resigning and that projects are being completed more quickly. \"There is no single perfect office,\" said operations director Paul Hendry. \"People need different environments at different times of the day.\"",
+      "translation": "オープンオフィスを見直す\n\n10年前、企業は競うように壁を取り払った。オープンオフィスにすれば、従業員が互いに話すようになり、新しいアイデアが生まれると考えたのだ。ところが今、方針を逆に変える企業が増えている。\n\nその1つがキャロウェイ保険だ。同社は2015年に本社を1つの広い空間に変えた。のちの社内調査で、従業員どうしの会話は実際には減っていたことがわかった。多くの人が騒音をさえぎるためにヘッドホンをつけ、わずか数メートル先に座っている同僚にメッセージを送っていた。\n\n昨年、キャロウェイは、静かな部屋、小さな会議スペース、共用の机を組み合わせた配置を取り入れた。従業員は、取りかかっている仕事に合わせて働く場所を選ぶ。改装には費用がかかったが、同社によると、辞める従業員が減り、プロジェクトも早く終わるようになったという。「完璧なオフィスは1つではありません」と業務部長のポール・ヘンドリー氏は言う。「人は、1日の時間帯によってちがう環境を必要とするのです」",
       "questions": [
         {
           "id": "r3-201-1",
@@ -1269,6 +1391,8 @@
             "Insurance companies need larger offices"
           ],
           "answer": 0,
+          "translation": "この記事の主旨は何ですか。",
+          "choiceNotes": ["完全なオープンオフィスをやめる会社が出てきている", "オープンオフィスは安く作れるようになった", "従業員は在宅勤務を好む", "保険会社にはもっと広いオフィスが必要である"],
           "explanation": "「a growing number of firms are now reversing course」（方針を元に戻す会社が増えている）とあり、その例を紹介している。",
           "tags": [
             "reading",
@@ -1285,6 +1409,8 @@
             "Employees needed better computers"
           ],
           "answer": 0,
+          "translation": "キャロウェイ保険の調査で何がわかりましたか。",
+          "choiceNotes": ["従業員どうしが話す回数が減った", "従業員は会議を減らしたいと思っていた", "ほとんどの従業員が広い空間を気に入っていた", "従業員にはもっとよいパソコンが必要だった"],
           "explanation": "「employees were actually speaking to one another less」とある。会話を増やすための改装だったのに、逆の結果になった。",
           "tags": [
             "reading",
@@ -1301,6 +1427,8 @@
             "More clients visit the office"
           ],
           "answer": 0,
+          "translation": "新しい配置の結果として何が挙げられていますか。",
+          "choiceNotes": ["会社を辞める人が減っている", "改装の費用が下がった", "従業員が早く仕事を始めるようになった", "訪れる客が増えた"],
           "explanation": "「fewer employees are resigning」を言いかえている。resign は「退職する」。",
           "tags": [
             "reading",
@@ -1317,6 +1445,8 @@
             "close to the office"
           ],
           "answer": 0,
+          "translation": "「at hand」に最も意味が近いのはどれですか。",
+          "choiceNotes": ["取り組んでいる", "手作りの", "終わらせやすい", "オフィスに近い"],
           "explanation": "the task at hand は「今取り組んでいる仕事」。",
           "tags": [
             "reading",
@@ -1331,6 +1461,7 @@
       "level": 4,
       "title": "Notice and email（お知らせとEメール）",
       "text": "Greystone Business Institute — Autumn Workshops\n\n1. Negotiation Basics — October 3, $120\n2. Writing for Business — October 10, $90\n3. Managing Remote Teams — October 17, $150\n4. Data for Decision Makers — October 24, $150\n\nAll workshops run from 9 a.m. to 4 p.m., and lunch is included. Companies that register three or more employees for the same workshop receive a 20 percent discount. Cancellations made at least seven days in advance are fully refunded.\n\n———\n\nTo: registration@greystone.example\nFrom: Hannah Weiss, Orbis Travel\nDate: October 8\nSubject: Change to our registration\n\nHello,\n\nI registered four members of my staff for the October 17 workshop. Unfortunately, one of them, Peter Lund, will be away on business that day. Could you please cancel his place? He would like to attend the workshop on October 24 instead, if there is still space.\n\nIn addition, one of our participants does not eat meat. Could you tell me whether a vegetarian meal can be arranged?\n\nThank you,\nHannah Weiss",
+      "translation": "グレイストーン・ビジネス学院 — 秋の講習\n\n1. 交渉の基本 — 10月3日、120ドル\n2. ビジネスのための文章 — 10月10日、90ドル\n3. 離れて働くチームの管理 — 10月17日、150ドル\n4. 意思決定者のためのデータ活用 — 10月24日、150ドル\n\n講習はすべて午前9時から午後4時までで、昼食つきです。同じ講習に3名以上の従業員を申し込んだ会社は、20パーセントの割引を受けられます。7日以上前までのキャンセルは、全額返金します。\n\n———\n\n宛先：registration@greystone.example\n差出人：ハンナ・ワイス（オービス・トラベル）\n日付：10月8日\n件名：申し込みの変更\n\nこんにちは。\n\n10月17日の講習に、職員4名を申し込みました。残念ながら、そのうちの1人、ピーター・ルンドは、その日は出張で参加できません。彼の分を取り消していただけますか。もしまだ空きがあれば、代わりに10月24日の講習に参加したいとのことです。\n\nまた、参加者の1人は肉を食べません。ベジタリアン向けの食事を用意していただけるかどうか、教えていただけますか。\n\nよろしくお願いします。\nハンナ・ワイス",
       "questions": [
         {
           "id": "r3-202-1",
@@ -1342,6 +1473,8 @@
             "Data for Decision Makers"
           ],
           "answer": 0,
+          "translation": "ワイスさんは最初、職員のためにどの講習を選びましたか。",
+          "choiceNotes": ["離れて働くチームの管理", "交渉の基本", "ビジネスのための文章", "意思決定者のためのデータ活用"],
           "explanation": "Eメールに「the October 17 workshop」とあり、お知らせを見ると10月17日は Managing Remote Teams。",
           "tags": [
             "reading",
@@ -1358,6 +1491,8 @@
             "It must be requested by phone"
           ],
           "answer": 0,
+          "translation": "ルンドさんの分の取り消しについて、正しいのはどれですか。",
+          "choiceNotes": ["料金は全額返される", "取り消すには遅すぎる", "20パーセントの手数料がかかる", "電話で頼まなければならない"],
           "explanation": "Eメールは10月8日で、講習の9日前。「7日前までのキャンセルは全額返金」の条件を満たす。",
           "tags": [
             "reading",
@@ -1374,6 +1509,8 @@
             "It will hold its own workshop"
           ],
           "answer": 0,
+          "translation": "変更後のオービス・トラベルについて何がわかりますか。",
+          "choiceNotes": ["10月17日の分は今までどおり割引を受けられる", "10月17日の講習に4人が参加する", "昼食代を追加で払わなければならない", "自社で講習を開く"],
           "explanation": "4人から1人減って3人。「同じ講習に3人以上」の割引の条件をまだ満たしている。",
           "tags": [
             "reading",
@@ -1390,6 +1527,8 @@
             "A parking space"
           ],
           "answer": 0,
+          "translation": "ワイスさんは何についてたずねていますか。",
+          "choiceNotes": ["参加者1人の食事", "学院への行き方", "講習の長さ", "駐車スペース"],
           "explanation": "「whether a vegetarian meal can be arranged」とある。",
           "tags": [
             "reading",

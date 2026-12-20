@@ -3,6 +3,7 @@ package com.makemestudy.feature.quiz
 import com.makemestudy.core.domain.economy.EconomyRules
 import com.makemestudy.core.domain.economy.TimeEconomy
 import com.makemestudy.core.domain.quiz.wordOrderTokens
+import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
@@ -84,6 +85,24 @@ class QuizViewModelTest {
         val finished = vm.uiState.value as QuizUiState.Finished
         // 3分 × 3問 ＋ 3分36秒 × 3問
         assertEquals(19.minutes + 48.seconds, finished.earned)
+    }
+
+    @Test
+    fun `本文の訳は、その本文の最後の設問に答えるまで見せない`() {
+        fun passageQuestion(passageId: String, number: Int) = sampleQuestion("$passageId-$number").copy(
+            type = QuestionType.READING_COMPREHENSION,
+            passage = Passage(passageId, level = 1, "Email", "text", questionCount = 2, translation = "訳 $passageId"),
+        )
+        questions.questions = listOf(passageQuestion("a", 1), passageQuestion("a", 2), passageQuestion("b", 1))
+        val vm = viewModel(RecoveryTier.LARGE)
+
+        val shown = List(vm.answering.questionCount) {
+            assertEquals(null, vm.answering.passageTranslation)
+            vm.selectChoice(0)
+            vm.answering.passageTranslation.also { vm.next() }
+        }
+
+        assertEquals(listOf(null, "訳 a", "訳 b"), shown)
     }
 
     private val wordOrder = Question(

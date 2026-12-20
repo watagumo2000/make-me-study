@@ -108,12 +108,21 @@ internal data class PassageDto(
     val level: Int,
     val title: String,
     val text: String,
+    /** 本文の日本語訳 */
+    val translation: String? = null,
     val questions: List<PassageQuestionDto>,
 ) {
     fun toModels(): List<Question> {
         val questionType = QuestionType.valueOf(type)
         require(questionType.usesPassage) { "$id: 本文につけられない種類: $type" }
-        val passage = Passage(id = id, level = level, title = title, text = text, questionCount = questions.size)
+        val passage = Passage(
+            id = id,
+            level = level,
+            title = title,
+            text = text,
+            questionCount = questions.size,
+            translation = translation,
+        )
         return questions.map { q ->
             Question(
                 id = q.id,
@@ -125,6 +134,8 @@ internal data class PassageDto(
                 explanation = q.explanation,
                 tags = q.tags,
                 passage = passage,
+                translation = q.translation,
+                choiceNotes = q.choiceNotes,
             )
         }
     }
@@ -139,6 +150,8 @@ internal data class PassageQuestionDto(
     val answer: Int,
     val explanation: String,
     val tags: List<String> = emptyList(),
+    val translation: String? = null,
+    val choiceNotes: List<String> = emptyList(),
 )
 
 /** 単語リストの単語。項目名は短くする（数千語を書くので） */
@@ -178,6 +191,8 @@ internal data class QuestionDto(
     val tags: List<String> = emptyList(),
     /** 語順並べ替えの、ほかの正しい並び */
     val alternatives: List<String> = emptyList(),
+    val translation: String? = null,
+    val choiceNotes: List<String> = emptyList(),
 ) {
     fun toModel() = Question(
         id = id,
@@ -189,5 +204,7 @@ internal data class QuestionDto(
         explanation = explanation,
         tags = tags,
         alternatives = alternatives,
+        translation = translation,
+        choiceNotes = choiceNotes,
     )
 }

@@ -15,6 +15,9 @@ package com.makemestudy.core.model
  * @property tags 分野（"vocabulary"、"tense"、"preposition" など）。苦手分野の分析に使う
  * @property passage 長文の本文。単独の問題なら null
  * @property alternatives 語順並べ替えの、[choices] の順のほかにも正しい並び（"every morning I drink coffee" など）
+ * @property translation 日本語訳。穴埋めなら空欄を埋めた文の訳、読解なら設問の訳。答えたあとに見せる
+ * @property choiceNotes 選択肢の意味（[choices] と同じ順。英語なら日本語、日本語なら英語）。答えたあとに見せる。
+ *   書いていなければ空、一部だけなら書かないところを "" にする
  */
 data class Question(
     val id: String,
@@ -27,6 +30,8 @@ data class Question(
     val tags: List<String> = emptyList(),
     val passage: Passage? = null,
     val alternatives: List<String> = emptyList(),
+    val translation: String? = null,
+    val choiceNotes: List<String> = emptyList(),
 ) {
     init {
         if (type.isTranslation) {
@@ -35,6 +40,7 @@ data class Question(
             require(choices.size >= 2) { "$id: 選択肢は2つ以上" }
         }
         require(answerIndex in choices.indices) { "$id: 正解の位置が選択肢の範囲外" }
+        require(choiceNotes.isEmpty() || choiceNotes.size == choices.size) { "$id: 選択肢の意味の数が選択肢とちがう" }
         // 並べ替えは同じ語（the など）が2回出てもよい
         if (type != QuestionType.WORD_ORDER) {
             require(choices.toSet().size == choices.size) { "$id: 選択肢が重複している" }

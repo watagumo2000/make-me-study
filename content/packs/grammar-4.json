@@ -14,6 +14,7 @@
         "ours"
       ],
       "answer": 0,
+      "translation": "部長は私たちに新しい工場を案内してくれました。",
       "explanation": "give 人 物 の「人」は目的語なので、目的格 us。",
       "tags": [
         "grammar",
@@ -32,6 +33,7 @@
         "mine"
       ],
       "answer": 0,
+      "translation": "請求書をホールさんと私に送ってください。",
       "explanation": "前置詞 to の目的語なので目的格 me。Ms. Hall and がついても形は変わらない。",
       "tags": [
         "grammar",
@@ -51,6 +53,7 @@
         "itself"
       ],
       "answer": 0,
+      "translation": "その会社は自社の長い歴史を誇りに思っています。",
       "explanation": "「その会社の歴史」なので所有格 its。it's は it is の短縮形。",
       "tags": [
         "grammar",
@@ -70,6 +73,7 @@
         "herself"
       ],
       "answer": 0,
+      "translation": "このヘッドホンは私のではありません。彼女のものにちがいありません。",
       "explanation": "「彼女のもの」は所有代名詞 hers（＝ her headphones）。",
       "tags": [
         "grammar",
@@ -88,6 +92,7 @@
         "many"
       ],
       "answer": 0,
+      "translation": "終わる前に、だれか質問はありますか。",
       "explanation": "Does に合う単数の主語は anyone（だれか）。all・both・many なら Do になる。",
       "tags": [
         "grammar",
@@ -107,6 +112,7 @@
         "anywhere"
       ],
       "answer": 0,
+      "translation": "コピー機の調子がどこかおかしいので、修理店に電話してください。",
       "explanation": "「何かおかしいところがある」は something wrong。ふつうの文なので anything ではなく something。",
       "tags": [
         "grammar",
@@ -125,6 +131,7 @@
         "Little"
       ],
       "answer": 0,
+      "translation": "生徒全員が試験に合格したので、先生はとても喜びました。",
       "explanation": "all of the ＋ 複数名詞で「～の全員」。every のすぐ後ろに of は置けない。much と little は数えられない名詞に使う。",
       "tags": [
         "grammar",
@@ -143,6 +150,7 @@
         "any"
       ],
       "answer": 0,
+      "translation": "いすは十分にあるので、全員が座れます。",
       "explanation": "「十分な数のいす」なので enough。a little と much は数えられない名詞に使う。",
       "tags": [
         "grammar",
@@ -161,6 +169,7 @@
         "several"
       ],
       "answer": 0,
+      "translation": "牛乳はたっぷり残っているので、買う必要はありません。",
       "explanation": "milk は数えられない名詞。plenty of（たっぷりの）は、数えられる名詞にもられない名詞にも使える。",
       "tags": [
         "grammar",
@@ -179,6 +188,7 @@
         "little"
       ],
       "answer": 0,
+      "translation": "雨のため、催しに来たのはほんの数人でした。",
       "explanation": "people は数えられるので a few。only a few で「ほんの少しの」。",
       "tags": [
         "grammar",
@@ -197,6 +207,7 @@
         "much"
       ],
       "answer": 0,
+      "translation": "シャトルバスはどのくらいの間隔で走っていますか。— 20分ごとです。",
       "explanation": "「20分ごと」と答えているので、頻度をたずねる How often。",
       "tags": [
         "grammar",
@@ -215,6 +226,7 @@
         "many"
       ],
       "answer": 0,
+      "translation": "ホテルから空港まではどのくらいの距離ですか。— 約10キロです。",
       "explanation": "「約10キロ」と答えているので、距離をたずねる How far。",
       "tags": [
         "grammar",
@@ -233,6 +245,7 @@
         "How"
       ],
       "answer": 0,
+      "translation": "青いフォルダーと赤いフォルダーでは、どちらが好きですか。",
       "explanation": "2つのうち「どちら」をたずねるので Which。",
       "tags": [
         "grammar",
@@ -251,6 +264,7 @@
         "who"
       ],
       "answer": 0,
+      "translation": "めがねをどこに置いたか覚えていません。",
       "explanation": "「どこに置いたか」なので where。put の目的語 my glasses があるので what や which は入らない。",
       "tags": [
         "grammar",
@@ -269,6 +283,7 @@
         "includes"
       ],
       "answer": 0,
+      "translation": "ストーンさんは、フランス語を含む3か国語を話します。",
       "explanation": "including ～ で「～を含めて」。前置詞のように使う。",
       "tags": [
         "grammar",
@@ -287,6 +302,7 @@
         "until"
       ],
       "answer": 0,
+      "translation": "リードさんは甘いものが好きではないので、コーヒーに砂糖を入れずに飲みます。",
       "explanation": "甘いものが好きではないので「砂糖なしで」without sugar。",
       "tags": [
         "grammar",
@@ -305,6 +321,7 @@
         "far"
       ],
       "answer": 0,
+      "translation": "銀行は郵便局のちょうど向かいにあるので、窓から見えます。",
       "explanation": "across from ～ で「～の向かいに」。across だけだと「～を横切って」。",
       "tags": [
         "grammar",
@@ -323,6 +340,7 @@
         "during"
       ],
       "answer": 0,
+      "translation": "私たちは川の向こう側に行くために、歩いて橋を渡りました。",
       "explanation": "walk across ～ で「～を歩いて渡る」。",
       "tags": [
         "grammar",
@@ -341,6 +359,7 @@
         "on"
       ],
       "answer": 0,
+      "translation": "会議は2時から4時まで続きました。",
       "explanation": "from A to B で「A から B まで」。",
       "tags": [
         "grammar",
@@ -359,6 +378,7 @@
         "until"
       ],
       "answer": 0,
+      "translation": "私の飛行機は1時間後に出るので、急がなければなりません。",
       "explanation": "in an hour で「（今から）1時間後に」。",
       "tags": [
         "grammar",
@@ -377,6 +397,7 @@
         "of"
       ],
       "answer": 0,
+      "translation": "その店は正午から1時まで、昼休みのため閉まっています。",
       "explanation": "closed for lunch で「昼休みのため閉まっている」。while の後ろには「主語＋動詞」が来る。",
       "tags": [
         "grammar",
@@ -395,6 +416,7 @@
         "with"
       ],
       "answer": 0,
+      "translation": "エバンスさんは3日間仕事を休んでいます。",
       "explanation": "be absent from ～ で「～を休んでいる」。",
       "tags": [
         "grammar",
@@ -413,6 +435,7 @@
         "of"
       ],
       "answer": 0,
+      "translation": "この席は、小さなお子様連れのお客様用に取ってあります。",
       "explanation": "be reserved for ～ で「～のために取ってある」。",
       "tags": [
         "grammar",
@@ -431,6 +454,7 @@
         "at"
       ],
       "answer": 0,
+      "translation": "新しいデザインについて、私はあなたに賛成です。",
       "explanation": "agree with ＋ 人で「（人）に賛成する」。agree to は提案など、agree on は決める内容に使う。",
       "tags": [
         "grammar",
@@ -449,6 +473,7 @@
         "from"
       ],
       "answer": 0,
+      "translation": "その箱は古い雑誌でいっぱいです。",
       "explanation": "be full of ～ で「～でいっぱい」。be filled with ～ と区別する。",
       "tags": [
         "grammar",
@@ -467,6 +492,7 @@
         "on"
       ],
       "answer": 0,
+      "translation": "子どもたちは大きな音をこわがりました。",
       "explanation": "be afraid of ～ で「～をこわがる」。",
       "tags": [
         "grammar",
@@ -485,6 +511,7 @@
         "in"
       ],
       "answer": 0,
+      "translation": "この青いボタンは、あのボタンとはちがいます。",
       "explanation": "be different from ～ で「～とちがう」。",
       "tags": [
         "grammar",
@@ -503,6 +530,7 @@
         "of"
       ],
       "answer": 0,
+      "translation": "明日の予定は天気しだいです。",
       "explanation": "depend on ～ で「～しだいである」。",
       "tags": [
         "grammar",
@@ -521,6 +549,7 @@
         "in"
       ],
       "answer": 0,
+      "translation": "みんなが彼の冗談に笑いました。",
       "explanation": "laugh at ～ で「～を笑う、～を聞いて笑う」。",
       "tags": [
         "grammar",
@@ -539,6 +568,7 @@
         "with"
       ],
       "answer": 0,
+      "translation": "私はコーヒーより紅茶のほうが好きです。",
       "explanation": "prefer A to B で「B より A が好き」。than ではなく to を使う。",
       "tags": [
         "grammar",
@@ -558,6 +588,7 @@
         "is taking"
       ],
       "answer": 0,
+      "translation": "配達の人が来たとき、彼女はシャワーを浴びていました。",
       "explanation": "「配達の人が来た」過去の時点でしていた最中のことなので、過去進行形。",
       "tags": [
         "grammar",
@@ -576,6 +607,7 @@
         "was losing"
       ],
       "answer": 0,
+      "translation": "財布をなくしてしまったので、今日は昼食代を払えません。",
       "explanation": "「なくして、今も見つかっていない」ので現在完了 have lost。",
       "tags": [
         "grammar",
@@ -594,6 +626,7 @@
         "was never being"
       ],
       "answer": 0,
+      "translation": "ベルさんはこれまで海外に行ったことがないので、今回が初めての旅行です。",
       "explanation": "「これまで海外に行ったことがない」という経験なので、現在完了 has never been。",
       "tags": [
         "grammar",
@@ -612,6 +645,7 @@
         "were having"
       ],
       "answer": 0,
+      "translation": "お客さんが7時に着くころ、私たちは夕食をとっているでしょう。",
       "explanation": "客が来る未来の時点でしている最中のことなので、未来進行形。when の中は未来のことでも現在形。",
       "tags": [
         "grammar",
@@ -630,6 +664,7 @@
         "going"
       ],
       "answer": 0,
+      "translation": "塔のてっぺんまで行くと、海が見えます。",
       "explanation": "条件を表す if の中では、未来のことでも現在形。",
       "tags": [
         "grammar",
@@ -649,6 +684,7 @@
         "will"
       ],
       "answer": 0,
+      "translation": "彼女は5歳のとき、バイオリンを弾くことができました。",
       "explanation": "過去の「～できた」なので could。",
       "tags": [
         "grammar",
@@ -667,6 +703,7 @@
         "has"
       ],
       "answer": 0,
+      "translation": "試験中に電話を使ってはいけません。規則違反です。",
       "explanation": "must not ＋ 動詞の原形で「～してはいけない」。",
       "tags": [
         "grammar",
@@ -685,6 +722,7 @@
         "should"
       ],
       "answer": 0,
+      "translation": "遅くなってきたので、もう帰ったほうがいいですよ。",
       "explanation": "had better ＋ 動詞の原形で「～したほうがよい」。今のことでも形は had。",
       "tags": [
         "grammar",
@@ -703,6 +741,7 @@
         "will"
       ],
       "answer": 0,
+      "translation": "ユンさんがオフィスにいるはずがありません。1時間前に出ていくのを見ました。",
       "explanation": "出ていくのを見たので「いるはずがない」can't be。must be は「いるにちがいない」。",
       "tags": [
         "grammar",
@@ -721,6 +760,7 @@
         "is torn"
       ],
       "answer": 0,
+      "translation": "古い図書館は、公園を作るために昨年取り壊されました。",
       "explanation": "図書館は「取り壊された」側で、last year なので過去の受け身。tear down は「取り壊す」。",
       "tags": [
         "grammar",
@@ -740,6 +780,7 @@
         "were grew"
       ],
       "answer": 0,
+      "translation": "これらの野菜は、町の近くの農場で育てられています。",
       "explanation": "「育てられている」という受け身 are grown。grow - grew - grown。",
       "tags": [
         "grammar",
@@ -758,6 +799,7 @@
         "delivered"
       ],
       "answer": 0,
+      "translation": "荷物は正午までにご自宅に届けられます。",
       "explanation": "荷物は「配達される」側なので、助動詞 will のあとに be ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -776,6 +818,7 @@
         "be mailed"
       ],
       "answer": 0,
+      "translation": "招待状はすでに郵送されました。",
       "explanation": "招待状は「送られた」側なので、現在完了の受け身 have been ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -795,6 +838,7 @@
         "to sleep"
       ],
       "answer": 0,
+      "translation": "屋根の上でねこが眠っているのを見ました。",
       "explanation": "see ＋ 目的語 ＋ ～ing で「～が…しているのを見る」。",
       "tags": [
         "grammar",
@@ -813,6 +857,7 @@
         "to inform"
       ],
       "answer": 0,
+      "translation": "日程に変更があれば、そのつど知らせてください。",
       "explanation": "「私が知らされている状態に保つ」ので過去分詞 informed。",
       "tags": [
         "grammar",
@@ -832,6 +877,7 @@
         "break"
       ],
       "answer": 0,
+      "translation": "割れた窓は今日の午後に取り替えられます。",
       "explanation": "「割られた窓」なので、過去分詞 broken が名詞を説明する。",
       "tags": [
         "grammar",
@@ -850,6 +896,7 @@
         "confusion"
       ],
       "answer": 0,
+      "translation": "この箱に書いてある説明は、とてもわかりにくいです。",
       "explanation": "説明書が人を「混乱させる」側なので confusing。混乱した人の気持ちは confused。",
       "tags": [
         "grammar",
@@ -868,6 +915,7 @@
         "satisfaction"
       ],
       "answer": 0,
+      "translation": "私たちは調査の結果にとても満足しました。",
       "explanation": "人が「満足した」気持ちは過去分詞の形 satisfied。be satisfied with ～ で「～に満足する」。",
       "tags": [
         "grammar",
@@ -886,6 +934,7 @@
         "with"
       ],
       "answer": 0,
+      "translation": "かばんを運ぶのを手伝ってくださって、ご親切にありがとうございました。",
       "explanation": "人の性質を表す形容詞（kind、nice など）のあとは It is ～ of 人 to ...。",
       "tags": [
         "grammar",
@@ -904,6 +953,7 @@
         "arrived"
       ],
       "answer": 0,
+      "translation": "部長は、職員全員に時間どおりに来てほしいと思っています。",
       "explanation": "want 人 to ～ で「人に～してほしい」。",
       "tags": [
         "grammar",
@@ -923,6 +973,7 @@
         "used"
       ],
       "answer": 0,
+      "translation": "クルスさんは私に、1時間パソコンを使わせてくれました。",
       "explanation": "let 人 ＋ 動詞の原形で「人に～させてあげる」。",
       "tags": [
         "grammar",
@@ -941,6 +992,7 @@
         "laughed"
       ],
       "answer": 0,
+      "translation": "この話を聞くと、いつも笑ってしまいます。",
       "explanation": "make 人 ＋ 動詞の原形で「人を～させる」。",
       "tags": [
         "grammar",
@@ -959,6 +1011,7 @@
         "bought"
       ],
       "answer": 0,
+      "translation": "彼女の誕生日に何を買えばよいかわかりません。",
       "explanation": "what to ～ で「何を～すればよいか」。",
       "tags": [
         "grammar",
@@ -977,6 +1030,7 @@
         "won"
       ],
       "answer": 0,
+      "translation": "彼は競走に勝つために一生懸命練習しました。",
       "explanation": "in order to ＋ 動詞の原形で「～するために」。",
       "tags": [
         "grammar",
@@ -995,6 +1049,7 @@
         "taken"
       ],
       "answer": 0,
+      "translation": "私の趣味は古い電車の写真を撮ることです。",
       "explanation": "「写真をとること」という名詞の働きなので動名詞 taking。",
       "tags": [
         "grammar",
@@ -1013,6 +1068,7 @@
         "saw"
       ],
       "answer": 0,
+      "translation": "初めて海を見たときのことを、私は決して忘れません。",
       "explanation": "forget ～ing は「（もうした）～したことを忘れる」。forget to ～ は「～し忘れる」。",
       "tags": [
         "grammar",
@@ -1031,6 +1087,7 @@
         "locked"
       ],
       "answer": 0,
+      "translation": "出かけるときは、ドアに鍵をかけるのを忘れないでください。",
       "explanation": "これからすることを「～し忘れる」は forget to ～。",
       "tags": [
         "grammar",
@@ -1049,6 +1106,7 @@
         "simpler"
       ],
       "answer": 0,
+      "translation": "その規則をもっと簡単に説明していただけますか。",
       "explanation": "動詞 explain を説明するので副詞。more simply で「もっと簡単に」。",
       "tags": [
         "grammar",
@@ -1068,6 +1126,7 @@
         "width"
       ],
       "answer": 0,
+      "translation": "これは多くの学校で広く使われているソフトウェアです。",
       "explanation": "過去分詞 used を説明するので副詞 widely（広く）。",
       "tags": [
         "grammar",
@@ -1086,6 +1145,7 @@
         "much"
       ],
       "answer": 0,
+      "translation": "トムは車を運転できる年齢ではありません。",
       "explanation": "形容詞 ＋ enough to ～ で「～するのに十分…」。",
       "tags": [
         "grammar",
@@ -1104,6 +1164,7 @@
         "experiences"
       ],
       "answer": 0,
+      "translation": "太田さんは、私たちのチームで最も経験豊富なメンバーの1人です。",
       "explanation": "名詞 members の前なので形容詞 experienced（経験豊かな）。",
       "tags": [
         "grammar",
@@ -1123,6 +1184,7 @@
         "too"
       ],
       "answer": 0,
+      "translation": "2回目の試験は、1回目よりさらに難しかったです。",
       "explanation": "比較級を強めるのは even、much、far など。very は比較級には使えない。",
       "tags": [
         "grammar",
@@ -1141,6 +1203,7 @@
         "the largest"
       ],
       "answer": 0,
+      "translation": "国内に、この都市より大きな都市はほかにありません。",
       "explanation": "than があるので比較級。No other ～ is 比較級 than ... で「…より～な都市はない（＝いちばん）」。",
       "tags": [
         "grammar",
@@ -1159,6 +1222,7 @@
         "more dangerous"
       ],
       "answer": 0,
+      "translation": "この道は見た目ほど危険ではありません。",
       "explanation": "as と as の間は形容詞のもとの形。",
       "tags": [
         "grammar",
@@ -1177,6 +1241,8 @@
         "because"
       ],
       "answer": 0,
+      "translation": "その電話は安くありませんでしたが、それでも買いました。",
+      "choiceNotes": ["しかし", "だから、とても", "または、そうしないと", "～なので（後ろは文）"],
       "explanation": "「安くなかった」と「それでも買った」は逆の流れなので but。",
       "tags": [
         "grammar",
@@ -1195,6 +1261,8 @@
         "Despite"
       ],
       "answer": 0,
+      "translation": "かぜをひいていたのに、彼は仕事に行きました。",
+      "choiceNotes": ["～だけれども（後ろは文）", "～なので（後ろは文）", "だから、とても", "～にもかかわらず（後ろは名詞）"],
       "explanation": "「かぜをひいていたのに」なので Though。Despite の後ろには名詞が来る。",
       "tags": [
         "grammar",
@@ -1213,6 +1281,8 @@
         "during"
       ],
       "answer": 0,
+      "translation": "私が駅に着いたとき、バスはもう出ていました。",
+      "choiceNotes": ["～するとき", "～までずっと", "～でないかぎり", "～の間（後ろは名詞）"],
       "explanation": "「駅に着いたとき」なので when。",
       "tags": [
         "grammar",
@@ -1231,6 +1301,8 @@
         "since"
       ],
       "answer": 0,
+      "translation": "雨がやむまで、ここで待ちましょう。",
+      "choiceNotes": ["～までずっと", "～までに", "～の間（後ろは名詞）", "～以来"],
       "explanation": "「雨がやむまでずっと」なので until。by の後ろには時点を表す名詞が来る。",
       "tags": [
         "grammar",
@@ -1249,6 +1321,7 @@
         "who"
       ],
       "answer": 0,
+      "translation": "ここは私が生まれた町です。",
       "explanation": "後ろが「私は生まれた」と完全な文なので、場所を表す関係副詞 where。",
       "tags": [
         "grammar",
@@ -1267,6 +1340,7 @@
         "that"
       ],
       "answer": 0,
+      "translation": "外に車をとめていた男性は、私のおじです。",
       "explanation": "「その男性の車」という所有の関係なので whose。",
       "tags": [
         "grammar",
@@ -1285,6 +1359,7 @@
         "where"
       ],
       "answer": 0,
+      "translation": "何か私に聞きたいことはありますか。",
       "explanation": "先行詞 anything を説明し、ask の目的語になる関係代名詞 that。what は先行詞なしで使う。",
       "tags": [
         "grammar",
@@ -1303,6 +1378,7 @@
         "conveniences"
       ],
       "answer": 0,
+      "translation": "その倉庫は高速道路の近くの便利な場所にあります。",
       "explanation": "過去分詞 located を説明するので副詞 conveniently（便利な場所に）。",
       "tags": [
         "grammar",
@@ -1322,6 +1398,7 @@
         "prouder"
       ],
       "answer": 0,
+      "translation": "部長はチームの業績について誇らしげに話しました。",
       "explanation": "動詞 spoke を説明するので副詞 proudly（誇らしげに）。",
       "tags": [
         "grammar",
@@ -1341,6 +1418,7 @@
         "decided"
       ],
       "answer": 0,
+      "translation": "委員会は月曜日に最終決定をします。",
       "explanation": "所有格と形容詞のあとなので名詞。make a decision で「決定する」。",
       "tags": [
         "grammar",
@@ -1360,6 +1438,7 @@
         "capableness"
       ],
       "answer": 0,
+      "translation": "バンスさんは有能なリーダーとして広く認められています。",
       "explanation": "名詞 leader の前なので形容詞 capable（有能な）。",
       "tags": [
         "grammar",
@@ -1379,6 +1458,7 @@
         "favoring"
       ],
       "answer": 0,
+      "translation": "そのホテルは宿泊客から多くの好意的な意見をもらいました。",
       "explanation": "名詞 comments の前なので形容詞 favorable（好意的な）。",
       "tags": [
         "grammar",
@@ -1398,6 +1478,7 @@
         "mandatorily"
       ],
       "answer": 0,
+      "translation": "週1回の会議への出席は必須です。",
       "explanation": "be動詞のあとで主語を説明する形容詞 mandatory（義務の、必須の）。",
       "tags": [
         "grammar",
@@ -1417,6 +1498,7 @@
         "consideration"
       ],
       "answer": 0,
+      "translation": "美術館の新しい棟は、メディアからかなりの注目を集めています。",
       "explanation": "名詞 attention の前なので形容詞 considerable（かなりの）。",
       "tags": [
         "grammar",
@@ -1435,6 +1517,7 @@
         "applicable"
       ],
       "answer": 0,
+      "translation": "応募書類はすべて、会社のウェブサイトから提出しなければなりません。",
       "explanation": "「提出される」ものなので applications（応募書類）。applicants は「応募者」で、人は提出されない。",
       "tags": [
         "grammar",
@@ -1454,6 +1537,7 @@
         "attentively"
       ],
       "answer": 0,
+      "translation": "中井さんは細かいところまで気を配るので、編集者として貴重な存在です。",
       "explanation": "所有格のあとで、動詞 makes の主語になる名詞。attention to detail で「細かいところへの注意」。",
       "tags": [
         "grammar",
@@ -1473,6 +1557,7 @@
         "compatibilities"
       ],
       "answer": 0,
+      "translation": "そのプリンターは、古いパソコンとは一緒に使えません。",
       "explanation": "be動詞のあとなので形容詞。be compatible with ～ で「～と一緒に使える、互換性がある」。",
       "tags": [
         "grammar",
@@ -1492,6 +1577,7 @@
         "expanded"
       ],
       "answer": 0,
+      "translation": "その会社のアジア市場への進出は大成功でした。",
       "explanation": "所有格のあとなので名詞 expansion（拡大、進出）。",
       "tags": [
         "grammar",
@@ -1511,6 +1597,7 @@
         "separates"
       ],
       "answer": 0,
+      "translation": "試料は化学薬品とは別に保管してください。",
       "explanation": "動詞 be stored を説明するので副詞 separately（別々に）。",
       "tags": [
         "grammar",
@@ -1529,6 +1616,7 @@
         "steadied"
       ],
       "answer": 0,
+      "translation": "その都市では、観光客が着実に増えています。",
       "explanation": "名詞 increase の前なので形容詞 steady（着実な）。",
       "tags": [
         "grammar",
@@ -1547,6 +1635,7 @@
         "functions"
       ],
       "answer": 0,
+      "translation": "新しいデザインは、魅力的で実用的でもあります。",
       "explanation": "both A and B の A が形容詞 attractive なので、B も形容詞 functional（実用的な）。",
       "tags": [
         "grammar",
@@ -1565,6 +1654,7 @@
         "noticed"
       ],
       "answer": 0,
+      "translation": "当社の価格は、競合他社より目に見えて安いです。",
       "explanation": "比較級 lower を説明するので副詞 noticeably（目に見えて）。",
       "tags": [
         "grammar",
@@ -1584,6 +1674,7 @@
         "more unanimous"
       ],
       "answer": 0,
+      "translation": "彼女は会社の代表として満場一致で選ばれました。",
       "explanation": "過去分詞 chosen を説明するので副詞 unanimously（満場一致で）。",
       "tags": [
         "grammar",
@@ -1603,6 +1694,7 @@
         "priorities"
       ],
       "answer": 0,
+      "translation": "安全は私たちの最優先事項です。",
       "explanation": "所有格と first のあとなので名詞。「第一の優先事項」は1つなので単数。",
       "tags": [
         "grammar",
@@ -1622,6 +1714,7 @@
         "detailing"
       ],
       "answer": 0,
+      "translation": "講演者は新しい税の規則についてくわしく説明しました。",
       "explanation": "名詞 explanation の前なので形容詞 detailed（くわしい）。",
       "tags": [
         "grammar",
@@ -1641,6 +1734,7 @@
         "reduction"
       ],
       "answer": 0,
+      "translation": "その会社は大口の注文に割引料金を適用しています。",
       "explanation": "「引き下げられた料金」なので過去分詞 reduced（割引の）。",
       "tags": [
         "grammar",
@@ -1660,6 +1754,7 @@
         "more thorough"
       ],
       "answer": 0,
+      "translation": "どの製品も、出荷前に徹底的に検査されます。",
       "explanation": "過去分詞 inspected を説明するので副詞 thoroughly（徹底的に）。",
       "tags": [
         "grammar",
@@ -1679,6 +1774,7 @@
         "confidence"
       ],
       "answer": 0,
+      "translation": "その報告書には極秘の情報が含まれているので、鍵のかかる引き出しに保管してください。",
       "explanation": "名詞 information の前なので形容詞 confidential（秘密の）。",
       "tags": [
         "grammar",
@@ -1698,6 +1794,7 @@
         "interestingly"
       ],
       "answer": 0,
+      "translation": "関心を持つ人が少なかったため、その催しは中止になりました。",
       "explanation": "前置詞 of のあとなので名詞 interest（関心）。",
       "tags": [
         "grammar",
@@ -1716,6 +1813,7 @@
         "creatively"
       ],
       "answer": 0,
+      "translation": "ソトさんは、難しい問題の解決で優れた創造力を見せてきました。",
       "explanation": "形容詞 great のあとなので名詞 creativity（創造力）。",
       "tags": [
         "grammar",
@@ -1734,6 +1832,7 @@
         "entireness"
       ],
       "answer": 0,
+      "translation": "2つの報告書は、まったくちがう結論に達しました。",
       "explanation": "形容詞 different を強めるので副詞 entirely（まったく）。",
       "tags": [
         "grammar",
@@ -1752,6 +1851,7 @@
         "had organized"
       ],
       "answer": 0,
+      "translation": "明日、監査人が到着するまでに、私たちはすべてのファイルを整理し終えているでしょう。",
       "explanation": "明日の時点までに終わっていることなので、未来完了 will have ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -1771,6 +1871,7 @@
         "will be"
       ],
       "answer": 0,
+      "translation": "その工場は今朝早くから稼働しています。",
       "explanation": "since early this morning（今朝早くから）続いているので、現在完了進行形。",
       "tags": [
         "grammar",
@@ -1790,6 +1891,7 @@
         "will already decline"
       ],
       "answer": 0,
+      "translation": "会社が給料を上げる前に、ハーンさんはもう採用の申し出を断っていました。",
       "explanation": "会社が給料を上げた（過去）より前のことなので、過去完了。",
       "tags": [
         "grammar",
@@ -1809,6 +1911,7 @@
         "are furnishing"
       ],
       "answer": 0,
+      "translation": "昨年の春、すべての部屋に新しい家具が入れられました。",
       "explanation": "部屋は「家具を入れられた」側で、last spring なので過去の受け身。",
       "tags": [
         "grammar",
@@ -1828,6 +1931,7 @@
         "reviews"
       ],
       "answer": 0,
+      "translation": "その提案は、まさに今、取締役会で検討されているところです。",
       "explanation": "「まさに今、検討されているところ」は、現在進行形の受け身。",
       "tags": [
         "grammar",
@@ -1847,6 +1951,7 @@
         "have announced"
       ],
       "answer": 0,
+      "translation": "受賞者は来週金曜日の式典で発表されます。",
       "explanation": "受賞者は「発表される」側で、next Friday なので未来の受け身。",
       "tags": [
         "grammar",
@@ -1866,6 +1971,7 @@
         "have serviced"
       ],
       "answer": 0,
+      "translation": "その設備は半年ごとに点検を受ける必要があります。",
       "explanation": "設備は「点検される」側なので、need to be ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -1885,6 +1991,7 @@
         "have"
       ],
       "answer": 0,
+      "translation": "今朝まで、だれもその変更を知らされていませんでした。",
       "explanation": "nobody は単数扱い。「知らされる」という受け身なので was informed。",
       "tags": [
         "grammar",
@@ -1904,6 +2011,7 @@
         "are complaining"
       ],
       "answer": 0,
+      "translation": "工事が始まってから、何人かの客が騒音について苦情を言っています。",
       "explanation": "since ～（～してから今まで）があるので現在完了。",
       "tags": [
         "grammar",
@@ -1923,6 +2031,7 @@
         "was"
       ],
       "answer": 0,
+      "translation": "多くの従業員が、その催しのボランティアに申し出ています。",
       "explanation": "a number of ～ は「いくつもの～」で複数扱い。the number of ～（～の数）は単数扱い。",
       "tags": [
         "grammar",
@@ -1942,6 +2051,7 @@
         "have"
       ],
       "answer": 0,
+      "translation": "管理職と助手は全員、出席しなければなりません。",
       "explanation": "every がつくと、and でつながっていても単数扱い。",
       "tags": [
         "grammar",
@@ -1961,6 +2071,7 @@
         "be"
       ],
       "answer": 0,
+      "translation": "参加者の一覧は最後のページにあります。",
       "explanation": "主語は The list（一覧）なので単数。すぐ前の participants に引っぱられないこと。",
       "tags": [
         "grammar",
@@ -1979,6 +2090,7 @@
         "has"
       ],
       "answer": 0,
+      "translation": "部長か、助手たちのどちらかが駅であなたを出迎えます。",
       "explanation": "either A or B が主語のとき、動詞は近いほう（her assistants）に合わせる。",
       "tags": [
         "grammar",
@@ -1998,6 +2110,7 @@
         "have"
       ],
       "answer": 0,
+      "translation": "実験室の設備の多くは時代遅れです。",
       "explanation": "equipment は数えられない名詞なので単数扱い。",
       "tags": [
         "grammar",
@@ -2016,6 +2129,7 @@
         "Being finished"
       ],
       "answer": 0,
+      "translation": "報告書を終えて、キムさんは帰宅しました。",
       "explanation": "「仕上げてから帰った」と、先にしたことを表す分詞構文は Having ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -2035,6 +2149,7 @@
         "To see"
       ],
       "answer": 0,
+      "translation": "最上階から見ると、街は美しく見えます。",
       "explanation": "街は「見られる」側なので、過去分詞で始める分詞構文。",
       "tags": [
         "grammar",
@@ -2053,6 +2168,7 @@
         "Location"
       ],
       "answer": 0,
+      "translation": "そのホテルは川の東側にあり、すばらしい眺めです。",
       "explanation": "ホテルは「（場所に）置かれている」側。be located（位置する）の過去分詞で始める。",
       "tags": [
         "grammar",
@@ -2071,6 +2187,7 @@
         "wants"
       ],
       "answer": 0,
+      "translation": "ここに車をとめたい来訪者は、許可証を持っていなければなりません。",
       "explanation": "文の動詞は must have。「車をとめたい来訪者」と後ろから説明するので現在分詞 wanting。",
       "tags": [
         "grammar",
@@ -2089,6 +2206,7 @@
         "gave"
       ],
       "answer": 0,
+      "translation": "発表をしている男性は、新しい営業部長です。",
       "explanation": "文の動詞は is。「発表をしている男性」なので現在分詞 giving。",
       "tags": [
         "grammar",
@@ -2108,6 +2226,7 @@
         "attachment"
       ],
       "answer": 0,
+      "translation": "くわしくは添付の書類をご覧ください。",
       "explanation": "「添付された書類」なので過去分詞 attached。",
       "tags": [
         "grammar",
@@ -2127,6 +2246,7 @@
         "paid"
       ],
       "answer": 0,
+      "translation": "よりよい品質のためなら、追加のお金を払う価値があります。",
       "explanation": "be worth ～ing で「～する価値がある」。",
       "tags": [
         "grammar",
@@ -2145,6 +2265,7 @@
         "filled"
       ],
       "answer": 0,
+      "translation": "注文品をそろえるのに忙しくて、休憩を取れませんでした。",
       "explanation": "be busy ～ing で「～するのに忙しい」。fill an order は「注文に応じて品物をそろえる」。",
       "tags": [
         "grammar",
@@ -2164,6 +2285,7 @@
         "traveled"
       ],
       "answer": 0,
+      "translation": "電車とバスのどちらで行きたいですか。",
       "explanation": "would rather のあとは動詞の原形。",
       "tags": [
         "grammar",
@@ -2182,6 +2304,7 @@
         "being served"
       ],
       "answer": 0,
+      "translation": "その会社は、お客様へのサービスに力を注いでいます。",
       "explanation": "be committed to ～ing で「～することに力を注いでいる」。to は前置詞。",
       "tags": [
         "grammar",
@@ -2201,6 +2324,7 @@
         "persuaded"
       ],
       "answer": 0,
+      "translation": "レーンさんは、顧客を説得して契約書に署名してもらうことに成功しました。",
       "explanation": "前置詞 in のあとなので動名詞。succeed in ～ing で「～することに成功する」。",
       "tags": [
         "grammar",
@@ -2220,6 +2344,7 @@
         "met"
       ],
       "answer": 0,
+      "translation": "昨年、展示会で彼に会ったのを覚えています。",
       "explanation": "remember ～ing は「（過去に）～したのを覚えている」。remember to ～ は「忘れずに～する」。",
       "tags": [
         "grammar",
@@ -2239,6 +2364,7 @@
         "works"
       ],
       "answer": 0,
+      "translation": "整備士は、機械をまた動くようにしてくれました。",
       "explanation": "get ＋ 物 ＋ ～ing で「～を動く状態にする」。",
       "tags": [
         "grammar",
@@ -2257,6 +2383,7 @@
         "found"
       ],
       "answer": 0,
+      "translation": "催しにふさわしい場所を見つけるのに苦労しました。",
       "explanation": "have difficulty (in) ～ing で「～するのに苦労する」。",
       "tags": [
         "grammar",
@@ -2276,6 +2403,7 @@
         "checked"
       ],
       "answer": 0,
+      "translation": "部長は、細かい点まですべて自分で確認すると言ってゆずりませんでした。",
       "explanation": "前置詞 on のあとなので動名詞。insist on ～ing で「どうしても～すると言う」。",
       "tags": [
         "grammar",
@@ -2295,6 +2423,7 @@
         "fills out"
       ],
       "answer": 0,
+      "translation": "店員は私に用紙へ記入させました。",
       "explanation": "have 人 ＋ 動詞の原形で「人に～してもらう」。物のときは have ＋ 物 ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -2313,6 +2442,7 @@
         "worried"
       ],
       "answer": 0,
+      "translation": "今それを心配してもしかたがありません。",
       "explanation": "There is no point in ～ing で「～しても意味がない」。",
       "tags": [
         "grammar",
@@ -2331,6 +2461,7 @@
         "have been"
       ],
       "answer": 0,
+      "translation": "私があなたなら、その申し出を受けます。",
       "explanation": "今の事実とちがう仮定なので、be動詞は were を使う。「私があなたなら」。",
       "tags": [
         "grammar",
@@ -2349,6 +2480,7 @@
         "missing"
       ],
       "answer": 0,
+      "translation": "もっと早く出発していたら、電車に乗り遅れなかったでしょう。",
       "explanation": "過去の事実とちがう仮定（仮定法過去完了）なので、would not have ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -2367,6 +2499,7 @@
         "has worn"
       ],
       "answer": 0,
+      "translation": "来訪者は全員、必ずバッジをつけなければなりません。",
       "explanation": "It is essential that ～ のあとは、主語に関係なく動詞の原形を使う。",
       "tags": [
         "grammar",
@@ -2386,6 +2519,7 @@
         "will know"
       ],
       "answer": 0,
+      "translation": "韓国語が話せたらいいのに。",
       "explanation": "今の事実とちがう願いなので、I wish のあとは過去形。",
       "tags": [
         "grammar",
@@ -2404,6 +2538,7 @@
         "will make"
       ],
       "answer": 0,
+      "translation": "もう決断してもよいころです。",
       "explanation": "It is time ＋ 主語 ＋ 過去形で「もう～してもよいころだ」。",
       "tags": [
         "grammar",
@@ -2423,6 +2558,7 @@
         "have arrived"
       ],
       "answer": 0,
+      "translation": "私たちはバスに乗り遅れました。そうでなければ、式典に間に合っていたでしょう。",
       "explanation": "otherwise は「そうでなければ（乗り遅れていなければ）」。過去の事実とちがう仮定なので would have ＋ 過去分詞。",
       "tags": [
         "grammar",
@@ -2441,6 +2577,8 @@
         "Because of"
       ],
       "answer": 0,
+      "translation": "その映画は楽しかったのですが、少し長すぎると思いました。",
+      "choiceNotes": ["～する間、～だけれども（後ろは文）", "～の間（後ろは名詞）", "～にもかかわらず（後ろは名詞）", "～のために（後ろは名詞）"],
       "explanation": "後ろが「主語＋動詞」なので接続詞。while は「～だけれども」という対比にも使う。",
       "tags": [
         "grammar",
@@ -2459,6 +2597,8 @@
         "Regardless"
       ],
       "answer": 0,
+      "translation": "書類がすべて整っていれば、融資は承認されます。",
+      "choiceNotes": ["～だとすれば", "～にもかかわらず（後ろは名詞）", "～でないかぎり", "（of をつけて）～に関係なく"],
       "explanation": "assuming that ～ で「～だとすれば」。",
       "tags": [
         "grammar",
@@ -2478,6 +2618,8 @@
         "due to"
       ],
       "answer": 0,
+      "translation": "道に迷うといけないので、地図を持っていきなさい。",
+      "choiceNotes": ["～するといけないから", "～にもかかわらず（後ろは名詞）", "～のために（後ろは名詞）", "～のために（後ろは名詞）"],
       "explanation": "後ろが「主語＋動詞」なので接続詞の in case（～するといけないから）。",
       "tags": [
         "grammar",
@@ -2496,6 +2638,7 @@
         "instead"
       ],
       "answer": 0,
+      "translation": "その催しは天気に関係なく行われます。",
       "explanation": "regardless of ～ で「～に関係なく」。despite は of をつけずに使う。",
       "tags": [
         "grammar",
@@ -2514,6 +2657,7 @@
         "Since"
       ],
       "answer": 0,
+      "translation": "新しい部長のおかげで、事務所の仕事は前よりスムーズに進んでいます。",
       "explanation": "thanks to ～ で「～のおかげで」。",
       "tags": [
         "grammar",
@@ -2533,6 +2677,7 @@
         "added"
       ],
       "answer": 0,
+      "translation": "給料に加えて、従業員は旅行の特典を受けられます。",
       "explanation": "in addition to ～ で「～に加えて」。",
       "tags": [
         "grammar",
@@ -2552,6 +2697,7 @@
         "Despite"
       ],
       "answer": 0,
+      "translation": "グラントさん以外は、全員が招待に返事をしました。",
       "explanation": "except for ～ で「～をのぞいて」。",
       "tags": [
         "grammar",
@@ -2570,6 +2716,7 @@
         "follow"
       ],
       "answer": 0,
+      "translation": "最初に営業チームが発表し、そのあとにデザインチームが続きます。",
       "explanation": "followed by ～ で「そのあとに～が続く」。順番を説明するときによく使う。",
       "tags": [
         "grammar",
@@ -2589,6 +2736,7 @@
         "many"
       ],
       "answer": 0,
+      "translation": "そのツアーは、子どもだけでなく大人にも向いています。",
       "explanation": "A as well as B で「B だけでなく A も」。",
       "tags": [
         "grammar",
@@ -2607,6 +2755,7 @@
         "Among"
       ],
       "answer": 0,
+      "translation": "ホテルに着いたらすぐに、お客様はフロントでチェックインしてください。",
       "explanation": "upon ～ing で「～したらすぐに」。on ～ing も同じ意味。",
       "tags": [
         "grammar",
@@ -2626,6 +2775,7 @@
         "with"
       ],
       "answer": 0,
+      "translation": "その橋は200万ドルの費用で建設されました。",
       "explanation": "at a cost of ～ で「～の費用で」。",
       "tags": [
         "grammar",
@@ -2645,6 +2795,7 @@
         "into"
       ],
       "answer": 0,
+      "translation": "そのレストランは、経営者が新しくなりました。",
       "explanation": "under new management で「新しい経営者のもとで」。",
       "tags": [
         "grammar",
@@ -2664,6 +2815,7 @@
         "from"
       ],
       "answer": 0,
+      "translation": "新しい法律は来月施行されます。",
       "explanation": "go into effect で「（法律などが）効力を持つ」。come into effect、take effect も同じ意味。",
       "tags": [
         "grammar",
@@ -2683,6 +2835,7 @@
         "from"
       ],
       "answer": 0,
+      "translation": "紙が足りなくなってきています。",
       "explanation": "run short of ～ で「～が足りなくなる」。",
       "tags": [
         "grammar",
@@ -2701,6 +2854,7 @@
         "with"
       ],
       "answer": 0,
+      "translation": "会議は株主の求めに応じて開かれました。",
       "explanation": "at the request of ～ で「～の求めに応じて」。",
       "tags": [
         "grammar",
@@ -2720,6 +2874,7 @@
         "have heard we"
       ],
       "answer": 0,
+      "translation": "会議の終わりになってようやく、私たちはよい知らせを聞きました。",
       "explanation": "Not until ～ が文の最初に来ると、後ろは疑問文と同じ語順になる。",
       "tags": [
         "grammar",
@@ -2738,6 +2893,8 @@
         "As though"
       ],
       "answer": 0,
+      "translation": "どんなにがんばっても、彼はその仕事を1人では終えられません。",
+      "choiceNotes": ["どんなに～しても", "何が（何を）～しても", "～なのに（後ろは文）", "まるで～かのように"],
       "explanation": "no matter how ＋ 形容詞・副詞 ＋ 主語 ＋ 動詞で「どんなに～しても」。",
       "tags": [
         "grammar",
@@ -2756,6 +2913,7 @@
         "whose"
       ],
       "answer": 0,
+      "translation": "どこでも好きな所に座ってかまいません。",
       "explanation": "「好きな所にどこでも」なので wherever。",
       "tags": [
         "grammar",
@@ -2774,6 +2932,7 @@
         "Everyone"
       ],
       "answer": 0,
+      "translation": "最後に事務所を出る人は、ドアに鍵をかけてください。",
       "explanation": "「～する人はだれでも」と主語のかたまりを作る whoever。Anyone なら who が要る。",
       "tags": [
         "grammar",
@@ -2793,6 +2952,7 @@
         "it"
       ],
       "answer": 0,
+      "translation": "そのソフトウェアは使いやすく、そのため初心者に人気があります。",
       "explanation": "前の文の内容全体を受ける関係代名詞は which。コンマのあとに that は使えない。",
       "tags": [
         "grammar",
@@ -2811,6 +2971,7 @@
         "them"
       ],
       "answer": 0,
+      "translation": "候補者は3人いて、全員がすばらしい資格を持っています。",
       "explanation": "all of のあとに置ける、人を表す関係代名詞は whom。them だと2つの文をつなげない。",
       "tags": [
         "grammar",
@@ -2830,6 +2991,7 @@
         "who"
       ],
       "answer": 0,
+      "translation": "これはまさに私が探していたものです。",
       "explanation": "先行詞がなく、for の目的語になるので what（～するもの）。",
       "tags": [
         "grammar",
@@ -2848,6 +3010,7 @@
         "what"
       ],
       "answer": 0,
+      "translation": "彼の手順の説明のしかたは、とてもわかりやすかったです。",
       "explanation": "the way in which ～ で「～するやり方」。the way how とは言わない。",
       "tags": [
         "grammar",
@@ -2866,6 +3029,7 @@
         "sized"
       ],
       "answer": 0,
+      "translation": "新しい工場は、古い工場の3倍の大きさです。",
       "explanation": "倍数 ＋ the size of ～ で「～の…倍の大きさ」。the と of の間なので名詞。",
       "tags": [
         "grammar",
@@ -2885,6 +3049,7 @@
         "soon"
       ],
       "answer": 0,
+      "translation": "早く始めれば始めるほど、早く終わります。",
       "explanation": "The ＋ 比較級 ～, the ＋ 比較級 ... で「～すればするほど…」。",
       "tags": [
         "grammar",
@@ -2903,6 +3068,7 @@
         "that"
       ],
       "answer": 0,
+      "translation": "彼は面接に遅刻するほど愚かではありません。",
       "explanation": "know better than to ～ で「～するほどおろかではない」。",
       "tags": [
         "grammar",
@@ -2921,6 +3087,7 @@
         "or"
       ],
       "answer": 0,
+      "translation": "その結果は、失敗というよりむしろ学びの経験でした。",
       "explanation": "not so much A as B で「A というよりむしろ B」。",
       "tags": [
         "grammar",
@@ -2939,6 +3106,7 @@
         "the other"
       ],
       "answer": 0,
+      "translation": "魚を選んだ客もいれば、鶏肉を選んだ客もいました。",
       "explanation": "Some ～, others ... で「～する人もいれば、…する人もいる」。chose の主語になる複数の代名詞。",
       "tags": [
         "grammar",
@@ -2957,6 +3125,7 @@
         "Which"
       ],
       "answer": 0,
+      "translation": "ツアーに参加したい方は、正午までに申し込んでください。",
       "explanation": "those who ～ で「～する人たち」。",
       "tags": [
         "grammar",
@@ -2976,6 +3145,7 @@
         "whole"
       ],
       "answer": 0,
+      "translation": "ほとんどすべての席が埋まっていました。",
       "explanation": "almost all of the ～ で「～のほとんどすべて」。every のすぐ後ろに of は置けない。",
       "tags": [
         "grammar",
@@ -2994,6 +3164,7 @@
         "many"
       ],
       "answer": 0,
+      "translation": "苦情は、あったとしてもほとんどありませんでした。",
       "explanation": "few, if any, ～ で「～は、あったとしてもほとんどない」。",
       "tags": [
         "grammar",
@@ -3013,6 +3184,7 @@
         "put"
       ],
       "answer": 0,
+      "translation": "安全標識に注意してください。",
       "explanation": "pay attention to ～ で「～に注意を払う」。",
       "tags": [
         "grammar",
@@ -3031,6 +3203,7 @@
         "make"
       ],
       "answer": 0,
+      "translation": "上野さんが4月に部長の仕事を引き継ぎます。",
       "explanation": "take over で「（仕事などを）引き継ぐ」。",
       "tags": [
         "grammar",
@@ -3050,6 +3223,8 @@
         "wear"
       ],
       "answer": 0,
+      "translation": "その会社は来月、顧客アンケートを行います。",
+      "choiceNotes": ["carry out：実行する", "break out：（戦争・火事などが）起こる", "fall out：抜け落ちる", "wear out：すり減る"],
       "explanation": "carry out で「実行する、行う」。",
       "tags": [
         "grammar",
@@ -3069,6 +3244,7 @@
         "hold"
       ],
       "answer": 0,
+      "translation": "その工場は、増え続ける需要に追いつけません。",
       "explanation": "keep up with ～ で「～に遅れずについていく」。",
       "tags": [
         "grammar",
@@ -3088,6 +3264,8 @@
         "up"
       ],
       "answer": 0,
+      "translation": "会議は来週まで延期されました。",
+      "choiceNotes": ["put off：延期する", "put on：身につける", "put out：（火を）消す", "put up：掲げる"],
       "explanation": "put off で「延期する」（＝ postpone）。",
       "tags": [
         "grammar",
@@ -3107,6 +3285,7 @@
         "away"
       ],
       "answer": 0,
+      "translation": "この冬、暖房設備が2回故障しました。",
       "explanation": "break down で「故障する」。",
       "tags": [
         "grammar",
@@ -3125,6 +3304,8 @@
         "noticed"
       ],
       "answer": 0,
+      "translation": "部長はその問題に気づいていて、解決に取り組んでいます。",
+      "choiceNotes": ["気づいている", "知られている", "よく知っている（後ろは with）", "気づかれた"],
       "explanation": "be aware of ～ で「～に気づいている、知っている」。familiar は with、known は to や for と使う。",
       "tags": [
         "grammar",
@@ -3144,6 +3325,8 @@
         "skilled"
       ],
       "answer": 0,
+      "translation": "私たちのガイドは4か国語を話すことができます。",
+      "choiceNotes": ["能力がある（後ろは of）", "できる（後ろは to ～）", "可能な", "熟練した"],
       "explanation": "be capable of ～ing で「～することができる」。able は to ～ と使う。",
       "tags": [
         "grammar",

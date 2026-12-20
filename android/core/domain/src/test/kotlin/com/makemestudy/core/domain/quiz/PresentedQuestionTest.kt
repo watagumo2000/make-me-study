@@ -73,6 +73,35 @@ class PresentedQuestionTest {
     }
 
     @Test
+    fun `選択肢の意味は、シャッフルしても元の選択肢についてくる`() {
+        val question = Question(
+            id = "q",
+            type = QuestionType.SENTENCE_COMPLETION,
+            level = 1,
+            prompt = "I was tired, _____ I went to bed.",
+            choices = listOf("so", "but", "or", "because"),
+            answerIndex = 0,
+            explanation = "",
+            choiceNotes = listOf("だから", "しかし", "", "～なので"),
+        )
+        val notes = mapOf("so" to "だから", "but" to "しかし", "or" to null, "because" to "～なので")
+
+        repeat(10) { seed ->
+            val presented = question.present(Random(seed))
+            presented.choices.forEachIndexed { i, choice -> assertEquals(notes[choice], presented.noteOf(i)) }
+        }
+        assertEquals("I was tired, so I went to bed.", question.completedSentence)
+        assertEquals(null, question.copy(choiceNotes = emptyList()).present().noteOf(0))
+    }
+
+    @Test
+    fun `ほかの正しい並びは、文の形にして見せる`() {
+        val question = wordOrder.copy(alternatives = listOf("the book I have read"))
+
+        assertEquals(listOf("The book I have read."), question.alternativeSentences)
+    }
+
+    @Test
     fun `並べ替えの正解は、正しい順につないだ文`() {
         assertEquals("I have read the book the teacher gave me.", wordOrder.answer)
     }

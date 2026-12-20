@@ -108,6 +108,17 @@ class QuestionDataTest {
             if (q.type == QuestionType.TEXT_COMPLETION) {
                 assertTrue("${q.id}: 本文に空欄 ${q.prompt} がない", q.prompt in q.passage!!.text)
             }
+            // 答えたあとに見せる、日本語訳と選択肢の意味
+            if (q.type == QuestionType.SENTENCE_COMPLETION || q.type == QuestionType.READING_COMPREHENSION) {
+                assertFalse("${q.id}: 日本語訳がない", q.translation.isNullOrBlank())
+            }
+            if (q.type == QuestionType.VOCABULARY_EN_JA || q.type == QuestionType.VOCABULARY_JA_EN) {
+                assertEquals("${q.id}: 選択肢の意味がない", q.choices.size, q.choiceNotes.count { it.isNotBlank() })
+            }
+            if (q.type == QuestionType.READING_COMPREHENSION) {
+                assertEquals("${q.id}: 選択肢の訳がない", q.choices.size, q.choiceNotes.size)
+            }
+            q.passage?.let { assertFalse("${it.id}: 本文の訳がない", it.translation.isNullOrBlank()) }
             assertEquals("${q.id}: 本文があるのは長文の問題だけ", q.type.usesPassage, q.passage != null)
         }
         // 同じ種類の単独の問題で、問題文が重複していない（ファイルをまたいで同じ問題を書いていない）

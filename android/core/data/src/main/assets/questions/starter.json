@@ -14,6 +14,7 @@
         "天気"
       ],
       "answer": 0,
+      "choiceNotes": ["schedule", "salary", "building", "weather"],
       "explanation": "schedule は「予定、スケジュール」。TOEIC では a busy schedule（忙しい予定）のように使う。",
       "tags": [
         "vocabulary"
@@ -31,6 +32,7 @@
         "友人"
       ],
       "answer": 0,
+      "choiceNotes": ["customer", "employee", "president", "friend"],
       "explanation": "customer は「（店の）客、顧客」。似た語に client（依頼人、取引先）がある。",
       "tags": [
         "vocabulary"
@@ -48,6 +50,7 @@
         "買う"
       ],
       "answer": 0,
+      "choiceNotes": ["borrow", "lend", "return", "buy"],
       "explanation": "borrow は「借りる」。反対の「貸す」は lend。",
       "tags": [
         "vocabulary"
@@ -65,6 +68,7 @@
         "遅れる"
       ],
       "answer": 0,
+      "choiceNotes": ["arrive", "depart", "wait", "be late"],
       "explanation": "arrive は「到着する」。arrive at（駅など狭い場所）／arrive in（都市など広い場所）。",
       "tags": [
         "vocabulary"
@@ -82,6 +86,7 @@
         "断る"
       ],
       "answer": 0,
+      "choiceNotes": ["decide", "get lost", "forget", "turn down"],
       "explanation": "decide は「決める」。decide to do（〜することに決める）の形でよく使う。",
       "tags": [
         "vocabulary"
@@ -99,6 +104,7 @@
         "重い"
       ],
       "answer": 0,
+      "choiceNotes": ["expensive", "cheap", "convenient", "heavy"],
       "explanation": "expensive は「（値段が）高い」。反対は cheap / inexpensive。",
       "tags": [
         "vocabulary"
@@ -116,6 +122,7 @@
         "注文"
       ],
       "answer": 0,
+      "choiceNotes": ["reservation", "discount", "receipt", "order"],
       "explanation": "reservation は「予約」。make a reservation（予約する）はTOEICの定番表現。",
       "tags": [
         "vocabulary",
@@ -134,6 +141,7 @@
         "中止"
       ],
       "answer": 0,
+      "choiceNotes": ["delay", "change", "extension", "cancellation"],
       "explanation": "delay は名詞で「遅れ」、動詞で「遅らせる」。be delayed（遅れる）の形が頻出。",
       "tags": [
         "vocabulary",
@@ -152,6 +160,7 @@
         "忙しい"
       ],
       "answer": 0,
+      "choiceNotes": ["available", "necessary", "expensive", "busy"],
       "explanation": "available は「利用できる、手に入る、（人が）手が空いている」。",
       "tags": [
         "vocabulary",
@@ -170,6 +179,7 @@
         "応募者"
       ],
       "answer": 0,
+      "choiceNotes": ["employee", "employer", "customer", "applicant"],
       "explanation": "employee は「従業員」。-ee は「〜される人」。employer は「雇い主」。",
       "tags": [
         "vocabulary",
@@ -188,6 +198,7 @@
         "給料日"
       ],
       "answer": 0,
+      "choiceNotes": ["deadline", "start date", "holiday", "payday"],
       "explanation": "deadline は「締め切り」。meet the deadline（締め切りに間に合わせる）。",
       "tags": [
         "vocabulary",
@@ -206,6 +217,7 @@
         "履歴書"
       ],
       "answer": 0,
+      "choiceNotes": ["invoice", "estimate", "contract", "résumé"],
       "explanation": "invoice は「請求書」。見積書は estimate / quote、契約書は contract。",
       "tags": [
         "vocabulary",
@@ -224,6 +236,7 @@
         "比較する"
       ],
       "answer": 0,
+      "choiceNotes": ["purchase", "sell", "return", "compare"],
       "explanation": "purchase は「購入する」（buy のかたい言い方）。名詞で「購入（品）」。",
       "tags": [
         "vocabulary",
@@ -242,6 +255,7 @@
         "取引先"
       ],
       "answer": 0,
+      "choiceNotes": ["colleague", "boss", "subordinate", "business partner"],
       "explanation": "colleague は「同僚」。上司は supervisor / boss。",
       "tags": [
         "vocabulary",
@@ -260,6 +274,7 @@
         "説明書"
       ],
       "answer": 0,
+      "choiceNotes": ["receipt", "invoice", "order form", "instructions"],
       "explanation": "receipt は「領収書、レシート」。p は発音しない（/rɪˈsiːt/）。",
       "tags": [
         "vocabulary",
@@ -278,6 +293,7 @@
         "member"
       ],
       "answer": 0,
+      "choiceNotes": ["会議", "伝言", "メニュー", "一員、会員"],
       "explanation": "「会議」は meeting。hold a meeting（会議を開く）。",
       "tags": [
         "vocabulary"
@@ -295,6 +311,7 @@
         "winter"
       ],
       "answer": 0,
+      "choiceNotes": ["天気", "～かどうか", "水をやる", "冬"],
       "explanation": "「天気」は weather。発音が同じ whether は「〜かどうか」。",
       "tags": [
         "vocabulary"
@@ -312,6 +329,7 @@
         "export"
       ],
       "answer": 0,
+      "choiceNotes": ["説明する", "探検する、調査する", "予期する、見込む", "輸出する"],
       "explanation": "「説明する」は explain。explore は探検する、expect は期待する、export は輸出する。",
       "tags": [
         "vocabulary"
@@ -329,6 +347,7 @@
         "provide"
       ],
       "answer": 0,
+      "choiceNotes": ["準備する", "好む", "守る、保護する", "供給する、与える"],
       "explanation": "「準備する」は prepare。prepare for（〜に備える）。",
       "tags": [
         "vocabulary"
@@ -346,6 +365,7 @@
         "involve"
       ],
       "answer": 0,
+      "choiceNotes": ["招待する", "発明する", "伝える", "含む、巻きこむ"],
       "explanation": "「招待する」は invite。名詞は invitation（招待状）。",
       "tags": [
         "vocabulary",
@@ -364,6 +384,7 @@
         "prevent"
       ],
       "answer": 0,
+      "choiceNotes": ["延期する", "提案する", "昇進させる、宣伝する", "防ぐ"],
       "explanation": "「延期する」は postpone（= put off）。propose は提案する、promote は昇進させる。",
       "tags": [
         "vocabulary",
@@ -382,6 +403,7 @@
         "district"
       ],
       "answer": 0,
+      "choiceNotes": ["割引", "口座、取引先", "量、金額", "地区"],
       "explanation": "「割引」は discount。at a 20% discount（2割引で）。",
       "tags": [
         "vocabulary",
@@ -400,6 +422,7 @@
         "imply"
       ],
       "answer": 0,
+      "choiceNotes": ["応募する", "返事をする", "供給（する）、備品", "ほのめかす"],
       "explanation": "「応募する」は apply。apply for a job（仕事に応募する）。",
       "tags": [
         "vocabulary",
@@ -418,6 +441,7 @@
         "development"
       ],
       "answer": 0,
+      "choiceNotes": ["部署", "アパート", "（面会の）約束、予約", "開発、発展"],
       "explanation": "「部署」は department。the sales department（営業部）。",
       "tags": [
         "vocabulary",
@@ -436,6 +460,7 @@
         "survey"
       ],
       "answer": 0,
+      "choiceNotes": ["提出する", "支える、支援する", "提案する", "調査、アンケート"],
       "explanation": "「提出する」は submit。submit a report（報告書を提出する）。",
       "tags": [
         "vocabulary",
@@ -454,6 +479,7 @@
         "prove"
       ],
       "answer": 0,
+      "choiceNotes": ["改善する", "承認する", "取り除く", "証明する"],
       "explanation": "「改善する」は improve。approve は承認する、remove は取り除く。",
       "tags": [
         "vocabulary",
@@ -472,6 +498,7 @@
         "report"
       ],
       "answer": 0,
+      "choiceNotes": ["修理する", "取り替える", "～のままである、残る", "報告する"],
       "explanation": "「修理する」は repair（= fix）。replace は取り替える。",
       "tags": [
         "vocabulary",
@@ -490,6 +517,7 @@
         "contain"
       ],
       "answer": 0,
+      "choiceNotes": ["確認する", "（規則などに）従う", "消費する", "（中に）含んでいる"],
       "explanation": "「確認する」は confirm。confirm a reservation（予約を確認する）。",
       "tags": [
         "vocabulary",
@@ -508,6 +536,7 @@
         "attach"
       ],
       "answer": 0,
+      "choiceNotes": ["出席する", "引きつける", "試みる、試み", "添付する、取り付ける"],
       "explanation": "「出席する」は attend。attend a meeting（会議に出席する）。前置詞は不要。",
       "tags": [
         "vocabulary",
@@ -526,6 +555,7 @@
         "burden"
       ],
       "answer": 0,
+      "choiceNotes": ["予算", "弾丸", "バケツ", "負担"],
       "explanation": "「予算」は budget。within budget（予算内で）。",
       "tags": [
         "vocabulary",
@@ -544,6 +574,7 @@
         "gone"
       ],
       "answer": 0,
+      "translation": "彼女は毎日バスで学校に行きます。",
       "explanation": "主語が3人称単数（She）で、毎日の習慣なので現在形 goes。",
       "tags": [
         "grammar",
@@ -562,6 +593,7 @@
         "will finish"
       ],
       "answer": 0,
+      "translation": "私は昨日、宿題を終えました。",
       "explanation": "yesterday（昨日）があるので過去形 finished。",
       "tags": [
         "grammar",
@@ -580,6 +612,7 @@
         "more big"
       ],
       "answer": 0,
+      "translation": "このかばんはあのかばんより大きいです。",
       "explanation": "than があるので比較級。big の比較級は g を重ねて bigger。",
       "tags": [
         "grammar",
@@ -598,6 +631,7 @@
         "most tall"
       ],
       "answer": 0,
+      "translation": "トムはクラスでいちばん背が高い生徒です。",
       "explanation": "the と in his class（クラスの中で）があるので最上級 tallest。",
       "tags": [
         "grammar",
@@ -616,6 +650,7 @@
         "writing"
       ],
       "answer": 0,
+      "translation": "その手紙は私の姉が書きました。",
       "explanation": "was + 過去分詞で受け身「書かれた」。write の過去分詞は written。",
       "tags": [
         "grammar",
@@ -634,6 +669,7 @@
         "lives"
       ],
       "answer": 0,
+      "translation": "私は2020年から東京に住んでいます。",
       "explanation": "have + 過去分詞で現在完了「（ずっと）住んでいる」。since（〜から）は現在完了と相性がよい。",
       "tags": [
         "grammar",
@@ -652,6 +688,7 @@
         "whose"
       ],
       "answer": 0,
+      "translation": "リーさんと話している男性を知っていますか。",
       "explanation": "先行詞が人（the man）で、後ろに主語がない（is talking）ので関係代名詞 who。",
       "tags": [
         "grammar",
@@ -670,6 +707,7 @@
         "for"
       ],
       "answer": 0,
+      "translation": "会議は午前10時に始まります。",
       "explanation": "時刻の前は at。曜日・日付は on、月・年は in。",
       "tags": [
         "grammar",
@@ -688,6 +726,7 @@
         "to"
       ],
       "answer": 0,
+      "translation": "私たちの事務所は日曜日が休みです。",
       "explanation": "曜日の前は on。on Sundays で「毎週日曜日に」。",
       "tags": [
         "grammar",
@@ -706,6 +745,7 @@
         "from"
       ],
       "answer": 0,
+      "translation": "キムさんは10年間ここで働いています。",
       "explanation": "期間の長さ（ten years）の前は for。since は始まった時点（since 2015）の前に置く。",
       "tags": [
         "grammar",
@@ -724,6 +764,7 @@
         "be"
       ],
       "answer": 0,
+      "translation": "書類は今、あなたの机の上にあります。",
       "explanation": "主語 documents は複数、now があるので現在形の are。",
       "tags": [
         "grammar",
@@ -742,6 +783,7 @@
         "for"
       ],
       "answer": 0,
+      "translation": "彼女は英語を話すのが得意です。",
       "explanation": "be good at 〜 で「〜が得意だ」。",
       "tags": [
         "grammar",
@@ -760,6 +802,7 @@
         "be seen"
       ],
       "answer": 0,
+      "translation": "お会いできるのを楽しみにしています。",
       "explanation": "look forward to の to は前置詞なので、後ろは動名詞 seeing。TOEIC 頻出のひっかけ。",
       "tags": [
         "grammar",
@@ -778,6 +821,7 @@
         "raining"
       ],
       "answer": 0,
+      "translation": "明日雨が降ったら、催しは中止します。",
       "explanation": "条件を表す if の中は、未来のことでも現在形 rains。",
       "tags": [
         "grammar",
@@ -796,6 +840,7 @@
         "during"
       ],
       "answer": 0,
+      "translation": "金曜日までに報告書を送ってください。",
       "explanation": "by は「〜までに（期限）」。until は「〜までずっと（継続）」なので、送る（1回の動作）には合わない。",
       "tags": [
         "grammar",
@@ -814,6 +859,7 @@
         "uses"
       ],
       "answer": 0,
+      "translation": "新しいシステムはとても使いやすいです。",
       "explanation": "easy to do で「〜しやすい」。to の後ろは動詞の原形 use。",
       "tags": [
         "grammar",
@@ -832,6 +878,7 @@
         "closed"
       ],
       "answer": 0,
+      "translation": "田中さんは私に、ドアを閉めるように頼みました。",
       "explanation": "ask 人 to do で「人に〜するよう頼む」。",
       "tags": [
         "grammar",
@@ -850,6 +897,7 @@
         "between"
       ],
       "answer": 0,
+      "translation": "その店は午前9時から午後6時まで開いています。",
       "explanation": "from A to B で「A から B まで」。between なら between A and B になる。",
       "tags": [
         "grammar",
@@ -868,6 +916,8 @@
         "However"
       ],
       "answer": 0,
+      "translation": "雨にもかかわらず、試合は中止になりませんでした。",
+      "choiceNotes": ["～にもかかわらず（後ろは名詞）", "～だけれども（後ろは文）", "～なので（後ろは文）", "しかし（副詞）"],
       "explanation": "後ろが名詞（the rain）だけなので前置詞 Despite（〜にもかかわらず）。Although は後ろに主語と動詞が必要。",
       "tags": [
         "grammar",
@@ -886,6 +936,7 @@
         "announcing"
       ],
       "answer": 0,
+      "translation": "部長は会議で結果を発表します。",
       "explanation": "助動詞 will の後ろは動詞の原形 announce。品詞を見分ける問題。",
       "tags": [
         "grammar",
@@ -904,6 +955,7 @@
         "quicken"
       ],
       "answer": 0,
+      "translation": "明日までに早めのお返事が必要です。",
       "explanation": "名詞 answer を修飾するのは形容詞 quick。quickly は副詞なので名詞を修飾できない。",
       "tags": [
         "grammar",
@@ -922,6 +974,7 @@
         "more early"
       ],
       "answer": 0,
+      "translation": "荷物は予想より早く届きました。",
       "explanation": "than があるので比較級。early の比較級は earlier。",
       "tags": [
         "grammar",
@@ -940,6 +993,7 @@
         "to wear"
       ],
       "answer": 0,
+      "translation": "従業員は全員、社員証を身につけなければなりません。",
       "explanation": "助動詞 must の後ろは動詞の原形 wear。",
       "tags": [
         "grammar",
@@ -958,6 +1012,7 @@
         "who"
       ],
       "answer": 0,
+      "translation": "これは私たちが去年の夏に泊まったホテルです。",
       "explanation": "後ろが「we stayed（泊まった）」で場所の情報が欠けているので関係副詞 where。which なら stayed at が必要。",
       "tags": [
         "grammar",
@@ -976,6 +1031,8 @@
         "but"
       ],
       "answer": 0,
+      "translation": "ジョンもメアリーもパーティーに出席しませんでした。",
+      "choiceNotes": ["～もまた…ない", "または、そうしないと", "そして", "しかし"],
       "explanation": "neither A nor B で「A も B も〜ない」。",
       "tags": [
         "grammar",
@@ -994,6 +1051,7 @@
         "reserved"
       ],
       "answer": 0,
+      "translation": "2名で席を予約したいのですが。",
       "explanation": "would like to do で「〜したい」（want to のていねいな言い方）。",
       "tags": [
         "grammar",
@@ -1012,6 +1070,7 @@
         "it"
       ],
       "answer": 0,
+      "translation": "料金には朝食が含まれており、午前7時から提供されます。",
       "explanation": "コンマの後ろで補足説明する関係代名詞は which。that はコンマの後ろでは使えない。",
       "tags": [
         "grammar",
@@ -1030,6 +1089,7 @@
         "delays"
       ],
       "answer": 0,
+      "translation": "大雪のため、電車が遅れました。",
       "explanation": "電車は「遅らされた」側なので受け身 was delayed。",
       "tags": [
         "grammar",
@@ -1048,6 +1108,7 @@
         "station is"
       ],
       "answer": 0,
+      "translation": "駅がどこにあるか教えていただけますか。",
       "explanation": "文の中に入った疑問文（間接疑問）は「疑問詞 + 主語 + 動詞」の順になる。",
       "tags": [
         "grammar",
@@ -1066,6 +1127,7 @@
         "will study"
       ],
       "answer": 0,
+      "translation": "彼はロンドンに引っ越す前に、5年間英語を勉強していました。",
       "explanation": "ロンドンに引っ越した（過去）より前からの継続なので、過去完了 had studied。",
       "tags": [
         "grammar",

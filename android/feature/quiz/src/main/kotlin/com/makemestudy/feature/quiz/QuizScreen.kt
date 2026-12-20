@@ -39,6 +39,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,8 +60,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.designsystem.format.title
 import com.makemestudy.core.designsystem.format.toClockText
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
+import com.makemestudy.core.domain.quiz.BLANK
 import com.makemestudy.core.domain.quiz.PresentedQuestion
 import com.makemestudy.core.domain.quiz.TranslationScore
+import com.makemestudy.core.domain.quiz.alternativeSentences
+import com.makemestudy.core.domain.quiz.completedSentence
 import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
@@ -332,13 +338,14 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                 state.question.choices.forEachIndexed { index, choice ->
                     ChoiceButton(
                         text = choice,
+                        note = state.question.noteOf(index),
                         result = when {
                             !state.isAnswered -> ChoiceResult.NONE
                             index == state.question.correctIndex -> ChoiceResult.CORRECT
                             index == state.selectedIndex -> ChoiceResult.WRONG
                             else -> ChoiceResult.NONE
                         },
-                        enabled = !state.isAnswered,
+                        answered = state.isAnswered,
                         onClick = { actions.onSelectChoice(index) },
                     )
                 }
@@ -350,6 +357,7 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
             }
 
             if (state.isAnswered && !state.isTranslation) AnswerFeedback(state)
+            state.passageTranslation?.let { PassageTranslation(it) }
             if (state.canReportGuess) GuessButton(state.guessed, actions.onToggleGuessed)
             // 英訳・和訳は点を選んだら進める（点は「次へ」で確定する）
             if (state.isAnswered || state.canSubmitScore) {
@@ -531,33 +539,46 @@ private fun SmallLabel(text: String) {
 
 private enum class ChoiceResult { NONE, CORRECT, WRONG }
 
+/** 選択肢。答えたあとは押せなくなり、結果の色と、選択肢の意味 [note] を見せる */
 @Composable
-private fun ChoiceButton(text: String, result: ChoiceResult, enabled: Boolean, onClick: () -> Unit) {
+private fun ChoiceButton(text: String, note: String?, result: ChoiceResult, answered: Boolean, onClick: () -> Unit) {
     // 読解の選択肢は文になることがあるので、高さは最低56dpで、長ければ折り返して伸ばす
     val modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
-    when (result) {
-        ChoiceResult.NONE -> OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier) {
+    val colors = MaterialTheme.colorScheme
+    when {
+        !answered -> OutlinedButton(onClick = onClick, modifier = modifier) {
             Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         }
-        // 答えた後はボタンを押せなくするが、色は「押せない灰色」ではなく結果の色で見せる
-        ChoiceResult.CORRECT -> ResultLabel("✓ $text", MaterialTheme.colorScheme.primaryContainer, modifier)
-        ChoiceResult.WRONG -> ResultLabel("✗ $text", MaterialTheme.colorScheme.errorContainer, modifier)
+        result == ChoiceResult.CORRECT -> ResultLabel("✓ $text", note, colors.primaryContainer, modifier)
+        result == ChoiceResult.WRONG -> ResultLabel("✗ $text", note, colors.errorContainer, modifier)
+        // 選ばなかった選択肢も、意味を読めるように「押せない灰色」にはしない
+        else -> ResultLabel(text, note, colors.surfaceContainerLow, modifier, FontWeight.Normal)
     }
 }
 
 @Composable
-private fun ResultLabel(text: String, color: Color, modifier: Modifier) {
+private fun ResultLabel(
+    text: String,
+    note: String?,
+    color: Color,
+    modifier: Modifier,
+    fontWeight: FontWeight = FontWeight.SemiBold,
+) {
     Card(colors = CardDefaults.cardColors(containerColor = color), modifier = modifier) {
-        Box(
+        Column(
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 24.dp, vertical = 8.dp),
-            contentAlignment = Alignment.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = fontWeight,
                 textAlign = TextAlign.Center,
             )
+            if (note != null) {
+                Text(text = note, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            }
         }
     }
 }
@@ -575,7 +596,50 @@ private fun AnswerFeedback(state: QuizUiState.Answering) {
                 style = MaterialTheme.typography.titleMedium,
                 color = if (state.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             )
-            Text(state.question.question.explanation, style = MaterialTheme.typography.bodyMedium)
+            AnswerDetails(state.question.question)
+        }
+    }
+}
+
+/** 答えたあとに見せる情報：完成した英文、日本語訳、ほかの正しい並び、解説（データにあるものだけ） */
+@Composable
+private fun AnswerDetails(question: Question) {
+    question.completedSentence?.let { sentence ->
+        SmallLabel("完成した文")
+        // 穴埋めは、空欄に入った語を太字にする
+        val blankAt = question.prompt.indexOf(BLANK)
+        val text = buildAnnotatedString {
+            append(sentence)
+            if (question.type == QuestionType.SENTENCE_COMPLETION && blankAt >= 0) {
+                addStyle(SpanStyle(fontWeight = FontWeight.Bold), blankAt, blankAt + question.answer.length)
+            }
+        }
+        Text(text, style = MaterialTheme.typography.bodyLarge)
+    }
+    if (question.alternativeSentences.isNotEmpty()) {
+        SmallLabel("この並びも正解")
+        question.alternativeSentences.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+    }
+    question.translation?.let {
+        SmallLabel(if (question.passage == null) "日本語訳" else "設問の訳")
+        Text(it, style = MaterialTheme.typography.bodyMedium)
+    }
+    if (question.explanation.isNotBlank()) {
+        SmallLabel("解説")
+        Text(question.explanation, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+/** 本文の日本語訳。長いので、押したときだけ開く */
+@Composable
+private fun PassageTranslation(translation: String) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(onClick = { open = !open }, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+        Text(if (open) "本文の日本語訳を閉じる" else "本文の日本語訳を見る")
+    }
+    if (open) {
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Text(translation, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
         }
     }
 }
@@ -807,3 +871,81 @@ private fun FinishedPreview() {
         )
     }
 }
+
+/** 答えたあとの画面 */
+@Composable
+private fun AnsweredPreview(question: Question, selectedIndex: Int) {
+    MakeMeStudyTheme(dynamicColor = false) {
+        QuizScreen(
+            uiState = QuizUiState.Answering(
+                tier = RecoveryTier.MEDIUM,
+                questionNumber = 1,
+                questionCount = 5,
+                question = PresentedQuestion(question, question.choices, question.answerIndex),
+                reward = 3.minutes,
+                selectedIndex = selectedIndex,
+                result = selectedIndex == question.answerIndex,
+                correctCount = 0,
+            ),
+            actions = QuizActions(),
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AnsweredWordPreview() = AnsweredPreview(
+    Question(
+        id = "preview-aw",
+        type = QuestionType.VOCABULARY_EN_JA,
+        level = 2,
+        prompt = "postpone",
+        choices = listOf("延期する", "見積もる", "承認する", "雇う"),
+        answerIndex = 0,
+        explanation = "postpone は「延期する」。postpone the meeting（会議を延期する）",
+        choiceNotes = listOf("postpone", "estimate", "approve", "hire"),
+    ),
+    selectedIndex = 1,
+)
+
+@Preview(showBackground = true)
+@Composable
+private fun AnsweredGrammarPreview() = AnsweredPreview(
+    Question(
+        id = "preview-ag",
+        type = QuestionType.SENTENCE_COMPLETION,
+        level = 2,
+        prompt = "_____ the rain, the game was not canceled.",
+        choices = listOf("Despite", "Although", "Because", "However"),
+        answerIndex = 0,
+        explanation = "後ろが名詞 the rain なので、前置詞 Despite。",
+        translation = "雨にもかかわらず、試合は中止になりませんでした。",
+        choiceNotes = listOf("～にもかかわらず（後ろは名詞）", "～だけれども（後ろは文）", "～なので（後ろは文）", "しかし（副詞）"),
+    ),
+    selectedIndex = 0,
+)
+
+@Preview(showBackground = true, heightDp = 800)
+@Composable
+private fun AnsweredReadingPreview() = AnsweredPreview(
+    Question(
+        id = "preview-ar",
+        type = QuestionType.READING_COMPREHENSION,
+        level = 1,
+        prompt = "Why will the library be closed?",
+        choices = listOf("For cleaning", "For a holiday", "For a book sale", "For a meeting"),
+        answerIndex = 0,
+        explanation = "「closed on Monday, March 3, for cleaning」とある。",
+        translation = "図書館はなぜ休館しますか。",
+        choiceNotes = listOf("清掃のため", "祝日のため", "本の販売会のため", "会議のため"),
+        passage = Passage(
+            id = "preview-p2",
+            level = 1,
+            title = "Notice（お知らせ）",
+            text = "City Library\n\nThe library will be closed on Monday, March 3, for cleaning.",
+            questionCount = 1,
+            translation = "市立図書館\n\n3月3日（月）は清掃のため休館します。",
+        ),
+    ),
+    selectedIndex = 0,
+)

@@ -7,12 +7,15 @@
       "level": 1,
       "title": "Notice（お知らせ）",
       "text": "City Library\nNotice to All Visitors\n\nThe library will be closed on Monday, March 3, for cleaning. We will open again on Tuesday at 9:00 a.m.\n\nDuring this time, you can return books in the box next to the front door.\n\nWe are sorry for any trouble. Thank you!",
+      "translation": "市立図書館\nご来館の皆様へ\n\n3月3日（月）は清掃のため休館します。火曜日の午前9時に再び開館します。\n\n休館中は、正面入口の横にある箱に本を返却できます。\n\nご迷惑をおかけして申し訳ありません。よろしくお願いします。",
       "questions": [
         {
           "id": "r-001-1",
           "prompt": "Why will the library be closed?",
           "choices": ["For cleaning", "For a holiday", "For a book sale", "For a meeting"],
           "answer": 0,
+          "translation": "図書館はなぜ休館しますか。",
+          "choiceNotes": ["清掃のため", "祝日のため", "本の販売会のため", "会議のため"],
           "explanation": "「closed on Monday, March 3, for cleaning」（清掃のため、3月3日の月曜日は休館）とある。",
           "tags": ["reading", "detail"]
         },
@@ -21,6 +24,8 @@
           "prompt": "When will the library open again?",
           "choices": ["On Tuesday morning", "On Monday afternoon", "On Wednesday morning", "On Sunday evening"],
           "answer": 0,
+          "translation": "図書館はいつ再び開館しますか。",
+          "choiceNotes": ["火曜日の朝", "月曜日の午後", "水曜日の朝", "日曜日の夜"],
           "explanation": "「We will open again on Tuesday at 9:00 a.m.」（火曜日の午前9時に再び開館する）とある。",
           "tags": ["reading", "detail"]
         },
@@ -29,6 +34,8 @@
           "prompt": "What can visitors do while the library is closed?",
           "choices": ["Return books in a box", "Borrow new books", "Use the computers", "Clean the rooms"],
           "answer": 0,
+          "translation": "休館中、来館者は何ができますか。",
+          "choiceNotes": ["箱に本を返す", "新しい本を借りる", "パソコンを使う", "部屋を掃除する"],
           "explanation": "「you can return books in the box next to the front door」（正面入口の横の箱に本を返却できる）とある。",
           "tags": ["reading", "detail"]
         }
@@ -39,12 +46,15 @@
       "level": 1,
       "title": "Text messages（メッセージのやりとり）",
       "text": "Ken (10:15): Hi Amy, are you at the station? I'm at the north exit.\n\nAmy (10:17): Sorry, I'm still on the bus. The traffic is really bad today.\n\nKen (10:18): No problem. The movie starts at 11:00, so we still have time.\n\nAmy (10:30): I'm here now! I'm at the south exit. Can you come here?\n\nKen (10:31): Sure. See you in five minutes.",
+      "translation": "ケン（10:15）：エイミー、駅に着いた？ぼくは北口にいるよ。\n\nエイミー（10:17）：ごめん、まだバスの中なの。今日は道がすごく混んでいて。\n\nケン（10:18）：大丈夫。映画は11時からだから、まだ時間があるよ。\n\nエイミー（10:30）：着いたよ！南口にいるの。こっちに来てくれる？\n\nケン（10:31）：いいよ。5分後にね。",
       "questions": [
         {
           "id": "r-002-1",
           "prompt": "Why is Amy late?",
           "choices": ["There is a lot of traffic.", "She missed the train.", "She forgot the time.", "She went to the wrong station."],
           "answer": 0,
+          "translation": "エイミーはなぜ遅れていますか。",
+          "choiceNotes": ["道が混んでいるから。", "電車に乗り遅れたから。", "時間を忘れたから。", "ちがう駅に行ったから。"],
           "explanation": "「The traffic is really bad today.」（今日はとても渋滞している）とある。traffic is bad ＝ a lot of traffic（交通量が多い）。",
           "tags": ["reading", "detail"]
         },
@@ -53,6 +63,8 @@
           "prompt": "What will Ken and Amy probably do at 11:00?",
           "choices": ["Watch a movie", "Take a bus", "Eat lunch", "Go shopping"],
           "answer": 0,
+          "translation": "ケンとエイミーは11時におそらく何をしますか。",
+          "choiceNotes": ["映画を見る", "バスに乗る", "昼食を食べる", "買い物に行く"],
           "explanation": "「The movie starts at 11:00」（映画は11時に始まる）とある。probably は「おそらく」。",
           "tags": ["reading", "inference"]
         },
@@ -61,6 +73,8 @@
           "prompt": "Where will Ken go next?",
           "choices": ["To the south exit", "To the north exit", "To the bus stop", "To the movie theater"],
           "answer": 0,
+          "translation": "ケンは次にどこへ行きますか。",
+          "choiceNotes": ["南口", "北口", "バス停", "映画館"],
           "explanation": "Amy が「I'm at the south exit. Can you come here?」（南口にいるから来てくれる？）と頼み、Ken が「Sure.」（いいよ）と答えている。",
           "tags": ["reading", "inference"]
         }
@@ -71,12 +85,15 @@
       "level": 1,
       "title": "Advertisement（広告）",
       "text": "Green Leaf Café — Now Open!\n\nCome and try our fresh sandwiches and hot soup.\n\nOpening week special: Get a free cup of coffee with any lunch set from April 1 to April 7.\n\nOpen every day from 7:00 a.m. to 6:00 p.m.\nWe are on Park Street, across from the post office.",
+      "translation": "グリーンリーフ・カフェ — 開店しました！\n\n新鮮なサンドイッチと温かいスープをぜひお試しください。\n\n開店週の特典：4月1日から4月7日まで、ランチセットをご注文の方にコーヒーを1杯無料で差し上げます。\n\n毎日、午前7時から午後6時まで営業しています。\n場所はパーク通り、郵便局の向かいです。",
       "questions": [
         {
           "id": "r-003-1",
           "prompt": "What is being advertised?",
           "choices": ["A new café", "A post office", "A cooking class", "A supermarket"],
           "answer": 0,
+          "translation": "何の広告ですか。",
+          "choiceNotes": ["新しいカフェ", "郵便局", "料理教室", "スーパー"],
           "explanation": "「Green Leaf Café — Now Open!」（グリーンリーフ・カフェ、ただいま開店）とある。新しく開いたカフェの広告。",
           "tags": ["reading", "main-idea"]
         },
@@ -85,6 +102,8 @@
           "prompt": "How can customers get a free cup of coffee?",
           "choices": ["By ordering a lunch set", "By coming before 7:00 a.m.", "By bringing a friend", "By buying hot soup"],
           "answer": 0,
+          "translation": "客はどうすればコーヒーを1杯無料でもらえますか。",
+          "choiceNotes": ["ランチセットを注文する", "午前7時より前に来る", "友人を連れてくる", "温かいスープを買う"],
           "explanation": "「Get a free cup of coffee with any lunch set」（どのランチセットにもコーヒー1杯が無料でつく）とある。",
           "tags": ["reading", "detail"]
         },
@@ -93,6 +112,8 @@
           "prompt": "Where is the café?",
           "choices": ["Across from the post office", "Next to the station", "Inside a park", "Behind a library"],
           "answer": 0,
+          "translation": "カフェはどこにありますか。",
+          "choiceNotes": ["郵便局の向かい", "駅の隣", "公園の中", "図書館の裏"],
           "explanation": "「across from the post office」（郵便局の向かい）とある。Park Street という通りの名前にまどわされないこと。",
           "tags": ["reading", "detail"]
         }
@@ -103,12 +124,15 @@
       "level": 1,
       "title": "Email（Eメール）",
       "text": "To: Ms. Sato\nFrom: Lucy Brown\nSubject: Piano lesson\n\nDear Ms. Sato,\n\nI'm sorry, but I can't come to my piano lesson this Thursday because I have a bad cold. Can I take the lesson next Monday instead? I'm free after 4:00 p.m. on that day.\n\nBest regards,\nLucy",
+      "translation": "宛先：佐藤先生\n差出人：ルーシー・ブラウン\n件名：ピアノのレッスン\n\n佐藤先生\n\n申し訳ありませんが、ひどいかぜをひいてしまい、今週の木曜日のピアノのレッスンに行けません。代わりに来週の月曜日にレッスンを受けられますか。その日は午後4時以降なら空いています。\n\nよろしくお願いします。\nルーシー",
       "questions": [
         {
           "id": "r-004-1",
           "prompt": "Why did Lucy write the email?",
           "choices": ["To change the day of her lesson", "To start piano lessons", "To buy a new piano", "To ask about the price"],
           "answer": 0,
+          "translation": "ルーシーはなぜEメールを書きましたか。",
+          "choiceNotes": ["レッスンの日を変えるため", "ピアノのレッスンを始めるため", "新しいピアノを買うため", "値段をたずねるため"],
           "explanation": "木曜日のレッスンに行けないので「Can I take the lesson next Monday instead?」（代わりに来週の月曜日にできますか）と頼んでいる。instead は「代わりに」。",
           "tags": ["reading", "main-idea"]
         },
@@ -117,6 +141,8 @@
           "prompt": "Why can't Lucy come on Thursday?",
           "choices": ["She is sick.", "She has to work.", "She is on a trip.", "She has another lesson."],
           "answer": 0,
+          "translation": "ルーシーはなぜ木曜日に行けないのですか。",
+          "choiceNotes": ["病気だから。", "仕事があるから。", "旅行中だから。", "別のレッスンがあるから。"],
           "explanation": "「because I have a bad cold」（ひどいかぜをひいているので）とある。a bad cold を sick（病気の）と言いかえている。",
           "tags": ["reading", "paraphrase"]
         },
@@ -125,6 +151,8 @@
           "prompt": "When is Lucy free next Monday?",
           "choices": ["After 4:00 p.m.", "At 1:00 p.m.", "All day", "Only in the morning"],
           "answer": 0,
+          "translation": "ルーシーは来週の月曜日、いつ空いていますか。",
+          "choiceNotes": ["午後4時以降", "午後1時", "一日中", "午前中だけ"],
           "explanation": "「I'm free after 4:00 p.m. on that day.」（その日は午後4時以降なら空いている）とある。",
           "tags": ["reading", "detail"]
         }
@@ -135,12 +163,15 @@
       "level": 1,
       "title": "Schedule（予定表）",
       "text": "Sunshine English School\nSummer Camp — August 5\n\n9:00  Meet at the school gate\n9:30  Bus to Blue Lake\n11:00  Boat ride\n12:30  Lunch (Please bring your own lunch.)\n14:00  Nature walk\n16:30  Bus back to school\n\nNote: If it rains, the boat ride will be changed to a museum visit.",
+      "translation": "サンシャイン英語学校\nサマーキャンプ — 8月5日\n\n9:00　校門に集合\n9:30　バスでブルー湖へ\n11:00　ボート遊び\n12:30　昼食（各自で持ってきてください）\n14:00　自然散策\n16:30　バスで学校へ戻る\n\n注意：雨の場合、ボート遊びは博物館の見学に変わります。",
       "questions": [
         {
           "id": "r-005-1",
           "prompt": "What should students bring?",
           "choices": ["Their own lunch", "A boat ticket", "Money for the bus", "A raincoat"],
           "answer": 0,
+          "translation": "生徒は何を持ってくるべきですか。",
+          "choiceNotes": ["自分の昼食", "ボートの切符", "バス代", "レインコート"],
           "explanation": "「Please bring your own lunch.」（自分の昼食を持ってきてください）とある。",
           "tags": ["reading", "detail"]
         },
@@ -149,6 +180,8 @@
           "prompt": "What will happen at 11:00 if it rains?",
           "choices": ["Students will visit a museum.", "The camp will be canceled.", "Students will eat lunch early.", "The bus will leave later."],
           "answer": 0,
+          "translation": "雨が降ったら、11時に何がありますか。",
+          "choiceNotes": ["生徒は博物館を見学する。", "キャンプは中止になる。", "生徒は早めに昼食を食べる。", "バスの出発が遅くなる。"],
           "explanation": "11:00 は Boat ride（ボート）。「If it rains, the boat ride will be changed to a museum visit.」（雨ならボートは博物館見学に変更）とある。",
           "tags": ["reading", "detail"]
         },
@@ -157,6 +190,8 @@
           "prompt": "What time will the bus go back to the school?",
           "choices": ["At 4:30 p.m.", "At 2:00 p.m.", "At 9:30 a.m.", "At 12:30 p.m."],
           "answer": 0,
+          "translation": "バスは何時に学校へ戻りますか。",
+          "choiceNotes": ["午後4時30分", "午後2時", "午前9時30分", "午後12時30分"],
           "explanation": "「16:30 Bus back to school」とある。16:30 は午後4時30分（4:30 p.m.）。",
           "tags": ["reading", "detail"]
         }
@@ -167,12 +202,15 @@
       "level": 1,
       "title": "Notice（お知らせ）",
       "text": "Lost Umbrella\n\nI found a blue umbrella in Room 204 after the English class on Wednesday. It has a white handle and the name \"M. Kato\" on it.\n\nIf it is yours, please come to the office on the first floor. The office is open from 10:00 a.m. to 5:00 p.m., Monday to Friday.\n\n— Tom Wilson, Office Staff",
+      "translation": "傘の忘れ物\n\n水曜日の英語の授業のあと、204教室で青い傘を見つけました。持ち手が白く、「M. Kato」という名前が書いてあります。\n\nあなたのものでしたら、1階の事務室に来てください。事務室は月曜日から金曜日の、午前10時から午後5時まで開いています。\n\n— 事務職員　トム・ウィルソン",
       "questions": [
         {
           "id": "r-006-1",
           "prompt": "Where was the umbrella found?",
           "choices": ["In a classroom", "In the office", "At the station", "In a shop"],
           "answer": 0,
+          "translation": "傘はどこで見つかりましたか。",
+          "choiceNotes": ["教室", "事務室", "駅", "店"],
           "explanation": "「in Room 204 after the English class」（英語の授業のあと、204号室で）とある。授業をする部屋＝教室（classroom）。",
           "tags": ["reading", "paraphrase"]
         },
@@ -181,6 +219,8 @@
           "prompt": "What is written on the umbrella?",
           "choices": ["A name", "A phone number", "A room number", "A date"],
           "answer": 0,
+          "translation": "傘には何が書いてありますか。",
+          "choiceNotes": ["名前", "電話番号", "部屋の番号", "日付"],
           "explanation": "「the name \"M. Kato\" on it」（M. Kato という名前が書いてある）とある。",
           "tags": ["reading", "detail"]
         },
@@ -189,6 +229,8 @@
           "prompt": "When can the owner get the umbrella?",
           "choices": ["On a weekday afternoon", "On Saturday morning", "On Sunday evening", "Late at night"],
           "answer": 0,
+          "translation": "持ち主はいつ傘を受け取れますか。",
+          "choiceNotes": ["平日の午後", "土曜日の朝", "日曜日の夜", "夜遅く"],
           "explanation": "事務所は「Monday to Friday」（月〜金）の 10:00〜17:00 に開いている。weekday は「平日」。",
           "tags": ["reading", "inference"]
         }
@@ -199,12 +241,15 @@
       "level": 2,
       "title": "Email（Eメール）",
       "text": "To: All Sales Team Members\nFrom: Daniel Park\nSubject: Change to Friday's meeting\n\nHello everyone,\n\nOur weekly sales meeting on Friday will start at 2:00 p.m. instead of 10:00 a.m. Our manager, Ms. Rivera, has to visit a client in the morning. The meeting will be held in Conference Room B as usual.\n\nPlease send me your monthly sales report by Thursday so that I can prepare the materials.\n\nThank you,\nDaniel",
+      "translation": "宛先：営業チーム各位\n差出人：ダニエル・パーク\n件名：金曜日の会議の変更\n\nみなさん、こんにちは。\n\n金曜日の週例営業会議は、午前10時ではなく午後2時に始まります。部長のリベラさんが午前中にお客様を訪問しなければならないためです。会議はいつもどおり、B会議室で行います。\n\n資料を準備できるように、木曜日までに月次の売上報告書を私に送ってください。\n\nよろしくお願いします。\nダニエル",
       "questions": [
         {
           "id": "r-101-1",
           "prompt": "What is the purpose of the email?",
           "choices": ["To announce a time change", "To introduce a new manager", "To cancel a meeting", "To book a conference room"],
           "answer": 0,
+          "translation": "このEメールの目的は何ですか。",
+          "choiceNotes": ["時間の変更を知らせること", "新しい部長を紹介すること", "会議を中止すること", "会議室を予約すること"],
           "explanation": "件名が「Change to Friday's meeting」で、「will start at 2:00 p.m. instead of 10:00 a.m.」（午前10時ではなく午後2時に始まる）とある。会議は中止ではなく時間の変更。",
           "tags": ["reading", "main-idea", "business"]
         },
@@ -213,6 +258,8 @@
           "prompt": "Why was the meeting changed?",
           "choices": ["The manager has an appointment with a client.", "The conference room is not available.", "Daniel will be on vacation.", "The sales reports are late."],
           "answer": 0,
+          "translation": "会議はなぜ変更されましたか。",
+          "choiceNotes": ["部長に客との約束がある。", "会議室が使えない。", "ダニエルが休暇を取る。", "売上報告書が遅れている。"],
           "explanation": "「Ms. Rivera, has to visit a client in the morning」（リベラさんは午前中に顧客を訪問しなければならない）とある。それを an appointment with a client（顧客との約束）と言いかえている。",
           "tags": ["reading", "paraphrase", "business"]
         },
@@ -221,6 +268,8 @@
           "prompt": "What are team members asked to do?",
           "choices": ["Submit a report by Thursday", "Visit a client on Friday", "Prepare materials for Ms. Rivera", "Arrive at 10:00 a.m."],
           "answer": 0,
+          "translation": "チームのメンバーは何をするよう求められていますか。",
+          "choiceNotes": ["木曜日までに報告書を提出する", "金曜日に客を訪問する", "リベラさんのために資料を準備する", "午前10時に来る"],
           "explanation": "「Please send me your monthly sales report by Thursday」（木曜日までに月次の売上報告書を送って）とある。send ＝ submit（提出する）。資料を準備するのは Daniel 本人。",
           "tags": ["reading", "detail", "business"]
         }
@@ -231,12 +280,15 @@
       "level": 2,
       "title": "Job posting（求人広告）",
       "text": "Part-Time Receptionist Wanted\nBayside Dental Clinic\n\nWe are looking for a friendly receptionist to work three days a week (Tuesday, Thursday, and Saturday).\n\nDuties: greeting patients, answering the phone, and making appointments\nRequirements: at least one year of office experience; basic computer skills\n\nTo apply, send your résumé to the clinic by e-mail by May 20. Only applicants chosen for an interview will be contacted.",
+      "translation": "パートタイム受付係募集\nベイサイド歯科医院\n\n週3日（火・木・土）働ける、親しみやすい受付係を募集しています。\n\n仕事内容：患者様の出迎え、電話の応対、予約の受付\n応募条件：1年以上の事務経験、基本的なパソコンの技能\n\n応募するには、5月20日までに履歴書をEメールで医院へ送ってください。面接に選ばれた方だけにご連絡します。",
       "questions": [
         {
           "id": "r-102-1",
           "prompt": "What is one of the duties of the job?",
           "choices": ["Making appointments", "Cleaning teeth", "Ordering office supplies", "Teaching computer skills"],
           "answer": 0,
+          "translation": "この仕事の業務の1つは何ですか。",
+          "choiceNotes": ["予約を受け付けること", "歯の掃除をすること", "事務用品を注文すること", "パソコンの技能を教えること"],
           "explanation": "Duties（業務）に「making appointments」（予約を取ること）がある。duty は「業務、職務」。",
           "tags": ["reading", "detail", "business"]
         },
@@ -245,6 +297,8 @@
           "prompt": "What is required for the position?",
           "choices": ["Office experience", "A medical license", "A driver's license", "The ability to speak two languages"],
           "answer": 0,
+          "translation": "この職に必要なものは何ですか。",
+          "choiceNotes": ["事務の経験", "医師の免許", "運転免許証", "2か国語を話す能力"],
           "explanation": "Requirements（応募条件）に「at least one year of office experience」（少なくとも1年の事務の経験）とある。",
           "tags": ["reading", "detail", "business"]
         },
@@ -253,6 +307,8 @@
           "prompt": "What is indicated about the application process?",
           "choices": ["Not all applicants will be contacted.", "Applicants must apply in person.", "Interviews will be held on May 20.", "Applicants should call the clinic."],
           "answer": 0,
+          "translation": "応募の手順について何が示されていますか。",
+          "choiceNotes": ["応募者全員に連絡が来るわけではない。", "応募者は直接来て申し込まなければならない。", "面接は5月20日に行われる。", "応募者は医院に電話すべきである。"],
           "explanation": "「Only applicants chosen for an interview will be contacted.」（面接に選ばれた応募者にだけ連絡する）とある。つまり全員には連絡が来ない。May 20 は応募の締め切り。",
           "tags": ["reading", "inference", "business"]
         }
@@ -263,12 +319,15 @@
       "level": 2,
       "title": "Notice（お知らせ）",
       "text": "To: All Tenants of Harbor View Office Building\nElevator Maintenance\n\nElevator 2 will be out of service from Monday, June 9, to Wednesday, June 11, for regular maintenance. Elevator 1 and Elevator 3 will operate as usual.\n\nDuring this period, we recommend using the stairs if you are going to the second or third floor, as the other elevators may be crowded during the morning rush.\n\nWe apologize for the inconvenience.\nBuilding Management Office",
+      "translation": "宛先：ハーバービュー・オフィスビルの入居者各位\nエレベーターの点検\n\n2号エレベーターは、定期点検のため6月9日（月）から6月11日（水）まで停止します。1号と3号は通常どおり動きます。\n\nこの期間中、朝の混雑時にはほかのエレベーターが混み合うおそれがあるため、2階または3階へ行く方には階段のご利用をおすすめします。\n\nご不便をおかけして申し訳ございません。\nビル管理事務所",
       "questions": [
         {
           "id": "r-103-1",
           "prompt": "What is the notice mainly about?",
           "choices": ["Maintenance work on an elevator", "A new office opening", "A change in building hours", "Repairs to the stairs"],
           "answer": 0,
+          "translation": "このお知らせは主に何についてですか。",
+          "choiceNotes": ["エレベーターの点検作業", "新しい事務所の開設", "ビルの開館時間の変更", "階段の修理"],
           "explanation": "見出しが「Elevator Maintenance」（エレベーターの点検）で、2号機が点検のため止まるという内容。tenant は「（ビルの）入居者」。",
           "tags": ["reading", "main-idea", "business"]
         },
@@ -277,6 +336,8 @@
           "prompt": "How long will Elevator 2 be unavailable?",
           "choices": ["For three days", "For one day", "For one week", "For two weeks"],
           "answer": 0,
+          "translation": "2号エレベーターはどのくらいの間使えませんか。",
+          "choiceNotes": ["3日間", "1日間", "1週間", "2週間"],
           "explanation": "「from Monday, June 9, to Wednesday, June 11」（6月9日の月曜日から11日の水曜日まで）なので3日間。out of service ＝ unavailable（使えない）。",
           "tags": ["reading", "detail", "business"]
         },
@@ -285,6 +346,8 @@
           "prompt": "Why does the management recommend using the stairs?",
           "choices": ["The other elevators may be crowded.", "The stairs were recently repaired.", "Elevator 1 will also be closed.", "Using the stairs is good for health."],
           "answer": 0,
+          "translation": "管理事務所はなぜ階段の利用をすすめていますか。",
+          "choiceNotes": ["ほかのエレベーターが混み合うかもしれない。", "階段は最近修理された。", "1号エレベーターも止まる。", "階段を使うのは健康によい。"],
           "explanation": "「as the other elevators may be crowded during the morning rush」（朝の混雑時に、ほかのエレベーターが混むかもしれないので）とある。この as は「〜なので」。",
           "tags": ["reading", "detail", "business"]
         }
@@ -295,12 +358,15 @@
       "level": 2,
       "title": "Online review（口コミ）",
       "text": "★★★★☆ Great service, but a long wait\n\nI ordered a desk chair from Comfort Office Supply. The chair is very comfortable, and the price was lower than at other stores. However, it took almost three weeks to arrive, even though the Web site said delivery would take five to seven days.\n\nWhen I called customer service, the staff member was very polite and gave me a 10% discount coupon for my next order. I would buy from this store again.\n\n— Posted by Rachel K.",
+      "translation": "★★★★☆ サービスは最高、でも待ち時間が長い\n\nコンフォート・オフィス用品で事務用のいすを注文しました。いすはとても座り心地がよく、値段もほかの店より安かったです。ただ、ウェブサイトには5〜7日で届くと書いてあったのに、届くまで3週間近くかかりました。\n\nお客様サービスに電話すると、担当の方はとても丁寧で、次の注文で使える10パーセント割引クーポンをくれました。またこの店で買おうと思います。\n\n— 投稿者：レイチェル K.",
       "questions": [
         {
           "id": "r-104-1",
           "prompt": "What did Rachel buy?",
           "choices": ["A chair", "A desk", "A computer", "A lamp"],
           "answer": 0,
+          "translation": "レイチェルさんは何を買いましたか。",
+          "choiceNotes": ["いす", "机", "パソコン", "ライト"],
           "explanation": "「I ordered a desk chair」（机用のいすを注文した）とある。desk は chair を説明しているだけで、買ったのはいす。",
           "tags": ["reading", "detail"]
         },
@@ -309,6 +375,8 @@
           "prompt": "What problem did Rachel have?",
           "choices": ["Her order arrived late.", "The chair was broken.", "The price was too high.", "She received the wrong item."],
           "answer": 0,
+          "translation": "レイチェルさんにはどんな問題がありましたか。",
+          "choiceNotes": ["注文品が遅れて届いた。", "いすが壊れていた。", "値段が高すぎた。", "ちがう商品を受け取った。"],
           "explanation": "「it took almost three weeks to arrive, even though the Web site said delivery would take five to seven days」（サイトには5〜7日とあったのに、届くまでに3週間近くかかった）とある。",
           "tags": ["reading", "detail"]
         },
@@ -317,6 +385,8 @@
           "prompt": "What did the store give Rachel?",
           "choices": ["A discount on a future purchase", "A full refund", "A free desk", "Free delivery for one year"],
           "answer": 0,
+          "translation": "店はレイチェルさんに何をあげましたか。",
+          "choiceNotes": ["今後の買い物の割引", "全額返金", "無料の机", "1年間の送料無料"],
           "explanation": "「a 10% discount coupon for my next order」（次の注文で使える10%割引クーポン）とある。next order ＝ a future purchase（今後の買い物）。",
           "tags": ["reading", "paraphrase"]
         }
@@ -327,12 +397,15 @@
       "level": 2,
       "title": "Memo（社内連絡）",
       "text": "To: All Staff\nFrom: Human Resources\nDate: September 1\nSubject: New expense report system\n\nStarting October 1, all expense reports must be submitted through our new online system, ExpensePro. Paper forms will no longer be accepted after this date.\n\nTraining sessions will be held on September 15 and September 22 in the main conference room. Each session lasts about one hour. Please sign up for one session by contacting Ms. Chen in Human Resources.",
+      "translation": "宛先：職員各位\n差出人：人事部\n日付：9月1日\n件名：新しい経費報告システム\n\n10月1日から、経費報告書はすべて、新しいオンラインシステム「ExpensePro」で提出しなければなりません。この日以降、紙の用紙は受け付けません。\n\n研修を9月15日と9月22日に大会議室で行います。1回は約1時間です。人事部のチェンさんに連絡して、どちらか1回に申し込んでください。",
       "questions": [
         {
           "id": "r-105-1",
           "prompt": "What will change on October 1?",
           "choices": ["Staff must use an online system for expense reports.", "Paper forms will be updated.", "A new manager will join Human Resources.", "Expense reports will be due earlier."],
           "answer": 0,
+          "translation": "10月1日に何が変わりますか。",
+          "choiceNotes": ["職員は経費報告にオンラインシステムを使わなければならない。", "紙の用紙が新しくなる。", "新しい管理職が人事部に加わる。", "経費報告書の締め切りが早くなる。"],
           "explanation": "「Starting October 1, all expense reports must be submitted through our new online system」（10月1日から、経費報告はすべて新しいオンラインシステムで提出する）とある。expense は「経費」。",
           "tags": ["reading", "detail", "business"]
         },
@@ -341,6 +414,8 @@
           "prompt": "What are staff asked to do?",
           "choices": ["Register for a training session", "Submit paper forms by September 15", "Call Ms. Chen on October 1", "Lead a training session"],
           "answer": 0,
+          "translation": "職員は何をするよう求められていますか。",
+          "choiceNotes": ["研修に申し込む", "9月15日までに紙の用紙を提出する", "10月1日にチェンさんに電話する", "研修の講師をする"],
           "explanation": "「Please sign up for one session」（研修のどれか1回に申し込んで）とある。sign up for ＝ register for（〜に申し込む、登録する）。",
           "tags": ["reading", "paraphrase", "business"]
         },
@@ -349,6 +424,8 @@
           "prompt": "In paragraph 1, the word \"accepted\" is closest in meaning to",
           "choices": ["received", "understood", "liked", "returned"],
           "answer": 0,
+          "translation": "第1段落の「accepted」に最も意味が近いのはどれですか。",
+          "choiceNotes": ["受け取られる", "理解される", "好まれる", "返される"],
           "explanation": "「Paper forms will no longer be accepted」は「紙の用紙はもう受け付けない」。この accept は「受け取る、受け付ける」なので received が近い。",
           "tags": ["reading", "vocabulary-in-context", "business"]
         }
@@ -359,12 +436,15 @@
       "level": 2,
       "title": "Invitation（招待状）",
       "text": "Riverside Business Association\nAnnual Networking Dinner\n\nDate: Thursday, November 13\nTime: 6:30 p.m. – 9:00 p.m.\nPlace: Grand Riverside Hotel, Second Floor Ballroom\n\nJoin local business owners for an evening of dinner and conversation. This year's guest speaker is Laura Mendes, founder of the popular bakery chain Sweet Morning. She will talk about growing a small business.\n\nTickets are $40 for members and $55 for non-members. Please reserve your seat on our Web site by November 5.",
+      "translation": "リバーサイド・ビジネス協会\n年次交流夕食会\n\n日付：11月13日（木）\n時間：午後6時30分〜午後9時\n場所：グランド・リバーサイドホテル　2階大広間\n\n地元の経営者の方々と、夕食と会話の夕べをお楽しみください。今年のゲスト講演者は、人気のパン屋チェーン「スイート・モーニング」の創業者、ローラ・メンデスさんです。小さな事業を成長させることについて話します。\n\nチケットは会員40ドル、会員以外の方は55ドルです。11月5日までにウェブサイトで席をご予約ください。",
       "questions": [
         {
           "id": "r-106-1",
           "prompt": "Who is Laura Mendes?",
           "choices": ["A business founder", "A hotel manager", "A chef at the hotel", "The president of the association"],
           "answer": 0,
+          "translation": "ローラ・メンデスさんはどんな人ですか。",
+          "choiceNotes": ["会社の創業者", "ホテルの支配人", "ホテルの料理長", "協会の会長"],
           "explanation": "「founder of the popular bakery chain Sweet Morning」（人気のパン屋チェーン、スイート・モーニングの創業者）とある。founder は「創業者」。",
           "tags": ["reading", "detail", "business"]
         },
@@ -373,6 +453,8 @@
           "prompt": "What will Ms. Mendes talk about?",
           "choices": ["How to expand a small business", "How to bake bread", "How to find a job", "How to plan an event"],
           "answer": 0,
+          "translation": "メンデスさんは何について話しますか。",
+          "choiceNotes": ["小さな事業を大きくする方法", "パンの焼き方", "仕事の見つけ方", "催しの計画のしかた"],
           "explanation": "「She will talk about growing a small business.」（小さな会社を成長させることについて話す）とある。grow ＝ expand（大きくする）。パン屋の創業者だが、パンの焼き方の話ではない。",
           "tags": ["reading", "paraphrase", "business"]
         },
@@ -381,6 +463,8 @@
           "prompt": "What is indicated about the tickets?",
           "choices": ["Members pay a lower price.", "They are sold only at the hotel.", "They include a free gift.", "They must be bought by November 13."],
           "answer": 0,
+          "translation": "チケットについて何が示されていますか。",
+          "choiceNotes": ["会員は安く買える。", "ホテルだけで売られている。", "無料の贈り物がついている。", "11月13日までに買わなければならない。"],
           "explanation": "「$40 for members and $55 for non-members」（会員は40ドル、非会員は55ドル）なので、会員のほうが安い。予約の締め切りは11月5日。",
           "tags": ["reading", "detail", "business"]
         }

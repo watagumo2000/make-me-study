@@ -30,6 +30,7 @@ sealed interface QuizUiState {
      * @property endless 「好きなだけ」（[questionCount] は今用意できている数で、出し切ると増える）
      * @property answeredCount この問題を出した時点で答え終わった数
      * @property correctCount ここまでの正解数（この問題を含む）
+     * @property lastOfPassage 本文の最後の設問（または本文のない問題）
      */
     data class Answering(
         val tier: RecoveryTier,
@@ -49,7 +50,12 @@ sealed interface QuizUiState {
         val answeredCount: Int = questionNumber - 1,
         val streakBonus: Boolean = false,
         val guessed: Boolean = false,
+        val lastOfPassage: Boolean = true,
     ) : QuizUiState {
+        /** 見せてよい本文の訳。残りの設問の答えがわかってしまうので、本文の最後の設問に答えるまでは出さない */
+        val passageTranslation: String?
+            get() = question.question.passage?.translation?.takeIf { isAnswered && lastOfPassage }
+
         /** 「好きなだけ」で、ここで終わって受け取れる（1問以上答えている） */
         val canStop: Boolean get() = endless && completedCount > 0
 
