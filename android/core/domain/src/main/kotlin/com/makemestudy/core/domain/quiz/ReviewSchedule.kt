@@ -14,42 +14,52 @@ import kotlin.time.toJavaDuration
  * SM-2（Anki など）は「どのくらい簡単だったか」の5段階の評価を使うが、
  * 文法と長文の答えは正解・不正解の2つだけなので、決まった間隔の段を使う。
  *
- * 単語とちがい、問題そのもの（文や本文）を覚えてしまうと力がつかない。
- * そのため、まちがえた問題も、答えを忘れるくらい間をあけてから出し直す。内容が記憶に残りやすい長文は特に長くする。
+ * - 一度もまちがえていない問題（初めから知っていた）は、忘れにくいので間隔を長くする（[knownIntervals]）。
+ *   一度でもまちがえた問題は忘れやすいので、短い間隔から広げる（[learnedIntervals]）
+ * - 単語とちがい、問題そのもの（文や本文）を覚えてしまうと力がつかない。
+ *   そのため、まちがえた問題も、答えを忘れるくらい間をあけてから出し直す。内容が記憶に残りやすい長文は特に長くする
  *
  * @property relearnInterval まちがえた問題を出し直すまでの間隔（この種類でいちばん短い間隔）
- * @property intervals 続けて正解した回数ごとの、次に出すまでの間隔（1回目、2回目…）
- * @property memorizedStreak 続けてこの回数正解したら「覚えた」とみなす
- * @property reviewShare 復習と新しい問題を混ぜるときの、復習の割合
+ * @property knownIntervals 一度もまちがえていない問題の、続けて正解した回数ごとの間隔（1回目、2回目…）
+ * @property learnedIntervals 一度でもまちがえた問題の、続けて正解した回数ごとの間隔
+ * @property memorizedInterval 次に出すまでの間隔がこれ以上なら「覚えた」とみなす
+ * @property mix 復習と新しい問題を混ぜる割合
  */
 enum class ReviewSchedule(
     val relearnInterval: Duration,
-    val intervals: List<Duration>,
-    val memorizedStreak: Int,
-    val reviewShare: Double,
+    val knownIntervals: List<Duration>,
+    val learnedIntervals: List<Duration>,
+    val memorizedInterval: Duration,
+    val mix: ReviewMix,
 ) {
     GRAMMAR(
         relearnInterval = 3.days,
-        intervals = listOf(7.days, 14.days, 30.days, 60.days, 120.days),
-        memorizedStreak = 3,
-        reviewShare = 0.35,
+        knownIntervals = listOf(14.days, 45.days, 120.days),
+        learnedIntervals = listOf(5.days, 12.days, 30.days, 60.days, 120.days),
+        memorizedInterval = 30.days,
+        mix = ReviewMix(min = 0.25, max = 0.65, fullAt = 30),
     ),
     READING(
         relearnInterval = 14.days,
-        intervals = listOf(30.days, 60.days, 120.days),
-        memorizedStreak = 2,
-        reviewShare = 0.25,
+        knownIntervals = listOf(30.days, 60.days, 120.days),
+        learnedIntervals = listOf(30.days, 60.days, 120.days),
+        memorizedInterval = 60.days,
+        mix = ReviewMix(min = 0.25, max = 0.5, fullAt = 10),
     ),
     ;
 
-    fun interval(correctStreak: Int): Duration =
-        if (correctStreak == 0) relearnInterval else intervals[minOf(correctStreak, intervals.size) - 1]
+    /** 次に出すまでの間隔 */
+    fun interval(history: QuestionHistory): Duration {
+        if (history.correctStreak == 0) return relearnInterval
+        val neverMissed = history.correctCount == history.attempts
+        val intervals = if (neverMissed) knownIntervals else learnedIntervals
+        return intervals[minOf(history.correctStreak, intervals.size) - 1]
+    }
 
     /** 次に出す予定の日時 */
-    fun dueAt(history: QuestionHistory): Instant =
-        history.lastAnsweredAt.plus(interval(history.correctStreak).toJavaDuration())
+    fun dueAt(history: QuestionHistory): Instant = history.lastAnsweredAt.plus(interval(history).toJavaDuration())
 
     fun isDue(history: QuestionHistory, now: Instant): Boolean = !dueAt(history).isAfter(now)
 
-    fun isMemorized(history: QuestionHistory): Boolean = history.correctStreak >= memorizedStreak
+    fun isMemorized(history: QuestionHistory): Boolean = interval(history) >= memorizedInterval
 }

@@ -85,22 +85,38 @@ class SkillRatingTest {
         }
     }
 
-    @Test
-    fun `正解を続けるとレベルが上がり、まちがいを続けると下がる`() {
-        val l1 = question("l1", level = 1)
-        val l2 = question("l2", level = 2)
-        val climbing = answers(l1, List(20) { true }) + answers(l2, List(40) { true }).map {
-            it.copy(answeredAt = it.answeredAt.plusSeconds(3_600))
+    /** ちがう問題に1問ずつ、1分おきに答えた記録。[startMinute] 分から始める */
+    private fun answerEach(questions: List<Question>, correct: Boolean, startMinute: Int) =
+        questions.mapIndexed { i, question ->
+            AnswerRecord(question.id, start.plusSeconds((startMinute + i) * 60L), correct, RecoveryTier.SMALL)
         }
 
-        val up = calculator.calculate(climbing, mapOf("l1" to l1, "l2" to l2)).getValue(Skill.GRAMMAR)
+    @Test
+    fun `正解を続けるとレベルが上がり、まちがいを続けると下がる`() {
+        val l1 = List(50) { question("l1-$it", level = 1) }
+        val l2 = List(40) { question("l2-$it", level = 2) }
+        val all = (l1 + l2).associateBy { it.id }
+        val climbing = answerEach(l1.take(20), correct = true, startMinute = 0) +
+            answerEach(l2, correct = true, startMinute = 60)
+
+        val up = calculator.calculate(climbing, all).getValue(Skill.GRAMMAR)
         assertEquals(60, up.answers)
         assertTrue("rating=${up.rating}", up.level >= 2)
 
-        val falling =
-            climbing + answers(l1, List(30) { false }).map { it.copy(answeredAt = it.answeredAt.plusSeconds(7_200)) }
-        val down = calculator.calculate(falling, mapOf("l1" to l1, "l2" to l2)).getValue(Skill.GRAMMAR)
+        val falling = climbing + answerEach(l1.drop(20), correct = false, startMinute = 120)
+        val down = calculator.calculate(falling, all).getValue(Skill.GRAMMAR)
         assertTrue("rating=${down.rating}", down.rating < up.rating && down.level == 1)
+    }
+
+    @Test
+    fun `同じ問題を何度も解き直しても、新しい問題を解いたときほど実力は上がらない`() {
+        val questions = List(20) { question("q$it", level = 2) }
+        val fresh = calculator.calculate(answerEach(questions, true, 0), questions.associateBy { it.id })
+        val repeated = calculator.calculate(answers(questions[0], List(20) { true }), mapOf("q0" to questions[0]))
+
+        val gain = fresh.getValue(Skill.GRAMMAR).rating - SkillRating.INITIAL
+        val repeatedGain = repeated.getValue(Skill.GRAMMAR).rating - SkillRating.INITIAL
+        assertTrue("$gain $repeatedGain", repeatedGain > 0 && repeatedGain < gain * 0.6)
     }
 
     @Test

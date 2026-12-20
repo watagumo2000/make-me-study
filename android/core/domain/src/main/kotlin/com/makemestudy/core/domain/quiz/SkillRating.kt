@@ -32,15 +32,21 @@ object SkillRating {
     private const val WARMUP_STEP = 0.25
     private const val STEP = 0.12
     private const val SLOPE = 2.0
+
+    /**
+     * 前に解いた問題を解き直したときの、動き方の割合。問題を覚えていて正解することがあるので、
+     * そのまま数えると実力が高く出すぎ、難しい問題が早く出てしまう。
+     */
+    const val REPEAT_WEIGHT = 0.25
     private const val SAME_LEVEL_BIAS = 1.0
 
     /** 実力値 [rating] の人が、レベル [level] の問題に正解する確率の予想 */
     fun expectedCorrect(rating: Double, level: Int): Double =
         1.0 / (1.0 + exp(-(SLOPE * (rating - level) + SAME_LEVEL_BIAS)))
 
-    /** 1問答えたあとの実力値。[answers] はこの問題より前にこの分野で答えた数 */
-    fun updated(rating: Double, answers: Int, level: Int, correct: Boolean): Double {
-        val step = if (answers < WARMUP_ANSWERS) WARMUP_STEP else STEP
+    /** 1問答えたあとの実力値。[answers] はこの問題より前にこの分野で答えた数、[repeated] は前に解いたことがある問題か */
+    fun updated(rating: Double, answers: Int, level: Int, correct: Boolean, repeated: Boolean = false): Double {
+        val step = (if (answers < WARMUP_ANSWERS) WARMUP_STEP else STEP) * if (repeated) REPEAT_WEIGHT else 1.0
         val actual = if (correct) 1.0 else 0.0
         return (rating + step * (actual - expectedCorrect(rating, level))).coerceIn(MIN, MAX)
     }
@@ -78,12 +84,19 @@ class SkillLevelCalculator @Inject constructor() {
      */
     fun calculate(answers: List<AnswerRecord>, questions: Map<String, Question>): Map<Skill, SkillLevel> {
         val levels = Skill.entries.associateWith { SkillLevel(it, SkillRating.INITIAL, answers = 0) }.toMutableMap()
+        val seen = mutableSetOf<String>()
         answers.sortedBy { it.answeredAt }.forEach { answer ->
             val question = questions[answer.questionId] ?: return@forEach
             val skill = question.type.skill
             val current = levels.getValue(skill)
             levels[skill] = current.copy(
-                rating = SkillRating.updated(current.rating, current.answers, question.level, answer.known),
+                rating = SkillRating.updated(
+                    rating = current.rating,
+                    answers = current.answers,
+                    level = question.level,
+                    correct = answer.known,
+                    repeated = !seen.add(answer.questionId),
+                ),
                 answers = current.answers + 1,
             )
         }

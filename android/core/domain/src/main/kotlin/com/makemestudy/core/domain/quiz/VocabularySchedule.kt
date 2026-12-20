@@ -14,6 +14,7 @@ import kotlin.time.toJavaDuration
  * @property repetitions 続けて正しく思い出せた回数（まちがえると 0 に戻る）
  * @property easiness 覚えやすさ（SM-2 の EF）。速く正解するほど上がり、間隔が早く広がる
  * @property interval 次に出すまでの間隔
+ * @property neverMissed 一度もまちがえていない（初めから知っていた）
  */
 data class WordMemory(
     val questionId: String,
@@ -22,6 +23,7 @@ data class WordMemory(
     val interval: Duration,
     val lastAnsweredAt: Instant,
     val lastCorrect: Boolean,
+    val neverMissed: Boolean = false,
 ) {
     val dueAt: Instant get() = lastAnsweredAt.plus(interval.toJavaDuration())
 
@@ -35,18 +37,36 @@ data class WordMemory(
  * 文は模範訳をそのまま覚えてしまいやすいので、単語より長く間をあける。
  *
  * @property relearnInterval まちがえたときに、もう一度出すまでの間隔（この種類でいちばん短い間隔）
- * @property firstInterval 1回目の正解のあとの間隔
- * @property secondInterval 2回続けて正解したあとの間隔
- * @property reviewShare 復習と新しい問題を混ぜるときの、復習の割合
+ * @property firstInterval まちがえたあと、1回目の正解のあとの間隔
+ * @property secondInterval まちがえたあと、2回続けて正解したあとの間隔
+ * @property knownInterval 初めて見て正解したあとの間隔。初めから知っていたので、まちがえたものより忘れにくい
+ * @property easyInterval 初めて見て、迷わず（質 5 で）正解したあとの間隔
+ * @property mix 復習と新しい問題を混ぜる割合
  */
 enum class MemoryPlan(
     val relearnInterval: Duration,
     val firstInterval: Duration,
     val secondInterval: Duration,
-    val reviewShare: Double,
+    val knownInterval: Duration,
+    val easyInterval: Duration,
+    val mix: ReviewMix,
 ) {
-    WORDS(relearnInterval = 1.days, firstInterval = 3.days, secondInterval = 7.days, reviewShare = 0.5),
-    TRANSLATION(relearnInterval = 3.days, firstInterval = 7.days, secondInterval = 14.days, reviewShare = 0.3),
+    WORDS(
+        relearnInterval = 1.days,
+        firstInterval = 3.days,
+        secondInterval = 7.days,
+        knownInterval = 7.days,
+        easyInterval = 14.days,
+        mix = ReviewMix(min = 0.3, max = 0.85, fullAt = 60),
+    ),
+    TRANSLATION(
+        relearnInterval = 3.days,
+        firstInterval = 7.days,
+        secondInterval = 14.days,
+        knownInterval = 7.days,
+        easyInterval = 14.days,
+        mix = ReviewMix(min = 0.3, max = 0.7, fullAt = 20),
+    ),
 }
 
 /**
@@ -58,7 +78,8 @@ enum class MemoryPlan(
  * - 答えの質（0〜5）を、正解かどうかと答えるまでの速さで決める（[quality]）。
  *   すぐ答えられた単語は「しっかり覚えている」とみなし、間隔が早く広がる。
  *   英訳・和訳は速さではなく、10点満点の採点で決める（[TranslationScore]）
- * - 正解：2回目までは決まった間隔（[MemoryPlan]）、それ以降は前の間隔 × 覚えやすさ（初めは 2.5 倍）
+ * - 正解：初めのうちは決まった間隔（[MemoryPlan]）、それ以降は前の解答からたった時間 × 覚えやすさ（初めは 2.5 倍）。
+ *   予定より早く出したときに正解しても、長く覚えていられた証拠にはならないので、間隔は広げない
  * - まちがい・「わからない」・勘で当たった：最初に戻る。答えが記憶に残っているうちに出すと、
  *   思い出す練習にならないので、単語でも1日はあける
  * - 間隔が3週間以上になったら「覚えた」
@@ -96,11 +117,16 @@ object VocabularySchedule {
         val easiness = ((memory?.easiness ?: INITIAL_EASINESS) + 0.1 - miss * (0.08 + miss * 0.02))
             .coerceAtLeast(MIN_EASINESS)
         val repetitions = if (quality < 3) 0 else (memory?.repetitions ?: 0) + 1
-        val interval = when (repetitions) {
-            0 -> plan.relearnInterval
-            1 -> plan.firstInterval
-            2 -> plan.secondInterval
-            else -> ((memory?.interval ?: plan.secondInterval).inWholeSeconds * easiness).roundToLong().seconds
+        val neverMissed = repetitions > 0 && memory?.neverMissed != false
+        val interval = when {
+            repetitions == 0 -> plan.relearnInterval
+            memory == null -> if (quality == 5) plan.easyInterval else plan.knownInterval
+            !neverMissed && repetitions == 1 -> plan.firstInterval
+            !neverMissed && repetitions == 2 -> plan.secondInterval
+            else -> {
+                val elapsed = java.time.Duration.between(memory.lastAnsweredAt, answer.answeredAt).seconds
+                maxOf(memory.interval, (elapsed * easiness).roundToLong().seconds)
+            }
         }
         return WordMemory(
             questionId = answer.questionId,
@@ -109,6 +135,7 @@ object VocabularySchedule {
             interval = interval,
             lastAnsweredAt = answer.answeredAt,
             lastCorrect = answer.known,
+            neverMissed = neverMissed,
         )
     }
 

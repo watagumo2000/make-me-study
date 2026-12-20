@@ -96,10 +96,11 @@ class QuestionPickerTest {
     }
 
     @Test
-    fun `まちがえた問題は、予定日が来ると復習の中で先に出る`() {
+    fun `復習は、決めた間隔のわりに長くあいたものから出す`() {
+        // due は間隔14日に対して15日、wrong は3日に対して4日あいている
         val questions = listOf(question("due"), question("wrong"))
         val history = mapOf(
-            history("due", minutesAgo = 30 * DAY, lastCorrect = true),
+            history("due", minutesAgo = 15 * DAY, lastCorrect = true),
             history("wrong", minutesAgo = 4 * DAY, lastCorrect = false),
         )
 
@@ -108,11 +109,11 @@ class QuestionPickerTest {
 
     @Test
     fun `復習の予定日が来た問題は、予定日がまだの問題より先に出す`() {
-        // 1回正解 → 7日後が予定日。8日前に解いた問題は予定日が来ていて、2時間前に解いた問題はまだ
+        // 1回正解 → 14日後が予定日。15日前に解いた問題は予定日が来ていて、2時間前に解いた問題はまだ
         val questions = listOf(question("notDue"), question("due"))
         val history = mapOf(
             history("notDue", minutesAgo = 120, lastCorrect = true),
-            history("due", minutesAgo = 8 * DAY, lastCorrect = true),
+            history("due", minutesAgo = 15 * DAY, lastCorrect = true),
         )
 
         assertEquals(listOf("due", "notDue"), pickIds(questions, history, count = 2))
@@ -120,26 +121,28 @@ class QuestionPickerTest {
 
     @Test
     fun `続けて正解した回数が多いほど、次に出すまでの間隔が長い`() {
-        // どちらも20日前に解いた。2回続けて正解 → 14日後なので予定日が来ている。3回 → 30日後なのでまだ
-        val questions = listOf(question("streak3"), question("streak2"))
+        // どちらも20日前に解いた。1回正解 → 14日後なので予定日が来ている。2回 → 45日後なのでまだ
+        val questions = listOf(question("streak2"), question("streak1"))
         val history = mapOf(
-            history("streak3", minutesAgo = 20 * DAY, lastCorrect = true, streak = 3),
             history("streak2", minutesAgo = 20 * DAY, lastCorrect = true, streak = 2),
+            history("streak1", minutesAgo = 20 * DAY, lastCorrect = true, streak = 1),
         )
 
-        assertEquals(listOf("streak2", "streak3"), pickIds(questions, history, count = 2))
+        assertEquals(listOf("streak1", "streak2"), pickIds(questions, history, count = 2))
     }
 
     @Test
-    fun `復習と新しい問題を混ぜて出す`() {
-        val reviews = List(200) { question("review-$it") }
-        val fresh = List(200) { question("new-$it") }
-        // 半分は前回まちがえた問題。まちがえた問題がたまっていても、新しい問題のほうが多く出る
-        val history = reviews.mapIndexed { i, q -> history(q.id, minutesAgo = 10 * DAY, lastCorrect = i % 2 == 0) }
+    fun `復習待ちが少なければ新しい問題を、たまっていれば復習を多く出すが、どちらも必ず混ぜる`() {
+        val fresh = List(300) { question("new-$it") }
+        fun reviewsIn100(waiting: Int): Int {
+            val reviews = List(waiting) { question("review-$it") }
+            val history = reviews.associate { history(it.id, minutesAgo = 10 * DAY, lastCorrect = false) }
+            return picker.pick(reviews + fresh, history, count = 100, ratingsOf(STRONG), now, Random(7))
+                .count { it.id.startsWith("review") }
+        }
 
-        val picked = picker.pick(reviews + fresh, history.toMap(), count = 100, ratingsOf(STRONG), now, Random(7))
-
-        assertTrue("$picked", picked.count { it.id.startsWith("review") } in 20..50)
+        assertTrue("${reviewsIn100(5)}", reviewsIn100(5) <= 5)
+        assertTrue("${reviewsIn100(300)}", reviewsIn100(300) in 50..80)
     }
 
     @Test
@@ -209,7 +212,7 @@ class QuestionPickerTest {
     }
 
     @Test
-    fun `単語の復習は、まちがえた単語、予定日を過ぎた単語の順で、予定日がまだの単語は最後`() {
+    fun `単語の復習は、決めた間隔のわりに長くあいた順で、予定日がまだの単語は最後`() {
         val questions = listOf(word("notDue"), word("due"), word("wrong"), word("justWrong"), question("grammar"))
         val memories = mapOf(
             memory("notDue", minutesAgo = 2 * DAY, interval = 3.days),
@@ -339,9 +342,9 @@ class QuestionPickerTest {
     fun `読解の復習は、設問を1つでもまちがえた本文が先`() {
         val questions = reading("done") + reading("wrong")
         val history = mapOf(
-            history("done-0", minutesAgo = 40 * DAY, lastCorrect = true),
-            history("wrong-0", minutesAgo = 15 * DAY, lastCorrect = true),
-            history("wrong-1", minutesAgo = 15 * DAY, lastCorrect = false),
+            history("done-0", minutesAgo = 31 * DAY, lastCorrect = true),
+            history("wrong-0", minutesAgo = 20 * DAY, lastCorrect = true),
+            history("wrong-1", minutesAgo = 20 * DAY, lastCorrect = false),
         )
 
         val picked = picker.pickPassages(questions, history, passageCount = 2, ratings = ratingsOf(STRONG), now = now)
