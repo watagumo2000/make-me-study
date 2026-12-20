@@ -1,0 +1,3437 @@
+{
+  "schemaVersion": 1,
+  "packId": "grammar-5",
+  "questions": [
+    {
+      "id": "g5-001",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Wells gave a short _____ at the end of the dinner.",
+      "choices": [
+        "speech",
+        "speak",
+        "speaker",
+        "spoken"
+      ],
+      "answer": 0,
+      "translation": "ウェルズさんは夕食会の終わりに短いスピーチをしました。",
+      "explanation": "a short のあとなので名詞。「あいさつ、スピーチ」は speech。speaker は「話す人」で、give の目的語に合わない。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-002",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The new bridge makes it _____ to reach the island.",
+      "choices": [
+        "easy",
+        "easily",
+        "ease",
+        "easiness"
+      ],
+      "answer": 0,
+      "translation": "新しい橋のおかげで、島へ行くのが簡単になりました。",
+      "explanation": "make it ＋ 形容詞 ＋ to ～ で「～するのを…にする」。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g5-003",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Our neighbors were very _____ when we moved in.",
+      "choices": [
+        "friendly",
+        "friend",
+        "friends",
+        "friendship"
+      ],
+      "answer": 0,
+      "translation": "私たちが引っ越してきたとき、近所の人たちはとても親切でした。",
+      "explanation": "be動詞のあとで人の様子を表す形容詞。friendly は -ly で終わるが形容詞。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-004",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The doctor told him to drink _____ coffee.",
+      "choices": [
+        "less",
+        "fewer",
+        "few",
+        "many"
+      ],
+      "answer": 0,
+      "translation": "医師は彼に、コーヒーを飲む量を減らすように言いました。",
+      "explanation": "coffee は数えられない名詞なので less（より少ない）。fewer、few、many は数えられる名詞に使う。",
+      "tags": [
+        "grammar",
+        "quantity",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g5-005",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The hotel has two restaurants, and _____ are open until midnight.",
+      "choices": [
+        "both",
+        "either",
+        "each",
+        "every"
+      ],
+      "answer": 0,
+      "translation": "そのホテルにはレストランが2つあり、どちらも深夜0時まで開いています。",
+      "explanation": "2つのレストランの両方を指し、動詞が are なので both。either と each は単数扱い。",
+      "tags": [
+        "grammar",
+        "pronoun",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g5-006",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "I bought this jacket online, but _____ is too small for me.",
+      "choices": [
+        "it",
+        "its",
+        "them",
+        "itself"
+      ],
+      "answer": 0,
+      "translation": "この上着をオンラインで買いましたが、私には小さすぎます。",
+      "explanation": "this jacket（単数）を受けて is の主語になるので it。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g5-007",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The two sisters often help _____ with their homework.",
+      "choices": [
+        "each other",
+        "another",
+        "every other",
+        "ourselves"
+      ],
+      "answer": 0,
+      "translation": "その2人の姉妹は、よくお互いの宿題を手伝います。",
+      "explanation": "「お互いを」は each other。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g5-008",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "There aren't _____ tickets left for Saturday's game.",
+      "choices": [
+        "any",
+        "some",
+        "no",
+        "much"
+      ],
+      "answer": 0,
+      "translation": "土曜日の試合のチケットは、もう1枚も残っていません。",
+      "explanation": "否定文で「1枚も～ない」は not ～ any。aren't があるので no は使えない。",
+      "tags": [
+        "grammar",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g5-009",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Mr. Ito has been the head of the department _____ 2021.",
+      "choices": [
+        "since",
+        "for",
+        "from",
+        "in"
+      ],
+      "answer": 0,
+      "translation": "伊藤さんは2021年から部長を務めています。",
+      "explanation": "現在完了で、始まった時点（2021）の前は since。for のあとは期間の長さ。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-010",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "We will have a party _____ the evening of December 20.",
+      "choices": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": 0,
+      "translation": "私たちは12月20日の夜にパーティーを開きます。",
+      "explanation": "in the evening と言うが、特定の日の夜なら on the evening of ～。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-011",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The restaurant is famous _____ its seafood.",
+      "choices": [
+        "for",
+        "as",
+        "with",
+        "by"
+      ],
+      "answer": 0,
+      "translation": "そのレストランは魚介料理で有名です。",
+      "explanation": "be famous for ～ で「～で有名」。be famous as ～ は「～として有名」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-012",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "She put the keys _____ her bag and left the house.",
+      "choices": [
+        "into",
+        "onto",
+        "among",
+        "between"
+      ],
+      "answer": 0,
+      "translation": "彼女は鍵をかばんに入れて、家を出ました。",
+      "explanation": "かばんの「中へ」なので into。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-013",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "You can pay for your order _____ credit card.",
+      "choices": [
+        "by",
+        "with",
+        "in",
+        "on"
+      ],
+      "answer": 0,
+      "translation": "ご注文の代金は、クレジットカードで支払えます。",
+      "explanation": "支払いの方法は by credit card（冠詞なし）。with なら with a credit card になる。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-014",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The cat jumped _____ the fence and ran away.",
+      "choices": [
+        "over",
+        "among",
+        "during",
+        "until"
+      ],
+      "answer": 0,
+      "translation": "そのねこはさくを飛び越えて、逃げていきました。",
+      "explanation": "さくの「上を越えて」なので over。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-015",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Perez was late _____ work because of the snow.",
+      "choices": [
+        "for",
+        "of",
+        "in",
+        "from"
+      ],
+      "answer": 0,
+      "translation": "ペレスさんは雪のため、仕事に遅れました。",
+      "explanation": "be late for ～ で「～に遅れる」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-016",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Are you interested _____ joining our book club?",
+      "choices": [
+        "in",
+        "for",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "translation": "私たちの読書クラブに入ることに興味がありますか。",
+      "explanation": "be interested in ～ で「～に興味がある」。前置詞のあとなので joining になる。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-017",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Thank you _____ inviting us to dinner last night.",
+      "choices": [
+        "for",
+        "to",
+        "of",
+        "with"
+      ],
+      "answer": 0,
+      "translation": "昨夜は夕食に招いてくださって、ありがとうございました。",
+      "explanation": "Thank you for ～ing で「～してくれてありがとう」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g5-018",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The store sells everything _____ shoes to furniture.",
+      "choices": [
+        "from",
+        "between",
+        "both",
+        "with"
+      ],
+      "answer": 0,
+      "translation": "その店は、靴から家具まで何でも売っています。",
+      "explanation": "from A to B で「A から B まで」。between なら and を使う。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-019",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "I'll call you when I _____ home tonight.",
+      "choices": [
+        "get",
+        "will get",
+        "got",
+        "getting"
+      ],
+      "answer": 0,
+      "translation": "今夜、家に着いたら電話します。",
+      "explanation": "時を表す when の中では、未来のことでも現在形。",
+      "tags": [
+        "grammar",
+        "tense",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-020",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "While I _____ dinner, the lights suddenly went out.",
+      "choices": [
+        "was cooking",
+        "cooked",
+        "am cooking",
+        "have cooked"
+      ],
+      "answer": 0,
+      "translation": "夕食を作っている間に、突然明かりが消えました。",
+      "explanation": "「料理をしている最中に」明かりが消えたので、過去進行形。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-021",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "We _____ each other since we were in elementary school.",
+      "choices": [
+        "have known",
+        "know",
+        "are knowing",
+        "knew"
+      ],
+      "answer": 0,
+      "translation": "私たちは小学生のころからの知り合いです。",
+      "explanation": "「小学校のときからずっと」なので現在完了。know は進行形にしない。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-022",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Grant _____ her office last week, so please use her new address.",
+      "choices": [
+        "moved",
+        "moves",
+        "has moved",
+        "will move"
+      ],
+      "answer": 0,
+      "translation": "グラントさんは先週事務所を移したので、新しい住所を使ってください。",
+      "explanation": "last week（先週）という過去の時を表す語があるので過去形。現在完了とは一緒に使えない。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-023",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Look at those dark clouds. It _____ rain.",
+      "choices": [
+        "is going to",
+        "was going to",
+        "goes to",
+        "has been"
+      ],
+      "answer": 0,
+      "translation": "あの黒い雲を見て。雨が降りそうです。",
+      "explanation": "見えている状況から「今にも～しそうだ」と言うときは be going to。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-024",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The train _____ the station at 6:15 every morning.",
+      "choices": [
+        "leaves",
+        "leaving",
+        "leave",
+        "is left"
+      ],
+      "answer": 0,
+      "translation": "その電車は毎朝6時15分に駅を出ます。",
+      "explanation": "every morning という決まった予定なので現在形。主語が単数なので leaves。",
+      "tags": [
+        "grammar",
+        "tense",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g5-025",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Lunch _____ in the garden when the weather is good.",
+      "choices": [
+        "is served",
+        "serves",
+        "served",
+        "is serving"
+      ],
+      "answer": 0,
+      "translation": "天気がよいときは、昼食は庭で出されます。",
+      "explanation": "昼食は「出される」側なので受け身。",
+      "tags": [
+        "grammar",
+        "passive"
+      ]
+    },
+    {
+      "id": "g5-026",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The window _____ by the strong wind last night.",
+      "choices": [
+        "was broken",
+        "broke",
+        "was breaking",
+        "has broken"
+      ],
+      "answer": 0,
+      "translation": "昨夜、強い風で窓が割れました。",
+      "explanation": "by ～ があり、窓は「割られた」側で、last night なので過去の受け身。",
+      "tags": [
+        "grammar",
+        "passive",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-027",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "All the cakes must _____ before the guests arrive.",
+      "choices": [
+        "be finished",
+        "finish",
+        "finishing",
+        "been finished"
+      ],
+      "answer": 0,
+      "translation": "お客さんが来る前に、すべてのケーキを仕上げなければなりません。",
+      "explanation": "ケーキは「仕上げられる」側なので、助動詞 must のあとに be ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "passive",
+        "modal"
+      ]
+    },
+    {
+      "id": "g5-028",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "You _____ have told me earlier. I could have helped you.",
+      "choices": [
+        "should",
+        "must",
+        "will",
+        "can"
+      ],
+      "answer": 0,
+      "translation": "もっと早く言ってくれればよかったのに。手伝えたのですが。",
+      "explanation": "should have ＋ 過去分詞で「～すべきだったのに（しなかった）」。",
+      "tags": [
+        "grammar",
+        "modal"
+      ]
+    },
+    {
+      "id": "g5-029",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "_____ you like to see the dessert menu?",
+      "choices": [
+        "Would",
+        "Are",
+        "Have",
+        "Can"
+      ],
+      "answer": 0,
+      "translation": "デザートのメニューをご覧になりますか。",
+      "explanation": "Would you like to ～? で「～なさいますか」という丁寧な聞き方。",
+      "tags": [
+        "grammar",
+        "modal"
+      ]
+    },
+    {
+      "id": "g5-030",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Visitors _____ take photos inside the museum. There is a sign at the door.",
+      "choices": [
+        "may not",
+        "isn't",
+        "has to",
+        "aren't"
+      ],
+      "answer": 0,
+      "translation": "来館者は館内で写真を撮ってはいけません。入口に掲示があります。",
+      "explanation": "may not ＋ 動詞の原形で「～してはいけない」。",
+      "tags": [
+        "grammar",
+        "modal"
+      ]
+    },
+    {
+      "id": "g5-031",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Mr. Cole was thirsty, so he stopped _____ some water.",
+      "choices": [
+        "to buy",
+        "buying",
+        "buy",
+        "bought"
+      ],
+      "answer": 0,
+      "translation": "コールさんはのどがかわいたので、水を買うために立ち止まりました。",
+      "explanation": "stop to ～ は「～するために立ち止まる」。stop ～ing だと「～するのをやめる」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g5-032",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "It took me two hours _____ this bookcase.",
+      "choices": [
+        "to build",
+        "building",
+        "built",
+        "build"
+      ],
+      "answer": 0,
+      "translation": "この本棚を組み立てるのに2時間かかりました。",
+      "explanation": "It takes ＋ 人 ＋ 時間 ＋ to ～ で「人が～するのに（時間が）かかる」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g5-033",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Lin promised _____ me the photos by Friday.",
+      "choices": [
+        "to send",
+        "sending",
+        "send",
+        "sent"
+      ],
+      "answer": 0,
+      "translation": "リンさんは金曜日までに写真を送ると約束してくれました。",
+      "explanation": "promise to ～ で「～すると約束する」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g5-034",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "My parents don't mind _____ the dog while we are away.",
+      "choices": [
+        "feeding",
+        "to feed",
+        "feed",
+        "fed"
+      ],
+      "answer": 0,
+      "translation": "両親は、私たちが留守の間、犬にえさをやってもかまわないと言っています。",
+      "explanation": "mind のあとは動名詞。don't mind ～ing で「～してもかまわない」。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g5-035",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "_____ a bicycle in the city can be dangerous.",
+      "choices": [
+        "Riding",
+        "Ride",
+        "Rode",
+        "Ridden"
+      ],
+      "answer": 0,
+      "translation": "街の中で自転車に乗ることは、危険な場合があります。",
+      "explanation": "文の主語「自転車に乗ること」になる動名詞。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g5-036",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "How about _____ a short break before the next meeting?",
+      "choices": [
+        "taking",
+        "to take",
+        "take",
+        "took"
+      ],
+      "answer": 0,
+      "translation": "次の会議の前に、少し休憩しませんか。",
+      "explanation": "How about ～ing? で「～しませんか」。about は前置詞なので動名詞。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g5-037",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The _____ in this picture look very happy.",
+      "choices": [
+        "children",
+        "child",
+        "childs",
+        "child's"
+      ],
+      "answer": 0,
+      "translation": "この写真の子どもたちは、とても幸せそうです。",
+      "explanation": "動詞が look（s なし）なので複数の主語。child の複数形は children。",
+      "tags": [
+        "grammar",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g5-038",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The news _____ very surprising to all of us.",
+      "choices": [
+        "was",
+        "were",
+        "are",
+        "have"
+      ],
+      "answer": 0,
+      "translation": "その知らせは、私たち全員にとってとても驚くものでした。",
+      "explanation": "news は s で終わるが単数扱い。",
+      "tags": [
+        "grammar",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g5-039",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "My suitcase is _____ than yours, so I have to pay an extra fee.",
+      "choices": [
+        "heavier",
+        "heavy",
+        "heaviest",
+        "more heavy"
+      ],
+      "answer": 0,
+      "translation": "私のスーツケースはあなたのより重いので、追加料金を払わなければなりません。",
+      "explanation": "than があるので比較級。heavy の比較級は heavier。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g5-040",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Of the four seasons, I like autumn the _____.",
+      "choices": [
+        "best",
+        "better",
+        "most good",
+        "well"
+      ],
+      "answer": 0,
+      "translation": "四季の中で、私は秋がいちばん好きです。",
+      "explanation": "「4つの中でいちばん好き」は like ～ the best。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g5-041",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The company's new phone is as _____ as a credit card.",
+      "choices": [
+        "thin",
+        "thinner",
+        "thinnest",
+        "thinly"
+      ],
+      "answer": 0,
+      "translation": "その会社の新しい電話は、クレジットカードと同じくらい薄いです。",
+      "explanation": "as と as の間は形容詞のもとの形。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g5-042",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "We couldn't go camping _____ the bad weather.",
+      "choices": [
+        "because of",
+        "because",
+        "although",
+        "so"
+      ],
+      "answer": 0,
+      "translation": "悪天候のため、キャンプに行けませんでした。",
+      "choiceNotes": [
+        "～のために（後ろは名詞）",
+        "～なので（後ろは文）",
+        "～だけれども（後ろは文）",
+        "だから（後ろは文）"
+      ],
+      "explanation": "後ろが名詞 the bad weather なので because of。because の後ろは文。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-043",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Please turn off the lights _____ you leave the room.",
+      "choices": [
+        "when",
+        "during",
+        "so",
+        "or"
+      ],
+      "answer": 0,
+      "translation": "部屋を出るときは、明かりを消してください。",
+      "choiceNotes": [
+        "～するとき",
+        "～の間（後ろは名詞）",
+        "だから",
+        "または、そうしないと"
+      ],
+      "explanation": "「部屋を出るとき」なので when。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-044",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "You won't pass the test _____ you study harder.",
+      "choices": [
+        "unless",
+        "if",
+        "because",
+        "when"
+      ],
+      "answer": 0,
+      "translation": "もっと勉強しないかぎり、試験には合格しませんよ。",
+      "choiceNotes": [
+        "～でないかぎり",
+        "もし～なら",
+        "～なので",
+        "～するとき"
+      ],
+      "explanation": "「もっと勉強しないかぎり」なので unless（＝ if ～ not）。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-045",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "I called the office, _____ nobody answered.",
+      "choices": [
+        "but",
+        "or",
+        "because",
+        "if"
+      ],
+      "answer": 0,
+      "translation": "事務所に電話しましたが、だれも出ませんでした。",
+      "choiceNotes": [
+        "しかし",
+        "または、そうしないと",
+        "～なので",
+        "もし～なら"
+      ],
+      "explanation": "「電話した」と「だれも出なかった」は逆の流れなので but。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-046",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The woman _____ lives next door is a nurse.",
+      "choices": [
+        "who",
+        "whose",
+        "which",
+        "whom"
+      ],
+      "answer": 0,
+      "translation": "隣に住んでいる女性は看護師です。",
+      "explanation": "lives の主語になり、人を説明する関係代名詞は who。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g5-047",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The cake _____ she made for the party was delicious.",
+      "choices": [
+        "that",
+        "who",
+        "what",
+        "where"
+      ],
+      "answer": 0,
+      "translation": "彼女がパーティーのために作ったケーキは、とてもおいしかったです。",
+      "explanation": "The cake を説明し、made の目的語になる関係代名詞 that。what は先行詞なしで使う。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g5-048",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The shoes were on sale, so I bought two _____.",
+      "choices": [
+        "pairs",
+        "pair",
+        "pieces",
+        "sheets"
+      ],
+      "answer": 0,
+      "translation": "靴がセール中だったので、2足買いました。",
+      "explanation": "靴は a pair of ～ で数える。two のあとなので複数形 pairs。",
+      "tags": [
+        "grammar",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g5-049",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Could you give me a _____ with these heavy boxes?",
+      "choices": [
+        "hand",
+        "arm",
+        "help",
+        "foot"
+      ],
+      "answer": 0,
+      "translation": "この重い箱を運ぶのを手伝っていただけますか。",
+      "explanation": "give 人 a hand で「人を手伝う」。help は数えられないので a をつけない。",
+      "tags": [
+        "grammar",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "g5-050",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Mr. Owen is going to _____ a trip to Spain next spring.",
+      "choices": [
+        "take",
+        "do",
+        "go",
+        "travel"
+      ],
+      "answer": 0,
+      "translation": "オーウェンさんは来年の春、スペインへ旅行する予定です。",
+      "explanation": "take a trip で「旅行をする」。travel は動詞なので a trip を目的語にしない。",
+      "tags": [
+        "grammar",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "g5-051",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The engineer _____ explained how the new system works.",
+      "choices": [
+        "briefly",
+        "brief",
+        "brevity",
+        "briefs"
+      ],
+      "answer": 0,
+      "translation": "技術者は、新しいシステムの仕組みを手短に説明しました。",
+      "explanation": "動詞 explained を説明するので副詞 briefly（手短に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-052",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Customer _____ has improved since the new manager arrived.",
+      "choices": [
+        "satisfaction",
+        "satisfied",
+        "satisfy",
+        "satisfying"
+      ],
+      "answer": 0,
+      "translation": "新しい部長が来てから、顧客満足度が上がりました。",
+      "explanation": "動詞 has improved の主語になる名詞。customer satisfaction で「顧客満足（度）」。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-053",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The hotel is _____ situated between the beach and the city center.",
+      "choices": [
+        "ideally",
+        "ideal",
+        "idealize",
+        "idealism"
+      ],
+      "answer": 0,
+      "translation": "そのホテルは、ビーチと市の中心部の間という理想的な場所にあります。",
+      "explanation": "過去分詞 situated を説明するので副詞 ideally。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-054",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "We are looking for a _____ person to manage our accounts.",
+      "choices": [
+        "reliable",
+        "rely",
+        "reliably",
+        "reliability"
+      ],
+      "answer": 0,
+      "translation": "私たちは、会計を管理してくれる信頼できる人を探しています。",
+      "explanation": "名詞 person の前なので形容詞 reliable（信頼できる）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-055",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The museum is _____ dependent on donations from the public.",
+      "choices": [
+        "largely",
+        "large",
+        "larger",
+        "largeness"
+      ],
+      "answer": 0,
+      "translation": "その美術館は、主に一般の人々からの寄付に頼っています。",
+      "explanation": "形容詞 dependent を説明するので副詞 largely（主に、大部分は）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-056",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Banks has worked as a tax _____ for over ten years.",
+      "choices": [
+        "consultant",
+        "consult",
+        "consulting",
+        "consultation"
+      ],
+      "answer": 0,
+      "translation": "バンクスさんは、税務コンサルタントとして10年以上働いています。",
+      "explanation": "「税の～として働く」なので、人を表す名詞 consultant。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-057",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The speaker's argument was not very _____.",
+      "choices": [
+        "convincing",
+        "convinced",
+        "convince",
+        "convincingly"
+      ],
+      "answer": 0,
+      "translation": "講演者の主張は、あまり説得力がありませんでした。",
+      "explanation": "主張が人を「納得させる」側なので convincing。convinced は人が「確信している」。",
+      "tags": [
+        "grammar",
+        "participle",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-058",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The instructions should be followed _____ to avoid damage to the machine.",
+      "choices": [
+        "exactly",
+        "exact",
+        "exactness",
+        "exacting"
+      ],
+      "answer": 0,
+      "translation": "機械を傷めないよう、説明書には正確に従ってください。",
+      "explanation": "動詞 be followed を説明するので副詞 exactly（正確に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-059",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Mr. Doyle was praised for his _____ to solving the problem.",
+      "choices": [
+        "contribution",
+        "contribute",
+        "contributor",
+        "contributed"
+      ],
+      "answer": 0,
+      "translation": "ドイルさんは、問題の解決に貢献したことをほめられました。",
+      "explanation": "所有格のあとなので名詞。contribution to ～ で「～への貢献」。contributor は「貢献した人」。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-060",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The city has become _____ popular with young families.",
+      "choices": [
+        "increasingly",
+        "increase",
+        "increasing",
+        "increased"
+      ],
+      "answer": 0,
+      "translation": "その市は、若い家族にますます人気が高まっています。",
+      "explanation": "形容詞 popular を説明するので副詞 increasingly（ますます）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-061",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Please handle these _____ documents with care.",
+      "choices": [
+        "important",
+        "importantly",
+        "importance",
+        "more importantly"
+      ],
+      "answer": 0,
+      "translation": "これらの重要な書類は、注意して扱ってください。",
+      "explanation": "名詞 documents の前なので形容詞。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-062",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The team worked in close _____ with a local university.",
+      "choices": [
+        "cooperation",
+        "cooperate",
+        "cooperative",
+        "cooperatively"
+      ],
+      "answer": 0,
+      "translation": "そのチームは、地元の大学と緊密に協力して働きました。",
+      "explanation": "形容詞 close のあとで、前置詞 in の目的語になる名詞。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-063",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Our return policy is _____ described on the back of the receipt.",
+      "choices": [
+        "clearly",
+        "clear",
+        "clarity",
+        "clearer"
+      ],
+      "answer": 0,
+      "translation": "当店の返品の決まりは、領収書の裏にはっきり書かれています。",
+      "explanation": "過去分詞 described を説明するので副詞 clearly。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-064",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The manager expressed her _____ for the team's hard work.",
+      "choices": [
+        "appreciation",
+        "appreciate",
+        "appreciative",
+        "appreciatively"
+      ],
+      "answer": 0,
+      "translation": "部長は、チームのがんばりに感謝の気持ちを表しました。",
+      "explanation": "所有格のあとなので名詞 appreciation（感謝）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-065",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Before the store opens, the shelves need to be _____ stocked.",
+      "choices": [
+        "fully",
+        "full",
+        "fullness",
+        "fuller"
+      ],
+      "answer": 0,
+      "translation": "開店前に、棚を商品でいっぱいにしておく必要があります。",
+      "explanation": "過去分詞 stocked を説明するので副詞 fully（十分に、完全に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-066",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The two companies have maintained a good _____ for decades.",
+      "choices": [
+        "relationship",
+        "related",
+        "relative",
+        "relatively"
+      ],
+      "answer": 0,
+      "translation": "その2社は、何十年も良好な関係を保ってきました。",
+      "explanation": "a good のあとなので名詞 relationship（関係）。relative は名詞だと「親戚」で、文に合わない。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-067",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The software can _____ detect errors in a document.",
+      "choices": [
+        "automatically",
+        "automatic",
+        "automate",
+        "automation"
+      ],
+      "answer": 0,
+      "translation": "そのソフトウェアは、文書の誤りを自動的に見つけられます。",
+      "explanation": "動詞 detect を説明するので副詞 automatically。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-068",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The restaurant was _____ crowded for a Monday evening.",
+      "choices": [
+        "surprisingly",
+        "surprise",
+        "surprised",
+        "surprising"
+      ],
+      "answer": 0,
+      "translation": "そのレストランは、月曜の夜にしては驚くほど混んでいました。",
+      "explanation": "形容詞 crowded を説明するので副詞 surprisingly（驚くほど）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g5-069",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Fox _____ as a lawyer before she started her own company.",
+      "choices": [
+        "had worked",
+        "has worked",
+        "works",
+        "will work"
+      ],
+      "answer": 0,
+      "translation": "フォックスさんは、自分の会社を始める前は弁護士として働いていました。",
+      "explanation": "会社を始めた（過去）より前のことなので過去完了。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-070",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "By next March, Mr. Young _____ for the company for thirty years.",
+      "choices": [
+        "will have worked",
+        "has worked",
+        "worked",
+        "is working"
+      ],
+      "answer": 0,
+      "translation": "来年の3月で、ヤングさんは会社に30年間勤めたことになります。",
+      "explanation": "来年3月という未来の時点までの継続なので、未来完了。",
+      "tags": [
+        "grammar",
+        "tense",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-071",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The committee _____ the matter when the fire alarm went off.",
+      "choices": [
+        "was discussing",
+        "discusses",
+        "has discussed",
+        "will discuss"
+      ],
+      "answer": 0,
+      "translation": "火災報知器が鳴ったとき、委員会はその件について話し合っていました。",
+      "explanation": "警報が鳴った過去の時点でしていた最中のことなので、過去進行形。",
+      "tags": [
+        "grammar",
+        "tense",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-072",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "As soon as the contract _____, we will begin construction.",
+      "choices": [
+        "is signed",
+        "will be signed",
+        "signed",
+        "signs"
+      ],
+      "answer": 0,
+      "translation": "契約書に署名されたらすぐに、私たちは建設を始めます。",
+      "explanation": "時を表す as soon as の中では未来のことも現在形。契約書は「署名される」側なので受け身。",
+      "tags": [
+        "grammar",
+        "tense",
+        "passive",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-073",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The price of coffee beans _____ sharply over the past six months.",
+      "choices": [
+        "has risen",
+        "rises",
+        "rose",
+        "is rising"
+      ],
+      "answer": 0,
+      "translation": "この6か月間で、コーヒー豆の値段は急に上がりました。",
+      "explanation": "over the past six months（この6か月間で）があるので現在完了。",
+      "tags": [
+        "grammar",
+        "tense",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-074",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The missing documents _____ in a drawer yesterday afternoon.",
+      "choices": [
+        "were found",
+        "found",
+        "have been found",
+        "are found"
+      ],
+      "answer": 0,
+      "translation": "なくなっていた書類は、昨日の午後、引き出しの中で見つかりました。",
+      "explanation": "書類は「見つけられた」側で、yesterday なので過去の受け身。",
+      "tags": [
+        "grammar",
+        "passive",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-075",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new parking area is still _____ built.",
+      "choices": [
+        "being",
+        "been",
+        "be",
+        "to"
+      ],
+      "answer": 0,
+      "translation": "新しい駐車場は、まだ建設中です。",
+      "explanation": "「まだ建設されているところ」という現在進行形の受け身は be being ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "passive",
+        "tense"
+      ]
+    },
+    {
+      "id": "g5-076",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Guests _____ to leave their keys at the front desk when they go out.",
+      "choices": [
+        "are asked",
+        "ask",
+        "asking",
+        "have asked"
+      ],
+      "answer": 0,
+      "translation": "外出の際は、鍵をフロントにお預けくださるようお願いしております。",
+      "explanation": "客は「頼まれる」側なので受け身。be asked to ～ で「～するよう求められる」。",
+      "tags": [
+        "grammar",
+        "passive"
+      ]
+    },
+    {
+      "id": "g5-077",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The painting is thought _____ in the 17th century.",
+      "choices": [
+        "to have been made",
+        "to make",
+        "making",
+        "having made"
+      ],
+      "answer": 0,
+      "translation": "その絵は、17世紀に描かれたと考えられています。",
+      "explanation": "be thought to ～ で「～と考えられている」。作られたのは過去のことなので to have been ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "passive",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g5-078",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Neither the manager nor the employees _____ aware of the mistake.",
+      "choices": [
+        "were",
+        "was",
+        "is",
+        "has been"
+      ],
+      "answer": 0,
+      "translation": "部長も従業員たちも、そのまちがいに気づいていませんでした。",
+      "explanation": "neither A nor B が主語のとき、動詞は近いほう（the employees）に合わせる。",
+      "tags": [
+        "grammar",
+        "agreement",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-079",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The quality of these products _____ been improved recently.",
+      "choices": [
+        "has",
+        "have",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "translation": "これらの製品の品質は、最近改善されました。",
+      "explanation": "主語は The quality（単数）。すぐ前の products に引っぱられないこと。",
+      "tags": [
+        "grammar",
+        "agreement",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-080",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ten thousand dollars _____ a lot of money for a small company.",
+      "choices": [
+        "is",
+        "are",
+        "have",
+        "were"
+      ],
+      "answer": 0,
+      "translation": "1万ドルは、小さな会社にとって大金です。",
+      "explanation": "金額は、ひとまとまりと考えて単数扱い。",
+      "tags": [
+        "grammar",
+        "agreement",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-081",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Most of the information on this website _____ out of date.",
+      "choices": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "answer": 0,
+      "translation": "このウェブサイトの情報のほとんどは古いです。",
+      "explanation": "information は数えられない名詞なので、most of がついても単数扱い。",
+      "tags": [
+        "grammar",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g5-082",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "One of the main reasons for the delay _____ the bad weather.",
+      "choices": [
+        "was",
+        "were",
+        "are",
+        "have been"
+      ],
+      "answer": 0,
+      "translation": "遅れの主な理由の1つは、悪天候でした。",
+      "explanation": "主語は One（1つ）なので単数。",
+      "tags": [
+        "grammar",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g5-083",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ with the service, Mr. Hart wrote a letter of complaint.",
+      "choices": [
+        "Disappointed",
+        "Disappointing",
+        "Disappoint",
+        "To disappoint"
+      ],
+      "answer": 0,
+      "translation": "サービスにがっかりして、ハートさんは苦情の手紙を書きました。",
+      "explanation": "ハートさんは「がっかりさせられた」側なので、過去分詞で始める分詞構文。",
+      "tags": [
+        "grammar",
+        "participle",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-084",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Not _____ what to say, Ms. Reid remained silent.",
+      "choices": [
+        "knowing",
+        "known",
+        "know",
+        "knew"
+      ],
+      "answer": 0,
+      "translation": "何と言えばよいかわからず、リードさんは黙っていました。",
+      "explanation": "「何と言えばよいかわからなかったので」。分詞構文の否定は Not ＋ ～ing。",
+      "tags": [
+        "grammar",
+        "participle"
+      ]
+    },
+    {
+      "id": "g5-085",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "All the items _____ in this catalog are available online.",
+      "choices": [
+        "shown",
+        "showing",
+        "show",
+        "shows"
+      ],
+      "answer": 0,
+      "translation": "このカタログに載っている品物は、すべてオンラインで購入できます。",
+      "explanation": "「このカタログに載せられている品物」なので過去分詞。文の動詞は are。",
+      "tags": [
+        "grammar",
+        "participle",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-086",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The number of people _____ from home has doubled.",
+      "choices": [
+        "working",
+        "worked",
+        "works",
+        "work"
+      ],
+      "answer": 0,
+      "translation": "在宅で働く人の数は2倍になりました。",
+      "explanation": "文の動詞は has doubled。「在宅で働く人々」と後ろから説明する現在分詞。",
+      "tags": [
+        "grammar",
+        "participle"
+      ]
+    },
+    {
+      "id": "g5-087",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "She sat by the window with her eyes _____.",
+      "choices": [
+        "closed",
+        "closing",
+        "close",
+        "to close"
+      ],
+      "answer": 0,
+      "translation": "彼女は目を閉じて、窓のそばに座っていました。",
+      "explanation": "with ＋ 名詞 ＋ 過去分詞で「～を…した状態で」。目は「閉じられる」側。",
+      "tags": [
+        "grammar",
+        "participle"
+      ]
+    },
+    {
+      "id": "g5-088",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Please make sure the meeting room is ready by the time the client _____.",
+      "choices": [
+        "arrives",
+        "will arrive",
+        "arrived",
+        "arriving"
+      ],
+      "answer": 0,
+      "translation": "お客様が到着するまでに、会議室の準備を整えておいてください。",
+      "explanation": "by the time（～するまでに）の中では、未来のことでも現在形。",
+      "tags": [
+        "grammar",
+        "tense",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-089",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Kerr had her phone _____ while she was on the train.",
+      "choices": [
+        "stolen",
+        "stole",
+        "steal",
+        "to steal"
+      ],
+      "answer": 0,
+      "translation": "カーさんは電車に乗っている間に、電話を盗まれました。",
+      "explanation": "have ＋ 物 ＋ 過去分詞で「～を…される」。電話は「盗まれる」側。",
+      "tags": [
+        "grammar",
+        "causative"
+      ]
+    },
+    {
+      "id": "g5-090",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The manager had Mr. Scott _____ the visitors around the factory.",
+      "choices": [
+        "show",
+        "to show",
+        "shown",
+        "showed"
+      ],
+      "answer": 0,
+      "translation": "部長はスコットさんに、来訪者に工場を案内させました。",
+      "explanation": "have 人 ＋ 動詞の原形で「人に～してもらう、～させる」。",
+      "tags": [
+        "grammar",
+        "causative",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-091",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "I finally got the children _____ their rooms.",
+      "choices": [
+        "to clean",
+        "clean",
+        "cleaned",
+        "cleans"
+      ],
+      "answer": 0,
+      "translation": "やっと子どもたちに部屋を掃除させました。",
+      "explanation": "get 人 to ～ で「人に～してもらう、～させる」。have とちがって to が要る。",
+      "tags": [
+        "grammar",
+        "causative"
+      ]
+    },
+    {
+      "id": "g5-092",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new law will enable small companies _____ more easily.",
+      "choices": [
+        "to compete",
+        "compete",
+        "competing",
+        "competed"
+      ],
+      "answer": 0,
+      "translation": "新しい法律により、小さな会社がもっと競争しやすくなります。",
+      "explanation": "enable 人・物 to ～ で「～が…できるようにする」。",
+      "tags": [
+        "grammar",
+        "infinitive",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-093",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "We cannot afford _____ another mistake.",
+      "choices": [
+        "to make",
+        "making",
+        "make",
+        "made"
+      ],
+      "answer": 0,
+      "translation": "これ以上まちがえるわけにはいきません。",
+      "explanation": "cannot afford to ～ で「～する余裕はない、～するわけにはいかない」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g5-094",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The company was the first _____ electric buses in the region.",
+      "choices": [
+        "to introduce",
+        "introduce",
+        "introduced",
+        "introduces"
+      ],
+      "answer": 0,
+      "translation": "その会社は、その地域で最初に電気バスを導入しました。",
+      "explanation": "the first to ～ で「最初に～した（人・会社）」。",
+      "tags": [
+        "grammar",
+        "infinitive",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-095",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Mr. Frost is considering _____ for the manager position.",
+      "choices": [
+        "applying",
+        "to apply",
+        "apply",
+        "applied"
+      ],
+      "answer": 0,
+      "translation": "フロストさんは、部長の職に応募することを考えています。",
+      "explanation": "consider のあとは動名詞。",
+      "tags": [
+        "grammar",
+        "gerund",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-096",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Amato is accustomed to _____ long hours.",
+      "choices": [
+        "working",
+        "work",
+        "worked",
+        "be working"
+      ],
+      "answer": 0,
+      "translation": "アマトさんは、長時間働くことに慣れています。",
+      "explanation": "be accustomed to ～ で「～に慣れている」。to は前置詞なので動名詞。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g5-097",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new lock prevents people from _____ the building without a card.",
+      "choices": [
+        "entering",
+        "enter",
+        "to enter",
+        "entered"
+      ],
+      "answer": 0,
+      "translation": "新しい鍵によって、カードなしでは建物に入れなくなっています。",
+      "explanation": "prevent ～ from ...ing で「～が…するのを防ぐ」。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g5-098",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "I apologize for not _____ to your message sooner.",
+      "choices": [
+        "replying",
+        "reply",
+        "to reply",
+        "replied"
+      ],
+      "answer": 0,
+      "translation": "お返事が遅くなり、申し訳ありません。",
+      "explanation": "前置詞 for のあとなので動名詞。「～しないこと」は not ～ing。",
+      "tags": [
+        "grammar",
+        "gerund",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-099",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "There is a possibility of the concert _____ canceled.",
+      "choices": [
+        "being",
+        "be",
+        "is",
+        "been"
+      ],
+      "answer": 0,
+      "translation": "コンサートが中止になる可能性があります。",
+      "explanation": "前置詞 of のあとなので動名詞。the concert は being canceled の意味上の主語。",
+      "tags": [
+        "grammar",
+        "gerund",
+        "passive"
+      ]
+    },
+    {
+      "id": "g5-100",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "If I had known you were coming, I _____ dinner for you.",
+      "choices": [
+        "would have cooked",
+        "will cook",
+        "cooked",
+        "had cooked"
+      ],
+      "answer": 0,
+      "translation": "あなたが来ると知っていたら、夕食を作ったのに。",
+      "explanation": "過去の事実とちがう仮定なので、would have ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "g5-101",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "If the store _____ closer, I would go there more often.",
+      "choices": [
+        "were",
+        "is",
+        "will be",
+        "has been"
+      ],
+      "answer": 0,
+      "translation": "その店がもっと近ければ、もっとよく行くのですが。",
+      "explanation": "今の事実とちがう仮定なので、be動詞は過去形 were。",
+      "tags": [
+        "grammar",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "g5-102",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The doctor suggested that Mr. Lane _____ more exercise.",
+      "choices": [
+        "get",
+        "getting",
+        "to get",
+        "will get"
+      ],
+      "answer": 0,
+      "translation": "医師はレーンさんに、もっと運動するようすすめました。",
+      "explanation": "suggest（提案する）that のあとは、主語に関係なく動詞の原形。",
+      "tags": [
+        "grammar",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "g5-103",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ your help, we could not have finished on time.",
+      "choices": [
+        "Without",
+        "Unless",
+        "Except",
+        "Instead of"
+      ],
+      "answer": 0,
+      "translation": "あなたの助けがなかったら、時間どおりに終えられなかったでしょう。",
+      "choiceNotes": [
+        "～がなければ",
+        "～でないかぎり（後ろは文）",
+        "～をのぞいて",
+        "～の代わりに"
+      ],
+      "explanation": "could not have ＋ 過去分詞（過去の事実とちがう仮定）と使い、「～がなかったら」は Without。",
+      "tags": [
+        "grammar",
+        "subjunctive",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-104",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ the factory is small, it produces over 500 items a day.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because",
+        "Until"
+      ],
+      "answer": 0,
+      "translation": "その工場は小さいですが、1日に500個以上の製品を作ります。",
+      "choiceNotes": [
+        "～だけれども（後ろは文）",
+        "～にもかかわらず（後ろは名詞）",
+        "～なので（後ろは文）",
+        "～するまで"
+      ],
+      "explanation": "後ろが文で、「小さい」と「500個以上作る」は逆の流れなので Although。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-105",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Please save your work often _____ the computer suddenly stops.",
+      "choices": [
+        "in case",
+        "in spite of",
+        "so that",
+        "as if"
+      ],
+      "answer": 0,
+      "translation": "パソコンが突然止まるといけないので、こまめに保存してください。",
+      "choiceNotes": [
+        "～するといけないから",
+        "～にもかかわらず（後ろは名詞）",
+        "～するように",
+        "まるで～かのように"
+      ],
+      "explanation": "「突然止まるといけないので」なので in case。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-106",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The shop is closed today, _____ we will have to come back tomorrow.",
+      "choices": [
+        "so",
+        "although",
+        "because",
+        "unless"
+      ],
+      "answer": 0,
+      "translation": "今日は店が閉まっているので、明日また来なければなりません。",
+      "choiceNotes": [
+        "だから",
+        "～だけれども",
+        "～なので",
+        "～でないかぎり"
+      ],
+      "explanation": "「閉まっている」→「だから、また来なければ」という結果の流れなので so。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-107",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Hale spoke slowly _____ everyone could understand her.",
+      "choices": [
+        "so that",
+        "in order to",
+        "because of",
+        "as well as"
+      ],
+      "answer": 0,
+      "translation": "ヘイルさんは、全員が理解できるようにゆっくり話しました。",
+      "choiceNotes": [
+        "～するように（後ろは文）",
+        "～するために（後ろは動詞の原形）",
+        "～のために（後ろは名詞）",
+        "～と同様に"
+      ],
+      "explanation": "so that ＋ 主語 ＋ can ～ で「～できるように」。in order to のあとは動詞の原形。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-108",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The first design was too expensive, _____ the second was too simple.",
+      "choices": [
+        "while",
+        "so",
+        "if",
+        "unless"
+      ],
+      "answer": 0,
+      "translation": "1つ目のデザインは高すぎ、一方、2つ目は単純すぎました。",
+      "choiceNotes": [
+        "～だが一方で",
+        "だから",
+        "もし～なら",
+        "～でないかぎり"
+      ],
+      "explanation": "2つを比べて「一方で」と言うときの while。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-109",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The flight was delayed for five hours _____ a technical problem.",
+      "choices": [
+        "due to",
+        "because",
+        "although",
+        "even if"
+      ],
+      "answer": 0,
+      "translation": "技術的な問題のため、飛行機は5時間遅れました。",
+      "choiceNotes": [
+        "～のために（後ろは名詞）",
+        "～なので（後ろは文）",
+        "～だけれども（後ろは文）",
+        "たとえ～でも（後ろは文）"
+      ],
+      "explanation": "後ろが名詞 a technical problem なので due to。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-110",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Mr. Cho always drinks tea _____ coffee in the afternoon.",
+      "choices": [
+        "instead of",
+        "in case of",
+        "as soon as",
+        "even though"
+      ],
+      "answer": 0,
+      "translation": "チョーさんは午後、いつもコーヒーではなく紅茶を飲みます。",
+      "choiceNotes": [
+        "～の代わりに",
+        "～の場合には",
+        "～するとすぐに",
+        "～なのに（後ろは文）"
+      ],
+      "explanation": "「コーヒーの代わりに」なので instead of。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-111",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ the new highway opens, the trip will take only an hour.",
+      "choices": [
+        "Once",
+        "During",
+        "Despite",
+        "Soon"
+      ],
+      "answer": 0,
+      "translation": "新しい高速道路が開通すれば、移動は1時間しかかからなくなります。",
+      "choiceNotes": [
+        "～したら、いったん～すると",
+        "～の間（後ろは名詞）",
+        "～にもかかわらず（後ろは名詞）",
+        "まもなく（副詞）"
+      ],
+      "explanation": "後ろが文なので接続詞。once は「いったん～すると、～したら」。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g5-112",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The discount is available to all customers, _____ of age.",
+      "choices": [
+        "regardless",
+        "instead",
+        "because",
+        "ahead"
+      ],
+      "answer": 0,
+      "translation": "割引は、年齢に関係なくすべてのお客様にご利用いただけます。",
+      "choiceNotes": [
+        "（of をつけて）～に関係なく",
+        "（of をつけて）～の代わりに",
+        "（of をつけて）～のために",
+        "（of をつけて）～より先に"
+      ],
+      "explanation": "regardless of ～ で「～に関係なく」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-113",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The hotel is _____ easy reach of the airport.",
+      "choices": [
+        "within",
+        "under",
+        "into",
+        "among"
+      ],
+      "answer": 0,
+      "translation": "そのホテルは、空港から簡単に行ける場所にあります。",
+      "explanation": "within easy reach of ～ で「～から簡単に行ける所に」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g5-114",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The workshop will be held _____ three consecutive days.",
+      "choices": [
+        "over",
+        "at",
+        "until",
+        "since"
+      ],
+      "answer": 0,
+      "translation": "その講習会は、3日間続けて行われます。",
+      "explanation": "over ＋ 期間で「～にわたって」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-115",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Employees must wear their badges _____ all times.",
+      "choices": [
+        "at",
+        "in",
+        "for",
+        "on"
+      ],
+      "answer": 0,
+      "translation": "従業員は、常にバッジをつけていなければなりません。",
+      "explanation": "at all times で「いつでも」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-116",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The company plans to reduce costs _____ 10 percent.",
+      "choices": [
+        "by",
+        "at",
+        "of",
+        "with"
+      ],
+      "answer": 0,
+      "translation": "その会社は、経費を10パーセント減らす計画です。",
+      "explanation": "差や変化の量を表す by。reduce by 10 percent で「10パーセント減らす」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-117",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Please fill in the form _____ full and return it to us.",
+      "choices": [
+        "in",
+        "on",
+        "at",
+        "with"
+      ],
+      "answer": 0,
+      "translation": "用紙にもれなく記入して、ご返送ください。",
+      "explanation": "in full で「すべて、省略せずに」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-118",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new manager is responsible _____ three stores in the area.",
+      "choices": [
+        "for",
+        "to",
+        "with",
+        "of"
+      ],
+      "answer": 0,
+      "translation": "新しい部長は、その地域の3つの店を担当しています。",
+      "explanation": "be responsible for ～ で「～を担当している、～に責任がある」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-119",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Dunn's report was based _____ interviews with customers.",
+      "choices": [
+        "on",
+        "in",
+        "at",
+        "from"
+      ],
+      "answer": 0,
+      "translation": "ダンさんの報告書は、顧客への聞き取りに基づいていました。",
+      "explanation": "be based on ～ で「～に基づいている」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-120",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The author, _____ books have been translated into ten languages, will visit our store.",
+      "choices": [
+        "whose",
+        "who",
+        "which",
+        "whom"
+      ],
+      "answer": 0,
+      "translation": "本が10か国語に訳されているその著者が、当店を訪れます。",
+      "explanation": "「その著者の本」という所有の関係なので whose。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g5-121",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The hotel _____ we stayed at was close to the beach.",
+      "choices": [
+        "which",
+        "where",
+        "when",
+        "whose"
+      ],
+      "answer": 0,
+      "translation": "私たちが泊まったホテルは、ビーチの近くでした。",
+      "explanation": "at が残っているので、その目的語になる関係代名詞 which。at がなければ where を使う。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g5-122",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ you need to do is sign your name at the bottom.",
+      "choices": [
+        "All",
+        "Every",
+        "That",
+        "Which"
+      ],
+      "answer": 0,
+      "translation": "あとは、いちばん下に名前を書いていただくだけです。",
+      "explanation": "All you need to do is ～ で「あなたがする必要があるのは～だけ」。",
+      "tags": [
+        "grammar",
+        "relative",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g5-123",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The day _____ the new store opened, hundreds of people stood in line.",
+      "choices": [
+        "when",
+        "which",
+        "where",
+        "what"
+      ],
+      "answer": 0,
+      "translation": "新しい店が開店した日、何百人もの人が列を作りました。",
+      "explanation": "先行詞が The day（時）で、後ろが完全な文なので関係副詞 when。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g5-124",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "This printer is _____ the fastest on the market.",
+      "choices": [
+        "by far",
+        "very",
+        "too",
+        "more"
+      ],
+      "answer": 0,
+      "translation": "このプリンターは、市場に出ている中で断然速いです。",
+      "explanation": "最上級を強めて「断然」は by far。",
+      "tags": [
+        "grammar",
+        "comparison",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-125",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new office has three times as _____ windows as the old one.",
+      "choices": [
+        "many",
+        "much",
+        "more",
+        "most"
+      ],
+      "answer": 0,
+      "translation": "新しい事務所には、古い事務所の3倍の窓があります。",
+      "explanation": "倍数 ＋ as ～ as ...。windows は数えられるので many。",
+      "tags": [
+        "grammar",
+        "comparison",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g5-126",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Gill works _____ than anyone else on the team.",
+      "choices": [
+        "harder",
+        "hardly",
+        "hard",
+        "hardest"
+      ],
+      "answer": 0,
+      "translation": "ギルさんは、チームのほかのだれよりも熱心に働きます。",
+      "explanation": "than があるので比較級 harder。hardly は「ほとんど～ない」で別の意味。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g5-127",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The hotel offers _____ the same services as its competitors, but at a lower price.",
+      "choices": [
+        "much",
+        "very",
+        "more",
+        "so"
+      ],
+      "answer": 0,
+      "translation": "そのホテルは、競合するホテルとほぼ同じサービスを、より安く提供しています。",
+      "explanation": "much the same で「ほとんど同じ」。very は the same の前には置かない（the very same の順になる）。",
+      "tags": [
+        "grammar",
+        "comparison",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-128",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "We have two spare rooms. One is on the second floor, and _____ is on the third.",
+      "choices": [
+        "the other",
+        "another",
+        "other",
+        "others"
+      ],
+      "answer": 0,
+      "translation": "空き部屋が2つあります。1つは2階で、もう1つは3階です。",
+      "explanation": "2つのうち「残りの1つ」は the other。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g5-129",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new chairs are much lighter than the old _____.",
+      "choices": [
+        "ones",
+        "one",
+        "them",
+        "those"
+      ],
+      "answer": 0,
+      "translation": "新しいいすは、古いものよりずっと軽いです。",
+      "explanation": "chairs の代わりで、the old のあとに置けるのは複数の ones。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g5-130",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ of the five applicants had the right experience, so we will advertise again.",
+      "choices": [
+        "None",
+        "Nobody",
+        "No",
+        "Neither"
+      ],
+      "answer": 0,
+      "translation": "応募者5人のだれにも適切な経験がなかったので、もう一度募集します。",
+      "explanation": "5人のうち「だれも～ない」は none of ～。neither は2人のとき。nobody と no は of を続けられない。",
+      "tags": [
+        "grammar",
+        "pronoun",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g5-131",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "A large _____ of money was spent on advertising.",
+      "choices": [
+        "amount",
+        "number",
+        "many",
+        "count"
+      ],
+      "answer": 0,
+      "translation": "多額のお金が広告に使われました。",
+      "explanation": "money は数えられない名詞なので a large amount of。number は数えられる名詞に使う。",
+      "tags": [
+        "grammar",
+        "quantity",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-132",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The company will _____ a press conference on Monday morning.",
+      "choices": [
+        "hold",
+        "open",
+        "put",
+        "catch"
+      ],
+      "answer": 0,
+      "translation": "その会社は月曜日の朝に記者会見を開きます。",
+      "explanation": "hold a press conference で「記者会見を開く」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-133",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "We would like to _____ advantage of the early booking discount.",
+      "choices": [
+        "take",
+        "make",
+        "get",
+        "do"
+      ],
+      "answer": 0,
+      "translation": "早期予約の割引を利用したいです。",
+      "explanation": "take advantage of ～ で「～を利用する」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-134",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Mr. Nash will fill _____ for Ms. Ortega while she is on vacation.",
+      "choices": [
+        "in",
+        "out",
+        "up",
+        "off"
+      ],
+      "answer": 0,
+      "translation": "ナッシュさんは、オルテガさんの休暇中に代わりを務めます。",
+      "explanation": "fill in for ～ で「～の代わりを務める」。fill out は「記入する」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-135",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Several problems were pointed _____ during the inspection.",
+      "choices": [
+        "out",
+        "up",
+        "in",
+        "off"
+      ],
+      "answer": 0,
+      "translation": "検査の間に、いくつかの問題が指摘されました。",
+      "explanation": "point out で「指摘する」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-136",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The company decided to turn _____ the offer because the price was too low.",
+      "choices": [
+        "down",
+        "on",
+        "into",
+        "over"
+      ],
+      "answer": 0,
+      "translation": "価格が低すぎたため、その会社は申し出を断ることにしました。",
+      "explanation": "turn down で「断る」。turn on は「（電源を）入れる」、turn over は「ひっくり返す」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g5-137",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The shipment is expected to arrive ahead of _____.",
+      "choices": [
+        "schedule",
+        "calendar",
+        "diary",
+        "date"
+      ],
+      "answer": 0,
+      "translation": "荷物は予定より早く届く見込みです。",
+      "explanation": "ahead of schedule で「予定より早く」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "wo5-001",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "兄は私よりずっと速く走れます。",
+      "choices": [
+        "My",
+        "brother",
+        "can",
+        "run",
+        "much",
+        "faster",
+        "than",
+        "me."
+      ],
+      "explanation": "比較級 faster は much で強める。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-002",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "あなたが何を言っているのかわかりません。",
+      "choices": [
+        "I",
+        "don't",
+        "understand",
+        "what",
+        "you",
+        "are",
+        "saying."
+      ],
+      "explanation": "what のあとは「主語＋動詞」の順。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-003",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "父は私に新しいカメラを買ってくれました。",
+      "choices": [
+        "My",
+        "father",
+        "bought",
+        "a",
+        "new",
+        "camera",
+        "for",
+        "me."
+      ],
+      "explanation": "buy 物 for 人で「人に物を買ってあげる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-004",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "台所からいいにおいがします。",
+      "choices": [
+        "Something",
+        "smells",
+        "good",
+        "in",
+        "the",
+        "kitchen."
+      ],
+      "alternatives": [
+        "something in the kitchen smells good",
+        "in the kitchen something smells good"
+      ],
+      "explanation": "smell ＋ 形容詞で「～なにおいがする」。「台所で何かがいいにおいだ」と考える。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-005",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "彼女はいつも私の話を聞いてくれます。",
+      "choices": [
+        "She",
+        "always",
+        "listens",
+        "to",
+        "me."
+      ],
+      "explanation": "always などの頻度を表す語は、一般動詞の前に置く。listen to ～ で「～を聞く」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-006",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "彼は今日、とても眠そうに見えます。",
+      "choices": [
+        "He",
+        "looks",
+        "very",
+        "sleepy",
+        "today."
+      ],
+      "alternatives": [
+        "today he looks very sleepy"
+      ],
+      "explanation": "look ＋ 形容詞で「～に見える」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-007",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "もう一度言っていただけますか。",
+      "choices": [
+        "Could",
+        "you",
+        "say",
+        "that",
+        "one",
+        "more",
+        "time?"
+      ],
+      "alternatives": [
+        "could you say that one time more"
+      ],
+      "explanation": "Could you ～? は丁寧に頼む言い方。one more time で「もう一度」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-008",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "この歌は聞いたことがありません。",
+      "choices": [
+        "I",
+        "have",
+        "never",
+        "heard",
+        "this",
+        "song",
+        "before."
+      ],
+      "alternatives": [
+        "never have I heard this song before",
+        "I have never before heard this song"
+      ],
+      "explanation": "have never ＋ 過去分詞で「一度も～したことがない」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-009",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "そこへ行くのにいちばんよい方法は何ですか。",
+      "choices": [
+        "What",
+        "is",
+        "the",
+        "best",
+        "way",
+        "to",
+        "get",
+        "there?"
+      ],
+      "explanation": "the best way to ～ で「～するのにいちばんよい方法」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-010",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "彼女は私に、自分を待たないように言いました。",
+      "choices": [
+        "She",
+        "told",
+        "me",
+        "not",
+        "to",
+        "wait",
+        "for",
+        "her."
+      ],
+      "explanation": "tell 人 not to ～ で「人に～しないように言う」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-011",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼が時間どおりに来るかどうかは疑わしいです。",
+      "choices": [
+        "It",
+        "is",
+        "doubtful",
+        "whether",
+        "he",
+        "will",
+        "come",
+        "on",
+        "time."
+      ],
+      "explanation": "It is doubtful whether ～ で「～かどうか疑わしい」。It は whether 以下を指す。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-012",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その会社は、従業員に十分な休暇を与えることで知られています。",
+      "choices": [
+        "The",
+        "company",
+        "is",
+        "known",
+        "for",
+        "giving",
+        "its",
+        "employees",
+        "enough",
+        "vacation."
+      ],
+      "explanation": "be known for ～ing で「～することで知られている」。give 人 物の順。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-013",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "この機械の問題点は、音がうるさすぎることです。",
+      "choices": [
+        "The",
+        "problem",
+        "with",
+        "this",
+        "machine",
+        "is",
+        "that",
+        "it",
+        "is",
+        "too",
+        "noisy."
+      ],
+      "explanation": "The problem with ～ is that ... で「～の問題点は…ことだ」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-014",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "私は彼に、その会議に出席するよう説得しました。",
+      "choices": [
+        "I",
+        "persuaded",
+        "him",
+        "to",
+        "attend",
+        "the",
+        "meeting."
+      ],
+      "explanation": "persuade 人 to ～ で「人を説得して～させる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-015",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼女は自分の意見をはっきり伝えるのに苦労しました。",
+      "choices": [
+        "She",
+        "had",
+        "trouble",
+        "making",
+        "herself",
+        "understood."
+      ],
+      "explanation": "have trouble ～ing で「～するのに苦労する」。make oneself understood は「自分の言いたいことをわかってもらう」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-016",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その橋は、完成するまでに5年かかりました。",
+      "choices": [
+        "It",
+        "took",
+        "five",
+        "years",
+        "for",
+        "the",
+        "bridge",
+        "to",
+        "be",
+        "completed."
+      ],
+      "explanation": "It takes ＋ 時間 ＋ for ～ to ... で「～が…するのに（時間が）かかる」。橋は「完成される」ので受け身。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-017",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "私が言いたいのは、もっと時間が必要だということです。",
+      "choices": [
+        "What",
+        "I",
+        "mean",
+        "is",
+        "that",
+        "we",
+        "need",
+        "more",
+        "time."
+      ],
+      "explanation": "What I mean（私が言いたいこと）が主語になる。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-018",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "天気がよければ、試合は明日行われます。",
+      "choices": [
+        "The",
+        "game",
+        "will",
+        "be",
+        "played",
+        "tomorrow",
+        "if",
+        "the",
+        "weather",
+        "is",
+        "good."
+      ],
+      "alternatives": [
+        "if the weather is good the game will be played tomorrow",
+        "tomorrow the game will be played if the weather is good",
+        "the game will be played if the weather is good tomorrow",
+        "if the weather is good tomorrow the game will be played"
+      ],
+      "explanation": "条件を表す if の中は、未来のことでも現在形。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-019",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼に頼むくらいなら、自分でやるほうがましです。",
+      "choices": [
+        "I",
+        "would",
+        "rather",
+        "do",
+        "it",
+        "myself",
+        "than",
+        "ask",
+        "him."
+      ],
+      "explanation": "would rather A than B で「B するよりむしろ A したい」。A も B も動詞の原形。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-020",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その製品の人気が高いのは、値段が安いからです。",
+      "choices": [
+        "The",
+        "reason",
+        "the",
+        "product",
+        "is",
+        "popular",
+        "is",
+        "its",
+        "low",
+        "price."
+      ],
+      "alternatives": [
+        "its low price is the reason the product is popular"
+      ],
+      "explanation": "The reason ＋ 主語 ＋ 動詞で「～する理由」。文の動詞は2つ目の is。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-021",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "この仕事に必要な技能を持つ人はほとんどいません。",
+      "choices": [
+        "Few",
+        "people",
+        "have",
+        "the",
+        "skills",
+        "needed",
+        "for",
+        "this",
+        "job."
+      ],
+      "alternatives": [
+        "few people have the needed skills for this job"
+      ],
+      "explanation": "few people で「ほとんどの人が～ない」。needed for this job が the skills を説明する。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-022",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼女は、私が今まで会った中で最も親切な人です。",
+      "choices": [
+        "She",
+        "is",
+        "the",
+        "kindest",
+        "person",
+        "that",
+        "I",
+        "have",
+        "ever",
+        "met."
+      ],
+      "explanation": "最上級 ＋ that I have ever ＋ 過去分詞で「今まで～した中で最も…」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-023",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "私たちは、彼が来なくてもパーティーを開きます。",
+      "choices": [
+        "We",
+        "will",
+        "have",
+        "the",
+        "party",
+        "even",
+        "if",
+        "he",
+        "doesn't",
+        "come."
+      ],
+      "alternatives": [
+        "even if he doesn't come we will have the party"
+      ],
+      "explanation": "even if ～ で「たとえ～でも」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-024",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その報告書は、読むのに1時間以上かかりました。",
+      "choices": [
+        "The",
+        "report",
+        "took",
+        "me",
+        "over",
+        "an",
+        "hour",
+        "to",
+        "read."
+      ],
+      "explanation": "物 take 人 時間 to ～ で「～するのに時間がかかる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-025",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "このドアは、決して鍵をかけたままにしてはいけません。",
+      "choices": [
+        "This",
+        "door",
+        "should",
+        "never",
+        "be",
+        "left",
+        "locked."
+      ],
+      "alternatives": [
+        "never should this door be left locked"
+      ],
+      "explanation": "leave ～ locked（～に鍵をかけたままにする）の受け身。never は助動詞のあとに置く。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-026",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼が会社を辞めたと聞いて、だれもが驚きました。",
+      "choices": [
+        "Everyone",
+        "was",
+        "surprised",
+        "to",
+        "hear",
+        "that",
+        "he",
+        "had",
+        "quit."
+      ],
+      "explanation": "be surprised to ～ で「～して驚く」。聞いた時より前に辞めたので過去完了。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-027",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その問題は、私たちが思っていたほど深刻ではありませんでした。",
+      "choices": [
+        "The",
+        "problem",
+        "was",
+        "not",
+        "as",
+        "serious",
+        "as",
+        "we",
+        "had",
+        "thought."
+      ],
+      "explanation": "not as ～ as ... で「…ほど～ない」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-028",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "入口で身分証明書を見せるよう求められます。",
+      "choices": [
+        "You",
+        "will",
+        "be",
+        "asked",
+        "to",
+        "show",
+        "your",
+        "ID",
+        "at",
+        "the",
+        "entrance."
+      ],
+      "alternatives": [
+        "at the entrance you will be asked to show your ID"
+      ],
+      "explanation": "ask 人 to ～ の受け身で「～するよう求められる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-029",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼女は助手に、書類を整理してもらいました。",
+      "choices": [
+        "She",
+        "had",
+        "her",
+        "assistant",
+        "organize",
+        "the",
+        "documents."
+      ],
+      "explanation": "have 人 ＋ 動詞の原形で「人に～してもらう」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo5-030",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "新しいシステムに慣れるには、少し時間がかかるでしょう。",
+      "choices": [
+        "Getting",
+        "used",
+        "to",
+        "the",
+        "new",
+        "system",
+        "will",
+        "take",
+        "some",
+        "time."
+      ],
+      "explanation": "get used to ～ で「～に慣れる」。動名詞 Getting のかたまりが主語になる。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    }
+  ]
+}

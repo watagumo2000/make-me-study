@@ -1,0 +1,2168 @@
+{
+  "schemaVersion": 1,
+  "packId": "passages-4",
+  "passages": [
+    {
+      "id": "tc4-001",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Nora Field\nFrom: Greg Palmer, Palmer Homes\nSubject: Apartment on Cherry Street\n\nDear Ms. Field,\n\nThank you for your call this morning. The apartment on Cherry Street is still [1]. It has two bedrooms and a large kitchen, and it is only a five-minute walk [2] the subway station.\n\nWould you like to see it this week? I am free on Wednesday and Thursday afternoon. [3]. If you decide to rent the apartment, you can move in as [4] as May 1.\n\nBest regards,\nGreg Palmer",
+      "translation": "宛先：ノラ・フィールド\n差出人：グレッグ・パーマー（パーマー・ホームズ）\n件名：チェリー通りのアパート\n\nフィールド様\n\n今朝はお電話ありがとうございました。チェリー通りのアパートは、まだ空いております。寝室が2つと広い台所があり、地下鉄の駅から歩いてわずか5分です。\n\n今週ご覧になりませんか。私は水曜日と木曜日の午後が空いています。どちらの日がご都合がよいか、お知らせください。お借りになる場合は、早ければ5月1日から入居できます。\n\nよろしくお願いいたします。\nグレッグ・パーマー",
+      "questions": [
+        {
+          "id": "tc4-001-1",
+          "prompt": "[1]",
+          "choices": [
+            "available",
+            "careful",
+            "familiar",
+            "similar"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "空いている、利用できる",
+            "注意深い",
+            "よく知っている",
+            "似ている"
+          ],
+          "explanation": "「まだ空いている」という流れなので available。このあとで見学をすすめていることもヒントになる。",
+          "tags": [
+            "vocabulary"
+          ]
+        },
+        {
+          "id": "tc4-001-2",
+          "prompt": "[2]",
+          "choices": [
+            "from",
+            "at",
+            "of",
+            "with"
+          ],
+          "answer": 0,
+          "explanation": "a five-minute walk from ～ で「～から歩いて5分」。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc4-001-3",
+          "prompt": "[3]",
+          "choices": [
+            "Please let me know which day is better for you",
+            "The apartment was sold last month",
+            "The station will be closed on both days",
+            "I have never been to Cherry Street"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "どちらの日がご都合がよいか、お知らせください",
+            "そのアパートは先月売れました",
+            "駅は両日とも閉まります",
+            "私はチェリー通りに行ったことがありません"
+          ],
+          "explanation": "前の文で空いている2つの日を伝えているので、どちらがよいかをたずねる文が続く。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-001-4",
+          "prompt": "[4]",
+          "choices": [
+            "early",
+            "earlier",
+            "earliest",
+            "earliness"
+          ],
+          "answer": 0,
+          "explanation": "as と as の間は、形容詞・副詞のもとの形。as early as ～ で「早ければ～には」。",
+          "tags": [
+            "grammar",
+            "comparison"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-002",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Notice（お知らせ）",
+      "text": "We Are Moving!\n\nAfter ten years on Hill Street, Corner Books is moving to a [1] building. Our new store will open on September 5 at 22 Lake Avenue, next to the city museum.\n\nThe new store has twice as much space, [2] we will be able to offer many more children's books. There will also be a small café on the second floor. [3].\n\nOur Hill Street store will stay open [4] August 31. All books there will be 30 percent off during the last week.",
+      "translation": "移転のお知らせ\n\nヒル通りで10年間営業してきたコーナー・ブックスは、もっと大きな建物に移ります。新しい店は9月5日、市立博物館の隣、レイク大通り22番地に開店します。\n\n新しい店は広さが2倍あるので、子ども向けの本をこれまでよりずっと多くそろえられます。2階には小さなカフェもできます。買ったばかりの本を、そこでお楽しみいただけます。\n\nヒル通りの店は8月31日まで営業します。最後の1週間は、店内の本がすべて30パーセント引きになります。",
+      "questions": [
+        {
+          "id": "tc4-002-1",
+          "prompt": "[1]",
+          "choices": [
+            "larger",
+            "largely",
+            "largest",
+            "enlarge"
+          ],
+          "answer": 0,
+          "explanation": "名詞 building の前なので形容詞。a があるので最上級は使えず、今の店と比べて「もっと大きい」という比較級 larger。",
+          "tags": [
+            "grammar",
+            "comparison"
+          ]
+        },
+        {
+          "id": "tc4-002-2",
+          "prompt": "[2]",
+          "choices": [
+            "so",
+            "but",
+            "or",
+            "because"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "だから",
+            "しかし",
+            "または",
+            "なぜなら"
+          ],
+          "explanation": "「広さが2倍」→「だから、もっと多くの本を置ける」という結果の流れなので so。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc4-002-3",
+          "prompt": "[3]",
+          "choices": [
+            "You can enjoy your new books there",
+            "We do not sell books for children",
+            "The museum closed ten years ago",
+            "Please return the books by Friday"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "買ったばかりの本を、そこでお楽しみいただけます",
+            "子ども向けの本は売っていません",
+            "博物館は10年前に閉館しました",
+            "金曜日までに本を返してください"
+          ],
+          "explanation": "前の文のカフェを there で受けて、そこでできることを伝える文が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-002-4",
+          "prompt": "[4]",
+          "choices": [
+            "until",
+            "by",
+            "during",
+            "since"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "～までずっと",
+            "～までに",
+            "～の間（後ろは名詞）",
+            "～以来"
+          ],
+          "explanation": "stay open（開いたままでいる）は続く動作なので「～までずっと」の until。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-003",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Memo（社内連絡）",
+      "text": "MEMO\n\nTo: All Kitchen Staff\nFrom: Paula Reyes, Restaurant Manager\nSubject: New uniforms\n\nOur new uniforms have arrived. Starting Monday, all kitchen staff must [1] the new white jacket and black cap during work hours.\n\nYou can pick up your uniform [2] my office between 2 and 4 p.m. this Friday. Each person will receive two jackets and one cap. [3]. If your jacket is too small or too large, please tell me right away so that I can [4] it for a different size.\n\nPaula",
+      "translation": "社内連絡\n\n宛先：調理スタッフ各位\n差出人：ポーラ・レイエス（レストラン支配人）\n件名：新しい制服\n\n新しい制服が届きました。月曜日から、調理スタッフは全員、勤務中に新しい白い上着と黒い帽子を着用しなければなりません。\n\n制服は、今週金曜日の午後2時から4時の間に私の部屋で受け取れます。1人につき上着2着と帽子1つを配ります。持ち帰る前に試着してください。上着が小さすぎたり大きすぎたりする場合は、別のサイズに交換できるように、すぐ私に知らせてください。\n\nポーラ",
+      "questions": [
+        {
+          "id": "tc4-003-1",
+          "prompt": "[1]",
+          "choices": [
+            "wear",
+            "wearing",
+            "wore",
+            "to wear"
+          ],
+          "answer": 0,
+          "explanation": "助動詞 must のあとなので動詞の原形。",
+          "tags": [
+            "grammar",
+            "modal"
+          ]
+        },
+        {
+          "id": "tc4-003-2",
+          "prompt": "[2]",
+          "choices": [
+            "at",
+            "of",
+            "into",
+            "for"
+          ],
+          "answer": 0,
+          "explanation": "「私の部屋で（受け取る）」という場所を表す at。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc4-003-3",
+          "prompt": "[3]",
+          "choices": [
+            "Please try them on before you take them home",
+            "The kitchen will be painted white",
+            "Customers like our new menu",
+            "Uniforms are no longer needed"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "持ち帰る前に試着してください",
+            "調理場は白く塗られます",
+            "お客様は新しいメニューを気に入っています",
+            "制服はもう必要ありません"
+          ],
+          "explanation": "次の文でサイズが合わないときのことを話しているので、試着をすすめる文が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-003-4",
+          "prompt": "[4]",
+          "choices": [
+            "exchange",
+            "repeat",
+            "invite",
+            "borrow"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "交換する",
+            "繰り返す",
+            "招待する",
+            "借りる"
+          ],
+          "explanation": "exchange A for B で「A を B と交換する」。後ろの for a different size がヒント。",
+          "tags": [
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-004",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Letter（手紙）",
+      "text": "Dear Mr. Hayashi,\n\nYour subscription to World Garden magazine will end on October 31. We hope you have enjoyed [1] our articles this year.\n\nIf you renew before October 15, you will pay only $30 for the next twelve issues. [2], you will receive a free calendar with beautiful photos of gardens around the world.\n\n[3]. Simply fill out the enclosed card and mail it back to us. You can also renew [4] on our website.\n\nSincerely,\nMonica Dale\nCustomer Service",
+      "translation": "林様\n\n「ワールド・ガーデン」誌の定期購読は、10月31日で終了いたします。今年も記事を楽しくお読みいただけたなら幸いです。\n\n10月15日より前に更新されますと、次の12号分をわずか30ドルでお読みいただけます。さらに、世界の庭園の美しい写真が入ったカレンダーを無料で差し上げます。\n\n更新は簡単です。同封のはがきにご記入のうえ、返送してください。ウェブサイトからすばやく更新することもできます。\n\n敬具\nモニカ・デール\nお客様サービス係",
+      "questions": [
+        {
+          "id": "tc4-004-1",
+          "prompt": "[1]",
+          "choices": [
+            "reading",
+            "to read",
+            "read",
+            "reads"
+          ],
+          "answer": 0,
+          "explanation": "enjoy のあとは動名詞。",
+          "tags": [
+            "grammar",
+            "gerund"
+          ]
+        },
+        {
+          "id": "tc4-004-2",
+          "prompt": "[2]",
+          "choices": [
+            "In addition",
+            "However",
+            "For example",
+            "Instead"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "さらに",
+            "しかし",
+            "たとえば",
+            "その代わりに"
+          ],
+          "explanation": "割引に加えて、カレンダーももらえるという流れなので In addition。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc4-004-3",
+          "prompt": "[3]",
+          "choices": [
+            "Renewing is easy",
+            "We do not accept cards",
+            "The magazine is sold out",
+            "Your address is wrong"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "更新は簡単です",
+            "はがきは受け付けていません",
+            "その雑誌は売り切れです",
+            "ご住所がまちがっています"
+          ],
+          "explanation": "次の文の Simply ～（～するだけ）につながるのは「更新は簡単です」。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-004-4",
+          "prompt": "[4]",
+          "choices": [
+            "quickly",
+            "quick",
+            "quicker",
+            "quickness"
+          ],
+          "answer": 0,
+          "explanation": "動詞 renew を説明するので副詞 quickly。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-101",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Article（記事）",
+      "text": "Ferry Service to Return to Port Ellery\n\nAfter an absence of eight years, passenger ferries will once again [1] Port Ellery with the island of Marsh Point. Blue Coast Lines announced on Monday that the service will begin on June 1.\n\nThe previous service was discontinued because too few people used it. [2], the number of visitors to Marsh Point has more than doubled, and hotels on the island are often full in summer. [3].\n\nFerries will leave every two hours between 8 a.m. and 8 p.m. One-way tickets will cost $14, with discounts [4] to island residents.",
+      "translation": "ポート・エラリーにフェリーが復活\n\n8年ぶりに、旅客フェリーが再びポート・エラリーとマーシュポイント島を結ぶことになった。ブルーコースト・ラインズ社が月曜日、6月1日に運航を始めると発表した。\n\n以前の便は、利用者が少なすぎたために廃止された。それ以来、マーシュポイントを訪れる人は2倍以上に増え、夏には島のホテルがしばしば満室になる。同社は今回、十分な数の乗客が集まると確信している。\n\nフェリーは午前8時から午後8時まで、2時間おきに出発する。片道の切符は14ドルで、島の住民には割引がある。",
+      "questions": [
+        {
+          "id": "tc4-101-1",
+          "prompt": "[1]",
+          "choices": [
+            "connect",
+            "collect",
+            "correct",
+            "consult"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "結ぶ、つなぐ",
+            "集める",
+            "訂正する",
+            "相談する"
+          ],
+          "explanation": "connect A with B で「A と B を結ぶ」。",
+          "tags": [
+            "vocabulary"
+          ]
+        },
+        {
+          "id": "tc4-101-2",
+          "prompt": "[2]",
+          "choices": [
+            "Since then",
+            "For instance",
+            "Otherwise",
+            "In contrast"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "それ以来",
+            "たとえば",
+            "そうでなければ",
+            "対照的に"
+          ],
+          "explanation": "廃止された時から今までの変化を has more than doubled（現在完了）で述べているので Since then。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc4-101-3",
+          "prompt": "[3]",
+          "choices": [
+            "The company is confident that there will be enough passengers this time",
+            "The island has no places for visitors to stay",
+            "Blue Coast Lines will close its offices in June",
+            "Residents voted to build a bridge instead"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "同社は今回、十分な数の乗客が集まると確信している",
+            "島には観光客が泊まれる場所がない",
+            "ブルーコースト・ラインズは6月に事務所を閉める",
+            "住民は代わりに橋を建設することを投票で決めた"
+          ],
+          "explanation": "以前は利用者が少なくて廃止されたが、今は訪れる人が増えた、という流れの結論になる文が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-101-4",
+          "prompt": "[4]",
+          "choices": [
+            "offered",
+            "offering",
+            "offer",
+            "offers"
+          ],
+          "answer": 0,
+          "explanation": "with ＋ 名詞 ＋ 過去分詞で「～が…されて」。割引は「提供される」側なので offered。",
+          "tags": [
+            "grammar",
+            "participle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-102",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Email（Eメール）",
+      "text": "To: Amira Haddad\nFrom: Colin Pratt, Westlake Engineering\nSubject: Job offer\n\nDear Ms. Haddad,\n\nIt was a pleasure to meet you last week. The hiring committee was [1] impressed with your experience in bridge design, and I am delighted to offer you the position of senior engineer.\n\n[2]. It explains your salary, vacation days, and other benefits. Please read it carefully, and do not hesitate to contact me [3] you have any questions.\n\nTo accept this offer, please sign the document and return it by March 12. We would like you to start on April 1, but we can be [4] if you need more time.\n\nBest regards,\nColin Pratt",
+      "translation": "宛先：アミラ・ハダド\n差出人：コリン・プラット（ウェストレイク・エンジニアリング）\n件名：採用のご連絡\n\nハダド様\n\n先週はお会いできてうれしく思いました。採用委員会は、橋の設計でのご経験に特に感銘を受けました。つきましては、上級技術者の職にお迎えしたく、喜んでご連絡いたします。\n\n雇用契約書を添付いたしました。給与、休暇の日数、その他の福利厚生について説明しています。よくお読みになり、ご質問があれば遠慮なくご連絡ください。\n\nお引き受けいただける場合は、書類に署名して3月12日までにご返送ください。4月1日から勤務していただきたいのですが、もっとお時間が必要でしたら調整できます。\n\nよろしくお願いいたします。\nコリン・プラット",
+      "questions": [
+        {
+          "id": "tc4-102-1",
+          "prompt": "[1]",
+          "choices": [
+            "particularly",
+            "particular",
+            "particulars",
+            "particularity"
+          ],
+          "answer": 0,
+          "explanation": "過去分詞 impressed を説明するので副詞 particularly（特に）。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        },
+        {
+          "id": "tc4-102-2",
+          "prompt": "[2]",
+          "choices": [
+            "I have attached your employment contract",
+            "We have not yet chosen a candidate",
+            "The bridge was completed last year",
+            "Your interview has been rescheduled"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "雇用契約書を添付いたしました",
+            "候補者はまだ決まっていません",
+            "その橋は昨年完成しました",
+            "面接の日程が変更されました"
+          ],
+          "explanation": "次の文の It explains your salary ...（給与などを説明している）の It にあたるものは、契約書。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-102-3",
+          "prompt": "[3]",
+          "choices": [
+            "if",
+            "unless",
+            "although",
+            "until"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "もし～なら",
+            "～でないかぎり",
+            "～だけれども",
+            "～するまで"
+          ],
+          "explanation": "「質問があれば」なので条件を表す if。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc4-102-4",
+          "prompt": "[4]",
+          "choices": [
+            "flexible",
+            "reluctant",
+            "accurate",
+            "previous"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "柔軟な、調整できる",
+            "気が進まない",
+            "正確な",
+            "以前の"
+          ],
+          "explanation": "but のあとで「もっと時間が必要なら」と続くので、開始日を調整できるという意味の flexible。",
+          "tags": [
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-103",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Notice（お知らせ）",
+      "text": "Important Safety Notice: BrewMate 200 Coffee Maker\n\nHartwell Appliances is recalling all BrewMate 200 coffee makers [1] between January and April of this year. In a small number of machines, the handle may become loose and cause hot water to spill.\n\nIf you own one of these machines, please stop using it [2]. The date of manufacture is printed on the bottom of the machine. [3].\n\nWe will send you a replacement handle free of charge. [4], you may return the machine to the store where you bought it for a full refund. We apologize for any inconvenience.",
+      "translation": "安全に関する重要なお知らせ：コーヒーメーカー「ブリューメイト200」\n\nハートウェル家電では、今年1月から4月の間に製造されたコーヒーメーカー「ブリューメイト200」をすべて回収しております。ごく一部の製品で、取っ手がゆるみ、熱湯がこぼれるおそれがあります。\n\n該当する製品をお持ちの方は、すぐに使用をおやめください。製造日は本体の底に印刷されています。日付が見つからない場合は、555-0178にお電話ください。\n\n交換用の取っ手を無料でお送りします。または、お買い上げの店に製品を返品し、全額の返金を受けることもできます。ご不便をおかけして申し訳ございません。",
+      "questions": [
+        {
+          "id": "tc4-103-1",
+          "prompt": "[1]",
+          "choices": [
+            "manufactured",
+            "manufacturing",
+            "manufacture",
+            "manufactures"
+          ],
+          "answer": 0,
+          "explanation": "「製造されたコーヒーメーカー」と後ろから説明する過去分詞。文の動詞は is recalling。",
+          "tags": [
+            "grammar",
+            "participle"
+          ]
+        },
+        {
+          "id": "tc4-103-2",
+          "prompt": "[2]",
+          "choices": [
+            "immediately",
+            "gradually",
+            "occasionally",
+            "previously"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "すぐに",
+            "だんだん",
+            "ときどき",
+            "以前に"
+          ],
+          "explanation": "安全に関わるので「すぐに使うのをやめる」。",
+          "tags": [
+            "vocabulary"
+          ]
+        },
+        {
+          "id": "tc4-103-3",
+          "prompt": "[3]",
+          "choices": [
+            "If you cannot find it, please call 555-0178",
+            "The bottom of the machine is made of steel",
+            "Coffee tastes better when the water is hot",
+            "This model has won several design awards"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "日付が見つからない場合は、555-0178にお電話ください",
+            "本体の底は鋼でできています",
+            "お湯が熱いほうがコーヒーはおいしいです",
+            "この型はデザイン賞をいくつか受賞しています"
+          ],
+          "explanation": "前の文の「製造日の場所」に続けて、見つからないときの方法を伝える文が合う。it は製造日のこと。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-103-4",
+          "prompt": "[4]",
+          "choices": [
+            "Alternatively",
+            "Consequently",
+            "Similarly",
+            "Meanwhile"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "その代わりに、または",
+            "その結果",
+            "同じように",
+            "その間に"
+          ],
+          "explanation": "取っ手の交換と返金という2つの方法を並べているので Alternatively。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc4-104",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Web page（ウェブページ）",
+      "text": "Volunteer at the Harlan History Museum\n\nDo you enjoy sharing stories about the past? The Harlan History Museum is seeking volunteers to lead tours for school groups. No teaching experience is necessary, [1] an interest in local history is helpful.\n\nNew volunteers attend a three-day training course, during [2] they learn about the collection and practice speaking in front of a group. [3]. Most of our guides say this is the part they enjoy most.\n\nVolunteers are expected to work at least two mornings a month. In return, they receive free [4] to all exhibitions and a discount at the museum shop.",
+      "translation": "ハーラン歴史博物館でボランティアをしませんか\n\n昔の話を人に伝えるのはお好きですか。ハーラン歴史博物館では、学校の団体を案内するボランティアを募集しています。教えた経験は必要ありませんが、地域の歴史に興味があると役に立ちます。\n\n新しいボランティアの方には3日間の研修を受けていただき、その間に収蔵品について学び、人前で話す練習をします。また、経験豊富なガイドと一緒に展示を回ります。ほとんどのガイドが、ここがいちばん楽しいと言っています。\n\nボランティアの方には、月に2回以上、午前中に活動していただきます。お礼として、すべての展覧会に無料で入場でき、博物館の売店で割引を受けられます。",
+      "questions": [
+        {
+          "id": "tc4-104-1",
+          "prompt": "[1]",
+          "choices": [
+            "although",
+            "because",
+            "unless",
+            "so that"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "～だけれども",
+            "～なので",
+            "～でないかぎり",
+            "～するように"
+          ],
+          "explanation": "「経験は不要」と「興味があると役に立つ」は対比の関係なので although。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc4-104-2",
+          "prompt": "[2]",
+          "choices": [
+            "which",
+            "that",
+            "what",
+            "when"
+          ],
+          "answer": 0,
+          "explanation": "前置詞 during のあとに置ける関係代名詞は which。during which で「その間に」。",
+          "tags": [
+            "grammar",
+            "relative"
+          ]
+        },
+        {
+          "id": "tc4-104-3",
+          "prompt": "[3]",
+          "choices": [
+            "They also walk through the galleries with an experienced guide",
+            "The museum does not offer tours to schools",
+            "Training courses are no longer available",
+            "The museum shop sells books and postcards"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "また、経験豊富なガイドと一緒に展示を回ります",
+            "博物館では学校向けの案内をしていません",
+            "研修はもう行っていません",
+            "売店では本と絵はがきを売っています"
+          ],
+          "explanation": "研修の内容の続きで、次の文の this is the part they enjoy most（ここがいちばん楽しい）につながる。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc4-104-4",
+          "prompt": "[4]",
+          "choices": [
+            "admission",
+            "admit",
+            "admitted",
+            "admittedly"
+          ],
+          "answer": 0,
+          "explanation": "形容詞 free のあとで receive の目的語になる名詞。free admission で「入場無料」。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-001",
+      "level": 2,
+      "title": "Notice（お知らせ）",
+      "text": "Riverbend Community Garden\n\nWould you like to grow your own vegetables? Twelve garden spaces will be available from April 1. Each space is three meters by four meters and costs $45 for the season (April to October).\n\nWater and basic tools are provided. Please bring your own seeds and gloves. Dogs are not allowed in the garden.\n\nTo get a space, fill out a form at the community center. If more than twelve people apply by March 10, we will choose names by chance and call the winners on March 15.",
+      "translation": "リバーベンド市民農園\n\n自分で野菜を育ててみませんか。4月1日から、12区画の畑をご利用いただけます。1区画は3メートル×4メートルで、1シーズン（4月〜10月）45ドルです。\n\n水と基本的な道具はご用意しています。種と手袋は各自でお持ちください。農園に犬を連れて入ることはできません。\n\nご希望の方は、コミュニティセンターで用紙に記入してください。3月10日までに12人を超える応募があった場合は、抽選を行い、当選した方に3月15日にお電話します。",
+      "questions": [
+        {
+          "id": "r4-001-1",
+          "prompt": "What should gardeners bring?",
+          "choices": [
+            "Seeds",
+            "Water",
+            "Tools",
+            "Dogs"
+          ],
+          "answer": 0,
+          "translation": "畑を使う人は何を持ってくるべきですか。",
+          "choiceNotes": [
+            "種",
+            "水",
+            "道具",
+            "犬"
+          ],
+          "explanation": "「Please bring your own seeds and gloves」とある。水と道具は用意されている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-001-2",
+          "prompt": "Where can people get a form?",
+          "choices": [
+            "At the community center",
+            "At the garden",
+            "At a tool shop",
+            "On a website"
+          ],
+          "answer": 0,
+          "translation": "用紙はどこでもらえますか。",
+          "choiceNotes": [
+            "コミュニティセンター",
+            "農園",
+            "道具店",
+            "ウェブサイト"
+          ],
+          "explanation": "「fill out a form at the community center」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-001-3",
+          "prompt": "What will happen if twenty people apply?",
+          "choices": [
+            "Some people will not get a space",
+            "The price will go up",
+            "More spaces will be made",
+            "The garden will open later"
+          ],
+          "answer": 0,
+          "translation": "20人が応募したら、どうなりますか。",
+          "choiceNotes": [
+            "畑を借りられない人が出る",
+            "料金が上がる",
+            "区画が増やされる",
+            "農園の開園が遅れる"
+          ],
+          "explanation": "区画は12だけで、それより多ければ抽選になるので、20人なら8人は借りられない。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-002",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Patrick Lowe\nFrom: Bright Smile Dental Clinic\nSubject: Your appointment\n\nDear Mr. Lowe,\n\nThis is a reminder that you have an appointment with Dr. Kaur on Thursday, May 14, at 3:30 p.m.\n\nPlease arrive ten minutes early, as we need to update your personal information. If you have a new insurance card, please bring it with you.\n\nIf you cannot come, please call us at least 24 hours before your appointment. Otherwise, we may charge a $20 fee. Please note that our parking lot is closed for repairs this month. You can park for free at the supermarket across the street.\n\nBright Smile Dental Clinic",
+      "translation": "宛先：パトリック・ロウ\n差出人：ブライトスマイル歯科医院\n件名：ご予約について\n\nロウ様\n\n5月14日（木）午後3時30分に、カウル先生のご予約が入っていることをお知らせいたします。\n\n個人情報を更新する必要がありますので、10分早くお越しください。新しい保険証をお持ちの方は、ご持参ください。\n\nお越しになれない場合は、ご予約の24時間前までにお電話ください。ご連絡がない場合は、20ドルの料金をいただくことがあります。なお、今月は修理のため、当院の駐車場が閉まっています。向かいのスーパーに無料で駐車できます。\n\nブライトスマイル歯科医院",
+      "questions": [
+        {
+          "id": "r4-002-1",
+          "prompt": "Why is Mr. Lowe asked to come early?",
+          "choices": [
+            "To update his information",
+            "To find a parking space",
+            "To pay a fee",
+            "To meet a new doctor"
+          ],
+          "answer": 0,
+          "translation": "ロウさんはなぜ早く来るよう求められていますか。",
+          "choiceNotes": [
+            "情報を更新するため",
+            "駐車場所を探すため",
+            "料金を払うため",
+            "新しい医師に会うため"
+          ],
+          "explanation": "「as we need to update your personal information」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-002-2",
+          "prompt": "What should Mr. Lowe do if he cannot come?",
+          "choices": [
+            "Call the clinic a day before",
+            "Send an e-mail to Dr. Kaur",
+            "Visit the supermarket",
+            "Pay $20 in advance"
+          ],
+          "answer": 0,
+          "translation": "来られない場合、ロウさんは何をすべきですか。",
+          "choiceNotes": [
+            "前日までに医院に電話する",
+            "カウル先生にEメールを送る",
+            "スーパーに行く",
+            "前もって20ドルを払う"
+          ],
+          "explanation": "「call us at least 24 hours before」を a day before と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-002-3",
+          "prompt": "What is indicated about the clinic's parking lot?",
+          "choices": [
+            "It cannot be used this month",
+            "It costs $20 a day",
+            "It is next to the station",
+            "It opens at 3:30 p.m."
+          ],
+          "answer": 0,
+          "translation": "医院の駐車場について何が示されていますか。",
+          "choiceNotes": [
+            "今月は使えない",
+            "1日20ドルかかる",
+            "駅の隣にある",
+            "午後3時30分に開く"
+          ],
+          "explanation": "「our parking lot is closed for repairs this month」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-003",
+      "level": 2,
+      "title": "Advertisement（広告）",
+      "text": "Swift Movers — We Make Moving Easy!\n\nMoving to a new home? Our friendly team will pack your things, carry them carefully, and set up your furniture in your new place.\n\nSmall move (1–2 rooms): from $180\nFamily move (3–5 rooms): from $420\n\nBook a weekday move in November and get 15 percent off. We will also give you 20 free boxes when you book at least two weeks before your moving day.\n\nCall 555-0119 for a free price check. One of our staff members will visit your home and tell you the exact cost.",
+      "translation": "スウィフト引っ越しサービス — 引っ越しをもっと楽に！\n\n新しい家にお引っ越しですか。親切なスタッフが荷物を詰めて丁寧に運び、新居で家具の設置までいたします。\n\n小さなお引っ越し（1〜2部屋）：180ドルから\nご家族のお引っ越し（3〜5部屋）：420ドルから\n\n11月の平日のお引っ越しをご予約いただくと、15パーセント引きになります。引っ越し日の2週間以上前にご予約の方には、箱を20個無料で差し上げます。\n\n無料のお見積もりは555-0119にお電話ください。スタッフがご自宅にうかがい、正確な料金をお伝えします。",
+      "questions": [
+        {
+          "id": "r4-003-1",
+          "prompt": "What does the company do for customers?",
+          "choices": [
+            "It packs their things",
+            "It finds new homes",
+            "It sells used furniture",
+            "It cleans empty rooms"
+          ],
+          "answer": 0,
+          "translation": "この会社は客のために何をしますか。",
+          "choiceNotes": [
+            "荷物を詰める",
+            "新しい家を探す",
+            "中古の家具を売る",
+            "空の部屋を掃除する"
+          ],
+          "explanation": "「Our friendly team will pack your things」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-003-2",
+          "prompt": "How can customers get a 15 percent discount?",
+          "choices": [
+            "By moving on a weekday in November",
+            "By buying 20 boxes",
+            "By moving more than five rooms",
+            "By visiting the office"
+          ],
+          "answer": 0,
+          "translation": "客はどうすれば15パーセントの割引を受けられますか。",
+          "choiceNotes": [
+            "11月の平日に引っ越す",
+            "箱を20個買う",
+            "5部屋を超える引っ越しをする",
+            "事務所を訪れる"
+          ],
+          "explanation": "「Book a weekday move in November and get 15 percent off」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-003-3",
+          "prompt": "What will happen after a customer calls for a price check?",
+          "choices": [
+            "A staff member will come to the customer's home",
+            "The customer will receive a bill",
+            "The customer will get new furniture",
+            "The move will start the next day"
+          ],
+          "answer": 0,
+          "translation": "客が見積もりの電話をすると、そのあと何がありますか。",
+          "choiceNotes": [
+            "スタッフが客の家に来る",
+            "客に請求書が届く",
+            "客は新しい家具をもらう",
+            "翌日に引っ越しが始まる"
+          ],
+          "explanation": "「One of our staff members will visit your home」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-004",
+      "level": 2,
+      "title": "Text messages（メッセージのやりとり）",
+      "text": "Rosa Diaz (6:40 p.m.): Hi Ben. My flight just landed, but I'm still waiting for my suitcase.\nBen Clark (6:42 p.m.): No rush. I'm parked near Exit 3.\nRosa Diaz (6:43 p.m.): Thanks for picking me up. Did Mr. Tanaka arrive, too?\nBen Clark (6:45 p.m.): His plane was delayed in Chicago. He won't be here until nine, so he'll take a taxi to the hotel.\nRosa Diaz (6:46 p.m.): I see. Should we still have dinner at seven thirty?\nBen Clark (6:47 p.m.): Why not? I've already booked a table for three, but I can change it.\nRosa Diaz (6:55 p.m.): Got my bag! I'm on my way to the exit.",
+      "translation": "ローザ・ディアス（午後6:40）：ベン、こんばんは。飛行機は着いたけど、まだスーツケースを待っています。\nベン・クラーク（午後6:42）：急がなくていいですよ。3番出口の近くに車をとめています。\nローザ・ディアス（午後6:43）：迎えに来てくれてありがとう。田中さんも着きましたか。\nベン・クラーク（午後6:45）：シカゴで飛行機が遅れました。9時まで着かないので、タクシーでホテルに行くそうです。\nローザ・ディアス（午後6:46）：そうですか。それでも7時半に夕食にしますか。\nベン・クラーク（午後6:47）：そうしましょう。3名で席を予約してありますが、変更できます。\nローザ・ディアス（午後6:55）：荷物が来ました！出口に向かっています。",
+      "questions": [
+        {
+          "id": "r4-004-1",
+          "prompt": "Where most likely is Ms. Diaz?",
+          "choices": [
+            "At an airport",
+            "At a hotel",
+            "In a taxi",
+            "At a restaurant"
+          ],
+          "answer": 0,
+          "translation": "ディアスさんはおそらくどこにいますか。",
+          "choiceNotes": [
+            "空港",
+            "ホテル",
+            "タクシーの中",
+            "レストラン"
+          ],
+          "explanation": "飛行機が着き、スーツケースを待っているので、空港にいる。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-004-2",
+          "prompt": "Why will Mr. Tanaka take a taxi?",
+          "choices": [
+            "He will arrive later than planned",
+            "He lost his suitcase",
+            "He does not like driving",
+            "He wants to eat first"
+          ],
+          "answer": 0,
+          "translation": "田中さんはなぜタクシーに乗りますか。",
+          "choiceNotes": [
+            "予定より遅く着くから",
+            "スーツケースをなくしたから",
+            "運転が好きではないから",
+            "先に食事をしたいから"
+          ],
+          "explanation": "「His plane was delayed」「He won't be here until nine」とあり、到着が遅れる。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-004-3",
+          "prompt": "At 6:47 p.m., what does Mr. Clark mean when he writes, \"Why not\"?",
+          "choices": [
+            "He wants to have dinner as planned",
+            "He is asking for a reason",
+            "He does not want to eat",
+            "He thinks the table is too small"
+          ],
+          "answer": 0,
+          "translation": "午後6時47分に、クラークさんの「Why not」はどういう意味ですか。",
+          "choiceNotes": [
+            "予定どおり夕食にしたい",
+            "理由をたずねている",
+            "食事をしたくない",
+            "席が狭すぎると思っている"
+          ],
+          "explanation": "「それでも7時半に夕食にする？」への返事なので、「もちろん、そうしよう」という意味。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-005",
+      "level": 2,
+      "title": "Schedule（予定表）",
+      "text": "Old Town Walking Tours\n\nMorning Tour (9:30 – 11:30): The castle, the central market, and St. Mary's Church\nAfternoon Tour (2:00 – 3:30): The harbor and the old fishing houses\nNight Tour (7:00 – 8:30): Ghost stories in the narrow streets (Fridays and Saturdays only)\n\nPrice: $15 per person for each tour. Children under 10 are free.\n\nAll tours begin in front of the tourist office. You do not need to book the morning or afternoon tour. For the night tour, please buy a ticket online because only 20 people can join.",
+      "translation": "旧市街ウォーキングツアー\n\n午前のツアー（9:30〜11:30）：城、中央市場、聖マリア教会\n午後のツアー（2:00〜3:30）：港と昔の漁師の家\n夜のツアー（7:00〜8:30）：細い路地で聞く幽霊の話（金曜・土曜のみ）\n\n料金：1つのツアーにつき1人15ドル。10歳未満のお子様は無料です。\n\nツアーはすべて観光案内所の前から出発します。午前と午後のツアーは予約がいりません。夜のツアーは参加できるのが20名だけなので、オンラインでチケットをお買い求めください。",
+      "questions": [
+        {
+          "id": "r4-005-1",
+          "prompt": "Which place will people visit on the afternoon tour?",
+          "choices": [
+            "The harbor",
+            "The castle",
+            "The market",
+            "The church"
+          ],
+          "answer": 0,
+          "translation": "午後のツアーではどこを訪れますか。",
+          "choiceNotes": [
+            "港",
+            "城",
+            "市場",
+            "教会"
+          ],
+          "explanation": "午後のツアーに「The harbor and the old fishing houses」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-005-2",
+          "prompt": "What is true about the night tour?",
+          "choices": [
+            "It is not held every day",
+            "It is the longest tour",
+            "It is free for all children",
+            "It starts at the castle"
+          ],
+          "answer": 0,
+          "translation": "夜のツアーについて正しいのはどれですか。",
+          "choiceNotes": [
+            "毎日は行われない",
+            "いちばん長いツアーである",
+            "子どもは全員無料である",
+            "城から出発する"
+          ],
+          "explanation": "「Fridays and Saturdays only」とある。無料なのは10歳未満だけで、いちばん長いのは2時間の午前のツアー。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-005-3",
+          "prompt": "Why should people buy a ticket online for the night tour?",
+          "choices": [
+            "The number of people is limited",
+            "It is cheaper online",
+            "The tourist office is closed",
+            "The guide needs their names"
+          ],
+          "answer": 0,
+          "translation": "夜のツアーのチケットは、なぜオンラインで買うべきなのですか。",
+          "choiceNotes": [
+            "人数が限られているから",
+            "オンラインのほうが安いから",
+            "観光案内所が閉まっているから",
+            "ガイドが名前を知る必要があるから"
+          ],
+          "explanation": "「because only 20 people can join」を、人数が限られていると言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-006",
+      "level": 2,
+      "title": "Online review（口コミ）",
+      "text": "★★★★☆ Fun class, small kitchen\n\nLast Saturday I took a pasta-making class at Casa Luca with my sister. Our teacher, Marco, was funny and explained everything clearly. We made two kinds of pasta, and then everyone sat down and ate together.\n\nThe only bad point was the size of the kitchen. There were fourteen of us, so we sometimes had to wait to use the tables.\n\nThe class cost $60, which included the food and a small recipe book. I have already made the tomato sauce twice at home! Next time, I want to try the bread class.\n\n— Janet W.",
+      "translation": "★★★★☆ 楽しい教室、でも調理場は狭め\n\n先週の土曜日、妹と一緒にカーサ・ルカのパスタ作り教室に参加しました。マルコ先生はおもしろくて、何でもわかりやすく説明してくれました。2種類のパスタを作り、そのあと全員で座って一緒に食べました。\n\nただ1つ残念だったのは、調理場の広さです。14人もいたので、台を使うのに待たなければならないことがありました。\n\n料金は60ドルで、食事と小さなレシピ本が含まれていました。トマトソースは、もう家で2回も作りました！次はパンの教室に参加してみたいです。\n\n— ジャネット W.",
+      "questions": [
+        {
+          "id": "r4-006-1",
+          "prompt": "What did Janet dislike about the class?",
+          "choices": [
+            "There was not enough space",
+            "The teacher was not clear",
+            "The food was cold",
+            "The class was too long"
+          ],
+          "answer": 0,
+          "translation": "ジャネットさんは教室のどんなところが気に入りませんでしたか。",
+          "choiceNotes": [
+            "十分な広さがなかった",
+            "先生の説明がわかりにくかった",
+            "食べ物が冷たかった",
+            "教室が長すぎた"
+          ],
+          "explanation": "「The only bad point was the size of the kitchen」とあり、台を使うのに待った。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-006-2",
+          "prompt": "What did Janet receive in the class?",
+          "choices": [
+            "A book of recipes",
+            "A bottle of sauce",
+            "A ticket for the next class",
+            "A set of dishes"
+          ],
+          "answer": 0,
+          "translation": "ジャネットさんは教室で何をもらいましたか。",
+          "choiceNotes": [
+            "レシピの本",
+            "ソースのびん",
+            "次の教室の券",
+            "食器のセット"
+          ],
+          "explanation": "料金に「a small recipe book」が含まれていた。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-006-3",
+          "prompt": "What is suggested about Janet?",
+          "choices": [
+            "She wants to go to Casa Luca again",
+            "She works as a cook",
+            "She took the class alone",
+            "She already took the bread class"
+          ],
+          "answer": 0,
+          "translation": "ジャネットさんについて何がわかりますか。",
+          "choiceNotes": [
+            "カーサ・ルカにまた行きたいと思っている",
+            "料理人として働いている",
+            "1人で教室に参加した",
+            "パンの教室にもう参加した"
+          ],
+          "explanation": "「Next time, I want to try the bread class」とあるので、また行きたいと思っている。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-007",
+      "level": 2,
+      "title": "Letter（手紙）",
+      "text": "Dear Neighbors,\n\nMy name is Oliver Stein, and I will be opening a small music school at 14 Birch Road next month. Before we open, some building work is necessary. It will take place from June 3 to June 12, between 9 a.m. and 5 p.m. There will be no work on Sunday.\n\nI am sorry for the noise during these days. The lesson rooms will have special walls, so you will not hear any music once the school opens.\n\nYou are all invited to our opening party on June 20 at 4 p.m. There will be free drinks and a short concert. I hope to meet you there.\n\nBest wishes,\nOliver Stein",
+      "translation": "ご近所の皆様\n\nオリバー・シュタインと申します。来月、バーチ通り14番地に小さな音楽教室を開きます。開校の前に、少し工事が必要です。工事は6月3日から6月12日まで、午前9時から午後5時の間に行います。日曜日は工事をしません。\n\n工事の間、騒がしくて申し訳ありません。レッスン室には特別な壁を使いますので、開校後に音楽が聞こえることはありません。\n\n6月20日午後4時からの開校パーティーに、皆様をご招待します。無料の飲み物と短い演奏会をご用意します。そこでお会いできるのを楽しみにしています。\n\nよろしくお願いいたします。\nオリバー・シュタイン",
+      "questions": [
+        {
+          "id": "r4-007-1",
+          "prompt": "Why does Mr. Stein apologize?",
+          "choices": [
+            "The building work will be noisy",
+            "The school will open late",
+            "The party was canceled",
+            "The road will be closed"
+          ],
+          "answer": 0,
+          "translation": "シュタインさんはなぜ謝っていますか。",
+          "choiceNotes": [
+            "工事の音がうるさくなるから",
+            "開校が遅れるから",
+            "パーティーが中止になったから",
+            "道路が通れなくなるから"
+          ],
+          "explanation": "「I am sorry for the noise during these days」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-007-2",
+          "prompt": "What is special about the lesson rooms?",
+          "choices": [
+            "They keep the sound inside",
+            "They are very large",
+            "They are open on Sundays",
+            "They have free drinks"
+          ],
+          "answer": 0,
+          "translation": "レッスン室の特別な点は何ですか。",
+          "choiceNotes": [
+            "音が外にもれない",
+            "とても広い",
+            "日曜日も開いている",
+            "無料の飲み物がある"
+          ],
+          "explanation": "特別な壁なので「you will not hear any music」、つまり音が外に聞こえない。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-007-3",
+          "prompt": "What can neighbors do on June 20?",
+          "choices": [
+            "Listen to music",
+            "Take a free lesson",
+            "Help with the building work",
+            "Buy a piano"
+          ],
+          "answer": 0,
+          "translation": "近所の人は6月20日に何ができますか。",
+          "choiceNotes": [
+            "音楽を聞く",
+            "無料のレッスンを受ける",
+            "工事を手伝う",
+            "ピアノを買う"
+          ],
+          "explanation": "開校パーティーで「a short concert」がある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-101",
+      "level": 3,
+      "title": "Email（Eメール）",
+      "text": "To: Silver Spoon Catering\nFrom: Joanna Price, Merritt Law Office\nSubject: Lunch on April 9\n\nHello,\n\nI am writing about the lunch you delivered to our office yesterday. The food itself was excellent, as always. However, it arrived forty minutes late, and our guests had to leave for the airport before they could finish eating. In addition, we had asked for eight vegetarian meals but received only five.\n\nWe have used your service every month for three years and have never had a problem before. I understand that mistakes happen, but this was an important meeting for us. I would appreciate it if you could look into what went wrong and adjust the bill accordingly.\n\nWe have another event scheduled for April 23. Please call me this week to go over the details so that we can avoid any confusion.\n\nRegards,\nJoanna Price",
+      "translation": "宛先：シルバースプーン・ケータリング\n差出人：ジョアンナ・プライス（メリット法律事務所）\n件名：4月9日の昼食\n\nこんにちは。\n\n昨日、当事務所に届けていただいた昼食についてご連絡します。料理そのものは、いつものようにすばらしいものでした。しかし、到着が40分遅れたため、お客様は食べ終わらないうちに空港へ向かわなければなりませんでした。また、ベジタリアン向けの食事を8食お願いしていましたが、届いたのは5食だけでした。\n\n3年間、毎月そちらのサービスを利用してきましたが、これまで問題があったことは一度もありません。まちがいは起こるものだと理解していますが、私たちにとって大切な会議でした。何が問題だったのかを調べ、それに応じて請求額を調整していただけるとありがたいです。\n\n4月23日にも別の催しを予定しています。行きちがいを避けるため、今週お電話をいただき、細かい点を一緒に確認させてください。\n\nよろしくお願いします。\nジョアンナ・プライス",
+      "questions": [
+        {
+          "id": "r4-101-1",
+          "prompt": "Why did Ms. Price write the e-mail?",
+          "choices": [
+            "To complain about a service",
+            "To order a lunch for the first time",
+            "To thank a company for its help",
+            "To cancel an event"
+          ],
+          "answer": 0,
+          "translation": "プライスさんはなぜEメールを書きましたか。",
+          "choiceNotes": [
+            "サービスについて苦情を言うため",
+            "初めて昼食を注文するため",
+            "会社に協力のお礼を言うため",
+            "催しを中止するため"
+          ],
+          "explanation": "配達の遅れと食事の数のまちがいを伝えているので、苦情のメール。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r4-101-2",
+          "prompt": "What problem is mentioned?",
+          "choices": [
+            "Some meals were missing",
+            "The food tasted bad",
+            "The bill was never sent",
+            "The guests arrived late"
+          ],
+          "answer": 0,
+          "translation": "どんな問題が挙げられていますか。",
+          "choiceNotes": [
+            "食事がいくつか足りなかった",
+            "料理がおいしくなかった",
+            "請求書が送られてこなかった",
+            "客が遅れて来た"
+          ],
+          "explanation": "ベジタリアン向けを8食頼んだのに5食しか届かなかった。料理の味は excellent とほめている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-101-3",
+          "prompt": "What is suggested about Merritt Law Office?",
+          "choices": [
+            "It is a regular customer of Silver Spoon",
+            "It has moved near the airport",
+            "It will stop using the service",
+            "It has three vegetarian employees"
+          ],
+          "answer": 0,
+          "translation": "メリット法律事務所について何がわかりますか。",
+          "choiceNotes": [
+            "シルバースプーンの常連客である",
+            "空港の近くに移転した",
+            "サービスの利用をやめる",
+            "ベジタリアンの従業員が3人いる"
+          ],
+          "explanation": "「We have used your service every month for three years」とある。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-101-4",
+          "prompt": "The phrase \"go over\" is closest in meaning to",
+          "choices": [
+            "review",
+            "exceed",
+            "travel",
+            "repeat"
+          ],
+          "answer": 0,
+          "translation": "「go over」に最も意味が近いのはどれですか。",
+          "choiceNotes": [
+            "見直す、確認する",
+            "超える",
+            "移動する",
+            "繰り返す"
+          ],
+          "explanation": "go over the details で「細かい点を確認する」。",
+          "tags": [
+            "reading",
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-102",
+      "level": 3,
+      "title": "Article（記事）",
+      "text": "Bike Sharing Gets a Second Chance in Norwood\n\nWhen Norwood introduced shared bicycles six years ago, the program lasted only eighteen months. Riders complained that the bicycles were heavy, that stations were too far apart, and that many of the bicycles were broken.\n\nThis spring, the city is trying again with a new partner, GoWheel. This time, there will be sixty stations instead of fifteen, most of them near bus stops. The bicycles are electric, which should make the city's many hills less of a problem. A repair team will check each bicycle at least once a week.\n\nThe first thirty minutes of every ride will be free for anyone with a monthly bus pass. \"We don't see bicycles as competition for buses,\" said transportation director Alan Whitmore. \"We see them as a way to cover the last kilometer between the bus stop and home.\"\n\nThe city will review the program after one year. If at least 2,000 rides are taken per day, forty more stations will be added.",
+      "translation": "ノーウッドの自転車シェア、再挑戦へ\n\nノーウッドが6年前に共用の自転車を導入したとき、その事業は18か月しか続かなかった。利用者からは、自転車が重い、貸し出し場所が離れすぎている、壊れた自転車が多いといった苦情が出ていた。\n\nこの春、市は新しい提携先のゴーウィールとともに再び挑戦する。今回は貸し出し場所が15か所ではなく60か所あり、そのほとんどがバス停の近くだ。自転車は電動なので、市内に多い坂もそれほど問題にならないはずだ。修理チームが、少なくとも週に1回は1台ずつ点検する。\n\nバスの月間定期券を持つ人は、毎回最初の30分が無料になる。「自転車をバスの競争相手とは考えていません」と交通部長のアラン・ホイットモア氏は言う。「バス停と家の間の、最後の1キロを補う手段だと考えています」\n\n市は1年後に事業を見直す。1日に2,000回以上利用されれば、貸し出し場所をさらに40か所増やす予定だ。",
+      "questions": [
+        {
+          "id": "r4-102-1",
+          "prompt": "What was a problem with the first program?",
+          "choices": [
+            "There were too few stations",
+            "The bicycles were stolen",
+            "The price was too high",
+            "Bus drivers were against it"
+          ],
+          "answer": 0,
+          "translation": "最初の事業の問題点は何でしたか。",
+          "choiceNotes": [
+            "貸し出し場所が少なすぎた",
+            "自転車が盗まれた",
+            "料金が高すぎた",
+            "バスの運転手が反対した"
+          ],
+          "explanation": "「stations were too far apart」とあり、今回は15か所から60か所に増やすので、少なかったことがわかる。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-102-2",
+          "prompt": "How are the new bicycles different from the old ones?",
+          "choices": [
+            "They have electric power",
+            "They are made by the city",
+            "They can carry two people",
+            "They are checked every day"
+          ],
+          "answer": 0,
+          "translation": "新しい自転車は前のものとどうちがいますか。",
+          "choiceNotes": [
+            "電動である",
+            "市が作っている",
+            "2人乗りができる",
+            "毎日点検される"
+          ],
+          "explanation": "「The bicycles are electric」とある。点検は週に1回以上で、毎日ではない。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-102-3",
+          "prompt": "Who can ride for free for thirty minutes?",
+          "choices": [
+            "People with a monthly bus pass",
+            "People who live on a hill",
+            "Employees of GoWheel",
+            "Anyone who reports a broken bicycle"
+          ],
+          "answer": 0,
+          "translation": "30分無料で乗れるのはだれですか。",
+          "choiceNotes": [
+            "バスの月間定期券を持つ人",
+            "坂の上に住む人",
+            "ゴーウィールの従業員",
+            "壊れた自転車を報告した人"
+          ],
+          "explanation": "「free for anyone with a monthly bus pass」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-102-4",
+          "prompt": "What will happen if the program is successful?",
+          "choices": [
+            "The number of stations will increase",
+            "Bus service will be reduced",
+            "The city will choose a new partner",
+            "Rides will cost more"
+          ],
+          "answer": 0,
+          "translation": "事業が成功すると、どうなりますか。",
+          "choiceNotes": [
+            "貸し出し場所の数が増える",
+            "バスの便が減る",
+            "市が新しい提携先を選ぶ",
+            "利用料金が上がる"
+          ],
+          "explanation": "1日2,000回以上利用されれば「forty more stations will be added」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-103",
+      "level": 3,
+      "title": "Memo（社内連絡）",
+      "text": "MEMO\n\nTo: All Employees\nFrom: Dana Whitfield, Finance Director\nDate: May 6\nSubject: Changes to travel rules\n\nTo control costs, we are making the following changes to our business travel rules, starting June 1.\n\n1. All flights and hotels must be booked through TripLine, our new travel agency. Bookings made elsewhere will not be reimbursed.\n2. Trips must be approved by your manager at least two weeks in advance. Urgent trips can be approved by phone, but a written form must follow within three days.\n3. The daily limit for meals will rise from $50 to $60. Receipts are still required for any meal over $15.\n\nTrips that have already been approved are not affected. A short guide to using TripLine is available on the staff website, and my team will hold a question-and-answer session on May 20.",
+      "translation": "社内連絡\n\n宛先：従業員各位\n差出人：ダナ・ホイットフィールド（財務部長）\n日付：5月6日\n件名：出張規則の変更\n\n経費を抑えるため、6月1日から出張の規則を次のように変更します。\n\n1. 飛行機とホテルはすべて、新しい旅行代理店トリップラインを通して予約してください。ほかで予約した分は払い戻しません。\n2. 出張は、2週間以上前に上司の承認を得てください。急ぎの出張は電話で承認を受けられますが、その後3日以内に書面を提出してください。\n3. 食事代の1日の上限を50ドルから60ドルに上げます。15ドルを超える食事には、これまでどおり領収書が必要です。\n\nすでに承認された出張には影響しません。トリップラインの使い方の簡単な案内は職員用サイトにあります。また、5月20日に私のチームが質疑応答の会を開きます。",
+      "questions": [
+        {
+          "id": "r4-103-1",
+          "prompt": "What is the main purpose of the memo?",
+          "choices": [
+            "To explain new rules",
+            "To advertise a vacation plan",
+            "To introduce a new director",
+            "To announce a company trip"
+          ],
+          "answer": 0,
+          "translation": "この連絡の主な目的は何ですか。",
+          "choiceNotes": [
+            "新しい規則を説明すること",
+            "休暇のプランを宣伝すること",
+            "新しい部長を紹介すること",
+            "社員旅行を知らせること"
+          ],
+          "explanation": "出張規則の変更を、番号をつけて説明している。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r4-103-2",
+          "prompt": "What will happen if an employee books a hotel without TripLine?",
+          "choices": [
+            "The company will not pay for it",
+            "The trip will be canceled",
+            "The manager must call the hotel",
+            "A written form will be needed"
+          ],
+          "answer": 0,
+          "translation": "従業員がトリップラインを使わずにホテルを予約すると、どうなりますか。",
+          "choiceNotes": [
+            "会社は費用を払わない",
+            "出張が取り消される",
+            "上司がホテルに電話しなければならない",
+            "書面が必要になる"
+          ],
+          "explanation": "「Bookings made elsewhere will not be reimbursed」（払い戻されない）とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-103-3",
+          "prompt": "What is true about meals?",
+          "choices": [
+            "Employees will be able to spend more than before",
+            "Receipts will no longer be needed",
+            "Meals over $15 are not allowed",
+            "TripLine will order them"
+          ],
+          "answer": 0,
+          "translation": "食事について正しいのはどれですか。",
+          "choiceNotes": [
+            "従業員は以前より多く使えるようになる",
+            "領収書はもう必要なくなる",
+            "15ドルを超える食事は認められない",
+            "トリップラインが注文する"
+          ],
+          "explanation": "1日の上限が50ドルから60ドルに上がる。領収書は15ドルを超えるとき今までどおり必要。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-103-4",
+          "prompt": "What is indicated about a trip that was approved on May 1?",
+          "choices": [
+            "The new rules do not apply to it",
+            "It must be approved again",
+            "It should be booked through TripLine",
+            "It must be taken before June"
+          ],
+          "answer": 0,
+          "translation": "5月1日に承認された出張について、何が示されていますか。",
+          "choiceNotes": [
+            "新しい規則は適用されない",
+            "もう一度承認を受けなければならない",
+            "トリップラインで予約すべきである",
+            "6月より前に行かなければならない"
+          ],
+          "explanation": "「Trips that have already been approved are not affected」とある。この連絡は5月6日付。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-104",
+      "level": 3,
+      "title": "Online chat（チャット）",
+      "text": "Priya Shah (10:02 a.m.): Good morning. Several customers say they can't pay on our website. They get an error message at the last step.\n\nLeo Martin (10:04 a.m.): I'm looking at it now. It seems to have started after last night's update.\n\nPriya Shah (10:05 a.m.): How long will it take to fix? We have a big sale starting at noon.\n\nLeo Martin (10:07 a.m.): Finding the cause could take hours. The quickest way is to go back to yesterday's version. That would take about twenty minutes.\n\nGrace Okafor (10:08 a.m.): Would we lose the new product pages?\n\nLeo Martin (10:09 a.m.): For now, yes. I can add them back once the problem is solved.\n\nGrace Okafor (10:11 a.m.): I can live with that. Being able to take orders is more important.\n\nPriya Shah (10:12 a.m.): Agreed. Leo, please go ahead. I'll write to the customers who contacted us.",
+      "translation": "プリヤ・シャー（午前10:02）：おはようございます。ウェブサイトで支払いができないと、何人ものお客様から連絡がありました。最後の手順でエラーメッセージが出るそうです。\n\nレオ・マーティン（午前10:04）：今調べています。昨夜の更新のあとから始まったようです。\n\nプリヤ・シャー（午前10:05）：直すのにどのくらいかかりますか。正午から大きなセールが始まります。\n\nレオ・マーティン（午前10:07）：原因を見つけるには何時間もかかるかもしれません。いちばん早いのは、昨日の版に戻すことです。それなら20分ほどでできます。\n\nグレース・オカフォー（午前10:08）：新しい製品のページは消えてしまいますか。\n\nレオ・マーティン（午前10:09）：今のところは、そうなります。問題が解決したら、また追加できます。\n\nグレース・オカフォー（午前10:11）：それならかまいません。注文を受けられることのほうが大切です。\n\nプリヤ・シャー（午前10:12）：賛成です。レオ、進めてください。連絡をくれたお客様には私が返事を書きます。",
+      "questions": [
+        {
+          "id": "r4-104-1",
+          "prompt": "What problem are the writers discussing?",
+          "choices": [
+            "Customers cannot complete their orders",
+            "A sale was advertised by mistake",
+            "Products were sent to the wrong address",
+            "The website has too many pages"
+          ],
+          "answer": 0,
+          "translation": "書き手たちはどんな問題について話していますか。",
+          "choiceNotes": [
+            "客が注文を完了できない",
+            "セールがまちがって宣伝された",
+            "製品がちがう住所に送られた",
+            "ウェブサイトのページが多すぎる"
+          ],
+          "explanation": "「they can't pay on our website」「error message at the last step」とある。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r4-104-2",
+          "prompt": "What does Mr. Martin suggest doing?",
+          "choices": [
+            "Returning to an earlier version",
+            "Delaying the sale until evening",
+            "Calling each customer",
+            "Buying a new computer"
+          ],
+          "answer": 0,
+          "translation": "マーティンさんは何をすることを提案していますか。",
+          "choiceNotes": [
+            "前の版に戻すこと",
+            "セールを夜まで延期すること",
+            "客1人ずつに電話すること",
+            "新しいパソコンを買うこと"
+          ],
+          "explanation": "「The quickest way is to go back to yesterday's version」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-104-3",
+          "prompt": "At 10:11 a.m., what does Ms. Okafor mean when she writes, \"I can live with that\"?",
+          "choices": [
+            "She accepts losing some pages for a while",
+            "She wants to work from home",
+            "She will fix the problem herself",
+            "She likes the new product pages"
+          ],
+          "answer": 0,
+          "translation": "午前10時11分に、オカフォーさんの「I can live with that」はどういう意味ですか。",
+          "choiceNotes": [
+            "しばらくページが消えることを受け入れる",
+            "在宅で働きたい",
+            "自分で問題を直す",
+            "新しい製品のページを気に入っている"
+          ],
+          "explanation": "新しいページが一時的に消えると聞いての返事。can live with ～ は「～でもかまわない」。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-104-4",
+          "prompt": "What will Ms. Shah most likely do next?",
+          "choices": [
+            "Write to some customers",
+            "Update the website",
+            "Start the sale early",
+            "Look for the cause of the error"
+          ],
+          "answer": 0,
+          "translation": "シャーさんは次におそらく何をしますか。",
+          "choiceNotes": [
+            "何人かの客に返事を書く",
+            "ウェブサイトを更新する",
+            "セールを早めに始める",
+            "エラーの原因を探す"
+          ],
+          "explanation": "「I'll write to the customers who contacted us」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-105",
+      "level": 3,
+      "title": "Letter（手紙）",
+      "text": "Dear Ms. Moreau,\n\nYour lease for Apartment 6B at Linden Court will expire on August 31. As you have been a reliable tenant for the past four years, we would be pleased to have you stay.\n\nIf you sign a new two-year lease, your monthly rent will remain $1,150. For a one-year lease, it will increase to $1,200. In either case, we will repaint your apartment at no charge, and you may choose the color.\n\nPlease let us know your decision by June 30. If we have not heard from you by then, we will assume that you plan to move out and will begin showing the apartment to other people in July.\n\nWe have enclosed copies of both leases for you to look over. If you have any questions, you can reach me at 555-0163.\n\nSincerely,\nHoward Finley\nLinden Court Management",
+      "translation": "モロー様\n\nリンデン・コート6B号室の賃貸契約は、8月31日に切れます。モロー様は4年間にわたり信頼できる入居者でいらっしゃいましたので、引き続きお住まいいただければうれしく思います。\n\n新しく2年契約を結ばれる場合、毎月の家賃は1,150ドルのままです。1年契約の場合は1,200ドルに上がります。どちらの場合も、お部屋を無料で塗り直し、色をお選びいただけます。\n\n6月30日までに、どうされるかお知らせください。それまでにご連絡がない場合は、退去されるものと考え、7月からほかの方に部屋をお見せし始めます。\n\n両方の契約書の写しを同封しましたので、ご覧ください。ご質問があれば、555-0163で私にご連絡いただけます。\n\n敬具\nハワード・フィンリー\nリンデン・コート管理事務所",
+      "questions": [
+        {
+          "id": "r4-105-1",
+          "prompt": "What is the letter mainly about?",
+          "choices": [
+            "Renewing a rental agreement",
+            "Selling an apartment building",
+            "Complaining about a tenant",
+            "Repairing a broken wall"
+          ],
+          "answer": 0,
+          "translation": "この手紙は主に何についてですか。",
+          "choiceNotes": [
+            "賃貸契約の更新",
+            "アパートの売却",
+            "入居者への苦情",
+            "壊れた壁の修理"
+          ],
+          "explanation": "契約が切れるので、新しい契約を結ぶかどうかをたずねる手紙。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r4-105-2",
+          "prompt": "How can Ms. Moreau keep her current rent?",
+          "choices": [
+            "By choosing the longer lease",
+            "By painting the apartment herself",
+            "By moving to another apartment",
+            "By paying before June 30"
+          ],
+          "answer": 0,
+          "translation": "モローさんはどうすれば今の家賃のままにできますか。",
+          "choiceNotes": [
+            "長いほうの契約を選ぶ",
+            "自分で部屋を塗る",
+            "別の部屋に移る",
+            "6月30日より前に払う"
+          ],
+          "explanation": "2年契約なら「your monthly rent will remain $1,150」。1年契約だと上がる。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-105-3",
+          "prompt": "What will happen if Ms. Moreau does not reply by June 30?",
+          "choices": [
+            "The apartment will be shown to others",
+            "Her lease will be renewed automatically",
+            "She will have to pay a fee",
+            "The rent will go up to $1,200"
+          ],
+          "answer": 0,
+          "translation": "モローさんが6月30日までに返事をしないと、どうなりますか。",
+          "choiceNotes": [
+            "部屋がほかの人に見せられる",
+            "契約が自動で更新される",
+            "手数料を払わなければならない",
+            "家賃が1,200ドルに上がる"
+          ],
+          "explanation": "退去すると考えて「begin showing the apartment to other people in July」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-105-4",
+          "prompt": "What is included with the letter?",
+          "choices": [
+            "Two contracts",
+            "Color samples",
+            "A bill for painting",
+            "A list of apartments"
+          ],
+          "answer": 0,
+          "translation": "手紙には何が同封されていますか。",
+          "choiceNotes": [
+            "2つの契約書",
+            "色の見本",
+            "塗装の請求書",
+            "部屋の一覧"
+          ],
+          "explanation": "「We have enclosed copies of both leases」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-106",
+      "level": 3,
+      "title": "Article（記事）",
+      "text": "Robots Join the Harvest\n\nStrawberries are among the hardest fruits to pick by machine. They are soft, they hide under leaves, and they must be picked at exactly the right moment. For years, farmers assumed that only human hands could do the job.\n\nA start-up called Fieldhand may be about to change that. Its robot uses cameras to judge the color of each berry and a soft rubber arm to pick it. In tests at a farm in Coldwater last summer, the robot picked about 80 percent of the ripe fruit. An experienced worker picks over 95 percent, but the robot can work through the night, when the fruit is cool and less likely to be damaged.\n\nFarm owner Beth Larkin does not expect the machines to replace her staff. \"Every year I struggle to find enough workers,\" she said. \"If the robots take care of the easy rows, my team can focus on the difficult ones.\"\n\nFieldhand plans to rent its robots to farms by the month, since most small farms could not afford to buy one.",
+      "translation": "ロボットが収穫に加わる\n\nいちごは、機械で摘み取るのが最も難しい果物の1つだ。やわらかく、葉の下に隠れていて、ちょうどよい時期に摘まなければならない。長年、農家は、人の手でなければできない仕事だと思いこんでいた。\n\n新興企業のフィールドハンドが、それを変えようとしているかもしれない。同社のロボットは、カメラで1粒ずつ色を見分け、やわらかいゴムの腕で摘み取る。昨年の夏にコールドウォーターの農場で行った試験では、熟した実の約80パーセントを摘み取った。経験豊富な作業員は95パーセント以上を摘むが、ロボットは、実が冷えて傷みにくい夜通しの作業ができる。\n\n農場主のベス・ラーキンさんは、機械が従業員に取って代わるとは考えていない。「毎年、十分な人手を見つけるのに苦労しています」と彼女は言う。「簡単な列をロボットがやってくれれば、私のチームは難しい列に集中できます」\n\n小さな農場のほとんどはロボットを買う余裕がないため、フィールドハンドは月ごとに農場へ貸し出す計画だ。",
+      "questions": [
+        {
+          "id": "r4-106-1",
+          "prompt": "What is mentioned as a reason strawberries are difficult to pick by machine?",
+          "choices": [
+            "They are easily damaged",
+            "They grow very slowly",
+            "They are too heavy",
+            "They are all the same color"
+          ],
+          "answer": 0,
+          "translation": "いちごを機械で摘むのが難しい理由として、何が挙げられていますか。",
+          "choiceNotes": [
+            "傷みやすい",
+            "育つのがとても遅い",
+            "重すぎる",
+            "すべて同じ色である"
+          ],
+          "explanation": "「They are soft」（やわらかい）とあり、傷みやすいことがわかる。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-106-2",
+          "prompt": "What advantage does the robot have over human workers?",
+          "choices": [
+            "It can work all night",
+            "It picks more of the fruit",
+            "It can plant strawberries",
+            "It never needs to be repaired"
+          ],
+          "answer": 0,
+          "translation": "人の作業員と比べて、ロボットの利点は何ですか。",
+          "choiceNotes": [
+            "一晩中働ける",
+            "より多くの実を摘む",
+            "いちごを植えられる",
+            "修理の必要がまったくない"
+          ],
+          "explanation": "「the robot can work through the night」とある。摘み取る割合は人のほうが高い。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-106-3",
+          "prompt": "What does Ms. Larkin say about her farm?",
+          "choices": [
+            "It is hard to find enough staff",
+            "It has stopped growing strawberries",
+            "It will replace all its workers",
+            "It has bought several robots"
+          ],
+          "answer": 0,
+          "translation": "ラーキンさんは自分の農場について何と言っていますか。",
+          "choiceNotes": [
+            "十分な人手を見つけるのが難しい",
+            "いちごの栽培をやめた",
+            "作業員を全員入れ替える",
+            "ロボットを何台か買った"
+          ],
+          "explanation": "「Every year I struggle to find enough workers」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-106-4",
+          "prompt": "Why will Fieldhand rent its robots?",
+          "choices": [
+            "They are too expensive for many farms to buy",
+            "They are still being tested",
+            "They are used only in winter",
+            "They are difficult to operate"
+          ],
+          "answer": 0,
+          "translation": "フィールドハンドはなぜロボットを貸し出すのですか。",
+          "choiceNotes": [
+            "多くの農場にとって買うには高すぎるから",
+            "まだ試験中だから",
+            "冬にしか使わないから",
+            "操作が難しいから"
+          ],
+          "explanation": "「most small farms could not afford to buy one」（買う余裕がない）とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-107",
+      "level": 3,
+      "title": "Notice and email（お知らせとEメール）",
+      "text": "Kingsley Public Library — Meeting Rooms\n\nOur three meeting rooms may be used by local groups.\n\nMaple Room: up to 10 people, $10 per hour\nOak Room: up to 25 people, $20 per hour\nCedar Room: up to 60 people, $45 per hour (projector included)\n\nProjectors for the other rooms can be borrowed for $5. Nonprofit groups pay half price for any room. Food is allowed only in the Oak Room. Reservations can be made up to three months ahead.\n\n———\n\nTo: rooms@kingsleylibrary.example\nFrom: Ellen Voss\nDate: February 3\nSubject: Room reservation\n\nHello,\n\nI would like to reserve a room for the Kingsley Hiking Club on Saturday, March 14, from 1 to 3 p.m. We are a nonprofit group and expect about 20 people. We plan to show some photos from our last trip, so we will need a projector. We would also like to serve sandwiches.\n\nPlease let me know whether a suitable room is available and how I should pay.\n\nThank you,\nEllen Voss",
+      "translation": "キングズリー公共図書館 — 会議室\n\n3つの会議室は、地域の団体にご利用いただけます。\n\nメープルルーム：10名まで、1時間10ドル\nオークルーム：25名まで、1時間20ドル\nシダールーム：60名まで、1時間45ドル（プロジェクターつき）\n\nほかの部屋用のプロジェクターは、5ドルで借りられます。非営利団体は、どの部屋も半額です。食べ物が認められているのはオークルームだけです。ご予約は3か月先まで受け付けます。\n\n———\n\n宛先：rooms@kingsleylibrary.example\n差出人：エレン・ボス\n日付：2月3日\n件名：部屋の予約\n\nこんにちは。\n\nキングズリー・ハイキングクラブのために、3月14日（土）の午後1時から3時まで部屋を予約したいです。私たちは非営利団体で、参加者は20人ほどの見込みです。前回の旅行の写真を見せる予定なので、プロジェクターが必要です。サンドイッチも出したいと考えています。\n\nふさわしい部屋が空いているか、どのように支払えばよいか教えてください。\n\nよろしくお願いします。\nエレン・ボス",
+      "questions": [
+        {
+          "id": "r4-107-1",
+          "prompt": "Which room is best for Ms. Voss's group?",
+          "choices": [
+            "The Oak Room",
+            "The Maple Room",
+            "The Cedar Room",
+            "Either the Maple Room or the Cedar Room"
+          ],
+          "answer": 0,
+          "translation": "ボスさんの団体に最も合う部屋はどれですか。",
+          "choiceNotes": [
+            "オークルーム",
+            "メープルルーム",
+            "シダールーム",
+            "メープルルームかシダールーム"
+          ],
+          "explanation": "20人が入れて、食べ物を出せるのはオークルームだけ。お知らせとEメールの両方を見て答える。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-107-2",
+          "prompt": "How much will the group pay per hour for the room?",
+          "choices": [
+            "$10",
+            "$20",
+            "$22.50",
+            "$45"
+          ],
+          "answer": 0,
+          "translation": "この団体は部屋代として1時間いくら払いますか。",
+          "choiceNotes": [
+            "10ドル",
+            "20ドル",
+            "22.50ドル",
+            "45ドル"
+          ],
+          "explanation": "オークルームは1時間20ドルで、非営利団体は半額なので10ドル。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-107-3",
+          "prompt": "What does the group plan to do at the meeting?",
+          "choices": [
+            "Look at pictures",
+            "Go hiking",
+            "Choose a new leader",
+            "Learn to cook"
+          ],
+          "answer": 0,
+          "translation": "この団体は集まりで何をする予定ですか。",
+          "choiceNotes": [
+            "写真を見る",
+            "ハイキングに行く",
+            "新しいリーダーを選ぶ",
+            "料理を習う"
+          ],
+          "explanation": "「We plan to show some photos from our last trip」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-107-4",
+          "prompt": "What does Ms. Voss ask about?",
+          "choices": [
+            "A way to pay",
+            "The size of the library",
+            "A place to park",
+            "The price of sandwiches"
+          ],
+          "answer": 0,
+          "translation": "ボスさんは何についてたずねていますか。",
+          "choiceNotes": [
+            "支払いの方法",
+            "図書館の大きさ",
+            "駐車場所",
+            "サンドイッチの値段"
+          ],
+          "explanation": "「how I should pay」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-108",
+      "level": 3,
+      "title": "Press release（プレスリリース）",
+      "text": "FOR IMMEDIATE RELEASE\n\nNorthstar Air to Offer Direct Flights to Lisbon\n\nMarch 3 — Northstar Air will begin direct flights between Halifax and Lisbon on May 20. The airline will operate three flights a week, on Mondays, Wednesdays, and Saturdays. Until now, passengers have had to change planes in Toronto or London.\n\nThe new route will cut the average travel time from thirteen hours to just under seven. \"Our customers have been asking for this for years,\" said Northstar's chief executive, Renata Silva. \"The new airplanes we received last month have finally made it possible.\" The planes use 20 percent less fuel than the ones they replaced.\n\nTo mark the launch, the airline is offering one-way fares from $299 on tickets purchased by March 31. Members of the Northstar Club will also earn double points on the route through the end of August.",
+      "translation": "即日発表\n\nノーススター航空、リスボンへの直行便を開始\n\n3月3日 — ノーススター航空は5月20日、ハリファックスとリスボンを結ぶ直行便の運航を始める。月曜、水曜、土曜の週3便を運航する。これまで乗客は、トロントかロンドンで乗り換えなければならなかった。\n\n新しい路線により、平均の移動時間は13時間から7時間弱に短くなる。「お客様から何年もご要望をいただいていました」とノーススターの最高経営責任者、レナータ・シルバ氏は述べた。「先月受け取った新しい飛行機のおかげで、ようやく実現しました」。新しい機体は、入れ替え前の機体より燃料の使用量が20パーセント少ない。\n\n運航開始を記念して、3月31日までに購入した航空券は片道299ドルからとなる。ノーススター・クラブの会員は、8月末までこの路線でポイントが2倍になる。",
+      "questions": [
+        {
+          "id": "r4-108-1",
+          "prompt": "What is being announced?",
+          "choices": [
+            "A new flight route",
+            "The opening of an airport",
+            "A change of company leaders",
+            "The end of a travel service"
+          ],
+          "answer": 0,
+          "translation": "何が発表されていますか。",
+          "choiceNotes": [
+            "新しい飛行機の路線",
+            "空港の開港",
+            "会社の経営者の交代",
+            "旅行サービスの終了"
+          ],
+          "explanation": "ハリファックスとリスボンを結ぶ直行便を始めるという発表。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r4-108-2",
+          "prompt": "What is indicated about travel between Halifax and Lisbon before May 20?",
+          "choices": [
+            "It takes about thirteen hours",
+            "It is possible only on Mondays",
+            "It costs $299 one way",
+            "It does not require changing planes"
+          ],
+          "answer": 0,
+          "translation": "5月20日より前のハリファックスとリスボンの間の移動について、何が示されていますか。",
+          "choiceNotes": [
+            "約13時間かかる",
+            "月曜日しかできない",
+            "片道299ドルかかる",
+            "乗り換えの必要がない"
+          ],
+          "explanation": "「cut the average travel time from thirteen hours」とあるので、今は約13時間。乗り換えも必要。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-108-3",
+          "prompt": "According to Ms. Silva, what made the change possible?",
+          "choices": [
+            "New airplanes",
+            "Lower fuel prices",
+            "A larger airport",
+            "An agreement with another airline"
+          ],
+          "answer": 0,
+          "translation": "シルバさんによると、何がこの変更を可能にしましたか。",
+          "choiceNotes": [
+            "新しい飛行機",
+            "燃料の値下がり",
+            "より大きな空港",
+            "ほかの航空会社との合意"
+          ],
+          "explanation": "「The new airplanes we received last month have finally made it possible」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-108-4",
+          "prompt": "The word \"mark\" is closest in meaning to",
+          "choices": [
+            "celebrate",
+            "write",
+            "delay",
+            "measure"
+          ],
+          "answer": 0,
+          "translation": "「mark」に最も意味が近いのはどれですか。",
+          "choiceNotes": [
+            "祝う、記念する",
+            "書く",
+            "遅らせる",
+            "測る"
+          ],
+          "explanation": "To mark the launch で「運航開始を記念して」。",
+          "tags": [
+            "reading",
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-109",
+      "level": 3,
+      "title": "Emails（2通のEメール）",
+      "text": "To: Info, Lakeview Language School\nFrom: Tomas Novak\nDate: August 18\nSubject: Evening Spanish classes\n\nHello,\n\nI am interested in your evening Spanish classes. I studied Spanish for two years in college, but that was a long time ago, so I am not sure which level is right for me. I work until 6 p.m. and can attend on any weekday except Wednesday.\n\nAlso, does the price on your website include the textbook?\n\nTomas Novak\n\n———\n\nTo: Tomas Novak\nFrom: Lakeview Language School\nDate: August 19\nSubject: Re: Evening Spanish classes\n\nDear Mr. Novak,\n\nThank you for your message. We have three evening classes this fall, all from 6:30 to 8:00 p.m.:\n\nBeginner: Mondays\nLower Intermediate: Wednesdays\nUpper Intermediate: Thursdays\n\nTo help you choose, we offer a free twenty-minute level check online. You can take it at any time on our website. If you find that the class you join is too easy or too difficult, you may change to another one within the first two weeks.\n\nThe fee of $240 covers ten lessons. The textbook is sold separately for $25. Classes begin on September 7, and we recommend signing up soon, as last year's evening classes filled up in a week.\n\nLakeview Language School",
+      "translation": "宛先：レイクビュー語学学校　案内係\n差出人：トマス・ノバク\n日付：8月18日\n件名：夜のスペイン語クラス\n\nこんにちは。\n\nそちらの夜のスペイン語クラスに興味があります。大学で2年間スペイン語を勉強しましたが、ずっと前のことなので、どのレベルが自分に合うのかわかりません。仕事が午後6時まであり、水曜日以外の平日なら通えます。\n\nまた、ウェブサイトの料金に教科書代は含まれていますか。\n\nトマス・ノバク\n\n———\n\n宛先：トマス・ノバク\n差出人：レイクビュー語学学校\n日付：8月19日\n件名：Re: 夜のスペイン語クラス\n\nノバク様\n\nお問い合わせありがとうございます。この秋の夜のクラスは3つあり、すべて午後6時30分から8時までです。\n\n初級：月曜日\n中級の下：水曜日\n中級の上：木曜日\n\nお選びいただく助けとして、無料の20分間のレベルチェックをオンラインでご用意しています。ウェブサイトでいつでも受けられます。参加したクラスが簡単すぎたり難しすぎたりした場合は、最初の2週間以内なら別のクラスに変更できます。\n\n料金は10回のレッスンで240ドルです。教科書は別売りで25ドルです。授業は9月7日に始まります。昨年の夜のクラスは1週間で満員になりましたので、早めのお申し込みをおすすめします。\n\nレイクビュー語学学校",
+      "questions": [
+        {
+          "id": "r4-109-1",
+          "prompt": "Why is Mr. Novak unsure about his level?",
+          "choices": [
+            "He has not studied Spanish recently",
+            "He failed a level check",
+            "He has never studied Spanish",
+            "He lost his school records"
+          ],
+          "answer": 0,
+          "translation": "ノバクさんはなぜ自分のレベルがよくわからないのですか。",
+          "choiceNotes": [
+            "最近スペイン語を勉強していないから",
+            "レベルチェックに落ちたから",
+            "スペイン語を勉強したことがないから",
+            "学校の記録をなくしたから"
+          ],
+          "explanation": "大学で2年間勉強したが「that was a long time ago」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-109-2",
+          "prompt": "Which class can Mr. Novak NOT attend?",
+          "choices": [
+            "Lower Intermediate",
+            "Beginner",
+            "Upper Intermediate",
+            "All of the evening classes"
+          ],
+          "answer": 0,
+          "translation": "ノバクさんが通えないのはどのクラスですか。",
+          "choiceNotes": [
+            "中級の下",
+            "初級",
+            "中級の上",
+            "夜のクラスすべて"
+          ],
+          "explanation": "水曜日は通えないと書いていて、水曜日にあるのは Lower Intermediate。2通を合わせて読む。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r4-109-3",
+          "prompt": "What can students do during the first two weeks?",
+          "choices": [
+            "Move to a different class",
+            "Get a full refund",
+            "Borrow a textbook",
+            "Take lessons online"
+          ],
+          "answer": 0,
+          "translation": "生徒は最初の2週間の間に何ができますか。",
+          "choiceNotes": [
+            "別のクラスに移る",
+            "全額の返金を受ける",
+            "教科書を借りる",
+            "オンラインでレッスンを受ける"
+          ],
+          "explanation": "「you may change to another one within the first two weeks」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r4-109-4",
+          "prompt": "How much will Mr. Novak pay for ten lessons and a textbook?",
+          "choices": [
+            "$265",
+            "$240",
+            "$250",
+            "$215"
+          ],
+          "answer": 0,
+          "translation": "10回のレッスンと教科書で、ノバクさんはいくら払いますか。",
+          "choiceNotes": [
+            "265ドル",
+            "240ドル",
+            "250ドル",
+            "215ドル"
+          ],
+          "explanation": "料金240ドルに、別売りの教科書25ドルを足して265ドル。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    }
+  ]
+}

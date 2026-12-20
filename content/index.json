@@ -22,6 +22,11 @@
       "sha256": "5ffae0e7a3a0433dc088790d23034c4850558e8bba83e7c67f5ffe0303462276"
     },
     {
+      "packId": "grammar-5",
+      "path": "packs/grammar-5.json",
+      "sha256": "394a08c0d4fb9be4b87b148320c9b6d324ee161d95666b3b66102bc1104355fc"
+    },
+    {
       "packId": "passages-2",
       "path": "packs/passages-2.json",
       "sha256": "3021b63b1df23e0e0e7ce88220f1c2dbc5690733a6205c0df600272121119139"
@@ -30,6 +35,11 @@
       "packId": "passages-3",
       "path": "packs/passages-3.json",
       "sha256": "468bf31d1e2608809588c64e524dca3bfbe41e67665389dff67a152df96de213"
+    },
+    {
+      "packId": "passages-4",
+      "path": "packs/passages-4.json",
+      "sha256": "103956f3c388428384b4842c2b30b8e828ceec20b8bb61bf246f82cbca845448"
     },
     {
       "packId": "sentences-1",
