@@ -56,6 +56,8 @@ data class AnswerEntity(
     @ColumnInfo(name = "response_ms") val responseMs: Long? = null,
     /** 英訳・和訳の採点（1〜10点）。DB の version 3 で追加。ほかの問題は null */
     val score: Int? = null,
+    /** 正解したが、勘で当たったと申告した。DB の version 4 で追加 */
+    @ColumnInfo(defaultValue = "0") val guessed: Boolean = false,
 )
 
 fun TimeAccount.toEntity() = TimeAccountEntity(
@@ -101,6 +103,7 @@ fun AnswerRecord.toEntity() = AnswerEntity(
     tier = tier.name,
     responseMs = responseTime?.inWholeMilliseconds,
     score = score,
+    guessed = guessed,
 )
 
 fun AnswerEntity.toModel() = AnswerRecord(
@@ -110,4 +113,5 @@ fun AnswerEntity.toModel() = AnswerRecord(
     tier = RecoveryTier.valueOf(tier),
     responseTime = responseMs?.milliseconds,
     score = score,
+    guessed = guessed,
 )

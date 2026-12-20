@@ -13,6 +13,7 @@ import androidx.room.RoomDatabase
  *   列を足すだけなので、Room が schemas/ の JSON を見比べて移行を自動で作る（AutoMigration）。
  *   Web でいう、ORM のマイグレーションファイルを自動生成するのと同じ
  * - version 3：英訳・和訳の10点満点の採点（answers.score）を追加
+ * - version 4：勘で当たったという申告（answers.guessed）を追加
  */
 @Database(
     entities = [
@@ -20,9 +21,13 @@ import androidx.room.RoomDatabase
         LedgerEntryEntity::class,
         AnswerEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+    ],
 )
 abstract class MakeMeStudyDatabase : RoomDatabase() {
     abstract fun timeAccountDao(): TimeAccountDao

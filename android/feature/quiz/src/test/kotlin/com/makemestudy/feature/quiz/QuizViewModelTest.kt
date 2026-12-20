@@ -408,4 +408,42 @@ class QuizViewModelTest {
         vm.stop()
         assertTrue(vm.uiState.value is QuizUiState.Answering)
     }
+
+    @Test
+    fun `正解した問題を勘で当たったと申告でき、取り消しもできる。もらえる時間は変わらない`() {
+        val vm = viewModel(RecoveryTier.GRAMMAR)
+
+        repeat(2) {
+            vm.selectChoice(vm.answering.question.correctIndex)
+            vm.toggleGuessed()
+            vm.next()
+        }
+        vm.selectChoice(vm.answering.question.correctIndex)
+        vm.toggleGuessed()
+        vm.toggleGuessed()
+        assertFalse(vm.answering.guessed)
+        vm.next()
+        assertTrue("勘でも連続正解に数える", vm.answering.streakBonus)
+        vm.stop()
+
+        assertEquals(listOf(true, true, false), questions.recordedAnswers.map { it.guessed })
+        assertTrue(questions.recordedAnswers.all { it.correct })
+        val finished = vm.uiState.value as QuizUiState.Finished
+        assertEquals(3, finished.correctCount)
+        assertEquals(2, finished.guessedCount)
+        assertEquals(9.minutes, finished.earned)
+    }
+
+    @Test
+    fun `答える前と、まちがえた問題では、勘の申告はできない`() {
+        val vm = viewModel(RecoveryTier.GRAMMAR)
+        vm.toggleGuessed()
+        assertFalse(vm.answering.guessed)
+
+        vm.selectChoice((vm.answering.question.correctIndex + 1) % 4)
+        vm.toggleGuessed()
+
+        assertFalse(vm.answering.guessed)
+        assertFalse(questions.recordedAnswers.single().guessed)
+    }
 }

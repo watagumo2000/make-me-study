@@ -102,7 +102,8 @@ class StudyStatsCalculator @Inject constructor(private val economy: TimeEconomy)
         for (answer in answers) {
             for (tag in tagsByQuestion[answer.questionId].orEmpty()) {
                 attempts.merge(tag, 1, Int::plus)
-                if (answer.correct) correct.merge(tag, 1, Int::plus)
+                // 苦手を見つけるための集計なので、勘で当たった解答は正解に数えない
+                if (answer.known) correct.merge(tag, 1, Int::plus)
             }
         }
         return attempts.mapValues { (tag, count) -> TagStats(tag, count, correct[tag] ?: 0) }

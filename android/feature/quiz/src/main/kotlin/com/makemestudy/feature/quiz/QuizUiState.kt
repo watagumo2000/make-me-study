@@ -23,6 +23,7 @@ sealed interface QuizUiState {
      * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
      * @property result 答え合わせの結果。null ならまだ答えていない
      * @property gaveUp 単語・英訳・和訳で「わからない」を押した
+     * @property guessed 正解した問題を「勘で当たった」と申告した。次へ進むまで取り消せる
      * @property written 英訳・和訳で書いている訳
      * @property revealed 英訳・和訳で、答え合わせして模範訳を見た（このあと10点満点で採点する）
      * @property score 英訳・和訳で選んでいる点（1〜10）。次へ進む（または終わる）まで選び直せる
@@ -47,6 +48,7 @@ sealed interface QuizUiState {
         val endless: Boolean = false,
         val answeredCount: Int = questionNumber - 1,
         val streakBonus: Boolean = false,
+        val guessed: Boolean = false,
     ) : QuizUiState {
         /** 「好きなだけ」で、ここで終わって受け取れる（1問以上答えている） */
         val canStop: Boolean get() = endless && completedCount > 0
@@ -57,6 +59,9 @@ sealed interface QuizUiState {
         /** 「わからない」を押せる（単語と、模範訳を見る前の英訳・和訳） */
         val canGiveUp: Boolean
             get() = !isAnswered && (question.question.type.skill == Skill.VOCABULARY || (isTranslation && !revealed))
+
+        /** 「勘で当たった」と申告できる（正解したあと。英訳・和訳は点で表せるので除く） */
+        val canReportGuess: Boolean get() = isCorrect && !isTranslation
 
         val isTranslation: Boolean get() = question.question.type.isTranslation
 
@@ -89,6 +94,7 @@ sealed interface QuizUiState {
      *
      * @property earned 回復した時間（返済に回った分も含む）
      * @property repaid そのうち借金の返済に回った時間
+     * @property guessedCount 正解のうち、勘で当たったと申告した数
      * @property averageScore 英訳・和訳の採点の平均。採点した文がなければ null
      */
     data class Finished(
@@ -99,5 +105,6 @@ sealed interface QuizUiState {
         val repaid: Duration,
         val balanceAfter: Duration,
         val averageScore: Double? = null,
+        val guessedCount: Int = 0,
     ) : QuizUiState
 }

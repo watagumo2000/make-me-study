@@ -115,6 +115,7 @@ fun QuizContent(
             onUpdateTranslation = viewModel::updateTranslation,
             onCheckTranslation = viewModel::checkTranslation,
             onSelectScore = viewModel::selectScore,
+            onToggleGuessed = viewModel::toggleGuessed,
             onShareForReview = { (uiState as? QuizUiState.Answering)?.let { shareForReview(context, it) } },
             onNext = viewModel::next,
             onRetry = viewModel::start,
@@ -136,6 +137,7 @@ data class QuizActions(
     val onUpdateTranslation: (String) -> Unit = {},
     val onCheckTranslation: () -> Unit = {},
     val onSelectScore: (Int) -> Unit = {},
+    val onToggleGuessed: () -> Unit = {},
     val onShareForReview: () -> Unit = {},
     val onNext: () -> Unit = {},
     val onRetry: () -> Unit = {},
@@ -348,6 +350,7 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
             }
 
             if (state.isAnswered && !state.isTranslation) AnswerFeedback(state)
+            if (state.canReportGuess) GuessButton(state.guessed, actions.onToggleGuessed)
             // 英訳・和訳は点を選んだら進める（点は「次へ」で確定する）
             if (state.isAnswered || state.canSubmitScore) {
                 Button(onClick = actions.onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
@@ -569,6 +572,24 @@ private fun AnswerFeedback(state: QuizUiState.Answering) {
     }
 }
 
+/** 正解した問題を「勘で当たった」と申告するボタン。もう一度押すと取り消す */
+@Composable
+private fun GuessButton(guessed: Boolean, onToggle: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        val modifier = Modifier.fillMaxWidth().height(48.dp)
+        if (guessed) {
+            FilledTonalButton(onToggle, modifier) { Text("✓ 勘で当たった（押すと取り消し）") }
+            Text(
+                text = "まちがえた問題と同じように、早めにもう一度出します。もらえる時間は変わりません",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            TextButton(onToggle, modifier) { Text("勘で当たった") }
+        }
+    }
+}
+
 @Composable
 private fun Finished(state: QuizUiState.Finished, actions: QuizActions, exitLabel: String) {
     Column(
@@ -580,7 +601,8 @@ private fun Finished(state: QuizUiState.Finished, actions: QuizActions, exitLabe
             text = if (state.tier == RecoveryTier.TRANSLATION) {
                 "${state.questionCount}文" + state.averageScore?.let { "　平均 %.1f点".format(it) }.orEmpty()
             } else {
-                "${state.questionCount}問中 ${state.correctCount}問 正解"
+                "${state.questionCount}問中 ${state.correctCount}問 正解" +
+                    if (state.guessedCount > 0) "（うち勘 ${state.guessedCount}問）" else ""
             },
             style = MaterialTheme.typography.titleLarge,
         )

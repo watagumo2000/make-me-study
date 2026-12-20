@@ -19,6 +19,7 @@ import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import kotlin.time.toKotlinDuration
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -55,6 +56,13 @@ class QuizViewModel @AssistedInject constructor(
     /** 英訳・和訳でつけた点。結果の画面に平均を出す */
     private val scores = mutableListOf<Int>()
 
+    /** 「勘で当たった」と申告した数。結果の画面に出す */
+    private var guessedCount = 0
+
+    /** 最後に記録した解答の id と、記録の書き込み（[write]） */
+    private var answerId: Long? = null
+    private var pendingWrite: Job? = null
+
     /** 今の問題を出した時刻。答えるまでの時間を測る（単語の覚え具合に使う） */
     private var shownAt: Instant = clock.instant()
 
@@ -67,6 +75,7 @@ class QuizViewModel @AssistedInject constructor(
         _uiState.value = QuizUiState.Loading
         results.clear()
         scores.clear()
+        guessedCount = 0
         viewModelScope.launch {
             questions = questionRepository.pickQuestions(tier, exclude = emptySet())
             _uiState.value = if (questions.isEmpty()) {
@@ -163,10 +172,32 @@ class QuizViewModel @AssistedInject constructor(
         _uiState.value = completed
         results += AnsweredQuestion(state.question.question, correct = fullReward)
         val responseTime = Duration.between(shownAt, clock.instant()).toKotlinDuration()
-        viewModelScope.launch {
-            questionRepository.recordAnswer(state.question.question.id, correct, tier, responseTime, state.score)
+        write {
+            answerId =
+                questionRepository.recordAnswer(state.question.question.id, correct, tier, responseTime, state.score)
         }
         return completed
+    }
+
+    /**
+     * 正解した問題を「勘で当たった」と申告する（もう一度押すと取り消す）。
+     * 復習の予定と実力の計算では、まちがいと同じに扱う。正直に申告すると損をする、とならないよう、時間は変えない
+     */
+    fun toggleGuessed() {
+        val state = _uiState.value as? QuizUiState.Answering ?: return
+        if (!state.canReportGuess) return
+        val guessed = !state.guessed
+        _uiState.value = state.copy(guessed = guessed)
+        write { answerId?.let { questionRepository.setGuessed(it, guessed) } }
+    }
+
+    /** 解答の記録を、呼んだ順に1つずつ書き込む（申告は、その解答の記録が終わってから書く） */
+    private fun write(block: suspend () -> Unit) {
+        val previous = pendingWrite
+        pendingWrite = viewModelScope.launch {
+            previous?.join()
+            block()
+        }
     }
 
     /**
@@ -176,6 +207,7 @@ class QuizViewModel @AssistedInject constructor(
     fun next() {
         val state = submitScore(_uiState.value as? QuizUiState.Answering ?: return)
         if (!state.isAnswered) return
+        if (state.guessed) guessedCount++
 
         if (state.questionNumber < questions.size) {
             _uiState.value = answering(index = state.questionNumber, correctCount = state.correctCount)
@@ -188,6 +220,8 @@ class QuizViewModel @AssistedInject constructor(
 
         _uiState.value = QuizUiState.Loading
         viewModelScope.launch {
+            // 今の解答と申告を、続きの選び方に反映させる
+            pendingWrite?.join()
             val more = questionRepository.pickQuestions(tier, exclude = questions.map { it.id }.toSet())
             if (more.isEmpty()) {
                 finish(state.correctCount)
@@ -202,6 +236,7 @@ class QuizViewModel @AssistedInject constructor(
     fun stop() {
         val state = _uiState.value as? QuizUiState.Answering ?: return
         if (!state.canStop) return
+        if (state.guessed) guessedCount++
         finish(submitScore(state).correctCount)
     }
 
@@ -221,6 +256,7 @@ class QuizViewModel @AssistedInject constructor(
                 repaid = repaid,
                 balanceAfter = transition.account.balance,
                 averageScore = scores.takeIf { it.isNotEmpty() }?.average(),
+                guessedCount = guessedCount,
             )
         }
     }

@@ -34,6 +34,8 @@ interface QuestionRepository {
     /**
      * 答えを記録する。[responseTime] は問題が出てから答えるまでの時間（単語の覚え具合に使う）。
      * [score] は英訳・和訳の採点（1〜10点）
+     *
+     * @return 記録の id（[setGuessed] で使う）
      */
     suspend fun recordAnswer(
         questionId: String,
@@ -41,7 +43,10 @@ interface QuestionRepository {
         tier: RecoveryTier,
         responseTime: Duration? = null,
         score: Int? = null,
-    )
+    ): Long
+
+    /** 記録した解答 [answerId] が、勘で当たったものかどうかを変える */
+    suspend fun setGuessed(answerId: Long, guessed: Boolean)
 
     /** 回復メニューの種類ごとに、1問正解するともらえる時間の目安。出せる問題がない種類は含まない */
     suspend fun estimatedRewards(): Map<RecoveryTier, Duration>
@@ -96,9 +101,9 @@ internal class DefaultQuestionRepository @Inject constructor(
         tier: RecoveryTier,
         responseTime: Duration?,
         score: Int?,
-    ) {
-        answerDao.insert(AnswerRecord(questionId, clock.instant(), correct, tier, responseTime, score).toEntity())
-    }
+    ): Long = answerDao.insert(AnswerRecord(questionId, clock.instant(), correct, tier, responseTime, score).toEntity())
+
+    override suspend fun setGuessed(answerId: Long, guessed: Boolean) = answerDao.setGuessed(answerId, guessed)
 
     override suspend fun estimatedRewards(): Map<RecoveryTier, Duration> {
         val questions = source.allQuestions()

@@ -132,6 +132,21 @@ class QuestionDataTest {
     }
 
     @Test
+    fun `勘で当たったという申告を保存し、取り消せる`() = testScope.runTest {
+        val question = repository.pickQuestions(RecoveryTier.SMALL).single()
+        val id = repository.recordAnswer(question.id, correct = true, tier = RecoveryTier.SMALL)
+        suspend fun saved() = database.answerDao().getAll().single().toModel()
+        assertFalse(saved().guessed)
+
+        repository.setGuessed(id, true)
+        assertTrue(saved().guessed)
+        assertFalse(saved().known)
+
+        repository.setGuessed(id, false)
+        assertTrue(saved().known)
+    }
+
+    @Test
     fun `長文は、まちがえた本文もすぐには出し直さない`() = testScope.runTest {
         val seen = mutableListOf<String?>()
         repeat(10) {

@@ -68,4 +68,14 @@ class ReviewScheduleTest {
         assertFalse(grammar.isMemorized(history))
         assertTrue(grammar.isMemorized(history.copy(correctStreak = grammar.memorizedStreak)))
     }
+
+    @Test
+    fun `勘で当たった問題は、まちがえた問題と同じ間隔で出し直す`() {
+        val records = answers("q", true, true)
+        val guessed = QuestionHistory.fromAnswers(listOf(records[0], records[1].copy(guessed = true))).getValue("q")
+
+        assertEquals(0, guessed.correctStreak)
+        assertFalse(guessed.lastCorrect)
+        assertEquals(start.plusSeconds((1 + 3) * 86_400L), ReviewSchedule.GRAMMAR.dueAt(guessed))
+    }
 }

@@ -45,7 +45,10 @@ abstract class TimeAccountDao {
 interface AnswerDao {
 
     @Insert
-    suspend fun insert(answer: AnswerEntity)
+    suspend fun insert(answer: AnswerEntity): Long
+
+    @Query("UPDATE answers SET guessed = :guessed WHERE id = :id")
+    suspend fun setGuessed(id: Long, guessed: Boolean)
 
     /** すべての解答（統計用）。1日に数百件程度なので、まとめて読んでも軽い */
     @Query("SELECT * FROM answers ORDER BY answered_at_ms ASC")

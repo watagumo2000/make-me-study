@@ -18,6 +18,7 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         val tier: RecoveryTier,
         val responseTime: Duration? = null,
         val score: Int? = null,
+        val guessed: Boolean = false,
     )
 
     val recordedAnswers = mutableListOf<RecordedAnswer>()
@@ -47,8 +48,14 @@ class FakeQuestionRepository(var questions: List<Question> = List(10) { sampleQu
         tier: RecoveryTier,
         responseTime: Duration?,
         score: Int?,
-    ) {
+    ): Long {
         recordedAnswers += RecordedAnswer(questionId, correct, tier, responseTime, score)
+        return recordedAnswers.lastIndex.toLong()
+    }
+
+    override suspend fun setGuessed(answerId: Long, guessed: Boolean) {
+        val index = answerId.toInt()
+        recordedAnswers[index] = recordedAnswers[index].copy(guessed = guessed)
     }
 }
 

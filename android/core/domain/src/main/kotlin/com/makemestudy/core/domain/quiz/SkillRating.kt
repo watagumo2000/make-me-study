@@ -83,7 +83,7 @@ class SkillLevelCalculator @Inject constructor() {
             val skill = question.type.skill
             val current = levels.getValue(skill)
             levels[skill] = current.copy(
-                rating = SkillRating.updated(current.rating, current.answers, question.level, answer.correct),
+                rating = SkillRating.updated(current.rating, current.answers, question.level, answer.known),
                 answers = current.answers + 1,
             )
         }

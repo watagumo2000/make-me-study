@@ -59,7 +59,7 @@ enum class MemoryPlan(
  *   すぐ答えられた単語は「しっかり覚えている」とみなし、間隔が早く広がる。
  *   英訳・和訳は速さではなく、10点満点の採点で決める（[TranslationScore]）
  * - 正解：2回目までは決まった間隔（[MemoryPlan]）、それ以降は前の間隔 × 覚えやすさ（初めは 2.5 倍）
- * - まちがい・「わからない」：最初に戻る。答えが記憶に残っているうちに出すと、
+ * - まちがい・「わからない」・勘で当たった：最初に戻る。答えが記憶に残っているうちに出すと、
  *   思い出す練習にならないので、単語でも1日はあける
  * - 間隔が3週間以上になったら「覚えた」
  */
@@ -91,7 +91,7 @@ object VocabularySchedule {
     /** 1回答えたあとの覚え具合。[memory] は答える前（初めてなら null） */
     fun next(memory: WordMemory?, answer: AnswerRecord, plan: MemoryPlan): WordMemory {
         val quality = answer.score?.let { TranslationScore.bandOf(it).quality }
-            ?: quality(answer.correct, answer.responseTime)
+            ?: quality(answer.known, answer.responseTime)
         val miss = 5 - quality
         val easiness = ((memory?.easiness ?: INITIAL_EASINESS) + 0.1 - miss * (0.08 + miss * 0.02))
             .coerceAtLeast(MIN_EASINESS)
@@ -108,7 +108,7 @@ object VocabularySchedule {
             easiness = easiness,
             interval = interval,
             lastAnsweredAt = answer.answeredAt,
-            lastCorrect = answer.correct,
+            lastCorrect = answer.known,
         )
     }
 

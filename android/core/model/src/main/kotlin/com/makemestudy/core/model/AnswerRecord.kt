@@ -7,6 +7,7 @@ import kotlin.time.Duration
  * 問題に答えた記録1件。出題の優先順位や統計に使う。
  *
  * @property score 英訳・和訳の採点（1〜10点）。ほかの問題と、「わからない」を押したときは null
+ * @property guessed 正解したが、勘で当たったと申告した
  * @property responseTime 問題が出てから答えるまでの時間。単語の覚え具合に使う。記録を始める前の解答は null
  */
 data class AnswerRecord(
@@ -16,10 +17,14 @@ data class AnswerRecord(
     val tier: RecoveryTier,
     val responseTime: Duration? = null,
     val score: Int? = null,
-)
+    val guessed: Boolean = false,
+) {
+    /** わかっていて正解した。勘で当たった問題は、復習の予定・実力・苦手の分析ではまちがいと同じに扱う */
+    val known: Boolean get() = correct && !guessed
+}
 
 /**
- * 問題ごとに集計した解答履歴。
+ * 問題ごとに集計した解答履歴。勘で当たった解答（[AnswerRecord.guessed]）は、正解に数えない。
  *
  * @property correctStreak 最後から数えて、続けて正解した回数（最後にまちがえていれば 0）。復習の間隔を決める
  */
@@ -38,10 +43,10 @@ data class QuestionHistory(
                 QuestionHistory(
                     questionId = questionId,
                     attempts = records.size,
-                    correctCount = records.count { it.correct },
+                    correctCount = records.count { it.known },
                     lastAnsweredAt = records.last().answeredAt,
-                    lastCorrect = records.last().correct,
-                    correctStreak = records.takeLastWhile { it.correct }.size,
+                    lastCorrect = records.last().known,
+                    correctStreak = records.takeLastWhile { it.known }.size,
                 )
             }
     }

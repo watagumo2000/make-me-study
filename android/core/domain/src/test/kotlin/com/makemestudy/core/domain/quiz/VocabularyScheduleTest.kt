@@ -107,4 +107,13 @@ class VocabularyScheduleTest {
 
         assertEquals(setOf("w"), VocabularySchedule.memories(records, setOf("w"), MemoryPlan.WORDS).keys)
     }
+
+    @Test
+    fun `勘で当たった単語は、まちがえた単語と同じ予定になる`() {
+        val known = answers(true to 3.seconds, true to 3.seconds)
+        fun memory(last: AnswerRecord) =
+            VocabularySchedule.memories(listOf(known.first(), last), setOf("w"), MemoryPlan.WORDS).getValue("w")
+
+        assertEquals(memory(known.last().copy(correct = false)), memory(known.last().copy(guessed = true)))
+    }
 }
