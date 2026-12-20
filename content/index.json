@@ -12,14 +12,29 @@
       "sha256": "92e3d2fe6224eae159abba93e7a90d46b2f380449f4be3eecd953c1b0e95cc16"
     },
     {
+      "packId": "grammar-3",
+      "path": "packs/grammar-3.json",
+      "sha256": "66a539342c7e42a3cb5bbebc7f090a9a2a191f941a9f18037e7fc5164a44b9c6"
+    },
+    {
       "packId": "passages-2",
       "path": "packs/passages-2.json",
       "sha256": "7b1ef360c2f4719bdc864c4b73197ce5962fa1f6aaf00d704c53f48ef3037ea7"
     },
     {
+      "packId": "passages-3",
+      "path": "packs/passages-3.json",
+      "sha256": "6818d784bb46f0bb1a5ffb7e3a5e3bb7d5e7fdb9a9b878c125c7650b359b9851"
+    },
+    {
       "packId": "sentences-1",
       "path": "packs/sentences-1.json",
       "sha256": "c2dec7094fde127b0a7dcb9df1c20386732d86d5288d36c4e3e6fdfb3b368ecd"
+    },
+    {
+      "packId": "sentences-2",
+      "path": "packs/sentences-2.json",
+      "sha256": "167fada7a1f1049bb7f2a8751c394c47f0fa872e0a1fed0891133348db6567c8"
     },
     {
       "packId": "sentences-l1-1",

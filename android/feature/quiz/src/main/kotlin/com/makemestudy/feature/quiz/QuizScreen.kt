@@ -212,7 +212,7 @@ private fun QuizHeader(state: QuizUiState.Answering, onExit: () -> Unit, onStop:
                 )
                 // 問題によってもらえる時間が変わるので、答える前に見せる
                 Text(
-                    text = "この問題 +${state.reward.toClockText()}",
+                    text = "この問題 +${state.reward.toClockText()}" + if (state.streakBonus) "（連続正解ボーナス中）" else "",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )

@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "packId": "sentences-2",
+  "sentences": [
+    {
+      "id": "s3-001",
+      "en": "I'd like to change my appointment to next Wednesday.",
+      "ja": "予約を来週の水曜日に変更したいのですが。",
+      "level": 2,
+      "note": "appointment は医者・美容院・面会などの「予約、約束」。ホテルや席の予約は reservation。"
+    },
+    {
+      "id": "s3-002",
+      "en": "Could you tell me what time the last train leaves?",
+      "ja": "最終電車が何時に出るか教えていただけますか。",
+      "level": 2,
+      "note": "Could you tell me のあとは what time ＋ 主語 ＋ 動詞 の語順。"
+    },
+    {
+      "id": "s3-003",
+      "en": "We will send you an e-mail when your order is ready.",
+      "ja": "ご注文の準備ができましたら、メールをお送りします。",
+      "level": 2,
+      "note": "when（～したら）のあとは、未来のことでも現在形 is。"
+    },
+    {
+      "id": "s3-004",
+      "en": "Please do not leave your bags unattended.",
+      "ja": "お荷物を置いたまま離れないでください。",
+      "level": 2,
+      "note": "leave ＋ 物 ＋ 形容詞で「～を…のままにしておく」。unattended は「見ている人がいない」。"
+    },
+    {
+      "id": "s3-005",
+      "en": "The new menu is popular with young people.",
+      "ja": "新しいメニューは若い人たちに人気があります。",
+      "level": 2,
+      "note": "be popular with ～ で「～に人気がある」。"
+    },
+    {
+      "id": "s3-006",
+      "en": "I need to finish this report before I go home.",
+      "ja": "帰宅する前に、この報告書を仕上げなければなりません。",
+      "level": 2,
+      "note": "before は接続詞なので、後ろに「主語＋動詞」を置ける。"
+    },
+    {
+      "id": "s3-007",
+      "en": "The company moved to a larger office last month.",
+      "ja": "その会社は先月、より広い事務所に移りました。",
+      "level": 2,
+      "note": "move to ～ で「～に移る、引っ越す」。larger は比較級。"
+    },
+    {
+      "id": "s3-008",
+      "en": "Is there anything I can do to help?",
+      "ja": "何かお手伝いできることはありますか。",
+      "level": 2,
+      "note": "I can do が anything を説明する。to help は「手伝うために」。"
+    },
+    {
+      "id": "s3-009",
+      "en": "The tickets sold out within an hour.",
+      "ja": "チケットは1時間以内に売り切れました。",
+      "level": 2,
+      "note": "sell out で「売り切れる」。within は「～以内に」。"
+    },
+    {
+      "id": "s3-010",
+      "en": "My flight was delayed, so I will arrive around nine.",
+      "ja": "飛行機が遅れたので、9時ごろに着きます。",
+      "level": 2,
+      "note": "be delayed で「遅れる」。around は「～ごろ」。"
+    },
+    {
+      "id": "s3-011",
+      "en": "You can pay in cash or by credit card.",
+      "ja": "現金かクレジットカードでお支払いいただけます。",
+      "level": 2,
+      "note": "「現金で」は in cash、「カードで」は by credit card。"
+    },
+    {
+      "id": "s3-012",
+      "en": "She left the company to start her own business.",
+      "ja": "彼女は自分の会社を始めるために退職しました。",
+      "level": 2,
+      "note": "leave the company で「会社をやめる」。to start は目的を表す。"
+    },
+    {
+      "id": "s3-013",
+      "en": "Please write your name and phone number on this form.",
+      "ja": "この用紙にお名前と電話番号を書いてください。",
+      "level": 2,
+      "note": "form は「記入用紙」。on this form の on に注意。"
+    },
+    {
+      "id": "s3-014",
+      "en": "This jacket is too small. Do you have a bigger one?",
+      "ja": "この上着は小さすぎます。もっと大きいものはありますか。",
+      "level": 2,
+      "note": "one は jacket の言いかえ。"
+    },
+    {
+      "id": "s3-015",
+      "en": "I haven't heard from him since last week.",
+      "ja": "先週から彼から連絡がありません。",
+      "level": 2,
+      "note": "hear from ～ で「～から連絡をもらう」。since があるので現在完了。"
+    },
+    {
+      "id": "s3-016",
+      "en": "The meeting room on the second floor is being used now.",
+      "ja": "2階の会議室は今使用中です。",
+      "level": 2,
+      "note": "is being used は現在進行形の受け身で「今、使われているところ」。"
+    },
+    {
+      "id": "s3-017",
+      "en": "We had a good time even though it rained all day.",
+      "ja": "一日中雨でしたが、楽しく過ごしました。",
+      "level": 2,
+      "note": "even though ＋ 主語 ＋ 動詞で「～だけれども」。"
+    },
+    {
+      "id": "s3-018",
+      "en": "Let's take a short break and start again at three.",
+      "ja": "少し休憩して、3時に再開しましょう。",
+      "level": 2,
+      "note": "take a break で「休憩する」。"
+    },
+    {
+      "id": "s3-019",
+      "en": "I was told that the office would be closed today.",
+      "ja": "今日は事務所が閉まっていると聞きました。",
+      "level": 2,
+      "note": "I was told that ～ で「～と言われた、～と聞いた」。過去の時点から見た未来なので would。"
+    },
+    {
+      "id": "s3-020",
+      "en": "The road was so crowded that we missed our flight.",
+      "ja": "道がとても混んでいたので、飛行機に乗り遅れました。",
+      "level": 2,
+      "note": "so ～ that ... で「とても～なので…」。miss は「乗り遅れる」。"
+    },
+    {
+      "id": "s3-021",
+      "en": "Who is in charge of the training program?",
+      "ja": "研修プログラムの担当はどなたですか。",
+      "level": 2,
+      "note": "in charge of ～ で「～を担当している」。"
+    },
+    {
+      "id": "s3-022",
+      "en": "You should check the weather before you leave.",
+      "ja": "出かける前に天気を確認したほうがいいですよ。",
+      "level": 2,
+      "note": "should は「～したほうがよい」という助言。"
+    },
+    {
+      "id": "s3-023",
+      "en": "The gift shop is next to the main entrance.",
+      "ja": "売店は正面入口の隣にあります。",
+      "level": 2,
+      "note": "next to ～ で「～の隣に」。main entrance は「正面入口」。"
+    },
+    {
+      "id": "s3-024",
+      "en": "I'm sorry, but I can't find the file you asked for.",
+      "ja": "すみませんが、ご依頼のファイルが見つかりません。",
+      "level": 2,
+      "note": "you asked for が the file を説明する。ask for ～ は「～を求める」。"
+    },
+    {
+      "id": "s3-025",
+      "en": "It is cheaper to buy tickets online.",
+      "ja": "チケットはオンラインで買うほうが安いです。",
+      "level": 2,
+      "note": "It is ～ to ... の形。It は to buy tickets online を指す。"
+    },
+    {
+      "id": "s3-026",
+      "en": "I'm writing in response to your e-mail of May 10.",
+      "ja": "5月10日付のメールにお返事いたします。",
+      "level": 3,
+      "note": "in response to ～ で「～に応えて」。返信の書き出しの決まり文句。"
+    },
+    {
+      "id": "s3-027",
+      "en": "We regret to inform you that your application was not successful.",
+      "ja": "残念ながら、今回は不採用となりましたことをお知らせいたします。",
+      "level": 3,
+      "note": "We regret to inform you that ～ は、悪い知らせを伝える決まり文句。"
+    },
+    {
+      "id": "s3-028",
+      "en": "The manager is out of the office until Thursday.",
+      "ja": "部長は木曜日まで不在にしております。",
+      "level": 3,
+      "note": "out of the office で「（会社に）不在で」。"
+    },
+    {
+      "id": "s3-029",
+      "en": "Sales have fallen for three consecutive months.",
+      "ja": "売上は3か月連続で減少しています。",
+      "level": 3,
+      "note": "consecutive は「連続した」。for three consecutive months で「3か月連続で」。"
+    },
+    {
+      "id": "s3-030",
+      "en": "Please read the instructions thoroughly before assembling the shelf.",
+      "ja": "棚を組み立てる前に、説明書をよく読んでください。",
+      "level": 3,
+      "note": "thoroughly は「徹底的に、すみずみまで」。assemble は「組み立てる」。"
+    },
+    {
+      "id": "s3-031",
+      "en": "We are offering free samples to attract new customers.",
+      "ja": "新しい顧客を引きつけるために、無料サンプルを提供しています。",
+      "level": 3,
+      "note": "attract は「引きつける」。to attract は目的を表す。"
+    },
+    {
+      "id": "s3-032",
+      "en": "The product was recalled because of a safety concern.",
+      "ja": "その製品は、安全上の懸念のため回収されました。",
+      "level": 3,
+      "note": "recall は「（不良品を）回収する」。concern は「懸念、心配」。"
+    },
+    {
+      "id": "s3-033",
+      "en": "Employees are encouraged to share their ideas with management.",
+      "ja": "従業員は、自分の考えを経営陣に伝えるよう勧められています。",
+      "level": 3,
+      "note": "be encouraged to ～ で「～するよう勧められる」。management は「経営陣」。"
+    },
+    {
+      "id": "s3-034",
+      "en": "The construction is progressing faster than scheduled.",
+      "ja": "工事は予定より早く進んでいます。",
+      "level": 3,
+      "note": "than scheduled で「予定より」。progress は「進む」。"
+    },
+    {
+      "id": "s3-035",
+      "en": "I would like to reschedule our meeting because of an urgent matter.",
+      "ja": "急用のため、打ち合わせの日程を変更したいと思います。",
+      "level": 3,
+      "note": "reschedule は「日程を変更する」。urgent matter は「急ぎの用件」。"
+    },
+    {
+      "id": "s3-036",
+      "en": "We received a number of complaints about the delay.",
+      "ja": "遅れについて、いくつもの苦情を受けました。",
+      "level": 3,
+      "note": "a number of ～ は「いくつもの～」。complaint は「苦情」。"
+    },
+    {
+      "id": "s3-037",
+      "en": "The warranty covers repairs for up to two years.",
+      "ja": "保証は最長2年間の修理を対象としています。",
+      "level": 3,
+      "note": "cover は「（保険や保証が）対象にする」。up to ～ は「最大～まで」。"
+    },
+    {
+      "id": "s3-038",
+      "en": "Please be aware that prices may change without notice.",
+      "ja": "価格は予告なく変更される場合がありますので、ご了承ください。",
+      "level": 3,
+      "note": "Please be aware that ～ は注意を伝える言い方。without notice は「予告なく」。"
+    },
+    {
+      "id": "s3-039",
+      "en": "She was promoted to branch manager after only two years.",
+      "ja": "彼女はわずか2年で支店長に昇進しました。",
+      "level": 3,
+      "note": "be promoted to ～ で「～に昇進する」。役職名の前に冠詞はつけない。"
+    },
+    {
+      "id": "s3-040",
+      "en": "The company is trying to reduce its dependence on imported materials.",
+      "ja": "その会社は、輸入材料への依存を減らそうとしています。",
+      "level": 3,
+      "note": "dependence on ～ で「～への依存」。imported は「輸入された」。"
+    },
+    {
+      "id": "s3-041",
+      "en": "The two companies have reached an agreement on pricing.",
+      "ja": "両社は価格について合意に達しました。",
+      "level": 3,
+      "note": "reach an agreement で「合意に達する」。"
+    },
+    {
+      "id": "s3-042",
+      "en": "If the problem persists, please contact technical support.",
+      "ja": "問題が続く場合は、技術サポートにご連絡ください。",
+      "level": 3,
+      "note": "persist は「（よくないことが）続く」。"
+    },
+    {
+      "id": "s3-043",
+      "en": "The hotel is conveniently located near several tourist attractions.",
+      "ja": "そのホテルは、いくつかの観光名所に近い便利な場所にあります。",
+      "level": 3,
+      "note": "be conveniently located で「便利な場所にある」。"
+    },
+    {
+      "id": "s3-044",
+      "en": "I would be grateful if you could send me the latest price list.",
+      "ja": "最新の価格表をお送りいただけると幸いです。",
+      "level": 3,
+      "note": "I would be grateful if you could ～ は、とてもていねいな依頼。latest は「最新の」。"
+    },
+    {
+      "id": "s3-045",
+      "en": "Our goal is to respond to all inquiries within 24 hours.",
+      "ja": "私たちの目標は、すべての問い合わせに24時間以内に回答することです。",
+      "level": 3,
+      "note": "respond to ～ で「～に答える」。inquiry は「問い合わせ」。"
+    },
+    {
+      "id": "s3-046",
+      "en": "The meeting lasted longer than I had expected.",
+      "ja": "会議は思っていたより長く続きました。",
+      "level": 3,
+      "note": "last は動詞で「続く」。予想したのは会議より前なので過去完了 had expected。"
+    },
+    {
+      "id": "s3-047",
+      "en": "Due to high demand, the item is temporarily out of stock.",
+      "ja": "需要が高いため、その商品は一時的に在庫切れです。",
+      "level": 3,
+      "note": "due to ～ は「～のため」。temporarily は「一時的に」。"
+    },
+    {
+      "id": "s3-048",
+      "en": "We are pleased to offer you the position of assistant manager.",
+      "ja": "あなたを副部長として採用したいと思います。",
+      "level": 3,
+      "note": "We are pleased to offer you the position of ～ は採用を伝える決まり文句。"
+    },
+    {
+      "id": "s3-049",
+      "en": "The report highlights the need for better communication between departments.",
+      "ja": "報告書は、部署間のよりよい意思疎通の必要性を強調しています。",
+      "level": 3,
+      "note": "highlight は「強調する、目立たせる」。the need for ～ は「～の必要性」。"
+    },
+    {
+      "id": "s3-050",
+      "en": "All expenses must be approved in advance by your supervisor.",
+      "ja": "すべての経費は、事前に上司の承認を受けなければなりません。",
+      "level": 3,
+      "note": "in advance は「事前に」。「承認される」ので受け身 must be approved。"
+    },
+    {
+      "id": "s3-051",
+      "en": "The museum is undergoing renovation and will reopen in spring.",
+      "ja": "美術館は改装中で、春に再開します。",
+      "level": 3,
+      "note": "undergo は「（変化・手術など）を受ける」。undergo renovation で「改装中である」。"
+    },
+    {
+      "id": "s3-052",
+      "en": "He asked whether the payment had already been made.",
+      "ja": "彼は、支払いがもう済んでいるかどうかをたずねました。",
+      "level": 3,
+      "note": "whether は「～かどうか」。make a payment（支払いをする）の受け身の過去完了。"
+    },
+    {
+      "id": "s3-053",
+      "en": "What matters most is the quality of our service.",
+      "ja": "最も大切なのは、私たちのサービスの質です。",
+      "level": 3,
+      "note": "What matters most は「最も大切なこと」。matter は動詞で「重要である」。"
+    },
+    {
+      "id": "s3-054",
+      "en": "The staff handled the situation in a professional manner.",
+      "ja": "スタッフはプロらしいやり方で、その状況に対応しました。",
+      "level": 3,
+      "note": "in a ～ manner で「～なやり方で」。handle は「対応する」。"
+    },
+    {
+      "id": "s3-055",
+      "en": "Only members are allowed to use the lounge on the top floor.",
+      "ja": "最上階のラウンジを利用できるのは会員だけです。",
+      "level": 3,
+      "note": "be allowed to ～ で「～することを許されている」。"
+    },
+    {
+      "id": "s3-056",
+      "en": "The results of the test will be available in a few days.",
+      "ja": "検査の結果は数日後にわかります。",
+      "level": 3,
+      "note": "available は「手に入る、利用できる」。in a few days は「数日後に」。"
+    },
+    {
+      "id": "s3-057",
+      "en": "We have no choice but to raise our prices.",
+      "ja": "価格を上げざるを得ません。",
+      "level": 3,
+      "note": "have no choice but to ～ で「～するしかない」。"
+    },
+    {
+      "id": "s3-058",
+      "en": "The workshop provides an opportunity to learn from experts.",
+      "ja": "その講習会は、専門家から学ぶ機会を提供します。",
+      "level": 3,
+      "note": "an opportunity to ～ で「～する機会」。"
+    },
+    {
+      "id": "s3-059",
+      "en": "Please dispose of used batteries properly.",
+      "ja": "使用済みの電池は正しく捨ててください。",
+      "level": 3,
+      "note": "dispose of ～ で「～を処分する」。properly は「正しく、適切に」。"
+    },
+    {
+      "id": "s3-060",
+      "en": "The restaurant has earned a reputation for excellent service.",
+      "ja": "そのレストランは、すばらしいサービスで評判を得ています。",
+      "level": 3,
+      "note": "a reputation for ～ で「～という評判」。earn は「（評判などを）得る」。"
+    },
+    {
+      "id": "s3-061",
+      "en": "The merger is expected to strengthen the company's position in Asia.",
+      "ja": "合併によって、アジアでの同社の地位が強まると見込まれています。",
+      "level": 4,
+      "note": "be expected to ～ で「～すると見込まれる」。merger は「合併」。"
+    },
+    {
+      "id": "s3-062",
+      "en": "No sooner had the sale begun than the store was full of shoppers.",
+      "ja": "セールが始まったとたん、店は買い物客でいっぱいになりました。",
+      "level": 4,
+      "note": "No sooner ～ than ... で「～するとすぐに…」。No sooner が最初に来るので had the sale begun の語順。"
+    },
+    {
+      "id": "s3-063",
+      "en": "The company attributes its success to the dedication of its employees.",
+      "ja": "その会社は、成功は従業員の献身のおかげだと考えています。",
+      "level": 4,
+      "note": "attribute A to B で「A を B のおかげ（せい）だと考える」。"
+    },
+    {
+      "id": "s3-064",
+      "en": "Should you require any assistance, please speak to a member of our staff.",
+      "ja": "お手伝いが必要な場合は、スタッフにお声がけください。",
+      "level": 4,
+      "note": "Should you ～ は If you should ～ の If を省いた形で、ていねいな「もし～なら」。"
+    },
+    {
+      "id": "s3-065",
+      "en": "The contract can be terminated by either party with 30 days' notice.",
+      "ja": "契約は、30日前の通知により、どちらの当事者からでも解除できます。",
+      "level": 4,
+      "note": "terminate は「終わらせる、解除する」。party はここでは「（契約の）当事者」。"
+    },
+    {
+      "id": "s3-066",
+      "en": "Given the current economic situation, we should delay the investment.",
+      "ja": "現在の経済状況を考えると、投資を延期すべきです。",
+      "level": 4,
+      "note": "given ～ は前置詞のように使って「～を考えると」。"
+    },
+    {
+      "id": "s3-067",
+      "en": "The figures in the report do not reflect last month's sales.",
+      "ja": "報告書の数字には、先月の売上が反映されていません。",
+      "level": 4,
+      "note": "figure はここでは「数字」。reflect は「反映する」。"
+    },
+    {
+      "id": "s3-068",
+      "en": "Passengers are advised to arrive at least two hours prior to departure.",
+      "ja": "ご搭乗の方は、出発の2時間前までにお越しください。",
+      "level": 4,
+      "note": "be advised to ～ は「～するよう勧められる」。prior to ～ は「～より前に」で before のかたい言い方。"
+    }
+  ]
+}

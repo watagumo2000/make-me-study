@@ -36,15 +36,15 @@ data class EconomyRules(
     val minimumReward: Duration = 30.seconds,
     /** 不正解の問題でもらえる量（その問題の報酬に対する%） */
     val wrongAnswerPercent: Int = 20,
-    /** 全問正解のボーナス（正解した報酬の合計に対する%） */
-    val perfectBonusPercent: Int = 20,
-    /** 全問正解のボーナスがつく最小の問題数（1問だけのときはつかない） */
-    val perfectBonusMinQuestions: Int = 3,
+    /** 連続正解のボーナス（その問題の報酬に対する%） */
+    val streakBonusPercent: Int = 20,
+    /** 何問続けて正解したら、その次の問題からボーナスがつくか */
+    val streakBonusAfter: Int = 3,
 ) {
     init {
         require(loanFeePercent >= 0 && dailyInterestPercent >= 0)
         require(borrowOptions.all { it.isPositive() && it <= dailyBorrowLimit })
         require(rewardMultiplier > 0 && minimumReward.isPositive())
-        require(wrongAnswerPercent in 0..100 && perfectBonusPercent >= 0)
+        require(wrongAnswerPercent in 0..100 && streakBonusPercent >= 0 && streakBonusAfter > 0)
     }
 }

@@ -1,0 +1,2557 @@
+{
+  "schemaVersion": 1,
+  "packId": "grammar-3",
+  "questions": [
+    {
+      "id": "g3-001",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The new employee learns _____ than we expected.",
+      "choices": [
+        "faster",
+        "fast",
+        "fastest",
+        "more fast"
+      ],
+      "answer": 0,
+      "explanation": "後ろに than があるので比較級。fast の比較級は faster（more fast とは言わない）。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g3-002",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Please keep your passport in a _____ place.",
+      "choices": [
+        "safe",
+        "safely",
+        "safety",
+        "save"
+      ],
+      "answer": 0,
+      "explanation": "名詞 place の前なので形容詞 safe（安全な）。safety は名詞、safely は副詞。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-003",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The hotel staff were very _____ and answered all our questions.",
+      "choices": [
+        "helpful",
+        "help",
+        "helpfully",
+        "helps"
+      ],
+      "answer": 0,
+      "explanation": "be動詞のあとで主語の様子を表すので形容詞 helpful（親切な、助けになる）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-004",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The _____ of the new airport will take five years.",
+      "choices": [
+        "construction",
+        "construct",
+        "constructed",
+        "constructive"
+      ],
+      "answer": 0,
+      "explanation": "The と of の間なので名詞 construction（建設）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-005",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Mr. Reed runs a _____ restaurant in London.",
+      "choices": [
+        "successful",
+        "success",
+        "succeed",
+        "successfully"
+      ],
+      "answer": 0,
+      "explanation": "名詞 restaurant の前なので形容詞 successful（成功している）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-006",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The company gave a _____ of its new printer at the trade show.",
+      "choices": [
+        "demonstration",
+        "demonstrate",
+        "demonstrated",
+        "demonstrating"
+      ],
+      "answer": 0,
+      "explanation": "冠詞 a のあとなので名詞。give a demonstration は「実演をする」。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-007",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The weather changed _____ during the afternoon.",
+      "choices": [
+        "suddenly",
+        "sudden",
+        "suddenness",
+        "more sudden"
+      ],
+      "answer": 0,
+      "explanation": "動詞 changed を説明するので副詞 suddenly（急に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-008",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "We have not received the _____ for invoice 305 yet.",
+      "choices": [
+        "payment",
+        "paid",
+        "payable",
+        "paying"
+      ],
+      "answer": 0,
+      "explanation": "the のあとなので名詞 payment（支払い）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-009",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "By the time we arrived at the theater, the show _____.",
+      "choices": [
+        "had already started",
+        "has already started",
+        "already starts",
+        "will already start"
+      ],
+      "answer": 0,
+      "explanation": "劇場に着いた（過去）時点より前に始まっていたので、過去完了 had started。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g3-010",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Cole _____ for our Tokyo office since April.",
+      "choices": [
+        "has been working",
+        "is working",
+        "works",
+        "worked"
+      ],
+      "answer": 0,
+      "explanation": "since April（4月からずっと）があるので、今まで続いていることを表す現在完了進行形。",
+      "tags": [
+        "grammar",
+        "tense",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-011",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "This time next week, we _____ on the beach in Hawaii.",
+      "choices": [
+        "will be relaxing",
+        "relaxed",
+        "have relaxed",
+        "were relaxing"
+      ],
+      "answer": 0,
+      "explanation": "This time next week（来週の今ごろ）は未来のある時点なので、未来進行形 will be ～ing。",
+      "tags": [
+        "grammar",
+        "tense"
+      ]
+    },
+    {
+      "id": "g3-012",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The results _____ by e-mail tomorrow morning.",
+      "choices": [
+        "will be sent",
+        "will send",
+        "were sent",
+        "are sending"
+      ],
+      "answer": 0,
+      "explanation": "「結果」は送られる側なので受け身。tomorrow morning があるので未来の will be sent。",
+      "tags": [
+        "grammar",
+        "passive",
+        "tense"
+      ]
+    },
+    {
+      "id": "g3-013",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The old bridge is _____ repaired at the moment.",
+      "choices": [
+        "being",
+        "been",
+        "be",
+        "having"
+      ],
+      "answer": 0,
+      "explanation": "「今、修理されているところ」は現在進行形の受け身 is being ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "passive",
+        "tense"
+      ]
+    },
+    {
+      "id": "g3-014",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Smoking is not _____ anywhere in this building.",
+      "choices": [
+        "allowed",
+        "allow",
+        "allowing",
+        "allows"
+      ],
+      "answer": 0,
+      "explanation": "「喫煙は許可されていない」という受け身なので過去分詞 allowed。",
+      "tags": [
+        "grammar",
+        "passive"
+      ]
+    },
+    {
+      "id": "g3-015",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "_____ taking the train, Mr. Oka drove to the meeting.",
+      "choices": [
+        "Instead of",
+        "Instead",
+        "Rather",
+        "In spite"
+      ],
+      "answer": 0,
+      "explanation": "後ろに動名詞 taking が続くので、前置詞の働きをする Instead of（～する代わりに）。Instead だけだと副詞。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g3-016",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "_____ you have finished the survey, please click the \"Send\" button.",
+      "choices": [
+        "Once",
+        "Soon",
+        "Then",
+        "Already"
+      ],
+      "answer": 0,
+      "explanation": "2つの文をつなぐ接続詞が必要。once は「いったん～したら、～したらすぐに」。ほかは副詞。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-017",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The shop stayed open _____ there were few customers.",
+      "choices": [
+        "even though",
+        "despite",
+        "in spite of",
+        "because of"
+      ],
+      "answer": 0,
+      "explanation": "後ろが「主語＋動詞」なので接続詞 even though（～なのに）。ほかは後ろに名詞が来る。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-018",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Please speak quietly _____ other people are working.",
+      "choices": [
+        "because",
+        "because of",
+        "due to",
+        "during"
+      ],
+      "answer": 0,
+      "explanation": "後ろが「主語＋動詞」なので接続詞 because。because of・due to・during の後ろは名詞。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-019",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "You will receive a discount _____ you buy two or more items.",
+      "choices": [
+        "if",
+        "whether",
+        "during",
+        "despite"
+      ],
+      "answer": 0,
+      "explanation": "「2点以上買えば」という条件なので if。whether は「～かどうか」。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-020",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The documents are _____ the top drawer of my desk.",
+      "choices": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "answer": 0,
+      "explanation": "引き出しの「中」なので in。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g3-021",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Mr. Abe traveled to Paris _____ business last week.",
+      "choices": [
+        "on",
+        "in",
+        "at",
+        "of"
+      ],
+      "answer": 0,
+      "explanation": "on business で「仕事で、出張で」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-022",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The elevator is out _____ order, so please use the stairs.",
+      "choices": [
+        "of",
+        "from",
+        "in",
+        "by"
+      ],
+      "answer": 0,
+      "explanation": "out of order で「故障中」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g3-023",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Her office is on the third floor, directly _____ mine on the second floor.",
+      "choices": [
+        "above",
+        "between",
+        "among",
+        "through"
+      ],
+      "answer": 0,
+      "explanation": "3階は2階の真上なので above（～の上に）。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g3-024",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The new rules apply _____ all part-time workers.",
+      "choices": [
+        "to",
+        "for",
+        "with",
+        "on"
+      ],
+      "answer": 0,
+      "explanation": "apply to ～ で「～に当てはまる、適用される」。apply for ～ は「～に申し込む」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-025",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Thank you for your interest _____ our products.",
+      "choices": [
+        "in",
+        "for",
+        "at",
+        "with"
+      ],
+      "answer": 0,
+      "explanation": "interest in ～ で「～への関心」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-026",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "There are several good restaurants close _____ the office.",
+      "choices": [
+        "to",
+        "from",
+        "at",
+        "with"
+      ],
+      "answer": 0,
+      "explanation": "close to ～ で「～の近くに」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g3-027",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "_____ of the two rooms has a window, so they are both quite dark.",
+      "choices": [
+        "Neither",
+        "Both",
+        "All",
+        "Every"
+      ],
+      "answer": 0,
+      "explanation": "「どちらの部屋にも窓がない」ので Neither。単数扱いなので動詞は has。Both なら have になる。",
+      "tags": [
+        "grammar",
+        "agreement",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g3-028",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Each room _____ its own bathroom.",
+      "choices": [
+        "has",
+        "have",
+        "having",
+        "are"
+      ],
+      "answer": 0,
+      "explanation": "Each ＋ 単数名詞は単数扱いなので has。",
+      "tags": [
+        "grammar",
+        "agreement"
+      ]
+    },
+    {
+      "id": "g3-029",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "We received _____ useful advice from the lawyer.",
+      "choices": [
+        "some",
+        "an",
+        "many",
+        "a few"
+      ],
+      "answer": 0,
+      "explanation": "advice は数えられない名詞なので、an・many・a few はつかない。",
+      "tags": [
+        "grammar",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g3-030",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "If you lost your badge, the front desk can give you _____.",
+      "choices": [
+        "another",
+        "other",
+        "the others",
+        "each other"
+      ],
+      "answer": 0,
+      "explanation": "「（同じ種類の）もう1つ」は another。other は単独では使えない。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g3-031",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The two speakers introduced _____ to the audience.",
+      "choices": [
+        "themselves",
+        "they",
+        "their",
+        "theirs"
+      ],
+      "answer": 0,
+      "explanation": "「自分たちを紹介した（自己紹介した）」ので再帰代名詞 themselves。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g3-032",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "I can't find my umbrella, so may I borrow _____?",
+      "choices": [
+        "yours",
+        "your",
+        "you",
+        "yourself"
+      ],
+      "answer": 0,
+      "explanation": "「あなたのもの（傘）」は yours（＝ your umbrella）。",
+      "tags": [
+        "grammar",
+        "pronoun"
+      ]
+    },
+    {
+      "id": "g3-033",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The guide told us _____ to park the bus.",
+      "choices": [
+        "where",
+        "what",
+        "who",
+        "which"
+      ],
+      "answer": 0,
+      "explanation": "「どこにバスをとめるか」は where to park。後ろに the bus という目的語があるので what や which は入らない。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g3-034",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The man _____ you met this morning is our new accountant.",
+      "choices": [
+        "that",
+        "which",
+        "whose",
+        "what"
+      ],
+      "answer": 0,
+      "explanation": "先行詞が人で、met の目的語になる関係代名詞なので that（who / whom でもよい）。which は物に使う。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g3-035",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Do you know _____ Ms. Hart will be at the party tonight?",
+      "choices": [
+        "whether",
+        "although",
+        "unless",
+        "despite"
+      ],
+      "answer": 0,
+      "explanation": "「ハートさんが来るかどうか」なので whether。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-036",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The team managed _____ the problem by noon.",
+      "choices": [
+        "to solve",
+        "solving",
+        "solve",
+        "solved"
+      ],
+      "answer": 0,
+      "explanation": "manage to ＋ 動詞の原形で「なんとか～する」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g3-037",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Would you mind _____ the window? It's cold in here.",
+      "choices": [
+        "closing",
+        "to close",
+        "close",
+        "closed"
+      ],
+      "answer": 0,
+      "explanation": "mind のあとは動名詞。Would you mind ～ing? は「～していただけませんか」。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g3-038",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Ms. Ueda finished the report without _____ anyone for help.",
+      "choices": [
+        "asking",
+        "ask",
+        "asked",
+        "to ask"
+      ],
+      "answer": 0,
+      "explanation": "前置詞 without のあとは動名詞。",
+      "tags": [
+        "grammar",
+        "gerund"
+      ]
+    },
+    {
+      "id": "g3-039",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The coffee is too hot _____ right now.",
+      "choices": [
+        "to drink",
+        "drinking",
+        "drink",
+        "drunk"
+      ],
+      "answer": 0,
+      "explanation": "too ～ to ... で「～すぎて…できない」。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g3-040",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The new chairs are more _____ than the old ones.",
+      "choices": [
+        "comfortable",
+        "comfort",
+        "comfortably",
+        "comforts"
+      ],
+      "answer": 0,
+      "explanation": "be動詞のあとなので形容詞 comfortable（座り心地がよい）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g3-041",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "The more you practice, the _____ you will become.",
+      "choices": [
+        "better",
+        "best",
+        "well",
+        "good"
+      ],
+      "answer": 0,
+      "explanation": "The ＋ 比較級 ～, the ＋ 比較級 ... で「～すればするほど…」。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g3-042",
+      "type": "SENTENCE_COMPLETION",
+      "level": 2,
+      "prompt": "Room A is twice as _____ as Room B.",
+      "choices": [
+        "large",
+        "larger",
+        "largest",
+        "largely"
+      ],
+      "answer": 0,
+      "explanation": "twice as ～ as ... で「…の2倍～」。as と as の間は形容詞のもとの形。",
+      "tags": [
+        "grammar",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g3-043",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The contract will be _____ renewed unless either party objects.",
+      "choices": [
+        "automatically",
+        "automatic",
+        "automate",
+        "automation"
+      ],
+      "answer": 0,
+      "explanation": "will be renewed（更新される）を説明するので副詞 automatically（自動的に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-044",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Nolan made a _____ argument for increasing the research budget.",
+      "choices": [
+        "persuasive",
+        "persuade",
+        "persuasively",
+        "persuasion"
+      ],
+      "answer": 0,
+      "explanation": "名詞 argument の前なので形容詞 persuasive（説得力のある）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-045",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The consultant's _____ are summarized on the final page of the report.",
+      "choices": [
+        "recommendations",
+        "recommends",
+        "recommended",
+        "recommending"
+      ],
+      "answer": 0,
+      "explanation": "所有格のあとで、動詞 are の主語なので複数の名詞 recommendations（提言）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-046",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The company has shown a strong _____ to reducing waste.",
+      "choices": [
+        "commitment",
+        "commit",
+        "committed",
+        "committing"
+      ],
+      "answer": 0,
+      "explanation": "a strong のあとなので名詞。commitment to ～ing は「～することへの真剣な取り組み」。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-047",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ trained staff will be on hand to answer technical questions.",
+      "choices": [
+        "Highly",
+        "High",
+        "Higher",
+        "Highest"
+      ],
+      "answer": 0,
+      "explanation": "過去分詞 trained を強める副詞は highly（高度に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-048",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The updated software is _____ more secure than the previous version.",
+      "choices": [
+        "substantially",
+        "substantial",
+        "substance",
+        "substantiate"
+      ],
+      "answer": 0,
+      "explanation": "比較級 more secure を強めるので副詞 substantially（かなり、大幅に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "comparison"
+      ]
+    },
+    {
+      "id": "g3-049",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The product launch was _____ successful, exceeding all sales targets.",
+      "choices": [
+        "remarkably",
+        "remarkable",
+        "remark",
+        "remarked"
+      ],
+      "answer": 0,
+      "explanation": "形容詞 successful を強めるので副詞 remarkably（目立って、非常に）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-050",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "All laboratory equipment must be handled with _____.",
+      "choices": [
+        "caution",
+        "cautious",
+        "cautiously",
+        "cautioned"
+      ],
+      "answer": 0,
+      "explanation": "前置詞 with のあとなので名詞。with caution で「注意して」。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-051",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The city council gave its _____ for the construction of a new stadium.",
+      "choices": [
+        "approval",
+        "approve",
+        "approving",
+        "approved"
+      ],
+      "answer": 0,
+      "explanation": "所有格 its のあとなので名詞 approval（承認）。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-052",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Mr. Haas is an _____ in the field of renewable energy.",
+      "choices": [
+        "expert",
+        "expertise",
+        "expertly",
+        "expertness"
+      ],
+      "answer": 0,
+      "explanation": "Mr. Haas ＝ 人なので expert（専門家）。expertise は「専門知識」。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "g3-053",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The number of subscribers _____ steadily over the last two years.",
+      "choices": [
+        "has grown",
+        "have grown",
+        "grow",
+        "is growing"
+      ],
+      "answer": 0,
+      "explanation": "主語は The number（数）なので単数。over the last two years（この2年間）があるので現在完了。",
+      "tags": [
+        "grammar",
+        "agreement",
+        "tense"
+      ]
+    },
+    {
+      "id": "g3-054",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "By the end of next month, the crew _____ the lobby renovation.",
+      "choices": [
+        "will have completed",
+        "has completed",
+        "is completed",
+        "had completed"
+      ],
+      "answer": 0,
+      "explanation": "未来のある時点までに終わっていることは未来完了 will have ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "tense",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-055",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The board recommended that the merger _____ until next year.",
+      "choices": [
+        "be delayed",
+        "is delayed",
+        "was delayed",
+        "will delay"
+      ],
+      "answer": 0,
+      "explanation": "recommend that のあとは、主語に関係なく動詞の原形。「延期される」なので be delayed。",
+      "tags": [
+        "grammar",
+        "subjunctive",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-056",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "If the supplier had delivered on time, we _____ the deadline.",
+      "choices": [
+        "would have met",
+        "will meet",
+        "have met",
+        "had met"
+      ],
+      "answer": 0,
+      "explanation": "過去の事実とちがう仮定（仮定法過去完了）。If ＋ had ＋ 過去分詞, 主語 ＋ would have ＋ 過去分詞。",
+      "tags": [
+        "grammar",
+        "subjunctive",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-057",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ in 1975, the firm now employs over 3,000 people.",
+      "choices": [
+        "Founded",
+        "Founding",
+        "Found",
+        "Having founded"
+      ],
+      "answer": 0,
+      "explanation": "会社は「設立された」側なので過去分詞で始める分詞構文。found（設立する）の過去分詞は founded。",
+      "tags": [
+        "grammar",
+        "participle",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-058",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The article _____ in yesterday's newspaper contains several errors.",
+      "choices": [
+        "published",
+        "publishing",
+        "publishes",
+        "was published"
+      ],
+      "answer": 0,
+      "explanation": "文の動詞は contains。「新聞にのせられた記事」なので、過去分詞 published が後ろから article を説明する。",
+      "tags": [
+        "grammar",
+        "participle"
+      ]
+    },
+    {
+      "id": "g3-059",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Anyone _____ to volunteer should contact Ms. Bell by Wednesday.",
+      "choices": [
+        "wishing",
+        "wishes",
+        "wished",
+        "wish"
+      ],
+      "answer": 0,
+      "explanation": "文の動詞は should contact。「希望する人はだれでも」なので、現在分詞 wishing が Anyone を説明する。",
+      "tags": [
+        "grammar",
+        "participle"
+      ]
+    },
+    {
+      "id": "g3-060",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ the survey, most customers prefer to shop online.",
+      "choices": [
+        "According to",
+        "Even though",
+        "In addition",
+        "Because"
+      ],
+      "answer": 0,
+      "explanation": "後ろが名詞だけなので前置詞の働きをするもの。according to ～ は「～によると」。",
+      "tags": [
+        "grammar",
+        "preposition"
+      ]
+    },
+    {
+      "id": "g3-061",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ an increase in fuel costs, shipping fees will go up in July.",
+      "choices": [
+        "Owing to",
+        "Since",
+        "Even if",
+        "In order to"
+      ],
+      "answer": 0,
+      "explanation": "後ろが名詞なので owing to ～（～のために）。since が理由を表すときは後ろに文が来る。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-062",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The office will relocate in May; _____, all phone numbers will remain the same.",
+      "choices": [
+        "however",
+        "although",
+        "despite",
+        "whereas"
+      ],
+      "answer": 0,
+      "explanation": "2つの文の間で「しかし」と流れを変える副詞は however。although・whereas は接続詞、despite は前置詞。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-063",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The heating system failed twice last winter. _____, the owner has decided to replace it.",
+      "choices": [
+        "Therefore",
+        "Nevertheless",
+        "Whereas",
+        "Otherwise"
+      ],
+      "answer": 0,
+      "explanation": "「2回故障した」→「だから取りかえる」という流れなので Therefore。Nevertheless は「それでも」。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-064",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Reserve your seat now; _____, you may not be able to attend.",
+      "choices": [
+        "otherwise",
+        "therefore",
+        "moreover",
+        "likewise"
+      ],
+      "answer": 0,
+      "explanation": "「そうしないと」という意味の otherwise。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-065",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ the applicant has relevant experience is more important than his or her age.",
+      "choices": [
+        "Whether",
+        "Unless",
+        "Although",
+        "Because"
+      ],
+      "answer": 0,
+      "explanation": "is の前までが主語。「経験があるかどうか」という名詞のかたまりを作るのは Whether。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-066",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Employees may take unpaid leave _____ they obtain their supervisor's permission.",
+      "choices": [
+        "as long as",
+        "as well as",
+        "in case of",
+        "so that"
+      ],
+      "answer": 0,
+      "explanation": "「許可をもらえば」という条件なので as long as（～するかぎり）。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-067",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ the new manager arrives, Ms. Sato will run the department.",
+      "choices": [
+        "Until",
+        "By",
+        "During",
+        "Within"
+      ],
+      "answer": 0,
+      "explanation": "後ろが「主語＋動詞」なので接続詞 Until（～するまで）。By・During・Within は前置詞。",
+      "tags": [
+        "grammar",
+        "conjunction",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-068",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Please bring a jacket _____ it gets cold in the evening.",
+      "choices": [
+        "in case",
+        "in case of",
+        "despite",
+        "whether"
+      ],
+      "answer": 0,
+      "explanation": "後ろが「主語＋動詞」なので in case（～するといけないから）。in case of の後ろは名詞。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-069",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The app is not only easy to use _____ also free of charge.",
+      "choices": [
+        "but",
+        "and",
+        "or",
+        "nor"
+      ],
+      "answer": 0,
+      "explanation": "not only A but also B で「A だけでなく B も」。",
+      "tags": [
+        "grammar",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "g3-070",
+      "type": "SENTENCE_COMPLETION",
+      "level": 4,
+      "prompt": "Rarely _____ such a high response rate to a customer survey.",
+      "choices": [
+        "do we see",
+        "we see",
+        "we do see",
+        "we have seen"
+      ],
+      "answer": 0,
+      "explanation": "否定の意味の副詞 rarely（めったに～ない）が文の最初に来ると、疑問文と同じ語順になる。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "g3-071",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The building _____ roof was damaged in the storm will be repaired next week.",
+      "choices": [
+        "whose",
+        "which",
+        "that",
+        "what"
+      ],
+      "answer": 0,
+      "explanation": "「その建物の屋根」という所有の関係なので whose。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g3-072",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The conference center, _____ we held last year's event, has been sold.",
+      "choices": [
+        "where",
+        "which",
+        "that",
+        "what"
+      ],
+      "answer": 0,
+      "explanation": "後ろが「私たちはイベントを開いた」と完全な文なので関係副詞 where（＝ in which）。",
+      "tags": [
+        "grammar",
+        "relative",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-073",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The speaker explained _____ had caused the delay.",
+      "choices": [
+        "what",
+        "that",
+        "how",
+        "where"
+      ],
+      "answer": 0,
+      "explanation": "explained の目的語で、had caused の主語にもなるので what（何が～したのか）。",
+      "tags": [
+        "grammar",
+        "relative"
+      ]
+    },
+    {
+      "id": "g3-074",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Quinn, with _____ I worked for five years, has started her own business.",
+      "choices": [
+        "whom",
+        "who",
+        "which",
+        "that"
+      ],
+      "answer": 0,
+      "explanation": "前置詞のすぐあとに置ける、人を表す関係代名詞は whom。",
+      "tags": [
+        "grammar",
+        "relative",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-075",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "All the hotels near the station were full, so we had to look for a room _____.",
+      "choices": [
+        "elsewhere",
+        "otherwise",
+        "instead of",
+        "whenever"
+      ],
+      "answer": 0,
+      "explanation": "「ほかの場所で」という副詞 elsewhere。",
+      "tags": [
+        "grammar",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "g3-076",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The two candidates are _____ qualified for the position.",
+      "choices": [
+        "equally",
+        "equal",
+        "equality",
+        "equalize"
+      ],
+      "answer": 0,
+      "explanation": "形容詞 qualified を説明するので副詞 equally（同じくらい）。",
+      "tags": [
+        "grammar",
+        "part-of-speech",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-077",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "We have _____ any paper left, so please order some today.",
+      "choices": [
+        "hardly",
+        "ever",
+        "almost",
+        "already"
+      ],
+      "answer": 0,
+      "explanation": "hardly any ～ で「ほとんど～ない」。",
+      "tags": [
+        "grammar",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g3-078",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The schedule is subject _____ change without notice.",
+      "choices": [
+        "to",
+        "for",
+        "of",
+        "with"
+      ],
+      "answer": 0,
+      "explanation": "be subject to ～ で「～することがある、～の対象になる」。お知らせの決まり文句。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-079",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Employees are eligible _____ a bonus after one year of service.",
+      "choices": [
+        "for",
+        "to",
+        "with",
+        "of"
+      ],
+      "answer": 0,
+      "explanation": "be eligible for ＋ 名詞で「～を受ける資格がある」。to の後ろは動詞の原形になる。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-080",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The invoice was sent _____ error, so please disregard it.",
+      "choices": [
+        "in",
+        "on",
+        "for",
+        "at"
+      ],
+      "answer": 0,
+      "explanation": "in error で「まちがって」（＝ by mistake）。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-081",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "_____ behalf of the entire team, I would like to thank you for your support.",
+      "choices": [
+        "On",
+        "By",
+        "At",
+        "For"
+      ],
+      "answer": 0,
+      "explanation": "on behalf of ～ で「～を代表して、～の代わりに」。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-082",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The new model will be available _____ the next few weeks.",
+      "choices": [
+        "within",
+        "until",
+        "by",
+        "since"
+      ],
+      "answer": 0,
+      "explanation": "「これから数週間以内に」なので within。by の後ろは期限の時点（by Friday など）。",
+      "tags": [
+        "grammar",
+        "preposition",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-083",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The store offers a wide _____ of kitchen appliances.",
+      "choices": [
+        "range",
+        "rank",
+        "rate",
+        "row"
+      ],
+      "answer": 0,
+      "explanation": "a wide range of ～ で「幅広い種類の～」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-084",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "If the item is faulty, we will issue a full _____.",
+      "choices": [
+        "refund",
+        "fare",
+        "salary",
+        "budget"
+      ],
+      "answer": 0,
+      "explanation": "issue a full refund で「全額を返金する」。fare は「運賃」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-085",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Diaz was asked to _____ the meeting while the director was absent.",
+      "choices": [
+        "chair",
+        "arrive",
+        "apply",
+        "respond"
+      ],
+      "answer": 0,
+      "explanation": "chair a meeting で「会議の議長をする」。ほかの動詞は、すぐ後ろに目的語を置けない。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-086",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "We need to _____ a solution before the client arrives.",
+      "choices": [
+        "come up with",
+        "get along with",
+        "look down on",
+        "run out of"
+      ],
+      "answer": 0,
+      "explanation": "come up with ～ で「（案や答え）を思いつく、考え出す」。",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-087",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The event has been _____ off because too few people signed up.",
+      "choices": [
+        "called",
+        "turned",
+        "looked",
+        "given"
+      ],
+      "answer": 0,
+      "explanation": "call off で「中止する」（＝ cancel）。",
+      "tags": [
+        "grammar",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "g3-088",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The manager had the contract _____ by a lawyer before signing it.",
+      "choices": [
+        "reviewed",
+        "review",
+        "reviewing",
+        "to review"
+      ],
+      "answer": 0,
+      "explanation": "have ＋ 物 ＋ 過去分詞で「～を…してもらう」。契約書は「確認される」側。",
+      "tags": [
+        "grammar",
+        "causative",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-089",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The loud music made it difficult _____ on the presentation.",
+      "choices": [
+        "to concentrate",
+        "concentrating",
+        "concentrate",
+        "concentrated"
+      ],
+      "answer": 0,
+      "explanation": "make it ＋ 形容詞 ＋ to ～ で「～することを…にする」。it は to 以下を指す。",
+      "tags": [
+        "grammar",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "g3-090",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Staff members object to _____ on weekends without extra pay.",
+      "choices": [
+        "working",
+        "work",
+        "worked",
+        "be working"
+      ],
+      "answer": 0,
+      "explanation": "object to ～（～に反対する）の to は前置詞なので、後ろは動名詞。",
+      "tags": [
+        "grammar",
+        "gerund",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-091",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Ms. Ellis has no experience _____ large groups of people.",
+      "choices": [
+        "managing",
+        "manage",
+        "manages",
+        "managed"
+      ],
+      "answer": 0,
+      "explanation": "experience (in) ～ing で「～した経験」。",
+      "tags": [
+        "grammar",
+        "gerund",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-092",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The company would rather _____ its current staff than hire new people.",
+      "choices": [
+        "train",
+        "training",
+        "to train",
+        "trained"
+      ],
+      "answer": 0,
+      "explanation": "would rather ＋ 動詞の原形 ＋ than ... で「…するよりむしろ～したい」。",
+      "tags": [
+        "grammar",
+        "modal",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-093",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "Of the three designs, the second one is the _____ expensive to produce.",
+      "choices": [
+        "least",
+        "less",
+        "lesser",
+        "little"
+      ],
+      "answer": 0,
+      "explanation": "3つの中で比べているので最上級。the least ～ で「最も～でない」。",
+      "tags": [
+        "grammar",
+        "comparison",
+        "business"
+      ]
+    },
+    {
+      "id": "g3-094",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "This year's event attracted twice as _____ visitors as last year's.",
+      "choices": [
+        "many",
+        "much",
+        "more",
+        "most"
+      ],
+      "answer": 0,
+      "explanation": "as と as の間はもとの形。visitors は数えられる名詞なので many。",
+      "tags": [
+        "grammar",
+        "comparison",
+        "quantity"
+      ]
+    },
+    {
+      "id": "g3-095",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "No other store in town sells _____ high-quality furniture at this price.",
+      "choices": [
+        "such",
+        "so",
+        "too",
+        "much"
+      ],
+      "answer": 0,
+      "explanation": "「形容詞 ＋ 名詞」を強めるのは such（これほど～な）。so や too は、この形では使えない。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "g3-096",
+      "type": "SENTENCE_COMPLETION",
+      "level": 3,
+      "prompt": "The instructions should be simple _____ for anyone to understand.",
+      "choices": [
+        "enough",
+        "so",
+        "too",
+        "very"
+      ],
+      "answer": 0,
+      "explanation": "形容詞 ＋ enough で「十分に～」。enough だけは形容詞の後ろに置く。",
+      "tags": [
+        "grammar",
+        "part-of-speech"
+      ]
+    },
+    {
+      "id": "wo3-001",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "空港に着いたら知らせてください。",
+      "choices": [
+        "Let",
+        "me",
+        "know",
+        "when",
+        "you",
+        "arrive",
+        "at",
+        "the",
+        "airport."
+      ],
+      "explanation": "let me know で「知らせる」。when のあとは、未来のことでも現在形 arrive。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-002",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "彼女は私たちの会社で最も優秀なエンジニアの1人です。",
+      "choices": [
+        "She",
+        "is",
+        "one",
+        "of",
+        "the",
+        "best",
+        "engineers",
+        "in",
+        "our",
+        "company."
+      ],
+      "explanation": "one of the ＋ 最上級 ＋ 複数名詞で「最も～な…の1人（1つ）」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-003",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "彼がパーティーに来るかどうか、よくわかりません。",
+      "choices": [
+        "I'm",
+        "not",
+        "sure",
+        "if",
+        "he",
+        "will",
+        "come",
+        "to",
+        "the",
+        "party."
+      ],
+      "explanation": "I'm not sure if ～ で「～かどうかわからない」。「～かどうか」の if のあとは、未来のことなら will を使う。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-004",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "その箱は重すぎて、私には持ち上げられませんでした。",
+      "choices": [
+        "The",
+        "box",
+        "was",
+        "too",
+        "heavy",
+        "for",
+        "me",
+        "to",
+        "lift."
+      ],
+      "explanation": "too ～ for 人 to ... で「～すぎて人には…できない」。lift のあとに it はつけない。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-005",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "上司は私に、正午までに報告書を仕上げるように言いました。",
+      "choices": [
+        "My",
+        "boss",
+        "told",
+        "me",
+        "to",
+        "finish",
+        "the",
+        "report",
+        "by",
+        "noon."
+      ],
+      "explanation": "tell 人 to ～ で「人に～するように言う」。by noon は「正午までに」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-006",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "新しい食堂は、古い食堂の2倍の広さです。",
+      "choices": [
+        "The",
+        "new",
+        "cafeteria",
+        "is",
+        "twice",
+        "as",
+        "large",
+        "as",
+        "the",
+        "old",
+        "one."
+      ],
+      "explanation": "twice as ～ as ... で「…の2倍～」。one は cafeteria の言いかえ。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-007",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "このデザインをどう思いますか。",
+      "choices": [
+        "What",
+        "do",
+        "you",
+        "think",
+        "of",
+        "this",
+        "design?"
+      ],
+      "explanation": "「どう思うか」は How ではなく What do you think of ～?",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-008",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "店で自転車を修理してもらいました。",
+      "choices": [
+        "I",
+        "had",
+        "my",
+        "bicycle",
+        "repaired",
+        "at",
+        "the",
+        "shop."
+      ],
+      "explanation": "have ＋ 物 ＋ 過去分詞で「～を…してもらう」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-009",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "この部屋は採用面接に使われます。",
+      "choices": [
+        "This",
+        "room",
+        "is",
+        "used",
+        "for",
+        "job",
+        "interviews."
+      ],
+      "explanation": "is used for ～ で「～のために使われる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-010",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "ドアのそばに立っている男性は、私たちの新しい部長です。",
+      "choices": [
+        "The",
+        "man",
+        "standing",
+        "by",
+        "the",
+        "door",
+        "is",
+        "our",
+        "new",
+        "manager."
+      ],
+      "explanation": "standing by the door が、後ろから The man を説明する。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-011",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "彼はとても疲れていたので、電車で眠ってしまいました。",
+      "choices": [
+        "He",
+        "was",
+        "so",
+        "tired",
+        "that",
+        "he",
+        "fell",
+        "asleep",
+        "on",
+        "the",
+        "train."
+      ],
+      "explanation": "so ～ that ... で「とても～なので…」。fall asleep は「眠りに落ちる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-012",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "時間どおりに着くことが大切です。",
+      "choices": [
+        "It",
+        "is",
+        "important",
+        "to",
+        "arrive",
+        "on",
+        "time."
+      ],
+      "explanation": "It is ～ to ... で「…することは～だ」。on time は「時間どおりに」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-013",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "どのくらいの頻度で出張しますか。",
+      "choices": [
+        "How",
+        "often",
+        "do",
+        "you",
+        "travel",
+        "for",
+        "work?"
+      ],
+      "explanation": "How often は回数・頻度をたずねる。travel for work は「仕事で旅行する ＝ 出張する」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-014",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "滞在中、スタッフは私たちにとても親切でした。",
+      "choices": [
+        "The",
+        "staff",
+        "were",
+        "very",
+        "kind",
+        "to",
+        "us",
+        "during",
+        "our",
+        "stay."
+      ],
+      "explanation": "be kind to 人で「人に親切だ」。during our stay は「滞在中」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-015",
+      "type": "WORD_ORDER",
+      "level": 2,
+      "prompt": "雨の中を出かけるより、家にいたいです。",
+      "choices": [
+        "I'd",
+        "rather",
+        "stay",
+        "home",
+        "than",
+        "go",
+        "out",
+        "in",
+        "the",
+        "rain."
+      ],
+      "explanation": "I'd rather A than B で「B するより A したい」。A と B は動詞の原形。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-016",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "明日までに返信していただけるとありがたいです。",
+      "choices": [
+        "We",
+        "would",
+        "appreciate",
+        "it",
+        "if",
+        "you",
+        "could",
+        "reply",
+        "by",
+        "tomorrow."
+      ],
+      "explanation": "We would appreciate it if you could ～ は、ていねいな依頼の決まり文句。it を忘れないこと。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-017",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "価格は季節によって変わります。",
+      "choices": [
+        "The",
+        "price",
+        "varies",
+        "depending",
+        "on",
+        "the",
+        "season."
+      ],
+      "explanation": "vary は「変わる、さまざまである」。depending on ～ は「～によって、～しだいで」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-018",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "私が最も驚いたのは、工場の大きさでした。",
+      "choices": [
+        "What",
+        "surprised",
+        "me",
+        "most",
+        "was",
+        "the",
+        "size",
+        "of",
+        "the",
+        "factory."
+      ],
+      "explanation": "What surprised me most（私を最も驚かせたこと）が主語。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-019",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "新しい方針は、すべての正社員に適用されます。",
+      "choices": [
+        "The",
+        "new",
+        "policy",
+        "applies",
+        "to",
+        "all",
+        "full-time",
+        "employees."
+      ],
+      "explanation": "apply to ～ で「～に適用される」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-020",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼女は1時間以上待たされました。",
+      "choices": [
+        "She",
+        "was",
+        "made",
+        "to",
+        "wait",
+        "for",
+        "over",
+        "an",
+        "hour."
+      ],
+      "explanation": "make 人 ～（人に～させる）を受け身にすると be made to ～。to が必要になる。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-021",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "準備する時間がもっとあればいいのに。",
+      "choices": [
+        "I",
+        "wish",
+        "I",
+        "had",
+        "more",
+        "time",
+        "to",
+        "prepare."
+      ],
+      "explanation": "I wish ＋ 過去形で、今の事実とちがう願いを表す。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-022",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その会社は、本社を大阪に移すことを検討しています。",
+      "choices": [
+        "The",
+        "company",
+        "is",
+        "considering",
+        "moving",
+        "its",
+        "headquarters",
+        "to",
+        "Osaka."
+      ],
+      "explanation": "consider のあとは動名詞。headquarters は「本社」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-023",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "自分の昼食を持ってくる必要はありません。",
+      "choices": [
+        "There",
+        "is",
+        "no",
+        "need",
+        "to",
+        "bring",
+        "your",
+        "own",
+        "lunch."
+      ],
+      "explanation": "There is no need to ～ で「～する必要はない」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-024",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "掃除の前に、その機械の電源を切らなければなりません。",
+      "choices": [
+        "The",
+        "machine",
+        "must",
+        "be",
+        "turned",
+        "off",
+        "before",
+        "cleaning."
+      ],
+      "explanation": "turn off（電源を切る）の受け身に must がついた形 must be turned off。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-025",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "彼は、その計画のことを何でも知っているかのように話します。",
+      "choices": [
+        "He",
+        "speaks",
+        "as",
+        "if",
+        "he",
+        "knew",
+        "everything",
+        "about",
+        "the",
+        "project."
+      ],
+      "explanation": "as if ＋ 過去形で「まるで～かのように」（実際はちがう）。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-026",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その決定に文句を言っても無駄です。",
+      "choices": [
+        "It",
+        "is",
+        "no",
+        "use",
+        "complaining",
+        "about",
+        "the",
+        "decision."
+      ],
+      "explanation": "It is no use ～ing で「～しても無駄だ」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-027",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "どんなに忙しくても、彼女はすべてのメールに返信します。",
+      "choices": [
+        "No",
+        "matter",
+        "how",
+        "busy",
+        "she",
+        "is,",
+        "she",
+        "replies",
+        "to",
+        "every",
+        "e-mail."
+      ],
+      "explanation": "No matter how ＋ 形容詞 ＋ 主語 ＋ 動詞で「どんなに～でも」。reply to ～ は「～に返信する」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-028",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "この計画の担当者は休暇中です。",
+      "choices": [
+        "The",
+        "person",
+        "in",
+        "charge",
+        "of",
+        "this",
+        "project",
+        "is",
+        "on",
+        "leave."
+      ],
+      "explanation": "in charge of ～ は「～を担当している」。on leave は「休暇中」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-029",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "仕事を終わらせる時間がなくなってきています。",
+      "choices": [
+        "We",
+        "are",
+        "running",
+        "out",
+        "of",
+        "time",
+        "to",
+        "finish",
+        "the",
+        "work."
+      ],
+      "explanation": "run out of ～ で「～を使い果たす、～がなくなる」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-030",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "これが、計画が遅れた理由です。",
+      "choices": [
+        "This",
+        "is",
+        "the",
+        "reason",
+        "why",
+        "the",
+        "project",
+        "was",
+        "delayed."
+      ],
+      "explanation": "the reason why ＋ 主語 ＋ 動詞で「～する理由」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-031",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "その機械は年に1回点検してもらうべきです。",
+      "choices": [
+        "You",
+        "should",
+        "have",
+        "the",
+        "machine",
+        "checked",
+        "once",
+        "a",
+        "year."
+      ],
+      "explanation": "have ＋ 物 ＋ 過去分詞で「～を…してもらう」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-032",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "私がよく行っていた店は廃業しました。",
+      "choices": [
+        "The",
+        "shop",
+        "I",
+        "used",
+        "to",
+        "visit",
+        "has",
+        "gone",
+        "out",
+        "of",
+        "business."
+      ],
+      "explanation": "I used to visit（以前よく行った）が The shop を説明する。go out of business は「廃業する」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-033",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "このボタンを押すだけでいいのです。",
+      "choices": [
+        "All",
+        "you",
+        "have",
+        "to",
+        "do",
+        "is",
+        "press",
+        "this",
+        "button."
+      ],
+      "explanation": "All you have to do is ＋ 動詞の原形で「～しさえすればよい」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-034",
+      "type": "WORD_ORDER",
+      "level": 3,
+      "prompt": "昨日になってやっと、そのまちがいに気づきました。",
+      "choices": [
+        "It",
+        "was",
+        "not",
+        "until",
+        "yesterday",
+        "that",
+        "I",
+        "noticed",
+        "the",
+        "mistake."
+      ],
+      "explanation": "It was not until ～ that ... で「～になって初めて…した」。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    },
+    {
+      "id": "wo3-035",
+      "type": "WORD_ORDER",
+      "level": 4,
+      "prompt": "彼から電話が来て初めて、その約束を思い出しました。",
+      "choices": [
+        "Not",
+        "until",
+        "he",
+        "called",
+        "did",
+        "I",
+        "remember",
+        "the",
+        "appointment."
+      ],
+      "explanation": "Not until ～ が文の最初に来ると、後ろは疑問文と同じ語順（did I remember）になる。",
+      "tags": [
+        "grammar",
+        "word-order"
+      ]
+    }
+  ]
+}

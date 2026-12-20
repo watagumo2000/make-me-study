@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 1,
+  "packId": "passages-3",
+  "passages": [
+    {
+      "id": "tc3-001",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Notice（お知らせ）",
+      "text": "Dear Guests,\n\nThe hotel swimming pool will be [1] for cleaning on Tuesday, June 6. It will open again at 9 a.m. on Wednesday. [2] the pool is closed, you may use the fitness room on the second floor at no extra cost. [3]. We are sorry for the trouble and thank you for your [4].\n\nBayview Hotel",
+      "questions": [
+        {
+          "id": "tc3-001-1",
+          "prompt": "[1]",
+          "choices": [
+            "closed",
+            "closing",
+            "close",
+            "closes"
+          ],
+          "answer": 0,
+          "explanation": "「閉められる」という受け身なので過去分詞 closed。",
+          "tags": [
+            "grammar",
+            "passive"
+          ]
+        },
+        {
+          "id": "tc3-001-2",
+          "prompt": "[2]",
+          "choices": [
+            "While",
+            "During",
+            "Despite",
+            "Until"
+          ],
+          "answer": 0,
+          "explanation": "後ろが「主語＋動詞」で「閉まっている間」なので接続詞 While。During の後ろは名詞。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc3-001-3",
+          "prompt": "[3]",
+          "choices": [
+            "Please bring your room key to enter it",
+            "The pool is open every evening",
+            "Breakfast was served this morning",
+            "The fitness room was sold last year"
+          ],
+          "answer": 0,
+          "explanation": "前の文がフィットネスルームの案内なので、そこに入る方法（部屋の鍵を持ってくる）を伝える文が合う。it はフィットネスルームのこと。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc3-001-4",
+          "prompt": "[4]",
+          "choices": [
+            "understanding",
+            "understand",
+            "understood",
+            "understandable"
+          ],
+          "answer": 0,
+          "explanation": "所有格 your のあとなので名詞。Thank you for your understanding は「ご理解ありがとうございます」。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc3-002",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: Sarah Mills\nFrom: Brian Cho\nSubject: Lunch meeting\n\nHi Sarah,\n\nI'm afraid I have to [1] our lunch meeting tomorrow. A client has asked me to visit her office in the morning, and I will not be back [2] 2 p.m. Are you free on Thursday instead? [3]. They serve good pasta, and it is usually quiet there. Please let me know [4] that day works for you.\n\nBrian",
+      "questions": [
+        {
+          "id": "tc3-002-1",
+          "prompt": "[1]",
+          "choices": [
+            "postpone",
+            "attend",
+            "enjoy",
+            "remember"
+          ],
+          "answer": 0,
+          "explanation": "「別の日にできないか」と続くので postpone（延期する）。",
+          "tags": [
+            "vocabulary",
+            "business"
+          ]
+        },
+        {
+          "id": "tc3-002-2",
+          "prompt": "[2]",
+          "choices": [
+            "until",
+            "for",
+            "since",
+            "while"
+          ],
+          "answer": 0,
+          "explanation": "not ～ until ... で「…まで～ない」。「午後2時まで戻らない」。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc3-002-3",
+          "prompt": "[3]",
+          "choices": [
+            "We could try the new Italian restaurant on King Street",
+            "I do not eat lunch on weekdays",
+            "The client liked our product very much",
+            "My office is closed on Thursday"
+          ],
+          "answer": 0,
+          "explanation": "すぐ後の They serve good pasta（そこはおいしいパスタを出す）の They が指す店の話が必要。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc3-002-4",
+          "prompt": "[4]",
+          "choices": [
+            "if",
+            "unless",
+            "but",
+            "so"
+          ],
+          "answer": 0,
+          "explanation": "let me know if ～ で「～かどうか知らせて」。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-001",
+      "type": "READING_COMPREHENSION",
+      "level": 2,
+      "title": "Notice（お知らせ）",
+      "text": "Maple Street Parking Lot — New Rules\n\nFrom October 1, all drivers must use the new ticket machine next to the entrance. Please take a ticket when you enter and pay at the machine before you return to your car. The first 30 minutes are free. After that, the price is $2 per hour.\n\nCustomers of Maple Street Bookstore can park for free for up to two hours. Show your parking ticket to a store clerk when you pay for your books.\n\nIf you lose your ticket, please call 555-0142.",
+      "questions": [
+        {
+          "id": "r3-001-1",
+          "prompt": "What is the notice mainly about?",
+          "choices": [
+            "How to use a parking lot",
+            "How to get to a bookstore",
+            "A new bus service",
+            "A job at a ticket office"
+          ],
+          "answer": 0,
+          "explanation": "新しい券売機の使い方や料金を説明しているので、「駐車場の使い方」。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-001-2",
+          "prompt": "How much does it cost to park for 20 minutes?",
+          "choices": [
+            "Nothing",
+            "$1",
+            "$2",
+            "$4"
+          ],
+          "answer": 0,
+          "explanation": "「The first 30 minutes are free」とあるので、20分なら無料。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-001-3",
+          "prompt": "What should bookstore customers do to park for free?",
+          "choices": [
+            "Show their ticket at the store",
+            "Call the parking office",
+            "Park behind the bookstore",
+            "Buy a ticket online"
+          ],
+          "answer": 0,
+          "explanation": "「Show your parking ticket to a store clerk」とある。store clerk は店員。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-002",
+      "type": "READING_COMPREHENSION",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: All Staff\nFrom: Karen Holt, Office Manager\nSubject: New coffee machine\n\nGood morning, everyone.\n\nOur new coffee machine will arrive on Monday. It will be placed in the break room on the fourth floor, where the old one is now. The new machine makes coffee, tea, and hot chocolate, and all drinks will be free for employees.\n\nPlease clean the machine after you use it. There is a list of simple steps on the wall. Also, to cut down on waste, we will stop providing paper cups next week, so please bring your own cup.\n\nThank you,\nKaren",
+      "questions": [
+        {
+          "id": "r3-002-1",
+          "prompt": "Where will the new machine be?",
+          "choices": [
+            "In the break room",
+            "In Ms. Holt's office",
+            "In the lobby",
+            "On the first floor"
+          ],
+          "answer": 0,
+          "explanation": "「It will be placed in the break room on the fourth floor」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-002-2",
+          "prompt": "What are employees asked to bring?",
+          "choices": [
+            "A cup",
+            "Some tea",
+            "A cleaning cloth",
+            "Money for drinks"
+          ],
+          "answer": 0,
+          "explanation": "「please bring your own cup」とある。紙コップの提供をやめるため。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-002-3",
+          "prompt": "The phrase \"cut down on\" is closest in meaning to",
+          "choices": [
+            "reduce",
+            "collect",
+            "sell",
+            "hide"
+          ],
+          "answer": 0,
+          "explanation": "cut down on waste は「ごみを減らす」。reduce と同じ意味。",
+          "tags": [
+            "reading",
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-003",
+      "type": "READING_COMPREHENSION",
+      "level": 2,
+      "title": "Online review（口コミ）",
+      "text": "★★★★★ Perfect for a family trip\n\nWe stayed at Pine Lake Cabins for three nights in August. Our cabin was clean and had a small kitchen, so we cooked dinner there every night. The children loved swimming in the lake and riding the free bicycles.\n\nThe only problem was that the cabin was hard to find at night because there were few signs on the road. I told the owner about this, and she said she would put up more signs soon. We are already planning to go back next summer.\n\n— Helen Ortiz",
+      "questions": [
+        {
+          "id": "r3-003-1",
+          "prompt": "How did the family have dinner?",
+          "choices": [
+            "They cooked it themselves",
+            "They ate at a restaurant",
+            "They ordered it by phone",
+            "They ate with the owner"
+          ],
+          "answer": 0,
+          "explanation": "「had a small kitchen, so we cooked dinner there every night」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-003-2",
+          "prompt": "What problem does Ms. Ortiz mention?",
+          "choices": [
+            "It was difficult to find the cabin",
+            "The cabin was not clean",
+            "The bicycles were expensive",
+            "The lake was too cold"
+          ],
+          "answer": 0,
+          "explanation": "「the cabin was hard to find at night」とある。hard を difficult と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-003-3",
+          "prompt": "What is suggested about Ms. Ortiz?",
+          "choices": [
+            "She enjoyed her stay",
+            "She lives near the lake",
+            "She owns a cabin",
+            "She travels alone"
+          ],
+          "answer": 0,
+          "explanation": "星5つで、「来年の夏にまた行く予定」とあるので、滞在を楽しんだとわかる。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc3-101",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Email（Eメール）",
+      "text": "To: Martin Vogel\nFrom: Orders, Kestrel Office Supply\nSubject: Order 70218\n\nDear Mr. Vogel,\n\nThank you for your recent order of six desk lamps. Unfortunately, the model you selected is [1] out of stock because of unexpectedly high demand. We expect a new shipment by March 20. [2], we can send you a similar model, the Lumo 5, at the same price.\n\n[3]. If we do not hear from you by March 10, we will hold your original order until the lamps arrive. We apologize for the delay and appreciate your [4].\n\nKestrel Office Supply",
+      "questions": [
+        {
+          "id": "tc3-101-1",
+          "prompt": "[1]",
+          "choices": [
+            "temporarily",
+            "temporary",
+            "tempted",
+            "temporariness"
+          ],
+          "answer": 0,
+          "explanation": "be動詞と out of stock の間で「一時的に」と説明するので副詞 temporarily。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        },
+        {
+          "id": "tc3-101-2",
+          "prompt": "[2]",
+          "choices": [
+            "Alternatively",
+            "Consequently",
+            "Similarly",
+            "Nevertheless"
+          ],
+          "answer": 0,
+          "explanation": "「入荷を待つ」か「似た商品を送る」かと、別の選択肢を出しているので Alternatively（または、代わりに）。",
+          "tags": [
+            "vocabulary",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc3-101-3",
+          "prompt": "[3]",
+          "choices": [
+            "Please let us know which option you prefer",
+            "Your lamps were delivered this morning",
+            "We no longer sell office furniture",
+            "The price of the Lumo 5 has doubled"
+          ],
+          "answer": 0,
+          "explanation": "2つの選択肢を示した直後で、次の文に「お返事がなければ」とあるので、希望をたずねる文が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc3-101-4",
+          "prompt": "[4]",
+          "choices": [
+            "patience",
+            "patient",
+            "patiently",
+            "patients"
+          ],
+          "answer": 0,
+          "explanation": "所有格 your のあとで「ご辛抱」という意味の名詞 patience。patients は「患者」。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc3-102",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Memo（社内連絡）",
+      "text": "MEMO\n\nTo: All Department Heads\nFrom: Priya Nair, Human Resources\nSubject: Performance reviews\n\nAnnual performance reviews will take place between November 4 and November 22. Each manager is expected to meet [1] with every member of his or her team. Before the meeting, employees should complete a self-evaluation form, [2] can be downloaded from the staff website.\n\nCompleted reviews must be submitted to Human Resources [3] November 29. [4]. To sign up for one, please reply to this memo.\n\nPriya Nair",
+      "questions": [
+        {
+          "id": "tc3-102-1",
+          "prompt": "[1]",
+          "choices": [
+            "individually",
+            "individual",
+            "individuals",
+            "individuality"
+          ],
+          "answer": 0,
+          "explanation": "動詞 meet を説明するので副詞 individually（個別に）。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        },
+        {
+          "id": "tc3-102-2",
+          "prompt": "[2]",
+          "choices": [
+            "which",
+            "who",
+            "where",
+            "what"
+          ],
+          "answer": 0,
+          "explanation": "先行詞は物（form）で、can be downloaded の主語になるので which。",
+          "tags": [
+            "grammar",
+            "relative"
+          ]
+        },
+        {
+          "id": "tc3-102-3",
+          "prompt": "[3]",
+          "choices": [
+            "no later than",
+            "as long as",
+            "in spite of",
+            "as soon as"
+          ],
+          "answer": 0,
+          "explanation": "no later than ＋ 日付で「～までに」。期限を表す決まった言い方。",
+          "tags": [
+            "vocabulary",
+            "business"
+          ]
+        },
+        {
+          "id": "tc3-102-4",
+          "prompt": "[4]",
+          "choices": [
+            "Short training sessions will be offered for new managers",
+            "The staff website has been closed permanently",
+            "All reviews were finished last month",
+            "Employees do not need to fill out any forms"
+          ],
+          "answer": 0,
+          "explanation": "次の文の sign up for one（その1つに申し込む）の one が指すものが必要なので、研修会の文が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc3-103",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Article（記事）",
+      "text": "Old Mill to Become Arts Center\n\nThe city of Danford has announced plans to turn the former Alder Paper Mill [1] an arts center. The building, which has been empty for nearly twenty years, will include a theater, two galleries, and studio space for local artists. [2].\n\n\"The mill is an important part of our history,\" said Mayor Joan Pike. \"We wanted to preserve it [3] build something new.\" Work is scheduled to begin in April, and the center is expected to open [4] the end of next year.",
+      "questions": [
+        {
+          "id": "tc3-103-1",
+          "prompt": "[1]",
+          "choices": [
+            "into",
+            "onto",
+            "from",
+            "about"
+          ],
+          "answer": 0,
+          "explanation": "turn A into B で「A を B に変える」。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc3-103-2",
+          "prompt": "[2]",
+          "choices": [
+            "The original brick walls will be kept",
+            "The mill still produces paper every day",
+            "The mayor has closed the theater",
+            "Artists have decided to leave the city"
+          ],
+          "answer": 0,
+          "explanation": "建物の計画を説明している流れで、次の市長の「保存したかった」という言葉にもつながる「もとのれんがの壁は残される」が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc3-103-3",
+          "prompt": "[3]",
+          "choices": [
+            "rather than",
+            "as well",
+            "even if",
+            "because of"
+          ],
+          "answer": 0,
+          "explanation": "preserve it rather than build something new で「新しいものを建てるよりも保存する」。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc3-103-4",
+          "prompt": "[4]",
+          "choices": [
+            "by",
+            "until",
+            "while",
+            "among"
+          ],
+          "answer": 0,
+          "explanation": "「来年末までに」という期限なので by。until は「～までずっと」。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc3-104",
+      "type": "TEXT_COMPLETION",
+      "level": 3,
+      "title": "Letter（手紙）",
+      "text": "Dear Ms. Lindqvist,\n\nI am writing to thank you for speaking at our annual marketing seminar last Friday. Your talk on customer loyalty was both practical and [1]. According to our survey, over 90 percent of the [2] rated your session \"excellent.\"\n\n[3]. We are planning a one-day workshop in September and would be delighted if you could lead it. I would be happy to discuss the details by phone at a time that is [4] for you.\n\nSincerely,\nOwen Baxter\nNorthern Business Association",
+      "questions": [
+        {
+          "id": "tc3-104-1",
+          "prompt": "[1]",
+          "choices": [
+            "inspiring",
+            "inspire",
+            "inspiringly",
+            "inspiration"
+          ],
+          "answer": 0,
+          "explanation": "both A and B で practical と並ぶので、同じ形容詞の inspiring（やる気を起こさせるような）。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        },
+        {
+          "id": "tc3-104-2",
+          "prompt": "[2]",
+          "choices": [
+            "participants",
+            "participating",
+            "participates",
+            "participation"
+          ],
+          "answer": 0,
+          "explanation": "the のあとで「参加者の90%以上」なので、人を表す名詞 participants。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        },
+        {
+          "id": "tc3-104-3",
+          "prompt": "[3]",
+          "choices": [
+            "In fact, we would like to invite you back",
+            "However, the seminar has been canceled",
+            "Unfortunately, few people attended your talk",
+            "As requested, we have returned your payment"
+          ],
+          "answer": 0,
+          "explanation": "後ろに「9月の講習会を担当してほしい」とあるので、また来てほしいという文が合う。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc3-104-4",
+          "prompt": "[4]",
+          "choices": [
+            "convenient",
+            "conveniently",
+            "convenience",
+            "conveniences"
+          ],
+          "answer": 0,
+          "explanation": "be動詞のあとなので形容詞。convenient for you で「あなたにとって都合がよい」。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-101",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Email（Eメール）",
+      "text": "To: Daniel Osei\nFrom: Laura Finch, Finch & Cole Interiors\nSubject: Office redesign proposal\n\nDear Mr. Osei,\n\nThank you for meeting with me last Tuesday. I have attached our proposal for redesigning your office. As you requested, the plan adds two small meeting rooms and more natural light without moving any of the main walls.\n\nThe total cost is slightly higher than the amount we discussed. This is because the floor near the entrance is damaged and needs to be replaced. If you would rather leave the floor as it is for now, the cost would drop by about $4,000.\n\nWe could begin work on August 3 and finish within three weeks. However, to secure that date, I would need a signed agreement by July 15.\n\nBest regards,\nLaura Finch",
+      "questions": [
+        {
+          "id": "r3-101-1",
+          "prompt": "What is the main purpose of the e-mail?",
+          "choices": [
+            "To present a plan for an office",
+            "To apologize for a delay",
+            "To request payment for finished work",
+            "To arrange a first meeting"
+          ],
+          "answer": 0,
+          "explanation": "「I have attached our proposal for redesigning your office」とあり、その内容を説明している。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-101-2",
+          "prompt": "Why is the cost higher than expected?",
+          "choices": [
+            "Part of the floor must be replaced",
+            "The main walls will be moved",
+            "Workers will be needed at night",
+            "A third meeting room was added"
+          ],
+          "answer": 0,
+          "explanation": "「the floor near the entrance is damaged and needs to be replaced」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-101-3",
+          "prompt": "What must Mr. Osei do by July 15?",
+          "choices": [
+            "Sign an agreement",
+            "Choose a new office",
+            "Pay $4,000",
+            "Remove the old furniture"
+          ],
+          "answer": 0,
+          "explanation": "「I would need a signed agreement by July 15」とある。8月3日に始めるための条件。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-101-4",
+          "prompt": "The word \"secure\" is closest in meaning to",
+          "choices": [
+            "guarantee",
+            "protect",
+            "attach",
+            "delay"
+          ],
+          "answer": 0,
+          "explanation": "secure that date は「その日を確保する」。ここでは guarantee（確実にする）が最も近い。protect（守る）は別の意味。",
+          "tags": [
+            "reading",
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-102",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Article（記事）",
+      "text": "Local Bakery Finds Success Online\n\nWhen Nina Torres opened Torres Bakery twelve years ago, nearly all of her customers lived within a few blocks of the shop. Today, more than half of her sales come from people she has never met.\n\nThe change began three years ago, when road construction made it difficult for customers to reach the store. To make up for lost sales, Ms. Torres began shipping her almond cookies to customers who ordered through a simple website. A food writer mentioned the cookies in a popular magazine, and orders soon tripled.\n\nMs. Torres has since hired five employees and rented a second kitchen. Still, she has no plans to open more stores. \"I want to keep the quality high,\" she said. \"That is easier when I can taste everything myself.\"",
+      "questions": [
+        {
+          "id": "r3-102-1",
+          "prompt": "What is the article mainly about?",
+          "choices": [
+            "How a small business grew",
+            "How to bake almond cookies",
+            "Why a bakery closed",
+            "How a road was repaired"
+          ],
+          "answer": 0,
+          "explanation": "近所の客だけだったパン屋が、ネット販売で成長した話。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-102-2",
+          "prompt": "Why did Ms. Torres start selling online?",
+          "choices": [
+            "Fewer customers could get to her shop",
+            "A magazine asked her to do so",
+            "She wanted to close her store",
+            "Her rent had increased"
+          ],
+          "answer": 0,
+          "explanation": "道路工事で客が店に来にくくなり、減った売上を補うために始めた。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-102-3",
+          "prompt": "What happened after the magazine mentioned the cookies?",
+          "choices": [
+            "The number of orders increased greatly",
+            "Ms. Torres raised her prices",
+            "The website stopped working",
+            "A new store was opened"
+          ],
+          "answer": 0,
+          "explanation": "「orders soon tripled」（注文はすぐに3倍になった）とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-102-4",
+          "prompt": "What is indicated about Ms. Torres?",
+          "choices": [
+            "She cares about quality",
+            "She plans to open more stores",
+            "She works without any employees",
+            "She used to be a food writer"
+          ],
+          "answer": 0,
+          "explanation": "「I want to keep the quality high」とある。店を増やす予定はなく、従業員は5人雇っている。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-103",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Online chat（チャット）",
+      "text": "Marcus Bell (1:15 p.m.): Hi, both. The client just called. They want to see the sample packages on Wednesday instead of Friday.\n\nYuki Mori (1:17 p.m.): That's tight. The boxes are ready, but the labels won't come back from the printer until Thursday.\n\nMarcus Bell (1:18 p.m.): Could we use a different printer?\n\nElena Ruiz (1:20 p.m.): Swift Print on 5th Avenue does same-day orders. We used them for the spring catalog, and the quality was good.\n\nYuki Mori (1:21 p.m.): It'll cost more, though. Marcus, are you OK with that?\n\nMarcus Bell (1:23 p.m.): This is our biggest client. Go ahead.\n\nYuki Mori (1:24 p.m.): All right. I'll send them the design file this afternoon.",
+      "questions": [
+        {
+          "id": "r3-103-1",
+          "prompt": "What is the problem?",
+          "choices": [
+            "A deadline has been moved forward",
+            "A client has canceled an order",
+            "Some boxes were damaged",
+            "A printer has gone out of business"
+          ],
+          "answer": 0,
+          "explanation": "サンプルを見せる日が金曜から水曜に早まった。「締め切りが前倒しになった」。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-103-2",
+          "prompt": "What does Ms. Ruiz say about Swift Print?",
+          "choices": [
+            "Her team has used it before",
+            "It is cheaper than other printers",
+            "It is closed on Wednesdays",
+            "It designed the new boxes"
+          ],
+          "answer": 0,
+          "explanation": "「We used them for the spring catalog」とある。値段は高くなると言われている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-103-3",
+          "prompt": "At 1:23 p.m., what does Mr. Bell mean when he writes, \"Go ahead\"?",
+          "choices": [
+            "He approves the extra cost",
+            "He wants Ms. Mori to leave first",
+            "He will visit the client alone",
+            "He prefers to wait until Thursday"
+          ],
+          "answer": 0,
+          "explanation": "直前に「費用が高くなるけれど大丈夫？」と聞かれているので、追加の費用を認めている。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r3-103-4",
+          "prompt": "What will Ms. Mori probably do next?",
+          "choices": [
+            "Contact Swift Print",
+            "Call the client",
+            "Pick up the boxes",
+            "Print a catalog"
+          ],
+          "answer": 0,
+          "explanation": "「I'll send them the design file this afternoon」の them は Swift Print のこと。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-104",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Job posting（求人広告）",
+      "text": "Event Coordinator — Harborview Convention Center\n\nHarborview Convention Center is seeking an event coordinator to join our growing team. The successful candidate will plan business conferences and trade shows, communicate with clients, and supervise a team of up to ten part-time staff on event days.\n\nRequirements:\n• At least two years of experience in event planning or hospitality\n• Excellent written and spoken communication skills\n• Willingness to work some evenings and weekends\n\nKnowledge of a second language is an advantage but is not required.\n\nWe offer a competitive salary, health insurance, and free parking. To apply, e-mail your résumé and the names of two references to jobs@harborview.example by April 30. Interviews will be held during the second week of May.",
+      "questions": [
+        {
+          "id": "r3-104-1",
+          "prompt": "What is one duty of the job?",
+          "choices": [
+            "Supervising part-time workers",
+            "Parking guests' cars",
+            "Teaching a language",
+            "Designing a website"
+          ],
+          "answer": 0,
+          "explanation": "「supervise a team of up to ten part-time staff」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-104-2",
+          "prompt": "What is required of applicants?",
+          "choices": [
+            "Experience in a related field",
+            "Knowledge of a second language",
+            "A degree in business",
+            "A driver's license"
+          ],
+          "answer": 0,
+          "explanation": "「At least two years of experience in event planning or hospitality」が条件。2つ目の言語は「あれば有利」なだけ。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-104-3",
+          "prompt": "What should applicants send?",
+          "choices": [
+            "Names of references",
+            "A photograph",
+            "A list of past salaries",
+            "A letter from a client"
+          ],
+          "answer": 0,
+          "explanation": "「e-mail your résumé and the names of two references」とある。reference は「推薦者、照会先」。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-104-4",
+          "prompt": "When will interviews take place?",
+          "choices": [
+            "In May",
+            "In early April",
+            "On April 30",
+            "In June"
+          ],
+          "answer": 0,
+          "explanation": "「Interviews will be held during the second week of May」とある。4月30日は応募の締め切り。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-105",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Letter（手紙）",
+      "text": "Dear Mr. Abbott,\n\nThank you for being a member of Fairway Fitness for the past five years. I am writing to let you know about some changes to our membership plans.\n\nBeginning January 1, the monthly fee for the Standard Plan will increase from $40 to $45. This is our first price increase in six years, and it will allow us to replace our older running machines and extend our weekend hours.\n\nAs a thank-you to long-term members, we are offering you the chance to keep your current price for another full year. To take advantage of this offer, simply renew your membership at the front desk or on our website before December 15.\n\nSincerely,\nGrace Yoon\nMembership Director",
+      "questions": [
+        {
+          "id": "r3-105-1",
+          "prompt": "Why did Ms. Yoon write the letter?",
+          "choices": [
+            "To announce a price change",
+            "To cancel a membership",
+            "To invite Mr. Abbott to a race",
+            "To introduce a new trainer"
+          ],
+          "answer": 0,
+          "explanation": "「the monthly fee ... will increase」と、料金が変わることを知らせている。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-105-2",
+          "prompt": "What will the club do with the extra money?",
+          "choices": [
+            "Buy new equipment",
+            "Open a second location",
+            "Hire a new director",
+            "Give discounts to new members"
+          ],
+          "answer": 0,
+          "explanation": "「replace our older running machines」（古いランニングマシンを取りかえる）を言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-105-3",
+          "prompt": "How can Mr. Abbott keep paying $40 a month?",
+          "choices": [
+            "By renewing before December 15",
+            "By exercising only on weekends",
+            "By inviting a friend",
+            "By calling Ms. Yoon in January"
+          ],
+          "answer": 0,
+          "explanation": "「renew your membership ... before December 15」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-105-4",
+          "prompt": "What is suggested about Mr. Abbott?",
+          "choices": [
+            "He is on the Standard Plan",
+            "He joined the club last year",
+            "He works at the front desk",
+            "He has complained about the machines"
+          ],
+          "answer": 0,
+          "explanation": "手紙は Standard Plan の値上げの話で、「今の料金のままにできる」と案内されているので、このプランの会員だとわかる。会員になって5年。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-106",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Web page（ウェブページ）",
+      "text": "Cedar Valley Railway — Lost Property\n\nIf you have left something on one of our trains or at a station, please fill out the online form as soon as possible. Include the date and time of your trip, your train number if you know it, and a detailed description of the item.\n\nItems found on trains are first kept at the station where the train ends its trip. After three days, they are sent to our central office at Cedar Station and stored there for 60 days. Items that have not been claimed after this period are donated to charity.\n\nWhen you collect an item, you must show photo identification. We can also mail items to addresses within the country, but the owner must pay the shipping cost. Food and drinks are thrown away at the end of each day.",
+      "questions": [
+        {
+          "id": "r3-106-1",
+          "prompt": "What information should people give on the form?",
+          "choices": [
+            "What the item looks like",
+            "How much the item cost",
+            "Their date of birth",
+            "Their seat number"
+          ],
+          "answer": 0,
+          "explanation": "「a detailed description of the item」（物のくわしい説明）を言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-106-2",
+          "prompt": "Where would a bag most likely be one week after it was found?",
+          "choices": [
+            "At Cedar Station",
+            "On the train",
+            "At a charity",
+            "At the station where the trip began"
+          ],
+          "answer": 0,
+          "explanation": "3日後に Cedar Station の中央事務所に送られ、60日間保管される。1週間後ならそこにある。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r3-106-3",
+          "prompt": "What happens to items that nobody collects?",
+          "choices": [
+            "They are given to charity",
+            "They are sold online",
+            "They are mailed to the police",
+            "They are kept for a year"
+          ],
+          "answer": 0,
+          "explanation": "「Items that have not been claimed ... are donated to charity」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-106-4",
+          "prompt": "The word \"claimed\" is closest in meaning to",
+          "choices": [
+            "collected",
+            "argued",
+            "damaged",
+            "described"
+          ],
+          "answer": 0,
+          "explanation": "ここでの claim は「（自分の物だと言って）受け取る」。「主張する」の意味ではない。",
+          "tags": [
+            "reading",
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-107",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Memo（社内連絡）",
+      "text": "MEMO\n\nTo: All Employees\nFrom: Victor Lang, IT Department\nDate: February 8\nSubject: E-mail system upgrade\n\nOn Saturday, February 17, we will move to a new e-mail system. E-mail will not be available from 8 a.m. to about 6 p.m. that day. If you need to contact clients during this time, please use your company phone.\n\nAll of your existing messages and contacts will be moved automatically, so there is no need to save copies. However, you will have to set a new password the first time you log in. Instructions will be handed out on Friday, February 16.\n\nMembers of the IT team will be in the cafeteria on Monday morning, February 19, to answer questions. If your problem is urgent, dial extension 220.",
+      "questions": [
+        {
+          "id": "r3-107-1",
+          "prompt": "What will happen on February 17?",
+          "choices": [
+            "E-mail service will stop for several hours",
+            "The office will be closed all week",
+            "New phones will be handed out",
+            "A training course will be held"
+          ],
+          "answer": 0,
+          "explanation": "「E-mail will not be available from 8 a.m. to about 6 p.m.」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-107-2",
+          "prompt": "What are employees told they do NOT need to do?",
+          "choices": [
+            "Save copies of their messages",
+            "Set a new password",
+            "Contact clients",
+            "Read the instructions"
+          ],
+          "answer": 0,
+          "explanation": "「there is no need to save copies」とある。パスワードは新しく設定する必要がある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-107-3",
+          "prompt": "Where can employees ask questions on Monday?",
+          "choices": [
+            "In the cafeteria",
+            "In the IT office",
+            "In the lobby",
+            "In Mr. Lang's office"
+          ],
+          "answer": 0,
+          "explanation": "「Members of the IT team will be in the cafeteria on Monday morning」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-108",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Emails（2通のEメール）",
+      "text": "To: Customer Care, Trailhead Outdoor\nFrom: Simon Reyes\nDate: September 4\nSubject: Order 5529\n\nHello,\n\nI ordered a two-person tent and a sleeping bag from your website on August 28. The package arrived today, but the sleeping bag was missing. The packing list says that both items were included. I am leaving for a camping trip on September 12, so I need it before then.\n\nSimon Reyes\n\n———\n\nTo: Simon Reyes\nFrom: Trailhead Outdoor Customer Care\nDate: September 5\nSubject: Re: Order 5529\n\nDear Mr. Reyes,\n\nWe are very sorry about the mistake. A sleeping bag was sent to you this morning by express delivery, and it should arrive by September 8. There is no charge for this.\n\nWe have also added a $15 credit to your account. You can use it on any purchase before the end of the year.\n\nTrailhead Outdoor Customer Care",
+      "questions": [
+        {
+          "id": "r3-108-1",
+          "prompt": "What is the problem with Mr. Reyes's order?",
+          "choices": [
+            "One item was not in the package",
+            "The tent was damaged",
+            "The package was sent to the wrong address",
+            "He was charged twice"
+          ],
+          "answer": 0,
+          "explanation": "「the sleeping bag was missing」（寝袋が入っていなかった）とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-108-2",
+          "prompt": "When did Mr. Reyes receive the tent?",
+          "choices": [
+            "On September 4",
+            "On August 28",
+            "On September 5",
+            "On September 8"
+          ],
+          "answer": 0,
+          "explanation": "1通目は9月4日付で、「The package arrived today」とある。足りなかったのは寝袋だけなので、テントはこの日に届いた。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r3-108-3",
+          "prompt": "What is suggested about the sleeping bag?",
+          "choices": [
+            "It should arrive before the camping trip",
+            "It is no longer sold",
+            "It will cost an extra $15",
+            "It must be returned by September 12"
+          ],
+          "answer": 0,
+          "explanation": "2通目に「9月8日までに届く」、1通目に「9月12日に出発」とある。2通を合わせると、旅行に間に合う。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r3-108-4",
+          "prompt": "What did the company give Mr. Reyes?",
+          "choices": [
+            "Credit for a future purchase",
+            "A second tent",
+            "A full refund",
+            "A free camping trip"
+          ],
+          "answer": 0,
+          "explanation": "「added a $15 credit to your account」「use it on any purchase」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-109",
+      "type": "READING_COMPREHENSION",
+      "level": 3,
+      "title": "Press release（プレスリリース）",
+      "text": "FOR IMMEDIATE RELEASE\n\nSolvane Motors to Build Battery Plant in Ridgefield\n\nJune 12 — Solvane Motors announced today that it will build a battery plant in Ridgefield. Construction will begin in September, and the plant is expected to start production in two years. It will create about 600 jobs.\n\nThe company considered eleven cities before making its decision. \"Ridgefield offers excellent rail connections and a technical college with a strong engineering program,\" said company president Aisha Rahman. Solvane will work with the college to design a training course for future employees.\n\nSolvane currently buys all of its batteries from overseas suppliers. The new plant will supply about 70 percent of the batteries the company needs.",
+      "questions": [
+        {
+          "id": "r3-109-1",
+          "prompt": "What is being announced?",
+          "choices": [
+            "The construction of a factory",
+            "The opening of a college",
+            "The sale of a company",
+            "The design of a new car"
+          ],
+          "answer": 0,
+          "explanation": "「it will build a battery plant」とある。plant はここでは「工場」。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-109-2",
+          "prompt": "Why was Ridgefield chosen?",
+          "choices": [
+            "It has good transportation links",
+            "It is close to overseas suppliers",
+            "It offered the lowest taxes",
+            "It is the president's hometown"
+          ],
+          "answer": 0,
+          "explanation": "「excellent rail connections」（すぐれた鉄道網）を good transportation links と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-109-3",
+          "prompt": "What will Solvane do with the college?",
+          "choices": [
+            "Create a training course",
+            "Build a library",
+            "Share its batteries",
+            "Move its head office there"
+          ],
+          "answer": 0,
+          "explanation": "「work with the college to design a training course」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-109-4",
+          "prompt": "What is indicated about Solvane's batteries?",
+          "choices": [
+            "None of them are made by Solvane now",
+            "They are sold to other car makers",
+            "They will all be made in Ridgefield",
+            "They are no longer needed"
+          ],
+          "answer": 0,
+          "explanation": "「currently buys all of its batteries from overseas suppliers」とあるので、今は自社で作っていない。新工場でまかなうのは約70%。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-201",
+      "type": "READING_COMPREHENSION",
+      "level": 4,
+      "title": "Article（記事）",
+      "text": "Rethinking the Open Office\n\nA decade ago, companies rushed to tear down walls. Open offices, they believed, would encourage employees to talk to one another and generate new ideas. Yet a growing number of firms are now reversing course.\n\nOne of them is Calloway Insurance, which converted its headquarters into a single open space in 2015. An internal survey later revealed that employees were actually speaking to one another less. Many wore headphones to block out noise and sent messages to colleagues sitting only a few meters away.\n\nLast year, Calloway introduced a mixed layout consisting of quiet rooms, small meeting spaces, and shared tables. Staff choose where to work according to the task at hand. Although the renovation was costly, the company says that fewer employees are resigning and that projects are being completed more quickly. \"There is no single perfect office,\" said operations director Paul Hendry. \"People need different environments at different times of the day.\"",
+      "questions": [
+        {
+          "id": "r3-201-1",
+          "prompt": "What is the main idea of the article?",
+          "choices": [
+            "Some companies are moving away from fully open offices",
+            "Open offices have become cheaper to build",
+            "Employees prefer to work from home",
+            "Insurance companies need larger offices"
+          ],
+          "answer": 0,
+          "explanation": "「a growing number of firms are now reversing course」（方針を元に戻す会社が増えている）とあり、その例を紹介している。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r3-201-2",
+          "prompt": "What did the survey at Calloway Insurance show?",
+          "choices": [
+            "Employees talked to each other less often",
+            "Employees wanted fewer meetings",
+            "Most employees liked the open space",
+            "Employees needed better computers"
+          ],
+          "answer": 0,
+          "explanation": "「employees were actually speaking to one another less」とある。会話を増やすための改装だったのに、逆の結果になった。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-201-3",
+          "prompt": "What is mentioned as a result of the new layout?",
+          "choices": [
+            "Fewer people are leaving the company",
+            "Renovation costs have fallen",
+            "Employees start work earlier",
+            "More clients visit the office"
+          ],
+          "answer": 0,
+          "explanation": "「fewer employees are resigning」を言いかえている。resign は「退職する」。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-201-4",
+          "prompt": "The phrase \"at hand\" is closest in meaning to",
+          "choices": [
+            "being dealt with",
+            "made by hand",
+            "easy to finish",
+            "close to the office"
+          ],
+          "answer": 0,
+          "explanation": "the task at hand は「今取り組んでいる仕事」。",
+          "tags": [
+            "reading",
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-202",
+      "type": "READING_COMPREHENSION",
+      "level": 4,
+      "title": "Notice and email（お知らせとEメール）",
+      "text": "Greystone Business Institute — Autumn Workshops\n\n1. Negotiation Basics — October 3, $120\n2. Writing for Business — October 10, $90\n3. Managing Remote Teams — October 17, $150\n4. Data for Decision Makers — October 24, $150\n\nAll workshops run from 9 a.m. to 4 p.m., and lunch is included. Companies that register three or more employees for the same workshop receive a 20 percent discount. Cancellations made at least seven days in advance are fully refunded.\n\n———\n\nTo: registration@greystone.example\nFrom: Hannah Weiss, Orbis Travel\nDate: October 8\nSubject: Change to our registration\n\nHello,\n\nI registered four members of my staff for the October 17 workshop. Unfortunately, one of them, Peter Lund, will be away on business that day. Could you please cancel his place? He would like to attend the workshop on October 24 instead, if there is still space.\n\nIn addition, one of our participants does not eat meat. Could you tell me whether a vegetarian meal can be arranged?\n\nThank you,\nHannah Weiss",
+      "questions": [
+        {
+          "id": "r3-202-1",
+          "prompt": "Which workshop did Ms. Weiss originally choose for her staff?",
+          "choices": [
+            "Managing Remote Teams",
+            "Negotiation Basics",
+            "Writing for Business",
+            "Data for Decision Makers"
+          ],
+          "answer": 0,
+          "explanation": "Eメールに「the October 17 workshop」とあり、お知らせを見ると10月17日は Managing Remote Teams。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r3-202-2",
+          "prompt": "What is true about the cancellation of Mr. Lund's place?",
+          "choices": [
+            "The fee will be returned in full",
+            "It is too late to cancel",
+            "A 20 percent fee will be charged",
+            "It must be requested by phone"
+          ],
+          "answer": 0,
+          "explanation": "Eメールは10月8日で、講習の9日前。「7日前までのキャンセルは全額返金」の条件を満たす。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r3-202-3",
+          "prompt": "What is suggested about Orbis Travel after the change?",
+          "choices": [
+            "It will still receive a discount for October 17",
+            "It will have four people in the October 17 workshop",
+            "It must pay extra for lunch",
+            "It will hold its own workshop"
+          ],
+          "answer": 0,
+          "explanation": "4人から1人減って3人。「同じ講習に3人以上」の割引の条件をまだ満たしている。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r3-202-4",
+          "prompt": "What does Ms. Weiss ask about?",
+          "choices": [
+            "A meal for one participant",
+            "Directions to the institute",
+            "The length of a workshop",
+            "A parking space"
+          ],
+          "answer": 0,
+          "explanation": "「whether a vegetarian meal can be arranged」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    }
+  ]
+}

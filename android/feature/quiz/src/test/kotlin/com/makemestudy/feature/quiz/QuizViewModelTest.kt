@@ -70,16 +70,19 @@ class QuizViewModelTest {
     }
 
     @Test
-    fun `報酬は問題ごとに決まり、全問正解なら2割のボーナスがつく`() {
+    fun `報酬は問題ごとに決まり、3問続けて正解すると4問目から2割のボーナスがつく`() {
         val vm = viewModel(RecoveryTier.LARGE)
         assertEquals(6, vm.answering.questionCount)
         assertEquals(3.minutes, vm.answering.reward)
 
-        repeat(6) { vm.answer(correct = true) }
+        repeat(3) { vm.answer(correct = true) }
+        assertTrue(vm.answering.streakBonus)
+        assertEquals(3.minutes + 36.seconds, vm.answering.reward)
+        repeat(3) { vm.answer(correct = true) }
 
         val finished = vm.uiState.value as QuizUiState.Finished
-        // 3分 × 6問 = 18分、ボーナス 3分36秒
-        assertEquals(21.minutes + 36.seconds, finished.earned)
+        // 3分 × 3問 ＋ 3分36秒 × 3問
+        assertEquals(19.minutes + 48.seconds, finished.earned)
     }
 
     private val wordOrder = Question(

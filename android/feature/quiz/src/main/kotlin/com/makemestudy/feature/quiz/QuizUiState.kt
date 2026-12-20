@@ -17,7 +17,8 @@ sealed interface QuizUiState {
      * 問題に答えているところ。
      *
      * @property questionNumber 何問目か（1から数える）
-     * @property reward この問題に正解するともらえる時間
+     * @property reward この問題に正解するともらえる時間（連続正解のボーナスを含む）
+     * @property streakBonus 連続正解のボーナスがついている
      * @property selectedIndex 4択で選んだ選択肢。null ならまだ選んでいない
      * @property arrangement 並べ替えで、並べた語句（[PresentedQuestion.choices] の位置）の順
      * @property result 答え合わせの結果。null ならまだ答えていない
@@ -45,6 +46,7 @@ sealed interface QuizUiState {
         val correctCount: Int,
         val endless: Boolean = false,
         val answeredCount: Int = questionNumber - 1,
+        val streakBonus: Boolean = false,
     ) : QuizUiState {
         /** 「好きなだけ」で、ここで終わって受け取れる（1問以上答えている） */
         val canStop: Boolean get() = endless && completedCount > 0

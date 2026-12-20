@@ -157,14 +157,44 @@ class TimeEconomyTest {
     }
 
     @Test
-    fun `3問以上を全問正解すると2割のボーナス`() {
-        val three = correct(vocabulary(id = "a"), vocabulary(id = "b"), vocabulary(id = "c"))
-        // 2分 × 3 = 6分、ボーナス 1分12秒
-        assertEquals(7.minutes + 12.seconds, economy.rewardFor(three))
+    fun `3問続けて正解すると、4問目から2割のボーナス`() {
+        val three = List(3) { AnsweredQuestion(vocabulary(id = "a$it"), correct = true) }
+        assertEquals(6.minutes, economy.rewardFor(three))
+
+        // 2分 × 3 + 2分24秒 × 2
+        val five = three + List(2) { AnsweredQuestion(vocabulary(id = "b$it"), correct = true) }
+        assertEquals(10.minutes + 48.seconds, economy.rewardFor(five))
     }
 
     @Test
-    fun `2問以下や、1問でもまちがえるとボーナスはつかない`() {
+    fun `まちがえてもそれまでのボーナスは残り、また3問続けて正解するとつく`() {
+        fun answers(vararg correct: Boolean) =
+            correct.mapIndexed { i, c -> AnsweredQuestion(vocabulary(id = "q$i"), correct = c) }
+
+        val untilMiss = answers(true, true, true, true, false)
+        // 2分 × 3 + 2分24秒 + 24秒
+        assertEquals(8.minutes + 48.seconds, economy.rewardFor(untilMiss))
+        assertFalse(economy.hasStreakBonus(untilMiss))
+
+        val again = answers(true, true, true, true, false, true, true, true)
+        assertEquals(14.minutes + 48.seconds, economy.rewardFor(again))
+        assertTrue(economy.hasStreakBonus(again))
+    }
+
+    @Test
+    fun `次の問題でもらえる時間は、実際に増える時間と同じ`() {
+        val answered = mutableListOf<AnsweredQuestion>()
+        repeat(6) { i ->
+            val question = if (i % 2 == 0) vocabulary(level = 2, id = "q$i") else threeMinuteQuestion
+            val before = if (answered.isEmpty()) Duration.ZERO else economy.rewardFor(answered)
+            val shown = economy.nextRewardOf(question, answered)
+            answered += AnsweredQuestion(question, correct = true)
+            assertEquals(shown, economy.rewardFor(answered) - before)
+        }
+    }
+
+    @Test
+    fun `続けて正解した数が3問に届かなければボーナスはつかない`() {
         assertEquals(4.minutes, economy.rewardFor(correct(vocabulary(id = "a"), vocabulary(id = "b"))))
 
         val oneWrong = correct(vocabulary(id = "a"), vocabulary(id = "b")) +

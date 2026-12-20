@@ -98,27 +98,43 @@ class TimeEconomy @Inject constructor(private val rules: EconomyRules) {
      * 答えた問題の報酬の合計。
      * - 正解：その問題の報酬（[rewardOf]）
      * - 不正解：その問題の報酬の [EconomyRules.wrongAnswerPercent]%
-     * - [EconomyRules.perfectBonusMinQuestions] 問以上を全問正解：合計の [EconomyRules.perfectBonusPercent]% を追加
+     * - 連続正解のボーナス：[EconomyRules.streakBonusAfter] 問続けて正解したら、その次の問題から、
+     *   まちがえるまで、正解した問題の報酬に [EconomyRules.streakBonusPercent]% を足す
      *
+     * まちがえてもそれまでのボーナスは消えないので、「まちがえる前にやめる」ほうが得にはならない。
      * 結果は秒単位に四捨五入する。
+     *
+     * @param results 答えた順に並べる
      */
     fun rewardFor(results: List<AnsweredQuestion>): Duration {
         require(results.isNotEmpty()) { "答えた問題が1問もない" }
-        val totalMs = results.sumOf { result ->
+        var streak = 0
+        var totalMs = 0L
+        results.forEach { result ->
             val full = rewardOf(result.question).inWholeMilliseconds
-            if (result.correct) full else full * rules.wrongAnswerPercent / 100
+            if (result.correct) {
+                totalMs += if (streak >= rules.streakBonusAfter) withStreakBonus(full) else full
+                streak++
+            } else {
+                totalMs += full * rules.wrongAnswerPercent / 100
+                streak = 0
+            }
         }
-        return withPerfectBonus(totalMs, results.size, allCorrect = results.all { it.correct })
+        return totalMs.milliseconds.roundToWholeSeconds()
     }
 
-    private fun withPerfectBonus(totalMs: Long, questionCount: Int, allCorrect: Boolean): Duration {
-        val bonusMs = if (allCorrect && questionCount >= rules.perfectBonusMinQuestions) {
-            totalMs * rules.perfectBonusPercent / 100
-        } else {
-            0L
-        }
-        return (totalMs + bonusMs).milliseconds.roundToWholeSeconds()
+    /** ここまでの結果（答えた順）の続きで、次の問題に連続正解のボーナスがつくか */
+    fun hasStreakBonus(answered: List<AnsweredQuestion>): Boolean =
+        answered.takeLastWhile { it.correct }.size >= rules.streakBonusAfter
+
+    /** ここまでの結果の続きで、次に [question] に正解するともらえる時間（連続正解のボーナスを含む） */
+    fun nextRewardOf(question: Question, answered: List<AnsweredQuestion>): Duration {
+        val full = rewardOf(question)
+        if (!hasStreakBonus(answered)) return full
+        return withStreakBonus(full.inWholeMilliseconds).milliseconds.roundToWholeSeconds()
     }
+
+    private fun withStreakBonus(rewardMs: Long): Long = rewardMs + rewardMs * rules.streakBonusPercent / 100
 
     /**
      * アプリを使って時間を消費する。残高より多くは減らない（足りない分は無視する）。
