@@ -15,6 +15,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.makemestudy.core.data.repository.QuestionRepository
+import com.makemestudy.core.data.repository.SpeechSettingsRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.designsystem.theme.MakeMeStudyTheme
 import com.makemestudy.core.domain.economy.TimeEconomy
@@ -41,6 +42,7 @@ internal class BlockOverlay(
     private val context: Context,
     private val questionRepository: QuestionRepository,
     private val timeAccountRepository: TimeAccountRepository,
+    private val speechSettings: SpeechSettingsRepository,
     private val economy: TimeEconomy,
     private val clock: Clock,
 ) {
@@ -101,7 +103,14 @@ internal class BlockOverlay(
                             key = "quiz-${m.session}",
                             factory = viewModelFactory {
                                 initializer {
-                                    QuizViewModel(m.tier, questionRepository, timeAccountRepository, economy, clock)
+                                    QuizViewModel(
+                                        m.tier,
+                                        questionRepository,
+                                        timeAccountRepository,
+                                        speechSettings,
+                                        economy,
+                                        clock,
+                                    )
                                 }
                             },
                         )

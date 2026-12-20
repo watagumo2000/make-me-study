@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makemestudy.core.data.apps.InstalledAppsSource
 import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
+import com.makemestudy.core.data.repository.SpeechSettingsRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.data.usage.GuardHeartbeat
 import com.makemestudy.core.data.usage.UnsavedUsage
@@ -87,6 +88,8 @@ class TimeGuardService : AccessibilityService() {
 
     @Inject lateinit var exclusionSettings: ExclusionSettingsRepository
 
+    @Inject lateinit var speechSettings: SpeechSettingsRepository
+
     @Inject lateinit var economy: TimeEconomy
 
     @Inject lateinit var unsavedUsage: UnsavedUsage
@@ -151,7 +154,7 @@ class TimeGuardService : AccessibilityService() {
             withContext(Dispatchers.IO) { buildClassifier(excluded) }
         }.stateIn(serviceScope, SharingStarted.Eagerly, null)
         account = timeAccountRepository.account.stateIn(serviceScope, SharingStarted.Eagerly, null)
-        overlay = BlockOverlay(this, questionRepository, timeAccountRepository, economy, clock)
+        overlay = BlockOverlay(this, questionRepository, timeAccountRepository, speechSettings, economy, clock)
 
         ContextCompat.registerReceiver(
             this,

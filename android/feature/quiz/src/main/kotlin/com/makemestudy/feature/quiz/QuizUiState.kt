@@ -2,6 +2,7 @@ package com.makemestudy.feature.quiz
 
 import com.makemestudy.core.domain.quiz.PresentedQuestion
 import com.makemestudy.core.domain.quiz.TranslationAttempt
+import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.model.Skill
 import kotlin.time.Duration
@@ -52,6 +53,14 @@ sealed interface QuizUiState {
         val guessed: Boolean = false,
         val lastOfPassage: Boolean = true,
     ) : QuizUiState {
+        /** 発音を聞ける英単語。日本語 → 英語 の問題では、答えがわかってしまうので、答えるまでは null */
+        val spokenWord: String?
+            get() = when (question.question.type) {
+                QuestionType.VOCABULARY_EN_JA -> question.question.prompt
+                QuestionType.VOCABULARY_JA_EN -> question.question.answer.takeIf { isAnswered }
+                else -> null
+            }
+
         /** 見せてよい本文の訳。残りの設問の答えがわかってしまうので、本文の最後の設問に答えるまでは出さない */
         val passageTranslation: String?
             get() = question.question.passage?.translation?.takeIf { isAnswered && lastOfPassage }

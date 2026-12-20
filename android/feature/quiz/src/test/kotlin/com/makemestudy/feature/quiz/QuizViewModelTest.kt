@@ -8,6 +8,7 @@ import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
 import com.makemestudy.core.testing.FakeQuestionRepository
+import com.makemestudy.core.testing.FakeSpeechSettingsRepository
 import com.makemestudy.core.testing.FakeTimeAccountRepository
 import com.makemestudy.core.testing.MainDispatcherRule
 import com.makemestudy.core.testing.MutableClock
@@ -32,10 +33,11 @@ class QuizViewModelTest {
     private val economy = TimeEconomy(EconomyRules(zone = ZoneId.of("Asia/Tokyo")))
     private val questions = FakeQuestionRepository()
     private val account = FakeTimeAccountRepository(economy = economy)
+    private val speech = FakeSpeechSettingsRepository()
 
     private val clock = MutableClock(Instant.parse("2026-12-11T00:00:00Z"))
 
-    private fun viewModel(tier: RecoveryTier) = QuizViewModel(tier, questions, account, economy, clock)
+    private fun viewModel(tier: RecoveryTier) = QuizViewModel(tier, questions, account, speech, economy, clock)
 
     private val QuizViewModel.answering get() = uiState.value as QuizUiState.Answering
 
@@ -85,6 +87,39 @@ class QuizViewModelTest {
         val finished = vm.uiState.value as QuizUiState.Finished
         // 3分 × 3問 ＋ 3分36秒 × 3問
         assertEquals(19.minutes + 48.seconds, finished.earned)
+    }
+
+    @Test
+    fun `発音は、日本語から英語の問題では答えるまで聞けない`() {
+        fun word(id: String, type: QuestionType, prompt: String, answer: String) = sampleQuestion(id).copy(
+            type = type,
+            prompt = prompt,
+            choices = listOf(answer, "x", "y", "z"),
+        )
+        questions.questions = listOf(
+            word("a", QuestionType.VOCABULARY_EN_JA, "postpone", "延期する"),
+            word("b", QuestionType.VOCABULARY_JA_EN, "議題", "agenda"),
+            sampleQuestion("c"),
+        )
+        val vm = viewModel(RecoveryTier.MEDIUM)
+
+        assertEquals("postpone", vm.answering.spokenWord)
+        vm.answer(correct = true)
+
+        assertEquals(null, vm.answering.spokenWord)
+        vm.selectChoice(0)
+        assertEquals("agenda", vm.answering.spokenWord)
+        vm.next()
+
+        // 単語以外の問題にはない
+        assertEquals(null, vm.answering.spokenWord)
+    }
+
+    @Test
+    fun `自動の読み上げを切り替えると、次の問題セットでも保たれる`() {
+        viewModel(RecoveryTier.WORDS_ENDLESS).setAutoSpeak(true)
+
+        assertTrue(viewModel(RecoveryTier.WORDS_ENDLESS).autoSpeak.value)
     }
 
     @Test

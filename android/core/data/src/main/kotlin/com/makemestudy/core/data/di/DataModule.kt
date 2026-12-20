@@ -14,11 +14,13 @@ import com.makemestudy.core.data.database.TimeAccountDao
 import com.makemestudy.core.data.question.DefaultQuestionSource
 import com.makemestudy.core.data.question.QuestionSource
 import com.makemestudy.core.data.repository.DataStoreExclusionSettingsRepository
+import com.makemestudy.core.data.repository.DataStoreSpeechSettingsRepository
 import com.makemestudy.core.data.repository.DefaultQuestionRepository
 import com.makemestudy.core.data.repository.DefaultStatsRepository
 import com.makemestudy.core.data.repository.ExclusionSettingsRepository
 import com.makemestudy.core.data.repository.QuestionRepository
 import com.makemestudy.core.data.repository.RoomTimeAccountRepository
+import com.makemestudy.core.data.repository.SpeechSettingsRepository
 import com.makemestudy.core.data.repository.StatsRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.domain.economy.EconomyRules
@@ -65,6 +67,9 @@ internal abstract class RepositoryModule {
 
     @Binds
     abstract fun exclusionSettingsRepository(impl: DataStoreExclusionSettingsRepository): ExclusionSettingsRepository
+
+    @Binds
+    abstract fun speechSettingsRepository(impl: DataStoreSpeechSettingsRepository): SpeechSettingsRepository
 }
 
 /** 自分で組み立てる必要があるもの（コンストラクタに @Inject を付けられないもの）の作り方 */

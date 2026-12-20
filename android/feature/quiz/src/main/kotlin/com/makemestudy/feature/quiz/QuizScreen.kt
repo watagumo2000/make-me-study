@@ -27,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -69,6 +71,7 @@ import com.makemestudy.core.model.Passage
 import com.makemestudy.core.model.Question
 import com.makemestudy.core.model.QuestionType
 import com.makemestudy.core.model.RecoveryTier
+import com.makemestudy.core.model.Skill
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -108,7 +111,16 @@ fun QuizContent(
     exitLabel: String = "ホームに戻る",
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val autoSpeak by viewModel.autoSpeak.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val speaker = rememberWordSpeaker()
+    // 新しい単語が出たら（日本語 → 英語 なら答えたら）、前の読み上げを止めて、自動なら読み上げる
+    val answering = uiState as? QuizUiState.Answering
+    val spokenWord = answering?.spokenWord
+    LaunchedEffect(answering?.questionNumber, spokenWord, autoSpeak) {
+        speaker.stop()
+        if (autoSpeak && spokenWord != null) speaker.speak(spokenWord)
+    }
     QuizScreen(
         uiState = uiState,
         actions = QuizActions(
@@ -125,10 +137,13 @@ fun QuizContent(
             onShareForReview = { (uiState as? QuizUiState.Answering)?.let { shareForReview(context, it) } },
             onNext = viewModel::next,
             onRetry = viewModel::start,
+            onSpeak = speaker::speak,
+            onSetAutoSpeak = viewModel::setAutoSpeak,
             onExit = onExit,
         ),
         modifier = modifier,
         exitLabel = exitLabel,
+        speech = SpeechUiState(autoSpeak = autoSpeak, problem = speaker.problem),
     )
 }
 
@@ -147,8 +162,18 @@ data class QuizActions(
     val onShareForReview: () -> Unit = {},
     val onNext: () -> Unit = {},
     val onRetry: () -> Unit = {},
+    val onSpeak: (String) -> Unit = {},
+    val onSetAutoSpeak: (Boolean) -> Unit = {},
     val onExit: () -> Unit = {},
 )
+
+/**
+ * 発音の読み上げ。
+ *
+ * @property autoSpeak 自動で読み上げる
+ * @property problem 読み上げられない理由（音声が入っていない、音量が0など）
+ */
+data class SpeechUiState(val autoSpeak: Boolean = false, val problem: String? = null)
 
 /**
  * 英訳・和訳の答えを、共有メニューでほかのアプリ（Claude など）に送って採点してもらう。
@@ -166,6 +191,7 @@ fun QuizScreen(
     actions: QuizActions,
     modifier: Modifier = Modifier,
     exitLabel: String = "ホームに戻る",
+    speech: SpeechUiState = SpeechUiState(),
 ) {
     Scaffold(modifier = modifier) { innerPadding ->
         Box(
@@ -180,7 +206,7 @@ fun QuizScreen(
             when (uiState) {
                 QuizUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 QuizUiState.NoQuestions -> NoQuestions(actions.onExit)
-                is QuizUiState.Answering -> Answering(uiState, actions)
+                is QuizUiState.Answering -> Answering(uiState, speech, actions)
                 is QuizUiState.Finished -> Finished(uiState, actions, exitLabel)
             }
         }
@@ -188,18 +214,18 @@ fun QuizScreen(
 }
 
 @Composable
-private fun Answering(state: QuizUiState.Answering, actions: QuizActions) {
+private fun Answering(state: QuizUiState.Answering, speech: SpeechUiState, actions: QuizActions) {
     val question = state.question.question
     val passage = question.passage
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         QuizHeader(state, actions.onExit, actions.onStop)
         if (passage == null) {
-            QuestionArea(state, actions, Modifier.weight(1f))
+            QuestionArea(state, speech, actions, Modifier.weight(1f))
         } else {
             // 長文：上に本文、下に設問。どちらも別々にスクロールできるので、本文を見ながら答えられる
             val blank = question.prompt.takeIf { question.type == QuestionType.TEXT_COMPLETION }
             PassageCard(passage, highlight = blank, modifier = Modifier.weight(1f))
-            QuestionArea(state, actions, Modifier.weight(1f))
+            QuestionArea(state, speech, actions, Modifier.weight(1f))
         }
     }
 }
@@ -298,7 +324,12 @@ private fun highlighted(text: String, target: String?, style: SpanStyle): Annota
 }
 
 @Composable
-private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, modifier: Modifier = Modifier) {
+private fun QuestionArea(
+    state: QuizUiState.Answering,
+    speech: SpeechUiState,
+    actions: QuizActions,
+    modifier: Modifier = Modifier,
+) {
     val question = state.question.question
     // 問題が変わったら、スクロール位置を先頭に戻す
     key(question.id) {
@@ -329,6 +360,7 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                 },
                 modifier = Modifier.padding(bottom = 8.dp),
             )
+            if (question.type.skill == Skill.VOCABULARY) SpeechButtons(state.spokenWord, speech, actions)
 
             if (state.isTranslation) {
                 TranslationArea(state, actions)
@@ -370,6 +402,30 @@ private fun QuestionArea(state: QuizUiState.Answering, actions: QuizActions, mod
                     }
                 }
             }
+        }
+    }
+}
+
+/** 発音を聞くボタンと、自動で読み上げるかの切り替え。[word] が null（答える前の 日本語 → 英語）なら、まだ聞けない */
+@Composable
+private fun SpeechButtons(word: String?, speech: SpeechUiState, actions: QuizActions) {
+    Column {
+        // 文字を大きくしている端末では1行に入らないので、入らない分は次の行に送る
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            FilledTonalButton(onClick = { word?.let(actions.onSpeak) }, enabled = word != null) {
+                Text(if (word != null) "🔊 発音" else "🔊 答えたあとに")
+            }
+            FilterChip(
+                selected = speech.autoSpeak,
+                onClick = { actions.onSetAutoSpeak(!speech.autoSpeak) },
+                label = { Text(if (speech.autoSpeak) "✓ 自動で再生" else "自動で再生") },
+            )
+        }
+        speech.problem?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         }
     }
 }

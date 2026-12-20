@@ -3,6 +3,7 @@ package com.makemestudy.feature.quiz
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.makemestudy.core.data.repository.QuestionRepository
+import com.makemestudy.core.data.repository.SpeechSettingsRepository
 import com.makemestudy.core.data.repository.TimeAccountRepository
 import com.makemestudy.core.domain.economy.AnsweredQuestion
 import com.makemestudy.core.domain.economy.TimeEconomy
@@ -21,8 +22,10 @@ import java.time.Instant
 import kotlin.time.toKotlinDuration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /**
@@ -36,6 +39,7 @@ class QuizViewModel @AssistedInject constructor(
     @Assisted private val tier: RecoveryTier,
     private val questionRepository: QuestionRepository,
     private val timeAccountRepository: TimeAccountRepository,
+    private val speechSettings: SpeechSettingsRepository,
     private val economy: TimeEconomy,
     private val clock: Clock,
 ) : ViewModel() {
@@ -47,6 +51,14 @@ class QuizViewModel @AssistedInject constructor(
 
     private val _uiState = MutableStateFlow<QuizUiState>(QuizUiState.Loading)
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
+
+    /** 単語の発音を自動で読み上げるか */
+    val autoSpeak: StateFlow<Boolean> =
+        speechSettings.autoSpeak.stateIn(viewModelScope, SharingStarted.Eagerly, initialValue = false)
+
+    fun setAutoSpeak(enabled: Boolean) {
+        viewModelScope.launch { speechSettings.setAutoSpeak(enabled) }
+    }
 
     private var questions: List<Question> = emptyList()
 
