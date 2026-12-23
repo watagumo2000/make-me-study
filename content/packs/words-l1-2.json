@@ -1,0 +1,1269 @@
+{
+  "schemaVersion": 1,
+  "packId": "words-l1-2",
+  "words": [
+    {
+      "en": "plant",
+      "ja": "植物、植える",
+      "level": 1,
+      "note": "water the plants（植物に水をやる）"
+    },
+    {
+      "en": "rest",
+      "ja": "休み、休む",
+      "level": 1,
+      "note": "take a rest（一休みする）"
+    },
+    {
+      "en": "surprise",
+      "ja": "驚かせる",
+      "level": 1,
+      "note": "The news surprised me.（その知らせに驚いた）。surprised は「驚いた」"
+    },
+    {
+      "en": "watch",
+      "ja": "（じっと）見る",
+      "level": 1,
+      "note": "watch TV（テレビを見る）"
+    },
+    {
+      "en": "fly",
+      "ja": "飛ぶ、飛行機で行く",
+      "level": 1,
+      "note": "fly to London（飛行機でロンドンへ行く）"
+    },
+    {
+      "en": "use",
+      "ja": "使う",
+      "level": 1,
+      "note": "use a computer（パソコンを使う）"
+    },
+    {
+      "en": "office",
+      "ja": "事務所、会社",
+      "level": 1,
+      "note": "go to the office（会社に行く）"
+    },
+    {
+      "en": "area",
+      "ja": "地域",
+      "level": 1,
+      "note": "in this area（この地域で）"
+    },
+    {
+      "en": "beach",
+      "ja": "浜辺",
+      "level": 1,
+      "note": "walk on the beach（浜辺を歩く）"
+    },
+    {
+      "en": "boat",
+      "ja": "ボート、小舟",
+      "level": 1,
+      "note": "go by boat（ボートで行く）"
+    },
+    {
+      "en": "body",
+      "ja": "体",
+      "level": 1,
+      "note": "a healthy body（健康な体）"
+    },
+    {
+      "en": "bottle",
+      "ja": "びん",
+      "level": 1,
+      "note": "a bottle of water（水1本）"
+    },
+    {
+      "en": "breakfast",
+      "ja": "朝食",
+      "level": 1,
+      "note": "eat breakfast（朝食を食べる）"
+    },
+    {
+      "en": "building",
+      "ja": "建物",
+      "level": 1,
+      "note": "a tall building（高い建物）"
+    },
+    {
+      "en": "cafeteria",
+      "ja": "（セルフサービスの）食堂",
+      "level": 1,
+      "note": "the school cafeteria（学校の食堂）"
+    },
+    {
+      "en": "castle",
+      "ja": "城",
+      "level": 1,
+      "note": "an old castle（古い城）"
+    },
+    {
+      "en": "ceiling",
+      "ja": "天井",
+      "level": 1,
+      "note": "a high ceiling（高い天井）"
+    },
+    {
+      "en": "church",
+      "ja": "教会",
+      "level": 1,
+      "note": "go to church（教会に行く）"
+    },
+    {
+      "en": "coin",
+      "ja": "硬貨",
+      "level": 1,
+      "note": "a 100-yen coin（100円玉）"
+    },
+    {
+      "en": "college",
+      "ja": "（単科）大学、専門学校",
+      "level": 1,
+      "note": "go to college（大学に行く）",
+      "similar": [
+        "university"
+      ]
+    },
+    {
+      "en": "cousin",
+      "ja": "いとこ",
+      "level": 1,
+      "note": "my cousin in Osaka（大阪にいるいとこ）"
+    },
+    {
+      "en": "east",
+      "ja": "東",
+      "level": 1,
+      "note": "in the east（東に）"
+    },
+    {
+      "en": "west",
+      "ja": "西",
+      "level": 1,
+      "note": "the west coast（西海岸）"
+    },
+    {
+      "en": "south",
+      "ja": "南",
+      "level": 1,
+      "note": "go south（南へ行く）"
+    },
+    {
+      "en": "north",
+      "ja": "北",
+      "level": 1,
+      "note": "North America（北アメリカ）"
+    },
+    {
+      "en": "exam",
+      "ja": "試験",
+      "level": 1,
+      "note": "pass an exam（試験に合格する）",
+      "similar": [
+        "test"
+      ]
+    },
+    {
+      "en": "farm",
+      "ja": "農場",
+      "level": 1,
+      "note": "work on a farm（農場で働く）"
+    },
+    {
+      "en": "fever",
+      "ja": "熱",
+      "level": 1,
+      "note": "have a fever（熱がある）"
+    },
+    {
+      "en": "forest",
+      "ja": "森",
+      "level": 1,
+      "note": "a deep forest（深い森）"
+    },
+    {
+      "en": "fruit",
+      "ja": "果物",
+      "level": 1,
+      "note": "fresh fruit（新鮮な果物）"
+    },
+    {
+      "en": "ground",
+      "ja": "地面",
+      "level": 1,
+      "note": "sit on the ground（地面に座る）"
+    },
+    {
+      "en": "heart",
+      "ja": "心臓、心",
+      "level": 1,
+      "note": "a kind heart（優しい心）"
+    },
+    {
+      "en": "hill",
+      "ja": "丘",
+      "level": 1,
+      "note": "climb a hill（丘に登る）"
+    },
+    {
+      "en": "homework",
+      "ja": "宿題",
+      "level": 1,
+      "note": "do homework（宿題をする）"
+    },
+    {
+      "en": "kitchen",
+      "ja": "台所",
+      "level": 1,
+      "note": "clean the kitchen（台所をそうじする）"
+    },
+    {
+      "en": "lake",
+      "ja": "湖",
+      "level": 1,
+      "note": "swim in the lake（湖で泳ぐ）"
+    },
+    {
+      "en": "land",
+      "ja": "陸、着陸する",
+      "level": 1,
+      "note": "The plane landed.（飛行機が着陸した）"
+    },
+    {
+      "en": "leaf",
+      "ja": "葉",
+      "level": 1,
+      "note": "leaves fall（葉が落ちる）。複数形は leaves"
+    },
+    {
+      "en": "lesson",
+      "ja": "授業、けいこ",
+      "level": 1,
+      "note": "a piano lesson（ピアノのレッスン）"
+    },
+    {
+      "en": "life",
+      "ja": "生活、生命",
+      "level": 1,
+      "note": "city life（都会の生活）"
+    },
+    {
+      "en": "light",
+      "ja": "明かり、軽い",
+      "level": 1,
+      "note": "turn on the light（明かりをつける）"
+    },
+    {
+      "en": "map",
+      "ja": "地図",
+      "level": 1,
+      "note": "a city map（市街地図）"
+    },
+    {
+      "en": "nurse",
+      "ja": "看護師",
+      "level": 1,
+      "note": "a nurse at the hospital（病院の看護師）"
+    },
+    {
+      "en": "ocean",
+      "ja": "大洋",
+      "level": 1,
+      "note": "the Pacific Ocean（太平洋）"
+    },
+    {
+      "en": "part",
+      "ja": "部分",
+      "level": 1,
+      "note": "the first part（最初の部分）"
+    },
+    {
+      "en": "peace",
+      "ja": "平和",
+      "level": 1,
+      "note": "world peace（世界平和）"
+    },
+    {
+      "en": "person",
+      "ja": "人",
+      "level": 1,
+      "note": "a kind person（親切な人）"
+    },
+    {
+      "en": "piece",
+      "ja": "1つ、かけら",
+      "level": 1,
+      "note": "a piece of cake（ケーキ1切れ）"
+    },
+    {
+      "en": "plane",
+      "ja": "飛行機",
+      "level": 1,
+      "note": "take a plane（飛行機に乗る）"
+    },
+    {
+      "en": "pond",
+      "ja": "池",
+      "level": 1,
+      "note": "fish in the pond（池の魚）"
+    },
+    {
+      "en": "population",
+      "ja": "人口",
+      "level": 1,
+      "note": "a large population（多くの人口）"
+    },
+    {
+      "en": "prize",
+      "ja": "賞、賞品",
+      "level": 1,
+      "note": "win first prize（1等賞をとる）",
+      "similar": [
+        "award"
+      ]
+    },
+    {
+      "en": "problem",
+      "ja": "問題、困ったこと",
+      "level": 1,
+      "note": "solve a problem（問題を解決する）"
+    },
+    {
+      "en": "program",
+      "ja": "番組、計画",
+      "level": 1,
+      "note": "a TV program（テレビ番組）"
+    },
+    {
+      "en": "purpose",
+      "ja": "（何かをする）目的",
+      "level": 1,
+      "note": "the purpose of the trip（旅行の目的）"
+    },
+    {
+      "en": "road",
+      "ja": "道路",
+      "level": 1,
+      "note": "cross the road（道路を渡る）"
+    },
+    {
+      "en": "roof",
+      "ja": "屋根",
+      "level": 1,
+      "note": "on the roof（屋根の上に）"
+    },
+    {
+      "en": "salt",
+      "ja": "塩",
+      "level": 1,
+      "note": "add salt（塩を加える）"
+    },
+    {
+      "en": "sea",
+      "ja": "海",
+      "level": 1,
+      "note": "swim in the sea（海で泳ぐ）"
+    },
+    {
+      "en": "shoulder",
+      "ja": "肩",
+      "level": 1,
+      "note": "my shoulder hurts（肩が痛い）"
+    },
+    {
+      "en": "side",
+      "ja": "側、面",
+      "level": 1,
+      "note": "on the right side（右側に）"
+    },
+    {
+      "en": "snow",
+      "ja": "雪",
+      "level": 1,
+      "note": "a lot of snow（たくさんの雪）"
+    },
+    {
+      "en": "space",
+      "ja": "空間、宇宙",
+      "level": 1,
+      "note": "space travel（宇宙旅行）"
+    },
+    {
+      "en": "stage",
+      "ja": "舞台、段階",
+      "level": 1,
+      "note": "on the stage（舞台の上で）"
+    },
+    {
+      "en": "step",
+      "ja": "一歩、段階",
+      "level": 1,
+      "note": "the first step（最初の一歩）"
+    },
+    {
+      "en": "success",
+      "ja": "成功",
+      "level": 1,
+      "note": "great success（大成功）"
+    },
+    {
+      "en": "temple",
+      "ja": "寺",
+      "level": 1,
+      "note": "an old temple in Kyoto（京都の古い寺）"
+    },
+    {
+      "en": "textbook",
+      "ja": "教科書",
+      "level": 1,
+      "note": "open your textbook（教科書を開く）"
+    },
+    {
+      "en": "tooth",
+      "ja": "歯",
+      "level": 1,
+      "note": "brush your teeth（歯をみがく）。複数形は teeth"
+    },
+    {
+      "en": "top",
+      "ja": "頂上、いちばん上",
+      "level": 1,
+      "note": "the top of the mountain（山の頂上）"
+    },
+    {
+      "en": "tower",
+      "ja": "塔",
+      "level": 1,
+      "note": "Tokyo Tower（東京タワー）"
+    },
+    {
+      "en": "toy",
+      "ja": "おもちゃ",
+      "level": 1,
+      "note": "a toy car（おもちゃの車）"
+    },
+    {
+      "en": "tradition",
+      "ja": "伝統",
+      "level": 1,
+      "note": "an old tradition（古い伝統）"
+    },
+    {
+      "en": "train",
+      "ja": "電車、訓練する",
+      "level": 1,
+      "note": "take a train（電車に乗る）"
+    },
+    {
+      "en": "trouble",
+      "ja": "困ったこと、もめごと",
+      "level": 1,
+      "note": "be in trouble（困っている）"
+    },
+    {
+      "en": "war",
+      "ja": "戦争",
+      "level": 1,
+      "note": "after the war（戦後）"
+    },
+    {
+      "en": "wind",
+      "ja": "風",
+      "level": 1,
+      "note": "a strong wind（強い風）"
+    },
+    {
+      "en": "wood",
+      "ja": "木材、森",
+      "level": 1,
+      "note": "made of wood（木でできた）"
+    },
+    {
+      "en": "able",
+      "ja": "～できる",
+      "level": 1,
+      "note": "be able to swim（泳ぐことができる）"
+    },
+    {
+      "en": "brave",
+      "ja": "勇敢な",
+      "level": 1,
+      "note": "a brave boy（勇敢な少年）"
+    },
+    {
+      "en": "cloudy",
+      "ja": "くもりの",
+      "level": 1,
+      "note": "a cloudy day（くもりの日）"
+    },
+    {
+      "en": "comfortable",
+      "ja": "快適な",
+      "level": 1,
+      "note": "a comfortable chair（座り心地のよいいす）"
+    },
+    {
+      "en": "deep",
+      "ja": "深い",
+      "level": 1,
+      "note": "a deep river（深い川）"
+    },
+    {
+      "en": "dry",
+      "ja": "乾いた",
+      "level": 1,
+      "note": "dry weather（乾いた天気）"
+    },
+    {
+      "en": "enough",
+      "ja": "足りるだけの、十分に",
+      "level": 1,
+      "note": "enough money（十分なお金）"
+    },
+    {
+      "en": "exciting",
+      "ja": "わくわくさせる",
+      "level": 1,
+      "note": "an exciting game（わくわくする試合）"
+    },
+    {
+      "en": "full",
+      "ja": "いっぱいの",
+      "level": 1,
+      "note": "The bus was full.（バスは満員だった）"
+    },
+    {
+      "en": "funny",
+      "ja": "おかしい",
+      "level": 1,
+      "note": "a funny story（おもしろい話）"
+    },
+    {
+      "en": "glad",
+      "ja": "うれしい",
+      "level": 1,
+      "note": "I'm glad to see you.（会えてうれしい）"
+    },
+    {
+      "en": "honest",
+      "ja": "正直な",
+      "level": 1,
+      "note": "an honest man（正直な男性）"
+    },
+    {
+      "en": "lonely",
+      "ja": "さびしい",
+      "level": 1,
+      "note": "feel lonely（さびしく感じる）"
+    },
+    {
+      "en": "loud",
+      "ja": "（音・声が）大きい",
+      "level": 1,
+      "note": "loud music（大きな音の音楽）"
+    },
+    {
+      "en": "natural",
+      "ja": "自然の",
+      "level": 1,
+      "note": "natural beauty（自然の美しさ）"
+    },
+    {
+      "en": "nervous",
+      "ja": "緊張した",
+      "level": 1,
+      "note": "feel nervous（緊張する）"
+    },
+    {
+      "en": "perfect",
+      "ja": "完璧な",
+      "level": 1,
+      "note": "perfect English（完璧な英語）"
+    },
+    {
+      "en": "polite",
+      "ja": "ていねいな、礼儀正しい",
+      "level": 1,
+      "note": "a polite answer（ていねいな返事）"
+    },
+    {
+      "en": "poor",
+      "ja": "貧しい、下手な",
+      "level": 1,
+      "note": "be poor at math（数学が苦手だ）"
+    },
+    {
+      "en": "real",
+      "ja": "現実の、本物の",
+      "level": 1,
+      "note": "a real diamond（本物のダイヤ）"
+    },
+    {
+      "en": "sharp",
+      "ja": "鋭い",
+      "level": 1,
+      "note": "a sharp knife（よく切れるナイフ）"
+    },
+    {
+      "en": "shy",
+      "ja": "恥ずかしがりの",
+      "level": 1,
+      "note": "a shy girl（内気な少女）"
+    },
+    {
+      "en": "simple",
+      "ja": "簡単な、質素な",
+      "level": 1,
+      "note": "a simple question（簡単な質問）"
+    },
+    {
+      "en": "soft",
+      "ja": "柔らかい",
+      "level": 1,
+      "note": "a soft bed（柔らかいベッド）"
+    },
+    {
+      "en": "sure",
+      "ja": "確かな",
+      "level": 1,
+      "note": "I'm sure.（確かです）"
+    },
+    {
+      "en": "terrible",
+      "ja": "ひどい",
+      "level": 1,
+      "note": "terrible weather（ひどい天気）"
+    },
+    {
+      "en": "thick",
+      "ja": "厚い",
+      "level": 1,
+      "note": "a thick book（厚い本）"
+    },
+    {
+      "en": "thin",
+      "ja": "薄い、やせた",
+      "level": 1,
+      "note": "a thin slice（薄い1切れ）"
+    },
+    {
+      "en": "true",
+      "ja": "本当の",
+      "level": 1,
+      "note": "a true story（実話）"
+    },
+    {
+      "en": "wet",
+      "ja": "ぬれた",
+      "level": 1,
+      "note": "wet shoes（ぬれた靴）"
+    },
+    {
+      "en": "wild",
+      "ja": "野生の",
+      "level": 1,
+      "note": "wild animals（野生動物）"
+    },
+    {
+      "en": "even",
+      "ja": "～でさえ",
+      "level": 1,
+      "note": "even children（子どもでさえ）"
+    },
+    {
+      "en": "ever",
+      "ja": "今までに",
+      "level": 1,
+      "note": "Have you ever been to Kyoto?（京都に行ったことがありますか）"
+    },
+    {
+      "en": "hard",
+      "ja": "熱心に、難しい",
+      "level": 1,
+      "note": "work hard（熱心に働く）"
+    },
+    {
+      "en": "however",
+      "ja": "しかし（副詞）",
+      "level": 1,
+      "note": "However, it was too late.（しかし、遅すぎた）"
+    },
+    {
+      "en": "later",
+      "ja": "あとで",
+      "level": 1,
+      "note": "See you later.（またあとで）"
+    },
+    {
+      "en": "once",
+      "ja": "一度、かつて",
+      "level": 1,
+      "note": "once a week（週に1回）"
+    },
+    {
+      "en": "still",
+      "ja": "まだ、それでも",
+      "level": 1,
+      "note": "It's still raining.（まだ雨が降っている）"
+    },
+    {
+      "en": "twice",
+      "ja": "2回、2倍",
+      "level": 1,
+      "note": "twice a month（月に2回）"
+    },
+    {
+      "en": "anywhere",
+      "ja": "どこでも、どこにも",
+      "level": 1,
+      "note": "You can sit anywhere.（どこに座ってもいい）"
+    },
+    {
+      "en": "somewhere",
+      "ja": "どこかに",
+      "level": 1,
+      "note": "somewhere in Tokyo（東京のどこかに）"
+    },
+    {
+      "en": "everyone",
+      "ja": "みんな",
+      "level": 1,
+      "note": "Hello, everyone.（みなさん、こんにちは）"
+    },
+    {
+      "en": "someone",
+      "ja": "だれか",
+      "level": 1,
+      "note": "Someone called you.（だれかから電話があった）"
+    },
+    {
+      "en": "nothing",
+      "ja": "何も～ない",
+      "level": 1,
+      "note": "I have nothing to do.（することが何もない）"
+    },
+    {
+      "en": "both",
+      "ja": "両方",
+      "level": 1,
+      "note": "both of us（私たち2人とも）"
+    },
+    {
+      "en": "either",
+      "ja": "どちらか",
+      "level": 1,
+      "note": "either of them（2つのうちどちらか）"
+    },
+    {
+      "en": "each",
+      "ja": "各～、それぞれ",
+      "level": 1,
+      "note": "each student（それぞれの生徒）"
+    },
+    {
+      "en": "until",
+      "ja": "～までずっと",
+      "level": 1,
+      "note": "wait until five（5時まで待つ）"
+    },
+    {
+      "en": "since",
+      "ja": "～以来",
+      "level": 1,
+      "note": "since last year（去年から）"
+    },
+    {
+      "en": "across",
+      "ja": "～を横切って、向こう側に",
+      "level": 1,
+      "note": "across the street（通りの向こう側に）"
+    },
+    {
+      "en": "along",
+      "ja": "～に沿って",
+      "level": 1,
+      "note": "along the river（川に沿って）"
+    },
+    {
+      "en": "toward",
+      "ja": "～の方へ",
+      "level": 1,
+      "note": "walk toward the station（駅の方へ歩く）"
+    },
+    {
+      "en": "inside",
+      "ja": "～の中に、内側",
+      "level": 1,
+      "note": "inside the box（箱の中に）"
+    },
+    {
+      "en": "outside",
+      "ja": "外で、外側",
+      "level": 1,
+      "note": "play outside（外で遊ぶ）"
+    },
+    {
+      "en": "above",
+      "ja": "～の上方に",
+      "level": 1,
+      "note": "above the door（ドアの上に）"
+    },
+    {
+      "en": "below",
+      "ja": "～の下方に",
+      "level": 1,
+      "note": "below zero（零下）"
+    },
+    {
+      "en": "behind",
+      "ja": "～の後ろに",
+      "level": 1,
+      "note": "behind the house（家の裏に）"
+    },
+    {
+      "en": "beside",
+      "ja": "～のそばに",
+      "level": 1,
+      "note": "beside the bed（ベッドのそばに）"
+    },
+    {
+      "en": "among",
+      "ja": "（3つ以上）の間で",
+      "level": 1,
+      "note": "popular among students（学生の間で人気がある）"
+    },
+    {
+      "en": "lie",
+      "ja": "横になる",
+      "level": 1,
+      "note": "lie on the bed（ベッドに横になる）。lie – lay – lain"
+    },
+    {
+      "en": "lay",
+      "ja": "置く、横たえる",
+      "level": 1,
+      "note": "lay a book on the desk（机に本を置く）"
+    },
+    {
+      "en": "hang",
+      "ja": "掛ける、つるす",
+      "level": 1,
+      "note": "hang a picture on the wall（壁に絵を掛ける）"
+    },
+    {
+      "en": "belong",
+      "ja": "所属する",
+      "level": 1,
+      "note": "belong to the tennis club（テニス部に入っている）"
+    },
+    {
+      "en": "communicate",
+      "ja": "意思を伝え合う",
+      "level": 1,
+      "note": "communicate in English（英語で意思を伝え合う）"
+    },
+    {
+      "en": "discover",
+      "ja": "発見する",
+      "level": 1,
+      "note": "discover a new star（新しい星を発見する）"
+    },
+    {
+      "en": "graduate",
+      "ja": "卒業する",
+      "level": 1,
+      "note": "graduate from high school（高校を卒業する）"
+    },
+    {
+      "en": "invent",
+      "ja": "発明する",
+      "level": 1,
+      "note": "invent a machine（機械を発明する）"
+    },
+    {
+      "en": "recycle",
+      "ja": "再利用する",
+      "level": 1,
+      "note": "recycle cans（缶をリサイクルする）"
+    },
+    {
+      "en": "relax",
+      "ja": "くつろぐ",
+      "level": 1,
+      "note": "relax at home（家でくつろぐ）"
+    },
+    {
+      "en": "respect",
+      "ja": "尊敬する",
+      "level": 1,
+      "note": "respect your parents（親を尊敬する）"
+    },
+    {
+      "en": "shake",
+      "ja": "振る",
+      "level": 1,
+      "note": "shake hands（握手する）"
+    },
+    {
+      "en": "sound",
+      "ja": "～に聞こえる",
+      "level": 1,
+      "note": "That sounds good.（それはいいね）"
+    },
+    {
+      "en": "spread",
+      "ja": "広げる、広がる",
+      "level": 1,
+      "note": "spread a map（地図を広げる）"
+    },
+    {
+      "en": "trust",
+      "ja": "信頼する",
+      "level": 1,
+      "note": "trust a friend（友だちを信頼する）"
+    },
+    {
+      "en": "action",
+      "ja": "行動",
+      "level": 1,
+      "note": "take action（行動を起こす）"
+    },
+    {
+      "en": "character",
+      "ja": "性格、登場人物",
+      "level": 1,
+      "note": "the main character（主人公）"
+    },
+    {
+      "en": "custom",
+      "ja": "習慣、風習",
+      "level": 1,
+      "note": "a Japanese custom（日本の習慣）"
+    },
+    {
+      "en": "habit",
+      "ja": "（個人の）習慣、くせ",
+      "level": 1,
+      "note": "a good habit（よい習慣）"
+    },
+    {
+      "en": "memory",
+      "ja": "記憶、思い出",
+      "level": 1,
+      "note": "good memories（よい思い出）"
+    },
+    {
+      "en": "opinion",
+      "ja": "考え、意見",
+      "level": 1,
+      "note": "What's your opinion?（あなたの意見は？）"
+    },
+    {
+      "en": "pollution",
+      "ja": "汚染",
+      "level": 1,
+      "note": "air pollution（大気汚染）"
+    },
+    {
+      "en": "system",
+      "ja": "制度、仕組み",
+      "level": 1,
+      "note": "the school system（学校制度）"
+    },
+    {
+      "en": "arm",
+      "ja": "腕",
+      "level": 1,
+      "note": "break my arm（腕を骨折する）"
+    },
+    {
+      "en": "leg",
+      "ja": "脚",
+      "level": 1,
+      "note": "long legs（長い脚）"
+    },
+    {
+      "en": "finger",
+      "ja": "指",
+      "level": 1,
+      "note": "cut my finger（指を切る）"
+    },
+    {
+      "en": "neck",
+      "ja": "首",
+      "level": 1,
+      "note": "a long neck（長い首）"
+    },
+    {
+      "en": "meat",
+      "ja": "肉",
+      "level": 1,
+      "note": "I don't eat meat.（肉は食べません）"
+    },
+    {
+      "en": "rainy",
+      "ja": "雨の",
+      "level": 1,
+      "note": "a rainy day（雨の日）"
+    },
+    {
+      "en": "bookstore",
+      "ja": "書店",
+      "level": 1,
+      "note": "buy a book at a bookstore（書店で本を買う）"
+    },
+    {
+      "en": "theater",
+      "ja": "劇場",
+      "level": 1,
+      "note": "a movie theater（映画館）"
+    },
+    {
+      "en": "stadium",
+      "ja": "競技場",
+      "level": 1,
+      "note": "a baseball stadium（野球場）"
+    },
+    {
+      "en": "gym",
+      "ja": "体育館、ジム",
+      "level": 1,
+      "note": "play basketball in the gym（体育館でバスケットボールをする）"
+    },
+    {
+      "en": "hall",
+      "ja": "会館、大広間",
+      "level": 1,
+      "note": "a concert hall（コンサートホール）"
+    },
+    {
+      "en": "die",
+      "ja": "死ぬ",
+      "level": 1,
+      "note": "die of illness（病気で死ぬ）"
+    },
+    {
+      "en": "fail",
+      "ja": "失敗する、（試験に）落ちる",
+      "level": 1,
+      "note": "fail a test（試験に落ちる）"
+    },
+    {
+      "en": "fight",
+      "ja": "戦う、けんかする",
+      "level": 1,
+      "note": "fight with my brother（兄とけんかする）"
+    },
+    {
+      "en": "hurt",
+      "ja": "痛む、傷つける",
+      "level": 1,
+      "note": "My leg hurts.（脚が痛い）"
+    },
+    {
+      "en": "tie",
+      "ja": "結ぶ",
+      "level": 1,
+      "note": "tie your shoes（靴ひもを結ぶ）"
+    },
+    {
+      "en": "wave",
+      "ja": "手を振る、波",
+      "level": 1,
+      "note": "wave goodbye（手を振ってさよならする）"
+    },
+    {
+      "en": "hate",
+      "ja": "ひどく嫌う",
+      "level": 1,
+      "note": "I hate rainy days.（雨の日は大嫌い）"
+    },
+    {
+      "en": "burn",
+      "ja": "燃やす、燃える",
+      "level": 1,
+      "note": "burn paper（紙を燃やす）"
+    },
+    {
+      "en": "boil",
+      "ja": "ゆでる、沸かす",
+      "level": 1,
+      "note": "boil water（お湯を沸かす）"
+    },
+    {
+      "en": "bake",
+      "ja": "（パンなどを）焼く",
+      "level": 1,
+      "note": "bake a cake（ケーキを焼く）"
+    },
+    {
+      "en": "mix",
+      "ja": "混ぜる",
+      "level": 1,
+      "note": "mix eggs and milk（卵と牛乳を混ぜる）"
+    },
+    {
+      "en": "pour",
+      "ja": "注ぐ",
+      "level": 1,
+      "note": "pour coffee（コーヒーを注ぐ）"
+    },
+    {
+      "en": "asleep",
+      "ja": "眠って",
+      "level": 1,
+      "note": "fall asleep（眠りこむ）"
+    },
+    {
+      "en": "careless",
+      "ja": "不注意な",
+      "level": 1,
+      "note": "a careless mistake（不注意なまちがい）"
+    },
+    {
+      "en": "excellent",
+      "ja": "すばらしい、優秀な",
+      "level": 1,
+      "note": "an excellent idea（すばらしい考え）"
+    },
+    {
+      "en": "gentle",
+      "ja": "優しい、穏やかな",
+      "level": 1,
+      "note": "a gentle voice（穏やかな声）"
+    },
+    {
+      "en": "healthy",
+      "ja": "健康な",
+      "level": 1,
+      "note": "healthy food（健康によい食べ物）"
+    },
+    {
+      "en": "ill",
+      "ja": "具合が悪い",
+      "level": 1,
+      "note": "feel ill（気分が悪い）"
+    },
+    {
+      "en": "lazy",
+      "ja": "怠けた",
+      "level": 1,
+      "note": "a lazy cat（怠け者のねこ）"
+    },
+    {
+      "en": "low",
+      "ja": "低い",
+      "level": 1,
+      "note": "a low price（安い値段）"
+    },
+    {
+      "en": "rude",
+      "ja": "失礼な",
+      "level": 1,
+      "note": "a rude question（失礼な質問）"
+    },
+    {
+      "en": "silent",
+      "ja": "無言の、音のない",
+      "level": 1,
+      "note": "keep silent（黙っている）"
+    },
+    {
+      "en": "smart",
+      "ja": "頭のよい",
+      "level": 1,
+      "note": "a smart student（頭のよい生徒）"
+    },
+    {
+      "en": "sweet",
+      "ja": "甘い",
+      "level": 1,
+      "note": "sweet cake（甘いケーキ）"
+    },
+    {
+      "en": "unique",
+      "ja": "独特の",
+      "level": 1,
+      "note": "a unique design（独特なデザイン）"
+    },
+    {
+      "en": "valuable",
+      "ja": "価値のある",
+      "level": 1,
+      "note": "valuable advice（貴重な助言）"
+    },
+    {
+      "en": "joke",
+      "ja": "冗談",
+      "level": 1,
+      "note": "tell a joke（冗談を言う）"
+    },
+    {
+      "en": "news",
+      "ja": "知らせ、ニュース",
+      "level": 1,
+      "note": "good news（よい知らせ）。数えられない名詞"
+    },
+    {
+      "en": "secret",
+      "ja": "秘密",
+      "level": 1,
+      "note": "keep a secret（秘密を守る）"
+    },
+    {
+      "en": "topic",
+      "ja": "話題",
+      "level": 1,
+      "note": "an interesting topic（おもしろい話題）"
+    },
+    {
+      "en": "way",
+      "ja": "方法、道",
+      "level": 1,
+      "note": "the best way to learn（いちばんよい学び方）"
+    },
+    {
+      "en": "fact",
+      "ja": "事実",
+      "level": 1,
+      "note": "in fact（実際は）"
+    },
+    {
+      "en": "energy",
+      "ja": "エネルギー、元気",
+      "level": 1,
+      "note": "save energy（エネルギーを節約する）"
+    },
+    {
+      "en": "oil",
+      "ja": "油、石油",
+      "level": 1,
+      "note": "cooking oil（料理用の油）"
+    },
+    {
+      "en": "plastic",
+      "ja": "プラスチック、ビニール",
+      "level": 1,
+      "note": "a plastic bag（ビニール袋）"
+    },
+    {
+      "en": "forever",
+      "ja": "永遠に",
+      "level": 1,
+      "note": "live forever（永遠に生きる）"
+    },
+    {
+      "en": "perhaps",
+      "ja": "ひょっとすると",
+      "level": 1,
+      "note": "Perhaps he is right.（ひょっとすると彼が正しいかも）"
+    },
+    {
+      "en": "quite",
+      "ja": "かなり、なかなか",
+      "level": 1,
+      "note": "quite cold（かなり寒い）"
+    }
+  ]
+}

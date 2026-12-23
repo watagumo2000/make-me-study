@@ -1,0 +1,2523 @@
+{
+  "schemaVersion": 1,
+  "packId": "words-l2-3",
+  "words": [
+    {
+      "en": "supplier",
+      "ja": "仕入れ先、供給業者",
+      "level": 2,
+      "note": "a parts supplier（部品の供給業者）"
+    },
+    {
+      "en": "employer",
+      "ja": "雇い主",
+      "level": 2,
+      "note": "my former employer（前の雇い主）。employee は「従業員」"
+    },
+    {
+      "en": "coworker",
+      "ja": "仕事仲間",
+      "level": 2,
+      "note": "talk with a coworker（仕事仲間と話す）",
+      "similar": [
+        "colleague"
+      ]
+    },
+    {
+      "en": "resign",
+      "ja": "辞職する",
+      "level": 2,
+      "note": "resign from a company（会社を辞める）",
+      "similar": [
+        "quit"
+      ]
+    },
+    {
+      "en": "quit",
+      "ja": "（仕事・習慣を）やめる",
+      "level": 2,
+      "note": "quit a job（仕事をやめる）。quit – quit – quit",
+      "similar": [
+        "resign"
+      ]
+    },
+    {
+      "en": "employ",
+      "ja": "雇用する",
+      "level": 2,
+      "note": "employ 200 people（200人を雇用する）",
+      "similar": [
+        "hire"
+      ]
+    },
+    {
+      "en": "application",
+      "ja": "申し込み、応募",
+      "level": 2,
+      "note": "fill out an application（申込書に記入する）"
+    },
+    {
+      "en": "bonus",
+      "ja": "賞与、ボーナス",
+      "level": 2,
+      "note": "a year-end bonus（年末のボーナス）"
+    },
+    {
+      "en": "division",
+      "ja": "部門",
+      "level": 2,
+      "note": "the overseas division（海外事業部）",
+      "similar": [
+        "department"
+      ]
+    },
+    {
+      "en": "receptionist",
+      "ja": "受付係",
+      "level": 2,
+      "note": "ask the receptionist（受付係にたずねる）"
+    },
+    {
+      "en": "secretary",
+      "ja": "秘書",
+      "level": 2,
+      "note": "the president's secretary（社長の秘書）"
+    },
+    {
+      "en": "executive",
+      "ja": "重役、幹部",
+      "level": 2,
+      "note": "a sales executive（営業部門の幹部）"
+    },
+    {
+      "en": "participate",
+      "ja": "参加する",
+      "level": 2,
+      "note": "participate in a workshop（研修会に参加する）。in をつける",
+      "similar": [
+        "join"
+      ]
+    },
+    {
+      "en": "handout",
+      "ja": "配布資料",
+      "level": 2,
+      "note": "print handouts（配布資料を印刷する）"
+    },
+    {
+      "en": "coupon",
+      "ja": "割引券、クーポン",
+      "level": 2,
+      "note": "use a coupon（クーポンを使う）",
+      "similar": [
+        "voucher"
+      ]
+    },
+    {
+      "en": "goods",
+      "ja": "商品、品物",
+      "level": 2,
+      "note": "sell goods online（オンラインで商品を売る）",
+      "similar": [
+        "merchandise"
+      ]
+    },
+    {
+      "en": "item",
+      "ja": "品目、品物",
+      "level": 2,
+      "note": "an item on the list（リストの品目）"
+    },
+    {
+      "en": "sales",
+      "ja": "売上、販売",
+      "level": 2,
+      "note": "sales figures（売上の数字）"
+    },
+    {
+      "en": "arrival",
+      "ja": "到着",
+      "level": 2,
+      "note": "the arrival time（到着時刻）"
+    },
+    {
+      "en": "baggage",
+      "ja": "（まとめて）旅の荷物",
+      "level": 2,
+      "note": "baggage claim（手荷物受取所）",
+      "similar": [
+        "luggage"
+      ]
+    },
+    {
+      "en": "boarding",
+      "ja": "搭乗",
+      "level": 2,
+      "note": "a boarding pass（搭乗券）"
+    },
+    {
+      "en": "platform",
+      "ja": "（駅の）ホーム",
+      "level": 2,
+      "note": "platform 3（3番線ホーム）"
+    },
+    {
+      "en": "accommodation",
+      "ja": "宿泊施設",
+      "level": 2,
+      "note": "find accommodation（宿を見つける）"
+    },
+    {
+      "en": "check in",
+      "ja": "チェックインする",
+      "level": 2,
+      "note": "check in at the front desk（フロントでチェックインする）"
+    },
+    {
+      "en": "maintenance",
+      "ja": "保守、点検",
+      "level": 2,
+      "note": "building maintenance（建物の保守）",
+      "similar": [
+        "upkeep"
+      ]
+    },
+    {
+      "en": "renovate",
+      "ja": "（建物を）改装する",
+      "level": 2,
+      "note": "renovate a kitchen（台所を改装する）",
+      "similar": [
+        "refurbish"
+      ]
+    },
+    {
+      "en": "real estate",
+      "ja": "不動産",
+      "level": 2,
+      "note": "a real estate agent（不動産業者）"
+    },
+    {
+      "en": "stairs",
+      "ja": "階段",
+      "level": 2,
+      "note": "take the stairs（階段を使う）"
+    },
+    {
+      "en": "ladder",
+      "ja": "はしご",
+      "level": 2,
+      "note": "climb a ladder（はしごを登る）"
+    },
+    {
+      "en": "drawer",
+      "ja": "引き出し",
+      "level": 2,
+      "note": "open a drawer（引き出しを開ける）"
+    },
+    {
+      "en": "cart",
+      "ja": "手押し車、カート",
+      "level": 2,
+      "note": "push a cart（カートを押す）"
+    },
+    {
+      "en": "folder",
+      "ja": "書類ばさみ、フォルダー",
+      "level": 2,
+      "note": "put papers in a folder（書類をフォルダーに入れる）"
+    },
+    {
+      "en": "photocopy",
+      "ja": "コピーする",
+      "level": 2,
+      "note": "photocopy a document（書類をコピーする）"
+    },
+    {
+      "en": "laptop",
+      "ja": "ノートパソコン",
+      "level": 2,
+      "note": "work on a laptop（ノートパソコンで仕事をする）"
+    },
+    {
+      "en": "attachment",
+      "ja": "添付ファイル",
+      "level": 2,
+      "note": "open the attachment（添付ファイルを開く）"
+    },
+    {
+      "en": "voicemail",
+      "ja": "留守番電話（のメッセージ）",
+      "level": 2,
+      "note": "leave a voicemail（留守電を残す）"
+    },
+    {
+      "en": "announcement",
+      "ja": "発表、お知らせ",
+      "level": 2,
+      "note": "make an announcement（発表をする）"
+    },
+    {
+      "en": "advertisement",
+      "ja": "広告",
+      "level": 2,
+      "note": "a newspaper advertisement（新聞広告）"
+    },
+    {
+      "en": "complaint",
+      "ja": "苦情",
+      "level": 2,
+      "note": "handle a complaint（苦情に対応する）"
+    },
+    {
+      "en": "recommendation",
+      "ja": "推薦（状）",
+      "level": 2,
+      "note": "a letter of recommendation（推薦状）"
+    },
+    {
+      "en": "suggestion",
+      "ja": "提案",
+      "level": 2,
+      "note": "make a suggestion（提案をする）",
+      "similar": [
+        "proposal"
+      ]
+    },
+    {
+      "en": "compete",
+      "ja": "競争する",
+      "level": 2,
+      "note": "compete with other stores（ほかの店と競争する）"
+    },
+    {
+      "en": "market",
+      "ja": "市場",
+      "level": 2,
+      "note": "the domestic market（国内市場）"
+    },
+    {
+      "en": "manufacture",
+      "ja": "製造する",
+      "level": 2,
+      "note": "manufacture cars（車を製造する）",
+      "similar": [
+        "produce"
+      ]
+    },
+    {
+      "en": "manufacturer",
+      "ja": "製造業者、メーカー",
+      "level": 2,
+      "note": "a car manufacturer（自動車メーカー）"
+    },
+    {
+      "en": "export",
+      "ja": "輸出する",
+      "level": 2,
+      "note": "export to Asia（アジアに輸出する）"
+    },
+    {
+      "en": "import",
+      "ja": "輸入する",
+      "level": 2,
+      "note": "import coffee beans（コーヒー豆を輸入する）"
+    },
+    {
+      "en": "invest",
+      "ja": "投資する",
+      "level": 2,
+      "note": "invest in new equipment（新しい設備に投資する）"
+    },
+    {
+      "en": "loan",
+      "ja": "貸付金、ローン",
+      "level": 2,
+      "note": "a bank loan（銀行のローン）"
+    },
+    {
+      "en": "cash",
+      "ja": "現金",
+      "level": 2,
+      "note": "pay in cash（現金で払う）"
+    },
+    {
+      "en": "tax",
+      "ja": "税金",
+      "level": 2,
+      "note": "sales tax（売上税）"
+    },
+    {
+      "en": "quarterly",
+      "ja": "四半期ごとの",
+      "level": 2,
+      "note": "quarterly sales（四半期の売上）"
+    },
+    {
+      "en": "weekly",
+      "ja": "毎週の",
+      "level": 2,
+      "note": "a weekly meeting（週1回の会議）"
+    },
+    {
+      "en": "following",
+      "ja": "次の、以下の",
+      "level": 2,
+      "note": "the following day（その次の日）"
+    },
+    {
+      "en": "effective",
+      "ja": "効果的な",
+      "level": 2,
+      "note": "an effective way（効果的な方法）"
+    },
+    {
+      "en": "impressed",
+      "ja": "感心した",
+      "level": 2,
+      "note": "be impressed with the work（その仕事に感心する）"
+    },
+    {
+      "en": "disappointed",
+      "ja": "がっかりした",
+      "level": 2,
+      "note": "be disappointed with the result（結果にがっかりする）"
+    },
+    {
+      "en": "delighted",
+      "ja": "大喜びの",
+      "level": 2,
+      "note": "be delighted to hear the news（その知らせを聞いて大喜びする）"
+    },
+    {
+      "en": "grateful",
+      "ja": "感謝している",
+      "level": 2,
+      "note": "be grateful for your help（手伝いに感謝している）"
+    },
+    {
+      "en": "pleased",
+      "ja": "満足した、うれしい",
+      "level": 2,
+      "note": "be pleased to announce（発表できてうれしい）"
+    },
+    {
+      "en": "sincerely",
+      "ja": "心から",
+      "level": 2,
+      "note": "Sincerely,（手紙の結び：敬具）"
+    },
+    {
+      "en": "inconvenience",
+      "ja": "不便、迷惑",
+      "level": 2,
+      "note": "We apologize for any inconvenience.（ご迷惑をおかけしてすみません）"
+    },
+    {
+      "en": "concerning",
+      "ja": "～についての",
+      "level": 2,
+      "note": "questions concerning the plan（計画についての質問）",
+      "similar": [
+        "regarding"
+      ]
+    },
+    {
+      "en": "in addition",
+      "ja": "さらに、加えて",
+      "level": 2,
+      "note": "In addition, we offer free parking.（さらに、無料駐車場もあります）",
+      "similar": [
+        "furthermore"
+      ]
+    },
+    {
+      "en": "mainly",
+      "ja": "主に",
+      "level": 2,
+      "note": "mainly young people（主に若い人たち）",
+      "similar": [
+        "mostly"
+      ]
+    },
+    {
+      "en": "at least",
+      "ja": "少なくとも",
+      "level": 2,
+      "note": "at least two years（少なくとも2年）"
+    },
+    {
+      "en": "on time",
+      "ja": "時間どおりに",
+      "level": 2,
+      "note": "arrive on time（時間どおりに着く）"
+    },
+    {
+      "en": "in charge of",
+      "ja": "～を担当して",
+      "level": 2,
+      "note": "be in charge of sales（営業を担当している）"
+    },
+    {
+      "en": "take part in",
+      "ja": "（行事などに）加わる",
+      "level": 2,
+      "note": "take part in a contest（コンテストに参加する）",
+      "similar": [
+        "participate",
+        "join"
+      ]
+    },
+    {
+      "en": "hand out",
+      "ja": "配る",
+      "level": 2,
+      "note": "hand out flyers（ちらしを配る）",
+      "similar": [
+        "distribute"
+      ]
+    },
+    {
+      "en": "flyer",
+      "ja": "ちらし",
+      "level": 2,
+      "note": "post a flyer（ちらしを貼る）"
+    },
+    {
+      "en": "put up",
+      "ja": "（掲示を）貼る、掲げる",
+      "level": 2,
+      "note": "put up a poster（ポスターを貼る）"
+    },
+    {
+      "en": "take place",
+      "ja": "行われる、起こる",
+      "level": 2,
+      "note": "The event will take place on Friday.（イベントは金曜日に行われる）"
+    },
+    {
+      "en": "look over",
+      "ja": "ざっと目を通す",
+      "level": 2,
+      "note": "look over a report（報告書に目を通す）",
+      "similar": [
+        "go over"
+      ]
+    },
+    {
+      "en": "turn in",
+      "ja": "（書類などを）出す",
+      "level": 2,
+      "note": "turn in a report（報告書を出す）",
+      "similar": [
+        "submit",
+        "hand in"
+      ]
+    },
+    {
+      "en": "call back",
+      "ja": "折り返し電話する",
+      "level": 2,
+      "note": "I'll call you back.（折り返し電話します）"
+    },
+    {
+      "en": "hang up",
+      "ja": "電話を切る",
+      "level": 2,
+      "note": "Please don't hang up.（電話を切らずにお待ちください）"
+    },
+    {
+      "en": "get in touch with",
+      "ja": "～と連絡をとる",
+      "level": 2,
+      "note": "get in touch with a client（顧客と連絡をとる）",
+      "similar": [
+        "contact"
+      ]
+    },
+    {
+      "en": "directions",
+      "ja": "道順",
+      "level": 2,
+      "note": "give directions（道順を教える）"
+    },
+    {
+      "en": "intersection",
+      "ja": "交差点",
+      "level": 2,
+      "note": "turn left at the intersection（交差点を左に曲がる）"
+    },
+    {
+      "en": "sidewalk",
+      "ja": "歩道",
+      "level": 2,
+      "note": "walk on the sidewalk（歩道を歩く）"
+    },
+    {
+      "en": "parking lot",
+      "ja": "駐車場",
+      "level": 2,
+      "note": "a parking lot behind the building（建物の裏の駐車場）"
+    },
+    {
+      "en": "traffic jam",
+      "ja": "交通渋滞",
+      "level": 2,
+      "note": "be stuck in a traffic jam（渋滞につかまる）"
+    },
+    {
+      "en": "sightseeing",
+      "ja": "観光",
+      "level": 2,
+      "note": "go sightseeing（観光に行く）"
+    },
+    {
+      "en": "admission",
+      "ja": "入場（料）",
+      "level": 2,
+      "note": "free admission（入場無料）"
+    },
+    {
+      "en": "celebrate",
+      "ja": "祝う",
+      "level": 2,
+      "note": "celebrate an anniversary（記念日を祝う）"
+    },
+    {
+      "en": "dish",
+      "ja": "料理、皿",
+      "level": 2,
+      "note": "a main dish（メイン料理）"
+    },
+    {
+      "en": "appetizer",
+      "ja": "前菜",
+      "level": 2,
+      "note": "order an appetizer（前菜を注文する）"
+    },
+    {
+      "en": "reserve",
+      "ja": "（席などを）取っておく",
+      "level": 2,
+      "note": "reserve a table（テーブルを予約する）",
+      "similar": [
+        "book"
+      ]
+    },
+    {
+      "en": "chef",
+      "ja": "料理長、シェフ",
+      "level": 2,
+      "note": "the head chef（料理長）"
+    },
+    {
+      "en": "diner",
+      "ja": "食事客",
+      "level": 2,
+      "note": "diners at the restaurant（レストランの食事客）"
+    },
+    {
+      "en": "clinic",
+      "ja": "診療所",
+      "level": 2,
+      "note": "a dental clinic（歯科医院）"
+    },
+    {
+      "en": "physician",
+      "ja": "医師",
+      "level": 2,
+      "note": "see a physician（医者にみてもらう）"
+    },
+    {
+      "en": "dentist",
+      "ja": "歯医者",
+      "level": 2,
+      "note": "go to the dentist（歯医者に行く）"
+    },
+    {
+      "en": "injury",
+      "ja": "けが",
+      "level": 2,
+      "note": "a minor injury（軽いけが）"
+    },
+    {
+      "en": "safety",
+      "ja": "安全",
+      "level": 2,
+      "note": "safety rules（安全のための規則）"
+    },
+    {
+      "en": "protective",
+      "ja": "保護用の",
+      "level": 2,
+      "note": "protective glasses（保護めがね）"
+    },
+    {
+      "en": "fire drill",
+      "ja": "防火訓練",
+      "level": 2,
+      "note": "hold a fire drill（防火訓練を行う）"
+    },
+    {
+      "en": "allow",
+      "ja": "許す、認める",
+      "level": 2,
+      "note": "Pets are not allowed.（ペットは禁止です）",
+      "similar": [
+        "permit"
+      ]
+    },
+    {
+      "en": "prohibit",
+      "ja": "禁止する",
+      "level": 2,
+      "note": "Smoking is prohibited.（禁煙です）"
+    },
+    {
+      "en": "exclude",
+      "ja": "除外する",
+      "level": 2,
+      "note": "exclude tax（税金を除く）"
+    },
+    {
+      "en": "except",
+      "ja": "～を除いて",
+      "level": 2,
+      "note": "open every day except Monday（月曜日以外毎日開いている）"
+    },
+    {
+      "en": "besides",
+      "ja": "～のほかに",
+      "level": 2,
+      "note": "besides English（英語のほかに）"
+    },
+    {
+      "en": "within",
+      "ja": "～以内に",
+      "level": 2,
+      "note": "within a week（1週間以内に）"
+    },
+    {
+      "en": "beyond",
+      "ja": "～を越えて",
+      "level": 2,
+      "note": "beyond the bridge（橋の向こうに）"
+    },
+    {
+      "en": "prior to",
+      "ja": "～より前に",
+      "level": 2,
+      "note": "prior to the meeting（会議の前に）"
+    },
+    {
+      "en": "ahead of schedule",
+      "ja": "予定より早く",
+      "level": 2,
+      "note": "finish ahead of schedule（予定より早く終える）"
+    },
+    {
+      "en": "behind schedule",
+      "ja": "予定より遅れて",
+      "level": 2,
+      "note": "The project is behind schedule.（計画は遅れている）"
+    },
+    {
+      "en": "in person",
+      "ja": "直接、本人が",
+      "level": 2,
+      "note": "apply in person（本人が直接申し込む）"
+    },
+    {
+      "en": "free of charge",
+      "ja": "無料で",
+      "level": 2,
+      "note": "be delivered free of charge（無料で配達される）"
+    },
+    {
+      "en": "out of order",
+      "ja": "故障して",
+      "level": 2,
+      "note": "The machine is out of order.（その機械は故障中です）"
+    },
+    {
+      "en": "out of stock",
+      "ja": "在庫切れで",
+      "level": 2,
+      "note": "The item is out of stock.（その品は在庫切れです）"
+    },
+    {
+      "en": "brand-new",
+      "ja": "真新しい",
+      "level": 2,
+      "note": "a brand-new car（新車）"
+    },
+    {
+      "en": "used",
+      "ja": "中古の",
+      "level": 2,
+      "note": "a used car（中古車）"
+    },
+    {
+      "en": "lightweight",
+      "ja": "軽量の",
+      "level": 2,
+      "note": "a lightweight jacket（軽い上着）"
+    },
+    {
+      "en": "indoor",
+      "ja": "屋内の",
+      "level": 2,
+      "note": "an indoor pool（屋内プール）"
+    },
+    {
+      "en": "waste",
+      "ja": "廃棄物、むだにする",
+      "level": 2,
+      "note": "reduce waste（ごみを減らす）"
+    },
+    {
+      "en": "garbage",
+      "ja": "生ごみ、ごみ",
+      "level": 2,
+      "note": "take out the garbage（ごみを出す）"
+    },
+    {
+      "en": "council",
+      "ja": "議会、評議会",
+      "level": 2,
+      "note": "the city council（市議会）"
+    },
+    {
+      "en": "government",
+      "ja": "政府",
+      "level": 2,
+      "note": "the local government（地方自治体）"
+    },
+    {
+      "en": "donate",
+      "ja": "寄付する",
+      "level": 2,
+      "note": "donate money to a hospital（病院にお金を寄付する）"
+    },
+    {
+      "en": "organizer",
+      "ja": "主催者",
+      "level": 2,
+      "note": "the event organizer（イベントの主催者）"
+    },
+    {
+      "en": "course",
+      "ja": "講座、進路",
+      "level": 2,
+      "note": "an online course（オンライン講座）"
+    },
+    {
+      "en": "instructor",
+      "ja": "講師、指導者",
+      "level": 2,
+      "note": "a yoga instructor（ヨガの講師）"
+    },
+    {
+      "en": "trainee",
+      "ja": "研修生",
+      "level": 2,
+      "note": "new trainees（新しい研修生）"
+    },
+    {
+      "en": "qualification",
+      "ja": "資格、能力",
+      "level": 2,
+      "note": "the qualifications for the job（その仕事に必要な資格）"
+    },
+    {
+      "en": "opening",
+      "ja": "（仕事の）空き、開業",
+      "level": 2,
+      "note": "a job opening（求人の空き）",
+      "similar": [
+        "vacancy"
+      ]
+    },
+    {
+      "en": "day off",
+      "ja": "休日、休み",
+      "level": 2,
+      "note": "take a day off（1日休みをとる）"
+    },
+    {
+      "en": "battery",
+      "ja": "電池",
+      "level": 2,
+      "note": "charge a battery（電池を充電する）"
+    },
+    {
+      "en": "connect",
+      "ja": "つなぐ",
+      "level": 2,
+      "note": "connect to the Internet（インターネットにつなぐ）"
+    },
+    {
+      "en": "broken",
+      "ja": "壊れた",
+      "level": 2,
+      "note": "a broken window（割れた窓）"
+    },
+    {
+      "en": "damage",
+      "ja": "損害、傷つける",
+      "level": 2,
+      "note": "damage to the car（車の損傷）"
+    },
+    {
+      "en": "envelope",
+      "ja": "封筒",
+      "level": 2,
+      "note": "a stamped envelope（切手を貼った封筒）"
+    },
+    {
+      "en": "stamp",
+      "ja": "切手",
+      "level": 2,
+      "note": "put a stamp on the letter（手紙に切手を貼る）"
+    },
+    {
+      "en": "mail",
+      "ja": "郵送する",
+      "level": 2,
+      "note": "mail a letter（手紙を郵送する）"
+    },
+    {
+      "en": "express",
+      "ja": "速達の、急行の",
+      "level": 2,
+      "note": "express mail（速達郵便）"
+    },
+    {
+      "en": "track",
+      "ja": "追跡する",
+      "level": 2,
+      "note": "track an order（注文品の配送を追跡する）"
+    },
+    {
+      "en": "estimated",
+      "ja": "推定の、見積もりの",
+      "level": 2,
+      "note": "the estimated arrival time（到着予定時刻）"
+    },
+    {
+      "en": "supplies",
+      "ja": "備品、用品",
+      "level": 2,
+      "note": "office supplies（事務用品）"
+    },
+    {
+      "en": "stationery",
+      "ja": "文房具",
+      "level": 2,
+      "note": "a stationery store（文房具店）"
+    },
+    {
+      "en": "storage",
+      "ja": "保管、収納",
+      "level": 2,
+      "note": "storage space（収納スペース）"
+    },
+    {
+      "en": "lock",
+      "ja": "鍵をかける",
+      "level": 2,
+      "note": "lock the door（ドアに鍵をかける）"
+    },
+    {
+      "en": "badge",
+      "ja": "名札、記章",
+      "level": 2,
+      "note": "wear a name badge（名札をつける）"
+    },
+    {
+      "en": "front desk",
+      "ja": "（ホテルの）フロント",
+      "level": 2,
+      "note": "call the front desk（フロントに電話する）"
+    },
+    {
+      "en": "speech",
+      "ja": "演説、スピーチ",
+      "level": 2,
+      "note": "give a speech（スピーチをする）"
+    },
+    {
+      "en": "discussion",
+      "ja": "話し合い",
+      "level": 2,
+      "note": "have a discussion（話し合いをする）"
+    },
+    {
+      "en": "agree",
+      "ja": "賛成する、同意する",
+      "level": 2,
+      "note": "agree with you（あなたに賛成する）"
+    },
+    {
+      "en": "disagree",
+      "ja": "反対する、意見が合わない",
+      "level": 2,
+      "note": "disagree with the plan（その計画に反対する）"
+    },
+    {
+      "en": "approval",
+      "ja": "承認",
+      "level": 2,
+      "note": "get approval（承認を得る）"
+    },
+    {
+      "en": "refuse",
+      "ja": "断る、拒む",
+      "level": 2,
+      "note": "refuse an offer（申し出を断る）",
+      "similar": [
+        "reject",
+        "turn down"
+      ]
+    },
+    {
+      "en": "invitation",
+      "ja": "招待（状）",
+      "level": 2,
+      "note": "accept an invitation（招待を受ける）"
+    },
+    {
+      "en": "arrangement",
+      "ja": "手配、準備",
+      "level": 2,
+      "note": "make travel arrangements（旅行の手配をする）"
+    },
+    {
+      "en": "edit",
+      "ja": "編集する",
+      "level": 2,
+      "note": "edit a document（文書を編集する）"
+    },
+    {
+      "en": "review",
+      "ja": "見直す、批評",
+      "level": 2,
+      "note": "review a contract（契約書を見直す）"
+    },
+    {
+      "en": "solution",
+      "ja": "解決策",
+      "level": 2,
+      "note": "find a solution（解決策を見つける）"
+    },
+    {
+      "en": "issue",
+      "ja": "問題点、（雑誌の）号",
+      "level": 2,
+      "note": "discuss an issue（問題について話し合う）"
+    },
+    {
+      "en": "concern",
+      "ja": "心配、懸念",
+      "level": 2,
+      "note": "safety concerns（安全上の心配）"
+    },
+    {
+      "en": "reminder",
+      "ja": "思い出させるもの、催促状",
+      "level": 2,
+      "note": "send a reminder（確認の連絡を送る）"
+    },
+    {
+      "en": "note",
+      "ja": "メモ、注意する",
+      "level": 2,
+      "note": "take notes（メモをとる）"
+    },
+    {
+      "en": "artwork",
+      "ja": "芸術作品",
+      "level": 2,
+      "note": "display artwork（芸術作品を展示する）"
+    },
+    {
+      "en": "photograph",
+      "ja": "写真",
+      "level": 2,
+      "note": "take a photograph（写真をとる）"
+    },
+    {
+      "en": "reporter",
+      "ja": "記者",
+      "level": 2,
+      "note": "a newspaper reporter（新聞記者）"
+    },
+    {
+      "en": "magazine",
+      "ja": "雑誌",
+      "level": 2,
+      "note": "a fashion magazine（ファッション雑誌）"
+    },
+    {
+      "en": "headline",
+      "ja": "（新聞の）見出し",
+      "level": 2,
+      "note": "read the headlines（見出しを読む）"
+    },
+    {
+      "en": "broadcast",
+      "ja": "放送する",
+      "level": 2,
+      "note": "broadcast live（生放送する）"
+    },
+    {
+      "en": "fine",
+      "ja": "罰金",
+      "level": 2,
+      "note": "pay a fine（罰金を払う）。「元気な、晴れた」の意味もある"
+    },
+    {
+      "en": "assignment",
+      "ja": "割り当てられた仕事、課題",
+      "level": 2,
+      "note": "a new assignment（新しい仕事）"
+    },
+    {
+      "en": "accomplish",
+      "ja": "成し遂げる",
+      "level": 2,
+      "note": "accomplish a task（仕事を成し遂げる）",
+      "similar": [
+        "achieve"
+      ]
+    },
+    {
+      "en": "target",
+      "ja": "目標、標的",
+      "level": 2,
+      "note": "a sales target（売上目標）",
+      "similar": [
+        "goal"
+      ]
+    },
+    {
+      "en": "progress",
+      "ja": "進歩、進み具合",
+      "level": 2,
+      "note": "make progress（進歩する）"
+    },
+    {
+      "en": "reward",
+      "ja": "報酬、ほうび",
+      "level": 2,
+      "note": "a reward for hard work（努力へのほうび）"
+    },
+    {
+      "en": "earnings",
+      "ja": "収益、所得",
+      "level": 2,
+      "note": "quarterly earnings（四半期の収益）",
+      "similar": [
+        "profit"
+      ]
+    },
+    {
+      "en": "chart",
+      "ja": "図表、グラフ",
+      "level": 2,
+      "note": "a pie chart（円グラフ）"
+    },
+    {
+      "en": "data",
+      "ja": "データ、資料",
+      "level": 2,
+      "note": "collect data（データを集める）"
+    },
+    {
+      "en": "analyze",
+      "ja": "分析する",
+      "level": 2,
+      "note": "analyze the results（結果を分析する）"
+    },
+    {
+      "en": "decrease",
+      "ja": "減る、減らす",
+      "level": 2,
+      "note": "decrease by 10 percent（1割減る）",
+      "similar": [
+        "decline"
+      ]
+    },
+    {
+      "en": "double",
+      "ja": "2倍になる",
+      "level": 2,
+      "note": "double in size（大きさが2倍になる）"
+    },
+    {
+      "en": "extra",
+      "ja": "追加の、余分な",
+      "level": 2,
+      "note": "an extra charge（追加料金）",
+      "similar": [
+        "additional"
+      ]
+    },
+    {
+      "en": "spare",
+      "ja": "予備の、空いている",
+      "level": 2,
+      "note": "a spare key（合いかぎ）"
+    },
+    {
+      "en": "whole",
+      "ja": "まるごとの、全部の",
+      "level": 2,
+      "note": "the whole day（まる1日）",
+      "similar": [
+        "entire"
+      ]
+    },
+    {
+      "en": "several",
+      "ja": "いくつかの",
+      "level": 2,
+      "note": "several times（何度か）"
+    },
+    {
+      "en": "plenty of",
+      "ja": "たくさんの",
+      "level": 2,
+      "note": "plenty of time（十分な時間）"
+    },
+    {
+      "en": "a variety of",
+      "ja": "いろいろな種類の",
+      "level": 2,
+      "note": "a variety of products（さまざまな製品）"
+    },
+    {
+      "en": "a number of",
+      "ja": "いくつもの",
+      "level": 2,
+      "note": "a number of people（何人もの人）"
+    },
+    {
+      "en": "overall",
+      "ja": "全体的な",
+      "level": 2,
+      "note": "overall cost（全体の費用）"
+    },
+    {
+      "en": "average",
+      "ja": "平均の、平均",
+      "level": 2,
+      "note": "the average age（平均年齢）"
+    },
+    {
+      "en": "maximum",
+      "ja": "最大の、最大限",
+      "level": 2,
+      "note": "the maximum number（最大の数）"
+    },
+    {
+      "en": "minimum",
+      "ja": "最小限、最低の",
+      "level": 2,
+      "note": "a minimum order（最低注文量）"
+    },
+    {
+      "en": "limit",
+      "ja": "制限、限度",
+      "level": 2,
+      "note": "a speed limit（制限速度）"
+    },
+    {
+      "en": "due date",
+      "ja": "期日、締め切り日",
+      "level": 2,
+      "note": "the due date for payment（支払期日）",
+      "similar": [
+        "deadline"
+      ]
+    },
+    {
+      "en": "term",
+      "ja": "期間、条件",
+      "level": 2,
+      "note": "the terms of the contract（契約の条件）"
+    },
+    {
+      "en": "regularly",
+      "ja": "定期的に、いつも",
+      "level": 2,
+      "note": "check regularly（定期的に確認する）"
+    },
+    {
+      "en": "separately",
+      "ja": "別々に",
+      "level": 2,
+      "note": "be sold separately（別売りである）"
+    },
+    {
+      "en": "fortunately",
+      "ja": "幸運にも",
+      "level": 2,
+      "note": "Fortunately, no one was hurt.（幸い、だれもけがをしなかった）"
+    },
+    {
+      "en": "modern",
+      "ja": "現代的な、最新の",
+      "level": 2,
+      "note": "a modern building（近代的な建物）"
+    },
+    {
+      "en": "shuttle",
+      "ja": "定期往復便、シャトル",
+      "level": 2,
+      "note": "a shuttle bus to the airport（空港行きシャトルバス）"
+    },
+    {
+      "en": "customs",
+      "ja": "税関",
+      "level": 2,
+      "note": "go through customs（税関を通る）"
+    },
+    {
+      "en": "security check",
+      "ja": "保安検査",
+      "level": 2,
+      "note": "go through a security check（保安検査を受ける）"
+    },
+    {
+      "en": "round-trip",
+      "ja": "往復の",
+      "level": 2,
+      "note": "a round-trip ticket（往復切符）"
+    },
+    {
+      "en": "one-way",
+      "ja": "片道の",
+      "level": 2,
+      "note": "a one-way ticket（片道切符）"
+    },
+    {
+      "en": "aisle seat",
+      "ja": "通路側の席",
+      "level": 2,
+      "note": "I'd like an aisle seat.（通路側の席をお願いします）"
+    },
+    {
+      "en": "ticket office",
+      "ja": "切符売り場",
+      "level": 2,
+      "note": "buy tickets at the ticket office（切符売り場で切符を買う）"
+    },
+    {
+      "en": "gift certificate",
+      "ja": "商品券",
+      "level": 2,
+      "note": "a $50 gift certificate（50ドルの商品券）",
+      "similar": [
+        "voucher"
+      ]
+    },
+    {
+      "en": "checkout",
+      "ja": "（店の）レジ、精算",
+      "level": 2,
+      "note": "the checkout counter（レジカウンター）"
+    },
+    {
+      "en": "guarantee",
+      "ja": "保証する",
+      "level": 2,
+      "note": "guarantee quality（品質を保証する）"
+    },
+    {
+      "en": "customer service",
+      "ja": "顧客サービス（窓口）",
+      "level": 2,
+      "note": "call customer service（客サービス窓口に電話する）"
+    },
+    {
+      "en": "satisfaction",
+      "ja": "満足",
+      "level": 2,
+      "note": "customer satisfaction（顧客満足）"
+    },
+    {
+      "en": "quality control",
+      "ja": "品質管理",
+      "level": 2,
+      "note": "strict quality control（厳しい品質管理）"
+    },
+    {
+      "en": "model",
+      "ja": "型、模型",
+      "level": 2,
+      "note": "the latest model（最新型）"
+    },
+    {
+      "en": "version",
+      "ja": "版、型",
+      "level": 2,
+      "note": "a new version of the software（ソフトの新しい版）"
+    },
+    {
+      "en": "user",
+      "ja": "利用者",
+      "level": 2,
+      "note": "new users（新しい利用者）"
+    },
+    {
+      "en": "password",
+      "ja": "パスワード",
+      "level": 2,
+      "note": "enter your password（パスワードを入力する）"
+    },
+    {
+      "en": "log in",
+      "ja": "ログインする",
+      "level": 2,
+      "note": "log in to the website（サイトにログインする）"
+    },
+    {
+      "en": "online",
+      "ja": "オンラインで、インターネット上の",
+      "level": 2,
+      "note": "shop online（ネットで買い物をする）"
+    },
+    {
+      "en": "website",
+      "ja": "ウェブサイト",
+      "level": 2,
+      "note": "visit our website（当社サイトをご覧ください）"
+    },
+    {
+      "en": "digital",
+      "ja": "デジタルの",
+      "level": 2,
+      "note": "a digital camera（デジタルカメラ）"
+    },
+    {
+      "en": "network",
+      "ja": "ネットワーク、人脈",
+      "level": 2,
+      "note": "a computer network（コンピューターネットワーク）"
+    },
+    {
+      "en": "link",
+      "ja": "つなぐ、つながり",
+      "level": 2,
+      "note": "click the link（リンクをクリックする）"
+    },
+    {
+      "en": "upload",
+      "ja": "アップロードする",
+      "level": 2,
+      "note": "upload a file（ファイルをアップロードする）"
+    },
+    {
+      "en": "spreadsheet",
+      "ja": "表計算シート",
+      "level": 2,
+      "note": "update a spreadsheet（表計算シートを更新する）"
+    },
+    {
+      "en": "schedule a meeting",
+      "ja": "会議の日程を決める",
+      "level": 2,
+      "note": "schedule a meeting for Monday（月曜に会議を設定する）"
+    },
+    {
+      "en": "conference call",
+      "ja": "電話会議",
+      "level": 2,
+      "note": "join a conference call（電話会議に参加する）"
+    },
+    {
+      "en": "video conference",
+      "ja": "テレビ会議",
+      "level": 2,
+      "note": "hold a video conference（テレビ会議を行う）"
+    },
+    {
+      "en": "accounting",
+      "ja": "経理、会計",
+      "level": 2,
+      "note": "the accounting department（経理部）"
+    },
+    {
+      "en": "carpenter",
+      "ja": "大工",
+      "level": 2,
+      "note": "hire a carpenter（大工を雇う）"
+    },
+    {
+      "en": "plumber",
+      "ja": "配管工",
+      "level": 2,
+      "note": "call a plumber（配管工を呼ぶ）"
+    },
+    {
+      "en": "electrician",
+      "ja": "電気技師",
+      "level": 2,
+      "note": "an electrician fixed the lights（電気技師が照明を直した）"
+    },
+    {
+      "en": "janitor",
+      "ja": "用務員、管理人",
+      "level": 2,
+      "note": "the building janitor（ビルの管理人）"
+    },
+    {
+      "en": "pharmacist",
+      "ja": "薬剤師",
+      "level": 2,
+      "note": "ask a pharmacist（薬剤師にたずねる）"
+    },
+    {
+      "en": "librarian",
+      "ja": "図書館員",
+      "level": 2,
+      "note": "ask the librarian（図書館員にたずねる）"
+    },
+    {
+      "en": "internship",
+      "ja": "インターン研修",
+      "level": 2,
+      "note": "a summer internship（夏のインターン研修）"
+    },
+    {
+      "en": "workload",
+      "ja": "仕事量",
+      "level": 2,
+      "note": "a heavy workload（多い仕事量）"
+    },
+    {
+      "en": "paycheck",
+      "ja": "給料（の小切手）",
+      "level": 2,
+      "note": "a monthly paycheck（毎月の給料）"
+    },
+    {
+      "en": "copier",
+      "ja": "コピー機",
+      "level": 2,
+      "note": "The copier is out of paper.（コピー機の紙が切れている）"
+    },
+    {
+      "en": "stapler",
+      "ja": "ホチキス",
+      "level": 2,
+      "note": "borrow a stapler（ホチキスを借りる）"
+    },
+    {
+      "en": "operator",
+      "ja": "（機械の）操作者、電話交換手",
+      "level": 2,
+      "note": "a machine operator（機械の操作員）"
+    },
+    {
+      "en": "plug in",
+      "ja": "（電源に）つなぐ",
+      "level": 2,
+      "note": "plug in the printer（プリンターの電源をつなぐ）"
+    },
+    {
+      "en": "back up",
+      "ja": "（データを）別に保存する",
+      "level": 2,
+      "note": "back up your files（ファイルを別に保存する）"
+    },
+    {
+      "en": "scan",
+      "ja": "読み取る、ざっと見る",
+      "level": 2,
+      "note": "scan a document（書類をスキャンする）"
+    },
+    {
+      "en": "sort",
+      "ja": "分類する",
+      "level": 2,
+      "note": "sort the mail（郵便物を分類する）"
+    },
+    {
+      "en": "file",
+      "ja": "（書類を）とじて整理する",
+      "level": 2,
+      "note": "file the documents（書類を整理して保管する）"
+    },
+    {
+      "en": "stack",
+      "ja": "積み重ねる",
+      "level": 2,
+      "note": "stack the boxes（箱を積み重ねる）",
+      "similar": [
+        "pile"
+      ]
+    },
+    {
+      "en": "pile",
+      "ja": "（積み重ねた）山",
+      "level": 2,
+      "note": "a pile of papers（書類の山）",
+      "similar": [
+        "stack"
+      ]
+    },
+    {
+      "en": "unload",
+      "ja": "（荷を）降ろす",
+      "level": 2,
+      "note": "unload a truck（トラックから荷を降ろす）"
+    },
+    {
+      "en": "lift",
+      "ja": "持ち上げる",
+      "level": 2,
+      "note": "lift a heavy box（重い箱を持ち上げる）"
+    },
+    {
+      "en": "lean",
+      "ja": "寄りかかる、もたせかける",
+      "level": 2,
+      "note": "lean against the wall（壁に寄りかかる）"
+    },
+    {
+      "en": "point",
+      "ja": "指さす、要点",
+      "level": 2,
+      "note": "point at the screen（画面を指さす）"
+    },
+    {
+      "en": "sweep",
+      "ja": "（ほうきで）掃く",
+      "level": 2,
+      "note": "sweep the floor（床を掃く）"
+    },
+    {
+      "en": "wipe",
+      "ja": "ふく、ぬぐう",
+      "level": 2,
+      "note": "wipe the table（テーブルをふく）"
+    },
+    {
+      "en": "vacuum",
+      "ja": "掃除機をかける",
+      "level": 2,
+      "note": "vacuum the carpet（じゅうたんに掃除機をかける）"
+    },
+    {
+      "en": "trim",
+      "ja": "刈り込む、切りそろえる",
+      "level": 2,
+      "note": "trim the bushes（低木を刈り込む）"
+    },
+    {
+      "en": "mow",
+      "ja": "（芝を）刈る",
+      "level": 2,
+      "note": "mow the lawn（芝を刈る）"
+    },
+    {
+      "en": "fold",
+      "ja": "折りたたむ",
+      "level": 2,
+      "note": "fold a towel（タオルをたたむ）"
+    },
+    {
+      "en": "greet",
+      "ja": "あいさつする、出迎える",
+      "level": 2,
+      "note": "greet visitors（来客を出迎える）"
+    },
+    {
+      "en": "browse",
+      "ja": "（商品・本を）見て回る",
+      "level": 2,
+      "note": "browse in a bookstore（書店で本を見て回る）"
+    },
+    {
+      "en": "try on",
+      "ja": "試着する",
+      "level": 2,
+      "note": "try on a jacket（上着を試着する）"
+    },
+    {
+      "en": "fit",
+      "ja": "（サイズが）合う",
+      "level": 2,
+      "note": "This shirt doesn't fit me.（このシャツはサイズが合わない）",
+      "similar": [
+        "suit"
+      ]
+    },
+    {
+      "en": "bargain",
+      "ja": "お買い得品",
+      "level": 2,
+      "note": "a real bargain（本当にお買い得な品）"
+    },
+    {
+      "en": "shopper",
+      "ja": "買い物客",
+      "level": 2,
+      "note": "holiday shoppers（休日の買い物客）"
+    },
+    {
+      "en": "crate",
+      "ja": "（輸送用の）木箱",
+      "level": 2,
+      "note": "a crate of apples（りんご1箱）"
+    },
+    {
+      "en": "shipping",
+      "ja": "発送、配送料",
+      "level": 2,
+      "note": "free shipping（送料無料）"
+    },
+    {
+      "en": "postage",
+      "ja": "郵便料金",
+      "level": 2,
+      "note": "postage stamps（郵便切手）"
+    },
+    {
+      "en": "parcel",
+      "ja": "小包、包み",
+      "level": 2,
+      "note": "send a parcel（小包を送る）"
+    },
+    {
+      "en": "sender",
+      "ja": "差出人",
+      "level": 2,
+      "note": "return to sender（差出人に返送）。recipient は「受取人」"
+    },
+    {
+      "en": "airline",
+      "ja": "航空会社",
+      "level": 2,
+      "note": "a major airline（大手航空会社）"
+    },
+    {
+      "en": "terminal",
+      "ja": "（空港の）ターミナル、終点",
+      "level": 2,
+      "note": "Terminal 2（第2ターミナル）"
+    },
+    {
+      "en": "gate",
+      "ja": "（搭乗）ゲート、門",
+      "level": 2,
+      "note": "Gate 15（15番ゲート）"
+    },
+    {
+      "en": "runway",
+      "ja": "滑走路",
+      "level": 2,
+      "note": "The plane is on the runway.（飛行機は滑走路にいる）"
+    },
+    {
+      "en": "flight attendant",
+      "ja": "客室乗務員",
+      "level": 2,
+      "note": "ask a flight attendant（客室乗務員にたずねる）"
+    },
+    {
+      "en": "connecting flight",
+      "ja": "乗り継ぎ便",
+      "level": 2,
+      "note": "miss a connecting flight（乗り継ぎ便に乗り遅れる）"
+    },
+    {
+      "en": "layover",
+      "ja": "乗り継ぎの待ち時間",
+      "level": 2,
+      "note": "a two-hour layover（2時間の乗り継ぎ待ち）"
+    },
+    {
+      "en": "duty-free",
+      "ja": "免税の",
+      "level": 2,
+      "note": "a duty-free shop（免税店）"
+    },
+    {
+      "en": "currency",
+      "ja": "通貨",
+      "level": 2,
+      "note": "foreign currency（外貨）"
+    },
+    {
+      "en": "exchange rate",
+      "ja": "為替レート",
+      "level": 2,
+      "note": "the exchange rate for dollars（ドルの為替レート）"
+    },
+    {
+      "en": "cruise",
+      "ja": "船旅",
+      "level": 2,
+      "note": "a Caribbean cruise（カリブ海の船旅）"
+    },
+    {
+      "en": "resort",
+      "ja": "行楽地、リゾート",
+      "level": 2,
+      "note": "a ski resort（スキー場）"
+    },
+    {
+      "en": "inn",
+      "ja": "宿屋",
+      "level": 2,
+      "note": "a small inn（小さな宿）"
+    },
+    {
+      "en": "housekeeping",
+      "ja": "（ホテルの）客室清掃係",
+      "level": 2,
+      "note": "call housekeeping（客室係に電話する）"
+    },
+    {
+      "en": "fully booked",
+      "ja": "予約でいっぱいの",
+      "level": 2,
+      "note": "The hotel is fully booked.（ホテルは満室です）"
+    },
+    {
+      "en": "detour",
+      "ja": "回り道",
+      "level": 2,
+      "note": "take a detour（回り道をする）"
+    },
+    {
+      "en": "highway",
+      "ja": "幹線道路",
+      "level": 2,
+      "note": "drive on the highway（幹線道路を走る）"
+    },
+    {
+      "en": "toll",
+      "ja": "（道路などの）通行料",
+      "level": 2,
+      "note": "a toll road（有料道路）"
+    },
+    {
+      "en": "gas station",
+      "ja": "ガソリンスタンド",
+      "level": 2,
+      "note": "stop at a gas station（ガソリンスタンドに寄る）"
+    },
+    {
+      "en": "commuter",
+      "ja": "通勤者",
+      "level": 2,
+      "note": "morning commuters（朝の通勤客）"
+    },
+    {
+      "en": "rush hour",
+      "ja": "ラッシュアワー",
+      "level": 2,
+      "note": "avoid rush hour（ラッシュアワーを避ける）"
+    },
+    {
+      "en": "timetable",
+      "ja": "時刻表",
+      "level": 2,
+      "note": "check the bus timetable（バスの時刻表を確かめる）"
+    },
+    {
+      "en": "ferry",
+      "ja": "フェリー",
+      "level": 2,
+      "note": "take a ferry to the island（フェリーで島へ行く）"
+    },
+    {
+      "en": "crosswalk",
+      "ja": "横断歩道",
+      "level": 2,
+      "note": "cross at the crosswalk（横断歩道を渡る）"
+    },
+    {
+      "en": "block",
+      "ja": "（街の）区画",
+      "level": 2,
+      "note": "two blocks away（2ブロック先）"
+    },
+    {
+      "en": "vegetarian",
+      "ja": "菜食主義の、菜食主義者",
+      "level": 2,
+      "note": "a vegetarian meal（菜食の食事）"
+    },
+    {
+      "en": "tip",
+      "ja": "チップ、こつ",
+      "level": 2,
+      "note": "leave a tip（チップを置く）"
+    },
+    {
+      "en": "catering",
+      "ja": "仕出し、ケータリング",
+      "level": 2,
+      "note": "a catering service（仕出しサービス）"
+    },
+    {
+      "en": "buffet",
+      "ja": "ビュッフェ、立食",
+      "level": 2,
+      "note": "a breakfast buffet（朝食ビュッフェ）"
+    },
+    {
+      "en": "snack",
+      "ja": "軽食、おやつ",
+      "level": 2,
+      "note": "have a snack（軽食をとる）"
+    },
+    {
+      "en": "portion",
+      "ja": "（料理の）1人前、一部分",
+      "level": 2,
+      "note": "a large portion（大盛り）"
+    },
+    {
+      "en": "flavor",
+      "ja": "風味、味",
+      "level": 2,
+      "note": "a rich flavor（豊かな風味）"
+    },
+    {
+      "en": "organic",
+      "ja": "有機栽培の",
+      "level": 2,
+      "note": "organic vegetables（有機野菜）"
+    },
+    {
+      "en": "frozen",
+      "ja": "冷凍の、凍った",
+      "level": 2,
+      "note": "frozen food（冷凍食品）"
+    },
+    {
+      "en": "checkup",
+      "ja": "健康診断",
+      "level": 2,
+      "note": "a yearly checkup（年に1度の健康診断）"
+    },
+    {
+      "en": "medical",
+      "ja": "医療の",
+      "level": 2,
+      "note": "medical care（医療）"
+    },
+    {
+      "en": "treatment",
+      "ja": "治療、扱い",
+      "level": 2,
+      "note": "receive treatment（治療を受ける）"
+    },
+    {
+      "en": "ambulance",
+      "ja": "救急車",
+      "level": 2,
+      "note": "call an ambulance（救急車を呼ぶ）"
+    },
+    {
+      "en": "exercise",
+      "ja": "運動、運動する",
+      "level": 2,
+      "note": "get some exercise（運動をする）"
+    },
+    {
+      "en": "trade show",
+      "ja": "見本市",
+      "level": 2,
+      "note": "exhibit at a trade show（見本市に出展する）"
+    },
+    {
+      "en": "booth",
+      "ja": "（展示会の）ブース、小部屋",
+      "level": 2,
+      "note": "visit our booth（当社のブースにお越しください）"
+    },
+    {
+      "en": "attendee",
+      "ja": "出席者",
+      "level": 2,
+      "note": "conference attendees（会議の出席者）"
+    },
+    {
+      "en": "keynote",
+      "ja": "基調（となる）",
+      "level": 2,
+      "note": "a keynote speech（基調講演）"
+    },
+    {
+      "en": "winner",
+      "ja": "受賞者、勝者",
+      "level": 2,
+      "note": "the winner of the award（その賞の受賞者）"
+    },
+    {
+      "en": "retirement",
+      "ja": "退職、引退",
+      "level": 2,
+      "note": "a retirement party（退職祝いのパーティー）"
+    },
+    {
+      "en": "farewell",
+      "ja": "別れ、送別の",
+      "level": 2,
+      "note": "a farewell party（送別会）"
+    },
+    {
+      "en": "gathering",
+      "ja": "集まり",
+      "level": 2,
+      "note": "a family gathering（家族の集まり）"
+    },
+    {
+      "en": "entertainment",
+      "ja": "娯楽、もてなし",
+      "level": 2,
+      "note": "live entertainment（生演奏などの出し物）"
+    },
+    {
+      "en": "performer",
+      "ja": "演者",
+      "level": 2,
+      "note": "street performers（大道芸人）"
+    },
+    {
+      "en": "seating",
+      "ja": "座席（の配置）",
+      "level": 2,
+      "note": "seating for 200 people（200人分の座席）"
+    },
+    {
+      "en": "apartment",
+      "ja": "アパート、マンションの一室",
+      "level": 2,
+      "note": "rent an apartment（部屋を借りる）"
+    },
+    {
+      "en": "heating",
+      "ja": "暖房",
+      "level": 2,
+      "note": "turn on the heating（暖房をつける）"
+    },
+    {
+      "en": "plumbing",
+      "ja": "（建物の）配管",
+      "level": 2,
+      "note": "fix the plumbing（配管を直す）"
+    },
+    {
+      "en": "leak",
+      "ja": "漏れる、漏れ",
+      "level": 2,
+      "note": "The roof is leaking.（屋根が雨漏りしている）"
+    },
+    {
+      "en": "fence",
+      "ja": "塀、さく",
+      "level": 2,
+      "note": "paint the fence（塀にペンキを塗る）"
+    },
+    {
+      "en": "basement",
+      "ja": "地下室",
+      "level": 2,
+      "note": "store boxes in the basement（地下室に箱をしまう）"
+    },
+    {
+      "en": "interest",
+      "ja": "利子、興味",
+      "level": 2,
+      "note": "an interest rate（金利）"
+    },
+    {
+      "en": "inexpensive",
+      "ja": "安価な",
+      "level": 2,
+      "note": "an inexpensive hotel（安いホテル）"
+    },
+    {
+      "en": "worth",
+      "ja": "～の価値がある",
+      "level": 2,
+      "note": "be worth visiting（訪れる価値がある）"
+    },
+    {
+      "en": "state",
+      "ja": "述べる、州",
+      "level": 2,
+      "note": "as stated above（上で述べたとおり）"
+    },
+    {
+      "en": "comment",
+      "ja": "意見、論評",
+      "level": 2,
+      "note": "make a comment（意見を述べる）"
+    },
+    {
+      "en": "rating",
+      "ja": "評価、等級",
+      "level": 2,
+      "note": "a five-star rating（五つ星の評価）"
+    },
+    {
+      "en": "certain",
+      "ja": "確かな、ある～",
+      "level": 2,
+      "note": "a certain amount（ある程度の量）"
+    },
+    {
+      "en": "eager",
+      "ja": "熱心な、～したがっている",
+      "level": 2,
+      "note": "be eager to learn（学びたがっている）"
+    },
+    {
+      "en": "ideal",
+      "ja": "理想的な",
+      "level": 2,
+      "note": "an ideal location（理想的な立地）"
+    },
+    {
+      "en": "negative",
+      "ja": "否定的な、マイナスの",
+      "level": 2,
+      "note": "negative feedback（否定的な意見）"
+    },
+    {
+      "en": "personal",
+      "ja": "個人的な",
+      "level": 2,
+      "note": "personal information（個人情報）"
+    },
+    {
+      "en": "potential",
+      "ja": "見込みのある、潜在的な",
+      "level": 2,
+      "note": "potential customers（見込み客）"
+    },
+    {
+      "en": "practical",
+      "ja": "実用的な",
+      "level": 2,
+      "note": "practical advice（実用的な助言）"
+    },
+    {
+      "en": "primary",
+      "ja": "主要な、最初の",
+      "level": 2,
+      "note": "the primary goal（主な目標）"
+    },
+    {
+      "en": "related",
+      "ja": "関連した",
+      "level": 2,
+      "note": "related documents（関連書類）"
+    },
+    {
+      "en": "skilled",
+      "ja": "熟練した",
+      "level": 2,
+      "note": "skilled workers（熟練した労働者）"
+    },
+    {
+      "en": "standard",
+      "ja": "標準の、基準",
+      "level": 2,
+      "note": "standard size（標準サイズ）"
+    },
+    {
+      "en": "unable",
+      "ja": "～できない",
+      "level": 2,
+      "note": "be unable to attend（出席できない）"
+    },
+    {
+      "en": "unusual",
+      "ja": "珍しい、ふつうでない",
+      "level": 2,
+      "note": "an unusual request（珍しい依頼）"
+    },
+    {
+      "en": "advise",
+      "ja": "助言する",
+      "level": 2,
+      "note": "advise him to rest（彼に休むよう助言する）。名詞は advice"
+    },
+    {
+      "en": "appear",
+      "ja": "現れる、～のように見える",
+      "level": 2,
+      "note": "appear on TV（テレビに出る）"
+    },
+    {
+      "en": "attract",
+      "ja": "引きつける",
+      "level": 2,
+      "note": "attract customers（客を引きつける）"
+    },
+    {
+      "en": "create",
+      "ja": "作り出す",
+      "level": 2,
+      "note": "create jobs（仕事を生み出す）"
+    },
+    {
+      "en": "determine",
+      "ja": "決定する、突き止める",
+      "level": 2,
+      "note": "determine the cause（原因を突き止める）"
+    },
+    {
+      "en": "focus",
+      "ja": "集中する、焦点",
+      "level": 2,
+      "note": "focus on quality（品質に重点を置く）"
+    },
+    {
+      "en": "gain",
+      "ja": "得る、増す",
+      "level": 2,
+      "note": "gain experience（経験を積む）"
+    },
+    {
+      "en": "identify",
+      "ja": "特定する、身元を確認する",
+      "level": 2,
+      "note": "identify the problem（問題を特定する）"
+    },
+    {
+      "en": "involve",
+      "ja": "伴う、関わらせる",
+      "level": 2,
+      "note": "The job involves travel.（その仕事は出張を伴う）"
+    },
+    {
+      "en": "reflect",
+      "ja": "反映する、映す",
+      "level": 2,
+      "note": "reflect customer needs（客の要望を反映する）"
+    },
+    {
+      "en": "wonder",
+      "ja": "～かしらと思う",
+      "level": 2,
+      "note": "I wonder if you could help me.（手伝っていただけないでしょうか）"
+    },
+    {
+      "en": "lower",
+      "ja": "下げる",
+      "level": 2,
+      "note": "lower prices（値段を下げる）"
+    },
+    {
+      "en": "find out",
+      "ja": "（調べて）わかる",
+      "level": 2,
+      "note": "find out the reason（理由をつきとめる）"
+    },
+    {
+      "en": "point out",
+      "ja": "指摘する",
+      "level": 2,
+      "note": "point out a mistake（まちがいを指摘する）"
+    },
+    {
+      "en": "check out",
+      "ja": "（ホテルを）チェックアウトする、（本を）借りる",
+      "level": 2,
+      "note": "check out by 11 a.m.（午前11時までにチェックアウトする）"
+    },
+    {
+      "en": "show up",
+      "ja": "現れる、来る",
+      "level": 2,
+      "note": "show up late（遅れて来る）"
+    },
+    {
+      "en": "show around",
+      "ja": "案内して回る",
+      "level": 2,
+      "note": "show visitors around the factory（来客に工場を案内する）"
+    },
+    {
+      "en": "stop by",
+      "ja": "立ち寄る",
+      "level": 2,
+      "note": "stop by the office（事務所に立ち寄る）"
+    },
+    {
+      "en": "look up",
+      "ja": "（辞書などで）調べる",
+      "level": 2,
+      "note": "look up a word（単語を調べる）"
+    },
+    {
+      "en": "break down",
+      "ja": "故障する",
+      "level": 2,
+      "note": "The car broke down.（車が故障した）"
+    },
+    {
+      "en": "work out",
+      "ja": "うまくいく、運動する",
+      "level": 2,
+      "note": "Everything worked out.（すべてうまくいった）"
+    },
+    {
+      "en": "catch up",
+      "ja": "追いつく",
+      "level": 2,
+      "note": "catch up with the others（ほかの人に追いつく）"
+    },
+    {
+      "en": "make it",
+      "ja": "間に合う、都合がつく",
+      "level": 2,
+      "note": "I can't make it on Friday.（金曜日は都合がつかない）"
+    },
+    {
+      "en": "clean up",
+      "ja": "片づける、掃除する",
+      "level": 2,
+      "note": "clean up the room（部屋を片づける）"
+    },
+    {
+      "en": "throw away",
+      "ja": "捨てる",
+      "level": 2,
+      "note": "throw away old papers（古い書類を捨てる）"
+    },
+    {
+      "en": "put away",
+      "ja": "（元の場所に）しまう",
+      "level": 2,
+      "note": "put away the dishes（食器をしまう）"
+    },
+    {
+      "en": "take out",
+      "ja": "取り出す、（ごみを）出す",
+      "level": 2,
+      "note": "take out the trash（ごみを出す）"
+    },
+    {
+      "en": "get on",
+      "ja": "（乗り物に）乗る",
+      "level": 2,
+      "note": "get on the bus（バスに乗る）"
+    },
+    {
+      "en": "get off",
+      "ja": "（乗り物から）降りる",
+      "level": 2,
+      "note": "get off the train（電車を降りる）"
+    },
+    {
+      "en": "be about to",
+      "ja": "まさに～しようとしている",
+      "level": 2,
+      "note": "The show is about to start.（ショーがまもなく始まる）"
+    },
+    {
+      "en": "be supposed to",
+      "ja": "～することになっている",
+      "level": 2,
+      "note": "I'm supposed to meet him at three.（3時に彼と会うことになっている）"
+    },
+    {
+      "en": "in time",
+      "ja": "間に合って",
+      "level": 2,
+      "note": "in time for the meeting（会議に間に合って）"
+    },
+    {
+      "en": "as soon as",
+      "ja": "～するとすぐに",
+      "level": 2,
+      "note": "as soon as possible（できるだけ早く）"
+    },
+    {
+      "en": "as well as",
+      "ja": "～と同様に、～だけでなく",
+      "level": 2,
+      "note": "online as well as in stores（店だけでなくネットでも）"
+    },
+    {
+      "en": "instead of",
+      "ja": "～の代わりに",
+      "level": 2,
+      "note": "tea instead of coffee（コーヒーの代わりに紅茶）"
+    },
+    {
+      "en": "due to",
+      "ja": "～が原因で",
+      "level": 2,
+      "note": "due to heavy rain（大雨のため）"
+    },
+    {
+      "en": "thanks to",
+      "ja": "～のおかげで",
+      "level": 2,
+      "note": "thanks to your help（あなたの助けのおかげで）"
+    },
+    {
+      "en": "because of",
+      "ja": "～のために（理由）",
+      "level": 2,
+      "note": "because of the snow（雪のために）"
+    },
+    {
+      "en": "in fact",
+      "ja": "実際は",
+      "level": 2,
+      "note": "In fact, it was free.（実は無料だった）"
+    },
+    {
+      "en": "right away",
+      "ja": "今すぐ",
+      "level": 2,
+      "note": "I'll do it right away.（すぐやります）"
+    },
+    {
+      "en": "presenter",
+      "ja": "発表者",
+      "level": 2,
+      "note": "the next presenter（次の発表者）"
+    },
+    {
+      "en": "moderator",
+      "ja": "（討論会の）司会者",
+      "level": 2,
+      "note": "the panel moderator（パネル討論の司会者）"
+    },
+    {
+      "en": "handbook",
+      "ja": "手引き書",
+      "level": 2,
+      "note": "the employee handbook（社員の手引き）"
+    },
+    {
+      "en": "guideline",
+      "ja": "指針",
+      "level": 2,
+      "note": "follow the guidelines（指針に従う）"
+    },
+    {
+      "en": "proof",
+      "ja": "証拠、証明",
+      "level": 2,
+      "note": "proof of purchase（購入の証明）"
+    },
+    {
+      "en": "membership",
+      "ja": "会員資格",
+      "level": 2,
+      "note": "renew a membership（会員資格を更新する）"
+    },
+    {
+      "en": "subscriber",
+      "ja": "購読者、加入者",
+      "level": 2,
+      "note": "magazine subscribers（雑誌の購読者）"
+    },
+    {
+      "en": "loyal",
+      "ja": "忠実な、ひいきの",
+      "level": 2,
+      "note": "loyal customers（ひいきの客）"
+    },
+    {
+      "en": "frequent",
+      "ja": "頻繁な",
+      "level": 2,
+      "note": "a frequent visitor（よく来る客）"
+    },
+    {
+      "en": "occasion",
+      "ja": "（特別な）時、行事",
+      "level": 2,
+      "note": "a special occasion（特別な行事）"
+    },
+    {
+      "en": "background",
+      "ja": "経歴、背景",
+      "level": 2,
+      "note": "a background in sales（営業の経歴）"
+    },
+    {
+      "en": "fluent",
+      "ja": "流ちょうな",
+      "level": 2,
+      "note": "be fluent in Spanish（スペイン語が流ちょうだ）"
+    },
+    {
+      "en": "bilingual",
+      "ja": "2か国語を話す",
+      "level": 2,
+      "note": "bilingual staff（2か国語を話す職員）"
+    },
+    {
+      "en": "profession",
+      "ja": "専門職",
+      "level": 2,
+      "note": "the medical profession（医療の職業）"
+    },
+    {
+      "en": "occupation",
+      "ja": "職業",
+      "level": 2,
+      "note": "Please write your occupation.（ご職業をお書きください）"
+    },
+    {
+      "en": "workplace",
+      "ja": "職場",
+      "level": 2,
+      "note": "a safe workplace（安全な職場）"
+    },
+    {
+      "en": "demonstration",
+      "ja": "実演",
+      "level": 2,
+      "note": "a product demonstration（製品の実演）"
+    },
+    {
+      "en": "invention",
+      "ja": "発明（品）",
+      "level": 2,
+      "note": "a useful invention（便利な発明品）"
+    },
+    {
+      "en": "logo",
+      "ja": "ロゴ、社章",
+      "level": 2,
+      "note": "the company logo（会社のロゴ）"
+    },
+    {
+      "en": "slogan",
+      "ja": "標語、宣伝文句",
+      "level": 2,
+      "note": "an advertising slogan（広告の標語）"
+    },
+    {
+      "en": "billboard",
+      "ja": "屋外広告板",
+      "level": 2,
+      "note": "a large billboard（大きな広告板）"
+    },
+    {
+      "en": "banner",
+      "ja": "横断幕、（ウェブの）広告",
+      "level": 2,
+      "note": "hang a banner（横断幕を掲げる）"
+    }
+  ]
+}

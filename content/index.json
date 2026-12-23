@@ -97,6 +97,11 @@
       "sha256": "f155f07b0dc28964b430c80086c82db9c9110ba6b9a887b62f6f38f9cd66bcdf"
     },
     {
+      "packId": "words-l1-2",
+      "path": "packs/words-l1-2.json",
+      "sha256": "67b79d58cc10aa9f6544dc2b19bd5a2c08ecaf76a5972ece4b658760934fc477"
+    },
+    {
       "packId": "words-l2-1",
       "path": "packs/words-l2-1.json",
       "sha256": "6770743b43332661babad77135a5f5db07e1848f418e3bcb97981fd8686ff44e"
@@ -105,6 +110,11 @@
       "packId": "words-l2-2",
       "path": "packs/words-l2-2.json",
       "sha256": "372d7a4ca1690901b8e4cd7d4b584223f00d071f12081783808caad9359e342a"
+    },
+    {
+      "packId": "words-l2-3",
+      "path": "packs/words-l2-3.json",
+      "sha256": "6417c77bca29ec517b9338353f3520bd78a8fde60098459ac56624b8a00b75a5"
     },
     {
       "packId": "words-l3-1",
