@@ -41,7 +41,7 @@
         { "id": "tc2-003-1", "prompt": "[1]", "choices": ["Previously", "Finally", "Similarly", "Therefore"], "answer": 0, "choiceNotes": ["以前は", "ついに、最後に", "同じように", "したがって"], "explanation": "「来月から9時まで」と比べて、「以前は6時に閉まっていた」なので Previously（以前は）。", "tags": ["grammar", "connector"] },
         { "id": "tc2-003-2", "prompt": "[2]", "choices": ["residents", "resides", "residential", "reside"], "answer": 0, "explanation": "前置詞 from のあとなので名詞。requests from residents（住民からの要望）。", "tags": ["grammar", "part-of-speech"] },
         { "id": "tc2-003-3", "prompt": "[3]", "choices": ["The longer hours are not the only change.", "The library was built in 1965.", "Mr. Moss will retire at the end of the year.", "Most books cannot be borrowed."], "answer": 0, "choiceNotes": ["変わるのは開館時間の延長だけではない。", "図書館は1965年に建てられた。", "モス氏は年末に退職する。", "ほとんどの本は借りられない。"], "explanation": "次の文が also（また）で、別の変更（夜の講座）を紹介している。その前置きとして「時間の延長だけではない」が入る。", "tags": ["reading", "sentence-insertion"] },
-        { "id": "tc2-003-4", "prompt": "[4]", "choices": ["available", "availability", "avail", "availably"], "answer": 0, "explanation": "be 動詞のあとの補語なので形容詞 available。information is available（情報が見られる）。", "tags": ["grammar", "part-of-speech"] }
+        { "id": "tc2-003-4", "prompt": "[4]", "choices": ["available", "availability", "avail", "availabilities"], "answer": 0, "explanation": "be 動詞のあとの補語なので形容詞 available。information is available（情報が見られる）。", "tags": ["grammar", "part-of-speech"] }
       ]
     },
     {

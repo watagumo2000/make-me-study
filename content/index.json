@@ -19,17 +19,17 @@
     {
       "packId": "grammar-4",
       "path": "packs/grammar-4.json",
-      "sha256": "5ffae0e7a3a0433dc088790d23034c4850558e8bba83e7c67f5ffe0303462276"
+      "sha256": "c2bac9e6ae75355e57b7840122a677b40f8f26beaf914e9f244addcc44a3fdb9"
     },
     {
       "packId": "grammar-5",
       "path": "packs/grammar-5.json",
-      "sha256": "394a08c0d4fb9be4b87b148320c9b6d324ee161d95666b3b66102bc1104355fc"
+      "sha256": "56a5c996093f27cf028cc7ad15c0fa4f49acb36f156e0b641fa8afef31a3ba24"
     },
     {
       "packId": "grammar-6",
       "path": "packs/grammar-6.json",
-      "sha256": "3648e69e51462116891d1af7ca7580baee732248bcba5f55acb8cb7933437be7"
+      "sha256": "3d596c75a30fc9d6e2431696ab47990934be88238dcec33e60f77165b19fc3d3"
     },
     {
       "packId": "listening-1",
@@ -44,7 +44,7 @@
     {
       "packId": "passages-2",
       "path": "packs/passages-2.json",
-      "sha256": "3021b63b1df23e0e0e7ce88220f1c2dbc5690733a6205c0df600272121119139"
+      "sha256": "1afe03722efb023f0d7b6b790f37fdd83f80158cac82fa15bfab7b697b6f78a1"
     },
     {
       "packId": "passages-3",
@@ -59,7 +59,7 @@
     {
       "packId": "passages-5",
       "path": "packs/passages-5.json",
-      "sha256": "47388946a7324a37df3571ef5e391b57698a765ec000c4f2b6ff7b578a1d7e74"
+      "sha256": "6f97292d815069ddb86ba16e8191744e74772c0c060aff2018a03218ead8a98a"
     },
     {
       "packId": "sentences-1",
@@ -79,7 +79,7 @@
     {
       "packId": "toeic-l3-1",
       "path": "packs/toeic-l3-1.json",
-      "sha256": "9f7863eab698412aa308c799657c8031736ca71652501352922bd97c1facfb44"
+      "sha256": "7066ff3289814c39372a9f2019cfcbf3d38287ee99399a52d4824efec875afbe"
     },
     {
       "packId": "vocabulary-2",
@@ -114,7 +114,7 @@
     {
       "packId": "words-l2-3",
       "path": "packs/words-l2-3.json",
-      "sha256": "6417c77bca29ec517b9338353f3520bd78a8fde60098459ac56624b8a00b75a5"
+      "sha256": "fa03ae6eb2a8963444731ddec40df5da3805483a12ace1f6578d493b90a89f4e"
     },
     {
       "packId": "words-l3-1",

@@ -1139,7 +1139,7 @@
       "choices": [
         "loudly",
         "quietly",
-        "slowly",
+        "politely",
         "quickly"
       ],
       "answer": 0,
@@ -1147,7 +1147,7 @@
       "choiceNotes": [
         "大きな声で",
         "静かに",
-        "ゆっくり",
+        "ていねいに",
         "すばやく"
       ],
       "explanation": "聞こえないので「もっと大きな声で」。",
@@ -1739,7 +1739,7 @@
       "choices": [
         "in",
         "on",
-        "at",
+        "into",
         "by"
       ],
       "answer": 0,
@@ -1775,16 +1775,16 @@
       "id": "g6-089",
       "type": "SENTENCE_COMPLETION",
       "level": 2,
-      "prompt": "The shop is closed _____ the holidays.",
+      "prompt": "Please don't use your phone _____ the movie.",
       "choices": [
         "during",
         "while",
-        "for",
-        "since"
+        "since",
+        "between"
       ],
       "answer": 0,
-      "translation": "その店は休暇の間は閉まっています。",
-      "explanation": "後ろが名詞（the holidays）で「～の間」なので during。while のあとは文。",
+      "translation": "映画の間は、携帯電話を使わないでください。",
+      "explanation": "後ろが名詞（the movie）で「～の間」なので during。while のあとは文が続く。",
       "tags": [
         "grammar",
         "preposition"
@@ -2110,7 +2110,7 @@
         "visit",
         "go",
         "arrive",
-        "reach"
+        "attend"
       ],
       "answer": 0,
       "translation": "詳しくは、当社のウェブサイトをご覧ください。",
@@ -2118,7 +2118,7 @@
         "訪れる、（サイトを）見る",
         "行く",
         "着く",
-        "届く"
+        "出席する"
       ],
       "explanation": "「ウェブサイトを見る」は visit を使う。go や arrive なら to が要る。",
       "tags": [
@@ -2238,7 +2238,7 @@
       "choices": [
         "location",
         "situation",
-        "position",
+        "condition",
         "direction"
       ],
       "answer": 0,
@@ -2246,7 +2246,7 @@
       "choiceNotes": [
         "場所、立地",
         "状況",
-        "位置、地位",
+        "状態",
         "方向"
       ],
       "explanation": "建物の「場所、立地」は location。",

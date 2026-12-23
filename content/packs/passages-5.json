@@ -521,15 +521,15 @@
           "choices": [
             "charge",
             "price",
-            "cost",
+            "bill",
             "fee"
           ],
           "answer": 0,
           "choiceNotes": [
             "料金",
             "値段",
-            "費用",
-            "料金"
+            "請求書",
+            "手数料"
           ],
           "explanation": "free of charge で「無料で」という決まった言い方。",
           "tags": [

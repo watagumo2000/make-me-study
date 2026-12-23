@@ -1371,36 +1371,6 @@
       "note": "new users（新しい利用者）"
     },
     {
-      "en": "password",
-      "ja": "パスワード",
-      "level": 2,
-      "note": "enter your password（パスワードを入力する）"
-    },
-    {
-      "en": "log in",
-      "ja": "ログインする",
-      "level": 2,
-      "note": "log in to the website（サイトにログインする）"
-    },
-    {
-      "en": "online",
-      "ja": "オンラインで、インターネット上の",
-      "level": 2,
-      "note": "shop online（ネットで買い物をする）"
-    },
-    {
-      "en": "website",
-      "ja": "ウェブサイト",
-      "level": 2,
-      "note": "visit our website（当社サイトをご覧ください）"
-    },
-    {
-      "en": "digital",
-      "ja": "デジタルの",
-      "level": 2,
-      "note": "a digital camera（デジタルカメラ）"
-    },
-    {
       "en": "network",
       "ja": "ネットワーク、人脈",
       "level": 2,
@@ -1413,22 +1383,10 @@
       "note": "click the link（リンクをクリックする）"
     },
     {
-      "en": "upload",
-      "ja": "アップロードする",
-      "level": 2,
-      "note": "upload a file（ファイルをアップロードする）"
-    },
-    {
       "en": "spreadsheet",
       "ja": "表計算シート",
       "level": 2,
       "note": "update a spreadsheet（表計算シートを更新する）"
-    },
-    {
-      "en": "schedule a meeting",
-      "ja": "会議の日程を決める",
-      "level": 2,
-      "note": "schedule a meeting for Monday（月曜に会議を設定する）"
     },
     {
       "en": "conference call",
