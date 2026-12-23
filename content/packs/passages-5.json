@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 1,
+  "packId": "passages-5",
+  "passages": [
+    {
+      "id": "tc5-001",
+      "type": "TEXT_COMPLETION",
+      "level": 1,
+      "title": "Email（Eメール）",
+      "text": "Hi Lucy,\n\nThank you for the birthday card. It [1] last Friday, on my birthday! I was very happy.\n\nMy family and I had a party at home. My mother made a big chocolate cake, and my father [2] me a new bicycle. [3].\n\nAre you free next Saturday? Let's ride bikes together in the park. It is near your house, so it will be [4] for you to come.\n\nYour friend,\nHana",
+      "translation": "ルーシーへ\n\n誕生日カードをありがとう。先週の金曜日、ちょうど私の誕生日に届きました！とてもうれしかったです。\n\n家族と家でパーティーをしました。母が大きなチョコレートケーキを作ってくれて、父は新しい自転車をくれました。私はそれで毎日学校に通っています。\n\n来週の土曜日はひま？公園で一緒に自転車に乗ろうよ。公園はあなたの家の近くだから、来るのは簡単だと思う。\n\nあなたの友だち\nハナより",
+      "questions": [
+        {
+          "id": "tc5-001-1",
+          "prompt": "[1]",
+          "choices": [
+            "arrived",
+            "arrives",
+            "arriving",
+            "will arrive"
+          ],
+          "answer": 0,
+          "explanation": "last Friday（先週の金曜日）なので過去形 arrived。",
+          "tags": [
+            "grammar",
+            "tense"
+          ]
+        },
+        {
+          "id": "tc5-001-2",
+          "prompt": "[2]",
+          "choices": [
+            "gave",
+            "give",
+            "gives",
+            "giving"
+          ],
+          "answer": 0,
+          "explanation": "パーティーの話は過去のことなので、give の過去形 gave。give 人 物 で「人に物をあげる」。",
+          "tags": [
+            "grammar",
+            "tense"
+          ]
+        },
+        {
+          "id": "tc5-001-3",
+          "prompt": "[3]",
+          "choices": [
+            "I ride it to school every day",
+            "I don't like chocolate",
+            "My father is a teacher",
+            "The card was very expensive"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "私はそれで毎日学校に通っています",
+            "私はチョコレートが好きではありません",
+            "父は先生です",
+            "そのカードはとても高かったです"
+          ],
+          "explanation": "直前でもらった自転車の話をしているので、その自転車（it）を使っている文が続く。ケーキを作ってもらって喜んでいるので、チョコレートが嫌いは合わない。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc5-001-4",
+          "prompt": "[4]",
+          "choices": [
+            "easy",
+            "difficult",
+            "late",
+            "sad"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "簡単な",
+            "難しい",
+            "遅い",
+            "悲しい"
+          ],
+          "explanation": "公園が家の近くなので、来るのは「簡単」。",
+          "tags": [
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc5-002",
+      "type": "TEXT_COMPLETION",
+      "level": 1,
+      "title": "Notice（お知らせ）",
+      "text": "Lost and Found\n\nDid you lose something at Green Hill Station? Please come to the station office. It is [1] to the ticket gates.\n\nWe keep lost items for two weeks. After that, we send them to the police station. [2] you come to get your item, please bring something with your name on it, [3] a student card.\n\n[4]. If you have any questions, please call 555-0130.",
+      "translation": "忘れ物のご案内\n\nグリーンヒル駅で何かをなくしましたか。駅事務室までお越しください。改札口の隣にあります。\n\n忘れ物は2週間保管します。その後は警察署に送ります。取りに来るときは、学生証など、名前が書いてあるものをお持ちください。\n\n事務室は毎日午前6時から午後11時まで開いています。ご質問があれば、555-0130 にお電話ください。",
+      "questions": [
+        {
+          "id": "tc5-002-1",
+          "prompt": "[1]",
+          "choices": [
+            "next",
+            "beside",
+            "front",
+            "between"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "隣の",
+            "そばに",
+            "正面",
+            "間に"
+          ],
+          "explanation": "next to ～ で「～の隣に」。beside なら to は要らない（beside the ticket gates）。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc5-002-2",
+          "prompt": "[2]",
+          "choices": [
+            "When",
+            "Because",
+            "But",
+            "So"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "～するとき",
+            "～なので",
+            "しかし",
+            "だから"
+          ],
+          "explanation": "「取りに来るときは、～を持ってきてください」なので When。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc5-002-3",
+          "prompt": "[3]",
+          "choices": [
+            "such as",
+            "because of",
+            "instead of",
+            "in front of"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "たとえば～のような",
+            "～のために",
+            "～の代わりに",
+            "～の前に"
+          ],
+          "explanation": "名前が書いてあるものの例として学生証をあげているので such as。",
+          "tags": [
+            "vocabulary"
+          ]
+        },
+        {
+          "id": "tc5-002-4",
+          "prompt": "[4]",
+          "choices": [
+            "The office is open from 6 a.m. to 11 p.m. every day",
+            "The train was very crowded this morning",
+            "We found a black umbrella yesterday",
+            "Please buy your ticket at the machine"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "事務室は毎日午前6時から午後11時まで開いています",
+            "今朝、電車はとても混んでいました",
+            "昨日、黒いかさを見つけました",
+            "切符は券売機で買ってください"
+          ],
+          "explanation": "お知らせの最後で、事務室の連絡先を案内している。来る人に必要な「開いている時間」の情報が自然に入る。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc5-003",
+      "type": "TEXT_COMPLETION",
+      "level": 1,
+      "title": "Advertisement（広告）",
+      "text": "Summer Swimming Lessons\n\nDo you want to swim better? Join our summer lessons at Blue Lake Sports Center! Lessons are for children [1] 6 to 12 years old.\n\nEach class has only eight students, so our teachers can help every child. Classes [2] on Tuesdays and Thursdays from 4 p.m. to 5 p.m. [3].\n\nThe lessons cost $60 for four weeks. To join, please [4] the form on our website by June 30.",
+      "translation": "夏の水泳教室\n\nもっと上手に泳げるようになりたいですか。ブルーレイク・スポーツセンターの夏の教室に参加しましょう！教室は6歳から12歳の子どもが対象です。\n\n各クラスの生徒は8人だけなので、先生が一人ひとりを手助けできます。クラスは火曜日と木曜日の午後4時から5時までです。初めて泳ぐ子どもも歓迎です。\n\n料金は4週間で60ドルです。参加するには、6月30日までにウェブサイトの用紙に記入してください。",
+      "questions": [
+        {
+          "id": "tc5-003-1",
+          "prompt": "[1]",
+          "choices": [
+            "from",
+            "at",
+            "in",
+            "on"
+          ],
+          "answer": 0,
+          "explanation": "from A to B で「A から B まで」。後ろの to 12 がヒント。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc5-003-2",
+          "prompt": "[2]",
+          "choices": [
+            "are held",
+            "hold",
+            "is held",
+            "holding"
+          ],
+          "answer": 0,
+          "explanation": "クラスは「開かれる」側なので受け身。主語 Classes が複数なので are held。",
+          "tags": [
+            "grammar",
+            "passive"
+          ]
+        },
+        {
+          "id": "tc5-003-3",
+          "prompt": "[3]",
+          "choices": [
+            "Children who have never swum before are also welcome",
+            "Our teachers want to learn how to swim",
+            "Our teachers are all from Canada",
+            "Swimming is a popular winter sport"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "初めて泳ぐ子どもも歓迎です",
+            "先生たちは泳ぎ方を習いたいと思っています",
+            "先生はみんなカナダ出身です",
+            "水泳は人気のある冬のスポーツです"
+          ],
+          "explanation": "少人数で先生が一人ひとりを手助けできるという流れなので、「初めての子も歓迎」が自然。先生が泳ぎ方を習いたいのは、教室の内容と矛盾する。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc5-003-4",
+          "prompt": "[4]",
+          "choices": [
+            "fill out",
+            "give up",
+            "look for",
+            "turn on"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "記入する",
+            "あきらめる",
+            "さがす",
+            "（電気などを）つける"
+          ],
+          "explanation": "the form（用紙）に「記入する」は fill out。",
+          "tags": [
+            "vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc5-004",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Email（Eメール）",
+      "text": "To: All Staff\nFrom: Karen Wu, Office Manager\nSubject: Kitchen cleaning\n\nDear all,\n\nStarting next Monday, we will clean the office kitchen on a new schedule. Each team will be [1] for the kitchen for one week. The schedule is on the board next to the refrigerator.\n\nPlease wash your own cups and plates [2] using them. Also, food left in the refrigerator will be thrown away every Friday afternoon. [3].\n\nThank you for helping us keep the kitchen clean. Please [4] me if you have any questions.\n\nKaren",
+      "translation": "宛先：全社員\n差出人：カレン・ウー（総務マネージャー）\n件名：給湯室のそうじ\n\n皆さん\n\n来週の月曜日から、新しい当番表で給湯室のそうじをします。各チームが1週間ずつ給湯室の担当になります。当番表は冷蔵庫の隣の掲示板にあります。\n\n自分のカップやお皿は、使ったあとに洗ってください。また、冷蔵庫に残った食べ物は、毎週金曜日の午後に処分します。持ち帰りたい物には名前を書いておいてください。\n\n給湯室をきれいに保つためのご協力をありがとうございます。質問があれば、私に連絡してください。\n\nカレン",
+      "questions": [
+        {
+          "id": "tc5-004-1",
+          "prompt": "[1]",
+          "choices": [
+            "responsible",
+            "possible",
+            "comfortable",
+            "available"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "責任がある",
+            "可能な",
+            "快適な",
+            "手が空いている"
+          ],
+          "explanation": "be responsible for ～ で「～を担当する、～の責任を持つ」。",
+          "tags": [
+            "vocabulary",
+            "business"
+          ]
+        },
+        {
+          "id": "tc5-004-2",
+          "prompt": "[2]",
+          "choices": [
+            "after",
+            "while",
+            "during",
+            "until"
+          ],
+          "answer": 0,
+          "explanation": "「使ったあとに洗う」なので after。after は前置詞として ～ing を続けられる。during のあとは名詞。",
+          "tags": [
+            "grammar",
+            "preposition"
+          ]
+        },
+        {
+          "id": "tc5-004-3",
+          "prompt": "[3]",
+          "choices": [
+            "Please write your name on anything you want to keep",
+            "The refrigerator is too small for our office",
+            "Lunch will be served in the meeting room",
+            "Our team won the cleaning contest last year"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "持ち帰りたい物には名前を書いておいてください",
+            "冷蔵庫はこの事務所には小さすぎます",
+            "昼食は会議室で出されます",
+            "私たちのチームは昨年そうじコンテストで優勝しました"
+          ],
+          "explanation": "直前で「金曜日に食べ物を処分する」と言っているので、捨てられたくない物への注意が続く。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc5-004-4",
+          "prompt": "[4]",
+          "choices": [
+            "contact",
+            "attend",
+            "answer",
+            "reply"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "連絡する",
+            "出席する",
+            "答える",
+            "返事をする"
+          ],
+          "explanation": "contact 人 で「人に連絡する」。reply なら reply to me と to が必要。",
+          "tags": [
+            "vocabulary",
+            "business"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc5-005",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Article（記事）",
+      "text": "Town Opens New Bike Lanes\n\nThe town of Westfield opened new bike lanes on Main Street last week. The lanes are painted green and are [1] from cars by a low wall.\n\n\"Many people wanted to ride to work, but they felt it was dangerous,\" said Mayor Ben Lopez. \"Now they can ride [2].\"\n\nThe town also put 50 new bike racks near shops and the train station. [3]. The town plans to add more lanes next year, [4] it has enough money.",
+      "translation": "町に新しい自転車専用レーンが開通\n\nウエストフィールド町は先週、メイン通りに新しい自転車専用レーンを開通させました。レーンは緑色に塗られ、低い壁で車道と分けられています。\n\n「多くの人が自転車で通勤したいと思っていましたが、危ないと感じていました」とベン・ロペス町長は話しました。「これで安全に走れます。」\n\n町は店や駅の近くに、新しい駐輪ラックも50台設置しました。最初の1週間で、自転車の利用者は2倍になりました。町は、資金が十分にあれば、来年さらにレーンを増やす予定です。",
+      "questions": [
+        {
+          "id": "tc5-005-1",
+          "prompt": "[1]",
+          "choices": [
+            "separated",
+            "separating",
+            "separate",
+            "separation"
+          ],
+          "answer": 0,
+          "explanation": "レーンは壁で「分けられている」側なので、are のあとに過去分詞。",
+          "tags": [
+            "grammar",
+            "passive"
+          ]
+        },
+        {
+          "id": "tc5-005-2",
+          "prompt": "[2]",
+          "choices": [
+            "safely",
+            "safe",
+            "safety",
+            "safer"
+          ],
+          "answer": 0,
+          "explanation": "ride（動詞）を説明するのは副詞の safely。",
+          "tags": [
+            "grammar",
+            "part-of-speech"
+          ]
+        },
+        {
+          "id": "tc5-005-3",
+          "prompt": "[3]",
+          "choices": [
+            "The number of cyclists doubled in the first week",
+            "Cars are not allowed in the town center",
+            "The train station was built in 1950",
+            "The mayor does not ride a bike"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "最初の1週間で、自転車の利用者は2倍になりました",
+            "町の中心部には車が入れません",
+            "駅は1950年に建てられました",
+            "町長は自転車に乗りません"
+          ],
+          "explanation": "新しいレーンと駐輪ラックができたという話のあとなので、その結果（利用者の増加）が自然に続く。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc5-005-4",
+          "prompt": "[4]",
+          "choices": [
+            "if",
+            "but",
+            "unless",
+            "although"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "もし～なら",
+            "しかし",
+            "～でないかぎり",
+            "～だけれども"
+          ],
+          "explanation": "「資金が十分にあれば増やす」という条件なので if。unless だと「資金が十分になければ増やす」となり、意味が逆になる。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc5-006",
+      "type": "TEXT_COMPLETION",
+      "level": 2,
+      "title": "Letter（手紙）",
+      "text": "Dear Mr. Owens,\n\nThank you for staying at the Seaside Inn last weekend. We hope you enjoyed your stay.\n\nAfter you [1], our staff found a gray jacket in your room. We think it may be yours. [2], we have not sent it yet because we need your address.\n\n[3]. You can also call the front desk at 555-0188. We will send the jacket to you free of [4].\n\nSincerely,\nAmy Chen\nFront Desk Manager",
+      "translation": "オーエンズ様\n\n先週末はシーサイド・インにお泊まりいただき、ありがとうございました。ご滞在をお楽しみいただけたなら幸いです。\n\nチェックアウトのあと、係の者がお部屋で灰色の上着を見つけました。お客様のものかもしれません。ただ、ご住所がわからないため、まだお送りしておりません。\n\nこの手紙へのご返信で、ご住所をお知らせください。フロント（555-0188）にお電話いただいてもかまいません。上着は無料でお送りします。\n\n敬具\nエイミー・チェン\nフロント・マネージャー",
+      "questions": [
+        {
+          "id": "tc5-006-1",
+          "prompt": "[1]",
+          "choices": [
+            "checked out",
+            "check out",
+            "checking out",
+            "will check out"
+          ],
+          "answer": 0,
+          "explanation": "After you のあとは文の動詞。滞在は先週末で、もう過ぎたことなので過去形。",
+          "tags": [
+            "grammar",
+            "tense"
+          ]
+        },
+        {
+          "id": "tc5-006-2",
+          "prompt": "[2]",
+          "choices": [
+            "However",
+            "Therefore",
+            "For example",
+            "In addition"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "しかし、ただし",
+            "したがって",
+            "たとえば",
+            "さらに"
+          ],
+          "explanation": "「上着が見つかった」けれど「まだ送っていない」という逆の流れなので However。",
+          "tags": [
+            "grammar",
+            "conjunction"
+          ]
+        },
+        {
+          "id": "tc5-006-3",
+          "prompt": "[3]",
+          "choices": [
+            "Please reply to this letter with your address",
+            "We will be closed next month",
+            "The jacket was too large for our staff",
+            "Our hotel has a new restaurant"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "この手紙へのご返信で、ご住所をお知らせください",
+            "来月は休業いたします",
+            "上着は係には大きすぎました",
+            "当ホテルに新しいレストランができました"
+          ],
+          "explanation": "直前で「住所が必要」と言い、後ろで「電話でもよい」とあるので、住所の知らせ方の案内が入る。",
+          "tags": [
+            "reading",
+            "sentence-insertion"
+          ]
+        },
+        {
+          "id": "tc5-006-4",
+          "prompt": "[4]",
+          "choices": [
+            "charge",
+            "price",
+            "cost",
+            "fee"
+          ],
+          "answer": 0,
+          "choiceNotes": [
+            "料金",
+            "値段",
+            "費用",
+            "料金"
+          ],
+          "explanation": "free of charge で「無料で」という決まった言い方。",
+          "tags": [
+            "vocabulary",
+            "business"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-001",
+      "level": 1,
+      "title": "Postcard（はがき）",
+      "text": "Dear Aunt Mary,\n\nI'm in Kyoto with my school now. Yesterday we visited an old temple and ate tofu for lunch. It was delicious! Today it is raining, so we are going to a museum.\n\nI bought a small gift for you. I'll bring it when I visit you next month.\n\nLove,\nEmily",
+      "translation": "メアリーおばさんへ\n\n今、学校の旅行で京都にいます。昨日は古いお寺を訪れて、昼ごはんに豆腐を食べました。とてもおいしかったです！今日は雨なので、博物館に行く予定です。\n\nおばさんに小さなおみやげを買いました。来月会いに行くときに持っていきます。\n\n愛をこめて\nエミリーより",
+      "questions": [
+        {
+          "id": "r5-001-1",
+          "prompt": "Why is Emily in Kyoto?",
+          "choices": [
+            "She is on a school trip",
+            "She lives there",
+            "She is visiting her aunt",
+            "She works at a museum"
+          ],
+          "answer": 0,
+          "translation": "エミリーはなぜ京都にいるのですか。",
+          "choiceNotes": [
+            "学校の旅行中だから",
+            "そこに住んでいるから",
+            "おばを訪ねているから",
+            "博物館で働いているから"
+          ],
+          "explanation": "「I'm in Kyoto with my school」とある。学校で来ていることを school trip と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-001-2",
+          "prompt": "What will Emily do today?",
+          "choices": [
+            "Go to a museum",
+            "Visit a temple",
+            "Eat tofu",
+            "Buy a gift"
+          ],
+          "answer": 0,
+          "translation": "エミリーは今日何をしますか。",
+          "choiceNotes": [
+            "博物館に行く",
+            "お寺を訪れる",
+            "豆腐を食べる",
+            "おみやげを買う"
+          ],
+          "explanation": "「Today it is raining, so we are going to a museum」とある。お寺と豆腐は昨日のこと。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-001-3",
+          "prompt": "When will Emily see her aunt?",
+          "choices": [
+            "Next month",
+            "Tomorrow",
+            "Next week",
+            "Next year"
+          ],
+          "answer": 0,
+          "translation": "エミリーはいつおばに会いますか。",
+          "choiceNotes": [
+            "来月",
+            "明日",
+            "来週",
+            "来年"
+          ],
+          "explanation": "「when I visit you next month」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-002",
+      "level": 1,
+      "title": "Menu（メニュー）",
+      "text": "Sunny Side Café — Lunch Menu\n(11 a.m. – 2 p.m.)\n\nChicken Sandwich ........ $7\nVegetable Soup .......... $5\nFish and Rice ........... $9\nFruit Salad ............. $4\n\nLunch Set: Any sandwich or soup + a drink for just $8!\nDrinks: coffee, tea, orange juice\n\n* We are closed on Wednesdays.",
+      "translation": "サニーサイド・カフェ　ランチメニュー\n（午前11時〜午後2時）\n\nチキンサンドイッチ……7ドル\n野菜スープ……5ドル\n魚とごはん……9ドル\nフルーツサラダ……4ドル\n\nランチセット：お好きなサンドイッチかスープとお飲み物で、わずか8ドル！\nお飲み物：コーヒー、紅茶、オレンジジュース\n\n※水曜日は定休日です。",
+      "questions": [
+        {
+          "id": "r5-002-1",
+          "prompt": "What is the most expensive item on the menu?",
+          "choices": [
+            "Fish and rice",
+            "Chicken sandwich",
+            "Vegetable soup",
+            "Fruit salad"
+          ],
+          "answer": 0,
+          "translation": "メニューでいちばん高い品は何ですか。",
+          "choiceNotes": [
+            "魚とごはん",
+            "チキンサンドイッチ",
+            "野菜スープ",
+            "フルーツサラダ"
+          ],
+          "explanation": "Fish and Rice が9ドルでいちばん高い。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-002-2",
+          "prompt": "How much do a chicken sandwich and a cup of tea cost?",
+          "choices": [
+            "$8",
+            "$7",
+            "$9",
+            "$11"
+          ],
+          "answer": 0,
+          "translation": "チキンサンドイッチと紅茶1杯ではいくらですか。",
+          "choiceNotes": [
+            "8ドル",
+            "7ドル",
+            "9ドル",
+            "11ドル"
+          ],
+          "explanation": "サンドイッチと飲み物はランチセットになるので8ドル。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r5-002-3",
+          "prompt": "When can people NOT have lunch at the café?",
+          "choices": [
+            "On Wednesday",
+            "On Sunday",
+            "At noon",
+            "At 1 p.m."
+          ],
+          "answer": 0,
+          "translation": "このカフェで昼食をとれないのはいつですか。",
+          "choiceNotes": [
+            "水曜日",
+            "日曜日",
+            "正午",
+            "午後1時"
+          ],
+          "explanation": "「We are closed on Wednesdays」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-003",
+      "level": 1,
+      "title": "Text messages（メッセージのやりとり）",
+      "text": "Jack (3:20 p.m.): Hi Mom. Our soccer practice finished early today.\nMom (3:22 p.m.): OK. Do you want me to pick you up?\nJack (3:23 p.m.): No, thanks. I'm going to Ryan's house to do our science homework.\nMom (3:24 p.m.): All right. Please come home by six. We're having dinner with Grandpa tonight.\nJack (3:25 p.m.): Sure. See you later.",
+      "translation": "ジャック（午後3時20分）：お母さん、今日はサッカーの練習が早く終わったよ。\n母（午後3時22分）：わかった。迎えに行こうか。\nジャック（午後3時23分）：ううん、大丈夫。ライアンの家に行って、一緒に理科の宿題をするんだ。\n母（午後3時24分）：いいわよ。6時までには帰ってきてね。今夜はおじいちゃんと夕食を食べるから。\nジャック（午後3時25分）：わかった。じゃあ、あとでね。",
+      "questions": [
+        {
+          "id": "r5-003-1",
+          "prompt": "Where will Jack go after practice?",
+          "choices": [
+            "To his friend's house",
+            "To his home",
+            "To his school",
+            "To his grandfather's house"
+          ],
+          "answer": 0,
+          "translation": "ジャックは練習のあとどこへ行きますか。",
+          "choiceNotes": [
+            "友だちの家",
+            "自分の家",
+            "学校",
+            "祖父の家"
+          ],
+          "explanation": "「I'm going to Ryan's house」とある。Ryan は一緒に宿題をする友だち。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-003-2",
+          "prompt": "What does Jack's mother offer to do?",
+          "choices": [
+            "Go and get Jack",
+            "Help with his homework",
+            "Make dinner early",
+            "Call Ryan's mother"
+          ],
+          "answer": 0,
+          "translation": "ジャックの母は何をしようと申し出ていますか。",
+          "choiceNotes": [
+            "ジャックを迎えに行く",
+            "宿題を手伝う",
+            "夕食を早く作る",
+            "ライアンの母に電話する"
+          ],
+          "explanation": "「Do you want me to pick you up?」は「迎えに行こうか」という申し出。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        },
+        {
+          "id": "r5-003-3",
+          "prompt": "Why should Jack be home by six?",
+          "choices": [
+            "His family is eating with his grandfather",
+            "He has soccer practice",
+            "His homework is due",
+            "Ryan is coming to his house"
+          ],
+          "answer": 0,
+          "translation": "ジャックはなぜ6時までに帰るべきなのですか。",
+          "choiceNotes": [
+            "家族が祖父と食事をするから",
+            "サッカーの練習があるから",
+            "宿題の締め切りだから",
+            "ライアンが家に来るから"
+          ],
+          "explanation": "「We're having dinner with Grandpa tonight」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-004",
+      "level": 1,
+      "title": "Poster（ポスター）",
+      "text": "Clean Beach Day!\n\nLet's clean Sandy Beach together.\n\nDate: Sunday, July 7\nTime: 8 a.m. to 10 a.m.\nMeeting place: In front of the beach house\n\nWe will give you bags and gloves. Please bring a hat and something to drink.\nAfter cleaning, everyone will get a free ice cream!\n\nIf it rains, we will do it the next Sunday.",
+      "translation": "ビーチ清掃の日！\n\nみんなでサンディー・ビーチをきれいにしましょう。\n\n日付：7月7日（日）\n時間：午前8時〜10時\n集合場所：海の家の前\n\nごみ袋と手袋はお渡しします。帽子と飲み物をお持ちください。\n清掃のあと、参加者全員に無料のアイスクリームを差し上げます！\n\n雨の場合は、次の日曜日に行います。",
+      "questions": [
+        {
+          "id": "r5-004-1",
+          "prompt": "What will people do on July 7?",
+          "choices": [
+            "Pick up trash",
+            "Swim in the sea",
+            "Sell ice cream",
+            "Build a beach house"
+          ],
+          "answer": 0,
+          "translation": "7月7日に人々は何をしますか。",
+          "choiceNotes": [
+            "ごみを拾う",
+            "海で泳ぐ",
+            "アイスクリームを売る",
+            "海の家を建てる"
+          ],
+          "explanation": "「Let's clean Sandy Beach together」とある。clean を pick up trash（ごみを拾う）と言いかえている。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r5-004-2",
+          "prompt": "What should people bring?",
+          "choices": [
+            "A drink",
+            "Gloves",
+            "Bags",
+            "Ice cream"
+          ],
+          "answer": 0,
+          "translation": "参加者は何を持ってくるべきですか。",
+          "choiceNotes": [
+            "飲み物",
+            "手袋",
+            "ごみ袋",
+            "アイスクリーム"
+          ],
+          "explanation": "「Please bring a hat and something to drink」とある。袋と手袋はもらえる。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-004-3",
+          "prompt": "What will happen if it rains on July 7?",
+          "choices": [
+            "The event will be on July 14",
+            "The event will start at 10 a.m.",
+            "The event will be in the beach house",
+            "The event will be canceled"
+          ],
+          "answer": 0,
+          "translation": "7月7日に雨が降ったらどうなりますか。",
+          "choiceNotes": [
+            "行事は7月14日になる",
+            "行事は午前10時に始まる",
+            "行事は海の家の中で行われる",
+            "行事は中止になる"
+          ],
+          "explanation": "「the next Sunday」に行う。7月7日の次の日曜日は7月14日。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-005",
+      "level": 1,
+      "title": "Email（Eメール）",
+      "text": "To: Ms. Baker\nFrom: Tom Hill\nSubject: Today's class\n\nDear Ms. Baker,\n\nI'm sorry, but I can't come to school today. I have a bad cold and a fever. My mother is taking me to the doctor this morning.\n\nCould you tell me about today's homework? My friend Kevin can bring it to my house.\n\nThank you,\nTom Hill",
+      "translation": "宛先：ベイカー先生\n差出人：トム・ヒル\n件名：今日の授業\n\nベイカー先生\n\n申し訳ありませんが、今日は学校に行けません。ひどいかぜで熱があります。今朝、母が病院に連れていってくれます。\n\n今日の宿題について教えていただけますか。友だちのケビンが家に届けてくれます。\n\nよろしくお願いします。\nトム・ヒル",
+      "questions": [
+        {
+          "id": "r5-005-1",
+          "prompt": "Why did Tom write the e-mail?",
+          "choices": [
+            "To say he will be absent",
+            "To invite his teacher",
+            "To ask about a test score",
+            "To thank his friend"
+          ],
+          "answer": 0,
+          "translation": "トムはなぜメールを書いたのですか。",
+          "choiceNotes": [
+            "休むことを伝えるため",
+            "先生を招待するため",
+            "テストの点数を聞くため",
+            "友だちにお礼を言うため"
+          ],
+          "explanation": "「I can't come to school today」とある。can't come を be absent（欠席する）と言いかえている。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r5-005-2",
+          "prompt": "What is true about Tom?",
+          "choices": [
+            "He is sick",
+            "He is a teacher",
+            "He lives with Kevin",
+            "He will see a doctor tomorrow"
+          ],
+          "answer": 0,
+          "translation": "トムについて正しいことは何ですか。",
+          "choiceNotes": [
+            "具合が悪い",
+            "先生である",
+            "ケビンと住んでいる",
+            "明日医者にみてもらう"
+          ],
+          "explanation": "「I have a bad cold and a fever」とある。医者に行くのは今朝。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-005-3",
+          "prompt": "What does Tom ask Ms. Baker to do?",
+          "choices": [
+            "Tell him about the homework",
+            "Call his mother",
+            "Visit his house",
+            "Take him to the doctor"
+          ],
+          "answer": 0,
+          "translation": "トムはベイカー先生に何を頼んでいますか。",
+          "choiceNotes": [
+            "宿題について教える",
+            "母に電話する",
+            "家を訪ねる",
+            "医者に連れていく"
+          ],
+          "explanation": "「Could you tell me about today's homework?」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-006",
+      "level": 2,
+      "title": "Web page（ウェブページ）",
+      "text": "Pine Valley Library — Frequently Asked Questions\n\nHow many books can I borrow?\nYou can borrow up to ten books at a time. DVDs are limited to three.\n\nHow long can I keep them?\nBooks can be kept for three weeks, and DVDs for one week. You can renew items online once if no one else is waiting for them.\n\nWhat if I return an item late?\nThere is no fee for late books. However, late DVDs cost $1 per day.\n\nCan I use the computers?\nYes. Library members can use a computer for up to two hours a day. Please reserve one at the front desk.",
+      "translation": "パインバレー図書館　よくある質問\n\n何冊借りられますか。\n一度に10冊まで借りられます。DVD は3枚までです。\n\nどのくらいの期間借りられますか。\n本は3週間、DVD は1週間です。ほかに予約している人がいなければ、オンラインで1回延長できます。\n\n返すのが遅れたらどうなりますか。\n本の延滞料はかかりません。ただし、DVD は1日1ドルかかります。\n\nパソコンは使えますか。\nはい。図書館の会員は、1日2時間までパソコンを使えます。受付で予約してください。",
+      "questions": [
+        {
+          "id": "r5-006-1",
+          "prompt": "How long can a DVD be borrowed?",
+          "choices": [
+            "For one week",
+            "For two weeks",
+            "For three weeks",
+            "For two hours"
+          ],
+          "answer": 0,
+          "translation": "DVD はどのくらいの期間借りられますか。",
+          "choiceNotes": [
+            "1週間",
+            "2週間",
+            "3週間",
+            "2時間"
+          ],
+          "explanation": "「DVDs for one week」とある。3週間は本の期間。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-006-2",
+          "prompt": "What is indicated about returning books late?",
+          "choices": [
+            "It does not cost money",
+            "It costs $1 a day",
+            "It is not allowed online",
+            "It must be reported at the front desk"
+          ],
+          "answer": 0,
+          "translation": "本の返却が遅れることについて何がわかりますか。",
+          "choiceNotes": [
+            "お金はかからない",
+            "1日1ドルかかる",
+            "オンラインではできない",
+            "受付に報告しなければならない"
+          ],
+          "explanation": "「There is no fee for late books」とある。no fee を does not cost money と言いかえている。1ドルは DVD の延滞料。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-006-3",
+          "prompt": "When can an item NOT be renewed?",
+          "choices": [
+            "When another person is waiting for it",
+            "When it is a book",
+            "When the library is closed",
+            "When the user is a member"
+          ],
+          "answer": 0,
+          "translation": "貸し出しを延長できないのはどんなときですか。",
+          "choiceNotes": [
+            "ほかの人が予約しているとき",
+            "本のとき",
+            "図書館が閉まっているとき",
+            "利用者が会員のとき"
+          ],
+          "explanation": "「if no one else is waiting for them」なら延長できる。つまり、待っている人がいれば延長できない。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-007",
+      "level": 2,
+      "title": "Instructions（説明書）",
+      "text": "Thank you for buying the Breeze 200 Desk Fan!\n\nBefore you use the fan:\n1. Place the fan on a flat, dry surface.\n2. Plug it in. The light on the front will turn blue.\n3. Press the \"Speed\" button to choose low, medium, or high.\n\nCleaning: Turn off and unplug the fan before cleaning. Wipe it with a soft, dry cloth. Do not use water.\n\nWarranty: This product has a one-year warranty. If it stops working within one year, please call us at 555-0175. Keep your receipt.",
+      "translation": "ブリーズ200卓上扇風機をお買い上げいただき、ありがとうございます！\n\nご使用の前に：\n1. 扇風機を平らで乾いた場所に置いてください。\n2. コンセントにつないでください。前面のランプが青くなります。\n3. 「Speed」ボタンを押して、弱・中・強を選んでください。\n\nお手入れ：お手入れの前に、電源を切り、コンセントを抜いてください。柔らかい乾いた布でふいてください。水は使わないでください。\n\n保証：この製品には1年間の保証がついています。1年以内に動かなくなった場合は、555-0175 までお電話ください。レシートは保管しておいてください。",
+      "questions": [
+        {
+          "id": "r5-007-1",
+          "prompt": "What happens when the fan is plugged in?",
+          "choices": [
+            "A light changes color",
+            "The fan starts at high speed",
+            "A sound is made",
+            "The fan turns off"
+          ],
+          "answer": 0,
+          "translation": "扇風機をコンセントにつなぐと、どうなりますか。",
+          "choiceNotes": [
+            "ランプの色が変わる",
+            "強で回り始める",
+            "音が鳴る",
+            "扇風機が止まる"
+          ],
+          "explanation": "「The light on the front will turn blue」とある。turn blue（青くなる）を changes color と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-007-2",
+          "prompt": "How should the fan be cleaned?",
+          "choices": [
+            "With a dry cloth",
+            "With soap and water",
+            "While it is running",
+            "By the store staff"
+          ],
+          "answer": 0,
+          "translation": "扇風機はどのように手入れすべきですか。",
+          "choiceNotes": [
+            "乾いた布で",
+            "石けんと水で",
+            "動かしたまま",
+            "店の人によって"
+          ],
+          "explanation": "「Wipe it with a soft, dry cloth. Do not use water.」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-007-3",
+          "prompt": "Why should buyers keep their receipt?",
+          "choices": [
+            "To use the warranty",
+            "To return the fan in one week",
+            "To get a discount",
+            "To buy a new cloth"
+          ],
+          "answer": 0,
+          "translation": "購入者はなぜレシートを保管すべきなのですか。",
+          "choiceNotes": [
+            "保証を使うため",
+            "1週間以内に返品するため",
+            "割引を受けるため",
+            "新しい布を買うため"
+          ],
+          "explanation": "保証の説明のすぐあとに「Keep your receipt」とあるので、保証を受けるときに必要だと考えられる。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-008",
+      "level": 2,
+      "title": "Online chat（チャット）",
+      "text": "Mike Ross [1:15 p.m.]: Hi, Jenny. Are you still coming to the client meeting at three?\nJenny Park [1:16 p.m.]: Yes, but my train is stopped because of a signal problem. I might be about twenty minutes late.\nMike Ross [1:17 p.m.]: No problem. I can start by introducing our team.\nJenny Park [1:18 p.m.]: Thanks. The slides for my part are in the shared folder.\nMike Ross [1:19 p.m.]: Got it. I'll open them on the meeting room computer before you arrive.",
+      "translation": "マイク・ロス［午後1時15分］：ジェニー、3時のお客様との会議にはまだ来られそう？\nジェニー・パーク［午後1時16分］：ええ、でも信号の故障で電車が止まっているんです。20分くらい遅れるかもしれません。\nマイク・ロス［午後1時17分］：大丈夫だよ。私がチームの紹介から始めておくよ。\nジェニー・パーク［午後1時18分］：ありがとうございます。私の担当部分のスライドは共有フォルダーにあります。\nマイク・ロス［午後1時19分］：了解。君が着く前に、会議室のパソコンで開いておくよ。",
+      "questions": [
+        {
+          "id": "r5-008-1",
+          "prompt": "Why might Jenny be late?",
+          "choices": [
+            "There is a problem with her train",
+            "She has another meeting",
+            "She forgot the slides",
+            "She is waiting for a client"
+          ],
+          "answer": 0,
+          "translation": "ジェニーはなぜ遅れるかもしれないのですか。",
+          "choiceNotes": [
+            "電車に問題があるから",
+            "別の会議があるから",
+            "スライドを忘れたから",
+            "お客様を待っているから"
+          ],
+          "explanation": "「my train is stopped because of a signal problem」とある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-008-2",
+          "prompt": "At 1:17 p.m., what does Mike mean when he writes, \"No problem\"?",
+          "choices": [
+            "He can handle the start of the meeting",
+            "He will move the meeting to another day",
+            "He does not need Jenny's slides",
+            "He is also on the train"
+          ],
+          "answer": 0,
+          "translation": "午後1時17分に、マイクが「No problem」と書いているのは、どういう意味ですか。",
+          "choiceNotes": [
+            "会議の始まりは自分で対応できる",
+            "会議を別の日に変える",
+            "ジェニーのスライドは要らない",
+            "自分も電車に乗っている"
+          ],
+          "explanation": "直後に「I can start by introducing our team」と続くので、遅れても自分が先に始めておけるという意味。",
+          "tags": [
+            "reading",
+            "intention"
+          ]
+        },
+        {
+          "id": "r5-008-3",
+          "prompt": "What will Mike most likely do before Jenny arrives?",
+          "choices": [
+            "Prepare her slides",
+            "Call the client",
+            "Go to the station",
+            "Make new slides"
+          ],
+          "answer": 0,
+          "translation": "ジェニーが着く前に、マイクは何をすると考えられますか。",
+          "choiceNotes": [
+            "彼女のスライドを準備する",
+            "お客様に電話する",
+            "駅に行く",
+            "新しいスライドを作る"
+          ],
+          "explanation": "「I'll open them on the meeting room computer before you arrive」とある。them は Jenny のスライド。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-009",
+      "level": 2,
+      "title": "Article（記事）",
+      "text": "Bakery Celebrates 50 Years\n\nGolden Crust Bakery on Elm Street will celebrate its 50th anniversary this Saturday. The bakery was opened in 1976 by Rosa Martinez, and it is now run by her grandson, Daniel.\n\n\"My grandmother's bread recipes are still our most popular items,\" Daniel said. \"But we've added cakes and sandwiches, too.\"\n\nOn Saturday, every customer will receive a free cookie, and all bread will be half price. Daniel also plans to show old photos of the bakery on the walls. The event starts at 7 a.m. and ends when the bread is sold out.",
+      "translation": "パン屋が創業50年を祝う\n\nエルム通りのゴールデン・クラスト・ベーカリーは、今週の土曜日に創業50周年を祝います。この店は1976年にローザ・マルティネスさんが開き、今は孫のダニエルさんが経営しています。\n\n「祖母のパンのレシピは、今でもいちばんの人気商品です」とダニエルさんは話しました。「でも、ケーキやサンドイッチも加えました。」\n\n土曜日には、来店したお客さん全員に無料のクッキーが配られ、パンはすべて半額になります。ダニエルさんは、店の昔の写真を壁に飾ることも計画しています。イベントは午前7時に始まり、パンが売り切れたら終わります。",
+      "questions": [
+        {
+          "id": "r5-009-1",
+          "prompt": "What is the article mainly about?",
+          "choices": [
+            "A business anniversary",
+            "A new bakery opening",
+            "A baking contest",
+            "A photo exhibition at a museum"
+          ],
+          "answer": 0,
+          "translation": "この記事は主に何についてのものですか。",
+          "choiceNotes": [
+            "店の創業記念",
+            "新しいパン屋の開店",
+            "パン作りのコンテスト",
+            "博物館での写真展"
+          ],
+          "explanation": "見出しと最初の文から、創業50周年のお祝いの記事だとわかる。",
+          "tags": [
+            "reading",
+            "main-idea"
+          ]
+        },
+        {
+          "id": "r5-009-2",
+          "prompt": "Who is Daniel?",
+          "choices": [
+            "The bakery's current owner",
+            "The bakery's first owner",
+            "A newspaper reporter",
+            "A regular customer"
+          ],
+          "answer": 0,
+          "translation": "ダニエルさんはだれですか。",
+          "choiceNotes": [
+            "今の店の経営者",
+            "店の最初の経営者",
+            "新聞記者",
+            "常連客"
+          ],
+          "explanation": "「it is now run by her grandson, Daniel」とある。run（経営する）を current owner と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-009-3",
+          "prompt": "What is NOT mentioned as part of Saturday's event?",
+          "choices": [
+            "Free cakes",
+            "Free cookies",
+            "Cheaper bread",
+            "Old photos"
+          ],
+          "answer": 0,
+          "translation": "土曜日のイベントの内容として述べられていないものは何ですか。",
+          "choiceNotes": [
+            "無料のケーキ",
+            "無料のクッキー",
+            "パンの値引き",
+            "昔の写真"
+          ],
+          "explanation": "無料なのはクッキーで、ケーキは無料とは書かれていない。パンは半額、写真も飾られる。",
+          "tags": [
+            "reading",
+            "not-question"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-010",
+      "level": 2,
+      "title": "Form（申込書）",
+      "text": "Harbor City Marathon — Volunteer Form\n\nName: Sophie Turner\nPhone: 555-0142\nAge: 24\n\nWhich job would you like to do? (Choose one)\n[ ] Give out water to runners\n[x] Help at the information desk\n[ ] Take photos\n\nAvailable time: [x] Morning (6 a.m. – 11 a.m.) [ ] Afternoon (11 a.m. – 4 p.m.)\n\nT-shirt size: M\n\nComments: I can speak English and Spanish, so I can help visitors from other countries.",
+      "translation": "ハーバーシティ・マラソン　ボランティア申込書\n\n名前：ソフィー・ターナー\n電話：555-0142\n年齢：24\n\nどの仕事をしたいですか（1つ選んでください）\n［ ］ランナーに水を配る\n［x］案内所で手伝う\n［ ］写真をとる\n\n参加できる時間：［x］午前（午前6時〜11時）［ ］午後（午前11時〜午後4時）\n\nTシャツのサイズ：M\n\nコメント：英語とスペイン語が話せるので、外国から来た人の手伝いができます。",
+      "questions": [
+        {
+          "id": "r5-010-1",
+          "prompt": "What job did Ms. Turner choose?",
+          "choices": [
+            "Answering questions",
+            "Giving water to runners",
+            "Taking pictures",
+            "Running in the race"
+          ],
+          "answer": 0,
+          "translation": "ターナーさんはどの仕事を選びましたか。",
+          "choiceNotes": [
+            "質問に答えること",
+            "ランナーに水を配ること",
+            "写真をとること",
+            "レースに出ること"
+          ],
+          "explanation": "「Help at the information desk」に印がある。案内所の仕事を「質問に答える」と言いかえている。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-010-2",
+          "prompt": "When can Ms. Turner work?",
+          "choices": [
+            "In the morning",
+            "In the afternoon",
+            "All day",
+            "In the evening"
+          ],
+          "answer": 0,
+          "translation": "ターナーさんはいつ働けますか。",
+          "choiceNotes": [
+            "午前中",
+            "午後",
+            "一日中",
+            "夕方"
+          ],
+          "explanation": "Morning に印がある。",
+          "tags": [
+            "reading",
+            "detail"
+          ]
+        },
+        {
+          "id": "r5-010-3",
+          "prompt": "What is suggested about Ms. Turner?",
+          "choices": [
+            "She speaks two languages",
+            "She is a professional photographer",
+            "She will run in the marathon",
+            "She lives in another country"
+          ],
+          "answer": 0,
+          "translation": "ターナーさんについて何がわかりますか。",
+          "choiceNotes": [
+            "2つの言語を話す",
+            "プロの写真家である",
+            "マラソンを走る",
+            "外国に住んでいる"
+          ],
+          "explanation": "コメントに「I can speak English and Spanish」とある。",
+          "tags": [
+            "reading",
+            "inference"
+          ]
+        }
+      ]
+    }
+  ]
+}

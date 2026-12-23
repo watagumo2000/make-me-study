@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "packId": "listening-2",
+  "questions": [
+    {
+      "id": "lr2-001",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Where do you live?",
+      "choices": [
+        "Near the city park.",
+        "For three years.",
+        "I love it."
+      ],
+      "answer": 0,
+      "translation": "どこに住んでいますか。",
+      "choiceNotes": [
+        "市立公園の近くです。",
+        "3年間です。",
+        "大好きです。"
+      ],
+      "explanation": "Where は場所をたずねる。For three years は期間なので How long への返事。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-002",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "When is your birthday?",
+      "choices": [
+        "It's in October.",
+        "I'm sixteen.",
+        "Happy birthday!"
+      ],
+      "answer": 0,
+      "translation": "あなたの誕生日はいつですか。",
+      "choiceNotes": [
+        "10月です。",
+        "16歳です。",
+        "誕生日おめでとう！"
+      ],
+      "explanation": "When は時をたずねる。I'm sixteen は年齢なので How old への返事。Happy birthday は質問を繰り返した音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-003",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Who is that man by the door?",
+      "choices": [
+        "He's our new teacher.",
+        "Yes, he is.",
+        "Please close it."
+      ],
+      "answer": 0,
+      "translation": "ドアのそばのあの男性はだれですか。",
+      "choiceNotes": [
+        "私たちの新しい先生です。",
+        "はい、そうです。",
+        "それを閉めてください。"
+      ],
+      "explanation": "Who は人をたずねる。Yes / No では答えられない。door から連想する close はひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-004",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "What time does the store open?",
+      "choices": [
+        "At nine thirty.",
+        "It's near the station.",
+        "I bought a new shirt."
+      ],
+      "answer": 0,
+      "translation": "その店は何時に開きますか。",
+      "choiceNotes": [
+        "9時半です。",
+        "駅の近くです。",
+        "新しいシャツを買いました。"
+      ],
+      "explanation": "What time は時刻をたずねる。場所や買った物は答えにならない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-005",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Why did you go to the hospital?",
+      "choices": [
+        "To visit my friend.",
+        "By taxi.",
+        "Last Monday."
+      ],
+      "answer": 0,
+      "translation": "なぜ病院に行ったのですか。",
+      "choiceNotes": [
+        "友だちのお見舞いのためです。",
+        "タクシーでです。",
+        "この前の月曜日です。"
+      ],
+      "explanation": "Why は理由や目的をたずねる。To ～ で目的を答えられる。By taxi は方法、Last Monday は時。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-006",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "How old is your brother?",
+      "choices": [
+        "He's twenty.",
+        "He's very tall.",
+        "He lives in Osaka."
+      ],
+      "answer": 0,
+      "translation": "お兄さんは何歳ですか。",
+      "choiceNotes": [
+        "20歳です。",
+        "とても背が高いです。",
+        "大阪に住んでいます。"
+      ],
+      "explanation": "How old は年齢をたずねる。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-007",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Which bag is yours?",
+      "choices": [
+        "The black one.",
+        "Yes, it's mine.",
+        "I bought it yesterday."
+      ],
+      "answer": 0,
+      "translation": "どのかばんがあなたのですか。",
+      "choiceNotes": [
+        "黒いのです。",
+        "はい、私のです。",
+        "昨日買いました。"
+      ],
+      "explanation": "Which は「どれ」とたずねる。one は bag の代わり。Yes / No では答えられない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-008",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Whose car is that?",
+      "choices": [
+        "It's my father's.",
+        "It's very fast.",
+        "I go by car."
+      ],
+      "answer": 0,
+      "translation": "あれはだれの車ですか。",
+      "choiceNotes": [
+        "父のです。",
+        "とても速いです。",
+        "車で行きます。"
+      ],
+      "explanation": "Whose は持ち主をたずねる。my father's で「父のもの」。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-009",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "How was the weather in Hawaii?",
+      "choices": [
+        "Sunny every day.",
+        "I went there by plane.",
+        "For five days."
+      ],
+      "answer": 0,
+      "translation": "ハワイの天気はどうでしたか。",
+      "choiceNotes": [
+        "毎日晴れていました。",
+        "飛行機で行きました。",
+        "5日間です。"
+      ],
+      "explanation": "How was ～? は様子をたずねる。行き方や期間は答えにならない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-010",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "What are you doing this weekend?",
+      "choices": [
+        "I'm going camping.",
+        "I did my homework.",
+        "It's Saturday today."
+      ],
+      "answer": 0,
+      "translation": "今週末は何をしますか。",
+      "choiceNotes": [
+        "キャンプに行きます。",
+        "宿題をしました。",
+        "今日は土曜日です。"
+      ],
+      "explanation": "これからの予定をたずねている。I did は過去のことなので合わない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-011",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Are you hungry?",
+      "choices": [
+        "Yes, let's eat something.",
+        "No, I'm Henry.",
+        "It's on the table."
+      ],
+      "answer": 0,
+      "translation": "おなかがすいていますか。",
+      "choiceNotes": [
+        "はい、何か食べましょう。",
+        "いいえ、ヘンリーです。",
+        "テーブルの上にあります。"
+      ],
+      "explanation": "Yes のあとに「何か食べよう」と続けている。Henry は hungry と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-012",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Did you see the soccer game last night?",
+      "choices": [
+        "No, I went to bed early.",
+        "Yes, I play soccer.",
+        "At the stadium."
+      ],
+      "answer": 0,
+      "translation": "昨夜のサッカーの試合を見ましたか。",
+      "choiceNotes": [
+        "いいえ、早く寝ました。",
+        "はい、サッカーをします。",
+        "スタジアムでです。"
+      ],
+      "explanation": "No のあとに見なかった理由を続けている。I play soccer は質問とずれている。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-013",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Is this seat taken?",
+      "choices": [
+        "No, please sit down.",
+        "Yes, I took a picture.",
+        "It's a nice seat."
+      ],
+      "answer": 0,
+      "translation": "この席はふさがっていますか。",
+      "choiceNotes": [
+        "いいえ、どうぞ座ってください。",
+        "はい、写真をとりました。",
+        "いい席ですね。"
+      ],
+      "explanation": "Is this seat taken? は「この席に人は来ますか」とたずねる決まった言い方。took は taken と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-014",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Do you have any brothers or sisters?",
+      "choices": [
+        "Yes, I have one sister.",
+        "No, I don't like them.",
+        "She's a nurse."
+      ],
+      "answer": 0,
+      "translation": "兄弟や姉妹はいますか。",
+      "choiceNotes": [
+        "はい、姉が1人います。",
+        "いいえ、好きではありません。",
+        "彼女は看護師です。"
+      ],
+      "explanation": "いるかどうかを聞いているので、Yes のあとに人数を言う。She がだれか決まっていないので、3つ目は合わない。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-015",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Is the library open today?",
+      "choices": [
+        "No, it's closed on Mondays.",
+        "Yes, I read it.",
+        "I like books."
+      ],
+      "answer": 0,
+      "translation": "図書館は今日開いていますか。",
+      "choiceNotes": [
+        "いいえ、月曜日は休みです。",
+        "はい、それを読みました。",
+        "本が好きです。"
+      ],
+      "explanation": "開いているかを聞いているので、No のあとに休みの理由を言う。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-016",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Have you finished your lunch?",
+      "choices": [
+        "Almost. Just a minute.",
+        "I had a sandwich yesterday.",
+        "It's twelve o'clock."
+      ],
+      "answer": 0,
+      "translation": "お昼ごはんは食べ終わりましたか。",
+      "choiceNotes": [
+        "もう少しです。ちょっと待ってください。",
+        "昨日サンドイッチを食べました。",
+        "12時です。"
+      ],
+      "explanation": "Almost（ほとんど）で「もう少しで終わる」と答えている。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-017",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Can you turn on the light?",
+      "choices": [
+        "Sure, it's dark in here.",
+        "It's very light.",
+        "Turn left at the corner."
+      ],
+      "answer": 0,
+      "translation": "明かりをつけてもらえますか。",
+      "choiceNotes": [
+        "いいですよ。ここは暗いですね。",
+        "とても軽いです。",
+        "角を左に曲がってください。"
+      ],
+      "explanation": "Sure で頼みを引き受けている。light（軽い）と turn left は音のひっかけ。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr2-018",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Please call me when you get home.",
+      "choices": [
+        "OK, I will.",
+        "It's my home.",
+        "My name is Lisa."
+      ],
+      "answer": 0,
+      "translation": "家に着いたら電話してね。",
+      "choiceNotes": [
+        "わかった、そうするよ。",
+        "私の家です。",
+        "私の名前はリサです。"
+      ],
+      "explanation": "頼みに OK, I will. で答えている。call を「呼ぶ、名前」と結びつけたひっかけ。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr2-019",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Could you show me the menu?",
+      "choices": [
+        "Here you are.",
+        "I'll have pizza.",
+        "It's a good show."
+      ],
+      "answer": 0,
+      "translation": "メニューを見せていただけますか。",
+      "choiceNotes": [
+        "はいどうぞ。",
+        "ピザにします。",
+        "よいショーです。"
+      ],
+      "explanation": "Here you are. は物を渡すときの言い方。show を「ショー」と結びつけたひっかけ。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr2-020",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Let's go to the beach tomorrow.",
+      "choices": [
+        "Sorry, I have to work.",
+        "Yes, I went there.",
+        "It was a nice beach."
+      ],
+      "answer": 0,
+      "translation": "明日、海に行こうよ。",
+      "choiceNotes": [
+        "ごめん、仕事があるんだ。",
+        "うん、そこに行ったよ。",
+        "いい海辺でした。"
+      ],
+      "explanation": "誘いを、理由をつけて断っている。went や was は過去のことなので、明日の誘いに合わない。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr2-021",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Is your bag red or blue?",
+      "choices": [
+        "It's blue.",
+        "Yes, it is.",
+        "I read a book."
+      ],
+      "answer": 0,
+      "translation": "あなたのかばんは赤ですか、青ですか。",
+      "choiceNotes": [
+        "青です。",
+        "はい、そうです。",
+        "本を読みました。"
+      ],
+      "explanation": "A か B かをたずねる質問には、Yes / No ではなくどちらかで答える。read は red と同じ音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr2-022",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "Do you want to walk or take a bus?",
+      "choices": [
+        "Let's walk. It's sunny.",
+        "The bus is number five.",
+        "I like to talk."
+      ],
+      "answer": 0,
+      "translation": "歩きたいですか、それともバスに乗りたいですか。",
+      "choiceNotes": [
+        "歩きましょう。晴れていますから。",
+        "バスは5番です。",
+        "話すのが好きです。"
+      ],
+      "explanation": "どちらかを選んで、理由も言っている。talk は walk と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr2-023",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "I'm going to Paris next week.",
+      "choices": [
+        "That's great! Have fun.",
+        "I went there by train.",
+        "It's next to the bank."
+      ],
+      "answer": 0,
+      "translation": "来週パリに行きます。",
+      "choiceNotes": [
+        "すてき！楽しんできてね。",
+        "電車でそこに行きました。",
+        "銀行の隣にあります。"
+      ],
+      "explanation": "相手の予定を聞いて、感想を返している。next week の next を使った「隣」はひっかけ。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr2-024",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "I lost my key.",
+      "choices": [
+        "Did you look in your bag?",
+        "Yes, it's a good key.",
+        "I won the game."
+      ],
+      "answer": 0,
+      "translation": "鍵をなくしました。",
+      "choiceNotes": [
+        "かばんの中は見ましたか。",
+        "はい、いい鍵です。",
+        "試合に勝ちました。"
+      ],
+      "explanation": "困っている人に、さがす場所を聞き返している。won は lost（負けた）の反対で連想させるひっかけ。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr2-025",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "It's cold today, isn't it?",
+      "choices": [
+        "Yes, I need a warmer coat.",
+        "No, I don't have a cold.",
+        "It's Sunday today."
+      ],
+      "answer": 0,
+      "translation": "今日は寒いですね。",
+      "choiceNotes": [
+        "ええ、もっと暖かいコートが要ります。",
+        "いいえ、かぜはひいていません。",
+        "今日は日曜日です。"
+      ],
+      "explanation": "同意して、寒いから必要な物を言っている。cold には「かぜ」の意味もあるが、ここでは寒さの話。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr2-026",
+      "type": "LISTENING_RESPONSE",
+      "level": 1,
+      "prompt": "You like cats, don't you?",
+      "choices": [
+        "Yes, I have two at home.",
+        "No, it's a hat.",
+        "Yes, they are."
+      ],
+      "answer": 0,
+      "translation": "ねこが好きですよね。",
+      "choiceNotes": [
+        "はい、家に2匹います。",
+        "いいえ、帽子です。",
+        "はい、そうです。"
+      ],
+      "explanation": "Yes のあとに、好きな証拠を続けている。hat は cat と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr2-027",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "When does the sale end?",
+      "choices": [
+        "The sign says this Sunday.",
+        "At the shoe store.",
+        "It's twenty percent off."
+      ],
+      "answer": 0,
+      "translation": "セールはいつ終わりますか。",
+      "choiceNotes": [
+        "掲示には今週の日曜日とあります。",
+        "靴屋でです。",
+        "2割引です。"
+      ],
+      "explanation": "When は時をたずねる。掲示を見て答えている。場所や割引率は答えにならない。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-028",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Who should I give this form to?",
+      "choices": [
+        "The receptionist will take it.",
+        "Yes, please fill it out.",
+        "On the second floor."
+      ],
+      "answer": 0,
+      "translation": "この用紙はだれに渡せばいいですか。",
+      "choiceNotes": [
+        "受付の人が受け取ります。",
+        "はい、記入してください。",
+        "2階です。"
+      ],
+      "explanation": "Who はだれかをたずねる。The receptionist（受付の人）で答えている。Yes は Who の質問には使えない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-029",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Where did you put the sales report?",
+      "choices": [
+        "I gave it to Mr. Tanaka.",
+        "Sales are up this month.",
+        "Yes, I put it on."
+      ],
+      "answer": 0,
+      "translation": "売上報告書はどこに置きましたか。",
+      "choiceNotes": [
+        "田中さんに渡しました。",
+        "今月は売り上げが伸びています。",
+        "はい、それを着ました。"
+      ],
+      "explanation": "場所を直接言わず、渡した相手を答えて、そちらにあることを伝えている。put it on（着る）は音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-030",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Why did the train stop?",
+      "choices": [
+        "There was a problem with the signal.",
+        "At the next station.",
+        "I'm in training now."
+      ],
+      "answer": 0,
+      "translation": "なぜ電車は止まったのですか。",
+      "choiceNotes": [
+        "信号に問題がありました。",
+        "次の駅でです。",
+        "今、研修中です。"
+      ],
+      "explanation": "Why は理由をたずねる。training は train と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-031",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "How long will the meeting last?",
+      "choices": [
+        "About an hour.",
+        "In Room B.",
+        "It was the last one."
+      ],
+      "answer": 0,
+      "translation": "会議はどのくらいかかりますか。",
+      "choiceNotes": [
+        "1時間くらいです。",
+        "B会議室でです。",
+        "それが最後でした。"
+      ],
+      "explanation": "How long は時間の長さをたずねる。last（続く）を「最後の」の意味で使ったひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-032",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "What time should we leave for the airport?",
+      "choices": [
+        "Our flight is at noon.",
+        "I left it at home.",
+        "At gate twelve."
+      ],
+      "answer": 0,
+      "translation": "空港には何時に出ればいいですか。",
+      "choiceNotes": [
+        "私たちの便は正午です。",
+        "それを家に置いてきました。",
+        "12番ゲートです。"
+      ],
+      "explanation": "時刻を直接言わず、出発を考える手がかりになる便の時刻を伝えている。left は leave の過去形を使ったひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-033",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Which floor is the accounting department on?",
+      "choices": [
+        "It's on the fourth floor.",
+        "They count the money.",
+        "Take the stairs, please."
+      ],
+      "answer": 0,
+      "translation": "経理部は何階ですか。",
+      "choiceNotes": [
+        "4階です。",
+        "彼らはお金を数えます。",
+        "階段を使ってください。"
+      ],
+      "explanation": "Which floor は階をたずねる。count は accounting と似た音のひっかけ。階段を使っても何階かは答えていない。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-034",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "How much does it cost to ship this package?",
+      "choices": [
+        "It depends on the weight.",
+        "By Friday.",
+        "It's a large ship."
+      ],
+      "answer": 0,
+      "translation": "この荷物を送るのにいくらかかりますか。",
+      "choiceNotes": [
+        "重さによります。",
+        "金曜日までに。",
+        "大きな船です。"
+      ],
+      "explanation": "It depends on ～（～による）で、すぐに答えられないことを伝えている。ship（船）は音のひっかけ。",
+      "tags": [
+        "listening",
+        "wh-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-035",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Where is the nearest bank?",
+      "choices": [
+        "There's one on Main Street.",
+        "Yes, it's near here.",
+        "I need some money."
+      ],
+      "answer": 0,
+      "translation": "いちばん近い銀行はどこですか。",
+      "choiceNotes": [
+        "メイン通りにあります。",
+        "はい、この近くです。",
+        "お金が必要です。"
+      ],
+      "explanation": "Where は場所をたずねる。Yes / No では答えられない。one は bank の代わり。",
+      "tags": [
+        "listening",
+        "wh-question"
+      ]
+    },
+    {
+      "id": "lr2-036",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Is the new software easy to use?",
+      "choices": [
+        "I haven't tried it yet.",
+        "Yes, I bought new shoes.",
+        "It's very soft."
+      ],
+      "answer": 0,
+      "translation": "新しいソフトは使いやすいですか。",
+      "choiceNotes": [
+        "まだ使っていません。",
+        "はい、新しい靴を買いました。",
+        "とても柔らかいです。"
+      ],
+      "explanation": "まだ使っていないので、わからないと伝えている。soft は software と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-037",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Are you coming to the training session tomorrow?",
+      "choices": [
+        "Yes, I signed up last week.",
+        "No, I came by train.",
+        "The session was useful."
+      ],
+      "answer": 0,
+      "translation": "明日の研修には来ますか。",
+      "choiceNotes": [
+        "はい、先週申し込みました。",
+        "いいえ、電車で来ました。",
+        "その会は役に立ちました。"
+      ],
+      "explanation": "Yes のあとに、申し込んだことを続けている。came は過去なので合わない。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-038",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Did Mr. Grant approve the budget?",
+      "choices": [
+        "He's still reviewing it.",
+        "Yes, it's a big building.",
+        "I bought it at a low price."
+      ],
+      "answer": 0,
+      "translation": "グラントさんは予算を承認しましたか。",
+      "choiceNotes": [
+        "まだ検討中です。",
+        "はい、大きな建物です。",
+        "それを安く買いました。"
+      ],
+      "explanation": "まだ承認していないことを、遠回しに伝えている。budget と building は音のひっかけ。",
+      "tags": [
+        "listening",
+        "yes-no-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-039",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Do you have this jacket in a smaller size?",
+      "choices": [
+        "Let me check in the back.",
+        "Yes, it's very small.",
+        "I'll take two shirts."
+      ],
+      "answer": 0,
+      "translation": "この上着の小さいサイズはありますか。",
+      "choiceNotes": [
+        "奥で確認してきます。",
+        "はい、とても小さいです。",
+        "シャツを2枚ください。"
+      ],
+      "explanation": "すぐに答えられないので、在庫を確かめると答えている。Yes, it's very small は質問とずれている。",
+      "tags": [
+        "listening",
+        "yes-no-question"
+      ]
+    },
+    {
+      "id": "lr2-040",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Could you make ten copies of this document?",
+      "choices": [
+        "Sure. When do you need them?",
+        "It's a coffee shop.",
+        "Ten minutes ago."
+      ],
+      "answer": 0,
+      "translation": "この書類を10部コピーしてもらえますか。",
+      "choiceNotes": [
+        "いいですよ。いつ必要ですか。",
+        "コーヒー店です。",
+        "10分前です。"
+      ],
+      "explanation": "頼みを引き受けて、期限をたずね返している。coffee は copies と似た音のひっかけ。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr2-041",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Can you help me move these chairs?",
+      "choices": [
+        "I'll be free in five minutes.",
+        "They're very comfortable.",
+        "Yes, I moved last year."
+      ],
+      "answer": 0,
+      "translation": "これらのいすを動かすのを手伝ってもらえますか。",
+      "choiceNotes": [
+        "5分後に手が空きます。",
+        "とても座り心地がいいです。",
+        "はい、去年引っ越しました。"
+      ],
+      "explanation": "すぐには無理だが、少し待てば手伝えると伝えている。moved（引っ越した）は音のひっかけ。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-042",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Would you like me to drive you to the station?",
+      "choices": [
+        "Thanks, that would be great.",
+        "The station is very old.",
+        "I drive a blue car."
+      ],
+      "answer": 0,
+      "translation": "駅まで車で送りましょうか。",
+      "choiceNotes": [
+        "ありがとう、助かります。",
+        "その駅はとても古いです。",
+        "青い車に乗っています。"
+      ],
+      "explanation": "Would you like me to ～? は「～しましょうか」という申し出。お礼を言って受けている。",
+      "tags": [
+        "listening",
+        "request"
+      ]
+    },
+    {
+      "id": "lr2-043",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Why don't we have the party outside?",
+      "choices": [
+        "It might rain this afternoon.",
+        "I went outside.",
+        "Because it was a party."
+      ],
+      "answer": 0,
+      "translation": "パーティーは外でしませんか。",
+      "choiceNotes": [
+        "午後は雨が降るかもしれません。",
+        "外に出ました。",
+        "パーティーだったからです。"
+      ],
+      "explanation": "Why don't we ～? は誘い。雨の心配を言って、遠回しに反対している。Because で答えるのはひっかけ。",
+      "tags": [
+        "listening",
+        "request",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-044",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Should I send the letter by mail or e-mail?",
+      "choices": [
+        "E-mail is faster.",
+        "Yes, I sent it.",
+        "I got your letter yesterday."
+      ],
+      "answer": 0,
+      "translation": "手紙は郵便で送るべきですか、メールで送るべきですか。",
+      "choiceNotes": [
+        "メールのほうが速いです。",
+        "はい、送りました。",
+        "昨日あなたの手紙を受け取りました。"
+      ],
+      "explanation": "どちらかを選び、理由も言っている。A か B かの質問に Yes は合わない。",
+      "tags": [
+        "listening",
+        "choice-question"
+      ]
+    },
+    {
+      "id": "lr2-045",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "Would you like to meet in the morning or afternoon?",
+      "choices": [
+        "I'm free all day.",
+        "Good morning.",
+        "We met last week."
+      ],
+      "answer": 0,
+      "translation": "午前と午後、どちらに会いたいですか。",
+      "choiceNotes": [
+        "一日中空いています。",
+        "おはようございます。",
+        "先週会いました。"
+      ],
+      "explanation": "どちらでもよいことを、遠回しに伝えている。Good morning は morning を使った音のひっかけ。",
+      "tags": [
+        "listening",
+        "choice-question",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-046",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "My computer won't turn on.",
+      "choices": [
+        "Have you called the IT department?",
+        "Turn right at the corner.",
+        "I turned it in yesterday."
+      ],
+      "answer": 0,
+      "translation": "パソコンの電源が入りません。",
+      "choiceNotes": [
+        "IT部門に電話しましたか。",
+        "角を右に曲がってください。",
+        "昨日それを提出しました。"
+      ],
+      "explanation": "困っている人に、相談先をたずねている。turn right や turned it in は turn on を使った音のひっかけ。",
+      "tags": [
+        "listening",
+        "statement",
+        "indirect-response"
+      ]
+    },
+    {
+      "id": "lr2-047",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "The client wants to change the meeting date.",
+      "choices": [
+        "What day is good for them?",
+        "The meeting room is big.",
+        "I'll change my clothes."
+      ],
+      "answer": 0,
+      "translation": "お客様が会議の日を変えたいそうです。",
+      "choiceNotes": [
+        "何日が都合がいいのですか。",
+        "会議室は広いです。",
+        "服を着替えます。"
+      ],
+      "explanation": "新しい日をたずね返している。change を使った服の話はひっかけ。",
+      "tags": [
+        "listening",
+        "statement"
+      ]
+    },
+    {
+      "id": "lr2-048",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "The flight was delayed, wasn't it?",
+      "choices": [
+        "Yes, by about an hour.",
+        "No, I like to fly.",
+        "It's a nice place."
+      ],
+      "answer": 0,
+      "translation": "飛行機は遅れたんですよね。",
+      "choiceNotes": [
+        "はい、1時間ほどです。",
+        "いいえ、飛ぶのが好きです。",
+        "いい場所です。"
+      ],
+      "explanation": "Yes のあとに、どのくらい遅れたかを続けている。by ～ で差（どれだけ）を表す。",
+      "tags": [
+        "listening",
+        "tag-question"
+      ]
+    },
+    {
+      "id": "lr2-049",
+      "type": "LISTENING_RESPONSE",
+      "level": 2,
+      "prompt": "You've been to our Boston office, haven't you?",
+      "choices": [
+        "Only once, a long time ago.",
+        "No, I don't have an office.",
+        "I bought it in Boston."
+      ],
+      "answer": 0,
+      "translation": "ボストン支社には行ったことがありますよね。",
+      "choiceNotes": [
+        "ずっと前に一度だけです。",
+        "いいえ、事務所は持っていません。",
+        "ボストンで買いました。"
+      ],
+      "explanation": "Yes を言わずに「一度だけ」と答えている。Boston を使った3つ目はひっかけ。",
+      "tags": [
+        "listening",
+        "tag-question",
+        "indirect-response"
+      ]
+    }
+  ]
+}

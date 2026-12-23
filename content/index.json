@@ -27,9 +27,19 @@
       "sha256": "394a08c0d4fb9be4b87b148320c9b6d324ee161d95666b3b66102bc1104355fc"
     },
     {
+      "packId": "grammar-6",
+      "path": "packs/grammar-6.json",
+      "sha256": "3648e69e51462116891d1af7ca7580baee732248bcba5f55acb8cb7933437be7"
+    },
+    {
       "packId": "listening-1",
       "path": "packs/listening-1.json",
       "sha256": "0a05532d4d845b5764fc8604a3b723ee774b51d591422962f17332fa9590aa90"
+    },
+    {
+      "packId": "listening-2",
+      "path": "packs/listening-2.json",
+      "sha256": "673a0f66c91be787b51f6c2ecafdaa0d836a148ca7d0359ad34c58aa365ee480"
     },
     {
       "packId": "passages-2",
@@ -45,6 +55,11 @@
       "packId": "passages-4",
       "path": "packs/passages-4.json",
       "sha256": "103956f3c388428384b4842c2b30b8e828ceec20b8bb61bf246f82cbca845448"
+    },
+    {
+      "packId": "passages-5",
+      "path": "packs/passages-5.json",
+      "sha256": "47388946a7324a37df3571ef5e391b57698a765ec000c4f2b6ff7b578a1d7e74"
     },
     {
       "packId": "sentences-1",
